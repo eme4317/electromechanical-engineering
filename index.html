@@ -1,924 +1,1510 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore electrical and mechanical engineering tutorials, study notes and practical projects. Learn about electric motors, transformers, pumps, industrial automation and maintenance in English and Afaan Oromo.">
-<title>Electromechanical Engineering Tutorials & Notes | Electrical, Mechanical and Automation</title>
-
-<meta property="og:title" content="Electromechanical Engineering Tutorials & Notes">
-<meta property="og:description" content="Learn electrical and mechanical engineering through practical tutorials, notes and projects in English and Afaan Oromo.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://eme4317.github.io/electromechanical-engineering/">
-<meta property="og:site_name" content="Electromechanical Engineering">
-
-<link rel="canonical" href="https://eme4317.github.io/electromechanical-engineering/">
-
-<style>
-:root{
-  --navy:#0b1f3a;
-  --blue:#1264a3;
-  --cyan:#17a6b6;
-  --ink:#172536;
-  --muted:#607184;
-  --pale:#eef5fa;
-  --white:#fff;
-  --line:#dce6ee;
-}
-
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  line-height:1.65;
-  background:#fff;
-}
-
-a{color:inherit}
-
-.wrap{
-  width:min(1120px,92%);
-  margin:auto;
-}
-
-.top{
-  background:var(--navy);
-  color:#fff;
-  font-size:.9rem;
-  padding:8px 0;
-}
-
-.top .wrap{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-header{
-  position:sticky;
-  top:0;
-  background:#ffffffed;
-  backdrop-filter:blur(10px);
-  z-index:5;
-  border-bottom:1px solid var(--line);
-}
-
-nav{
-  min-height:70px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-
-.brand{
-  font-weight:800;
-  color:var(--navy);
-  font-size:1.08rem;
-  text-decoration:none;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.logo{
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
-  border-radius:10px;
-  background:linear-gradient(135deg,#0b1f3a 0 68%,#f28c00 68% 100%);
-  display:grid;
-  place-items:center;
-  color:white;
-  font-weight:900;
-  font-size:17px;
-  letter-spacing:-1px;
-  box-shadow:0 2px 8px #0b1f3a33;
-}
-
-.links{
-  display:flex;
-  gap:20px;
-  align-items:center;
-}
-
-.links a{
-  text-decoration:none;
-  font-weight:700;
-  font-size:.92rem;
-}
-
-.links a:hover{
-  color:var(--blue);
-}
-
-.lang{
-  border:1px solid var(--line);
-  background:white;
-  padding:8px 12px;
-  border-radius:8px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.hero{
-  background:linear-gradient(120deg,#081c35ed,#0c4b78db),
-  radial-gradient(circle at 80% 20%,#1eb6c5,transparent 40%);
-  color:#fff;
-  padding:88px 0 78px;
-}
-
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:38px;
-  align-items:center;
-}
-
-.eyebrow{
-  color:#8ce5e8;
-  font-weight:800;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  font-size:.8rem;
-}
-
-.hero h1{
-  font-size:clamp(2.25rem,5vw,4.2rem);
-  line-height:1.08;
-  margin:14px 0;
-}
-
-.hero p{
-  font-size:1.1rem;
-  color:#e2edf6;
-  max-width:650px;
-}
-
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:26px;
-}
-
-.btn{
-  display:inline-block;
-  padding:12px 18px;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:800;
-}
-
-.primary{
-  background:#16a7b8;
-  color:#06213a;
-}
-
-.outline{
-  border:1px solid #b8d7e8;
-  color:#fff;
-}
-
-.visual{
-  min-height:270px;
-  border:1px solid #ffffff45;
-  border-radius:20px;
-  background:linear-gradient(145deg,#ffffff18,#ffffff08);
-  padding:25px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  align-content:center;
-}
-
-.tile{
-  background:#ffffff12;
-  border:1px solid #ffffff2b;
-  border-radius:14px;
-  padding:18px;
-  min-height:100px;
-}
-
-.tile b{
-  display:block;
-  font-size:1.06rem;
-  color:#fff;
-}
-
-.tile span{
-  font-size:.85rem;
-  color:#c8e5ef;
-}
-
-section{
-  padding:68px 0;
-}
-
-.section-head{
-  max-width:700px;
-  margin-bottom:30px;
-}
-
-.kicker{
-  color:var(--blue);
-  font-size:.8rem;
-  font-weight:900;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-
-.section-head h2{
-  font-size:clamp(1.8rem,3vw,2.6rem);
-  line-height:1.15;
-  color:var(--navy);
-  margin:8px 0 12px;
-}
-
-.section-head p{
-  color:var(--muted);
-  margin:0;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-#tutorials .grid,
-#electrical-library .grid{
-  grid-template-columns:repeat(2,1fr);
-}
-
-.card{
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:23px;
-  background:#fff;
-  box-shadow:0 8px 26px #0b1f3a08;
-}
-
-.card .ico{
-  font-size:1.7rem;
-}
-
-.card h3{
-  color:var(--navy);
-  margin:10px 0 6px;
-}
-
-.card p{
-  color:var(--muted);
-  margin:0;
-}
-
-.card a{
-  display:inline-block;
-  margin-top:14px;
-  font-weight:700;
-  color:var(--blue);
-  text-decoration:none;
-}
-
-.card a:hover{
-  text-decoration:underline;
-}
-
-.soft{
-  background:var(--pale);
-}
-
-.split{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:38px;
-  align-items:start;
-}
-
-.list{
-  padding-left:20px;
-  color:var(--muted);
-}
-
-.list li{
-  margin:8px 0;
-}
-
-.project{
-  background:var(--navy);
-  color:#fff;
-  border-radius:18px;
-  padding:28px;
-}
-
-.project h3{
-  font-size:1.35rem;
-  margin:5px 0 10px;
-}
-
-.project p{
-  color:#d7e5ef;
-}
-
-.tag{
-  display:inline-block;
-  background:#ffffff18;
-  color:#a8edf0;
-  border-radius:30px;
-  padding:5px 10px;
-  font-size:.78rem;
-  font-weight:800;
-  margin:3px;
-}
-
-#site-search{
-  padding-top:40px;
-  padding-bottom:0;
-}
-
-#site-search h2{
-  color:var(--navy);
-  margin-bottom:14px;
-}
-
-#lessonSearch{
-  width:100%;
-  padding:14px;
-  border:1px solid #ccc;
-  border-radius:8px;
-  font-size:1rem;
-}
-
-#searchResults{
-  margin-top:14px;
-}
-
-#searchResults a{
-  display:block;
-  padding:12px 14px;
-  margin-bottom:8px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#fff;
-  text-decoration:none;
-  font-weight:700;
-}
-
-#searchResults a:hover{
-  border-color:var(--blue);
-  color:var(--blue);
-}
-
-#searchResults p{
-  color:var(--muted);
-  margin:0;
-}
-
-.callout{
-  background:linear-gradient(110deg,#0b3157,#1264a3);
-  color:#fff;
-  border-radius:20px;
-  padding:32px;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  align-items:center;
-}
-
-.callout h2{
-  margin:0 0 6px;
-}
-
-.callout p{
-  margin:0;
-  color:#dceaf4;
-}
-
-footer{
-  background:#07182c;
-  color:#d4e0eb;
-  padding:34px 0;
-}
-
-footer a{
-  color:#8ee5e8;
-  text-decoration:none;
-}
-
-.foot{
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.small{
-  font-size:.88rem;
-  color:#9eb2c4;
-}
-
-[lang="om"]{display:none}
-
-.om [lang="en"]{display:none}
-
-.om [lang="om"]{display:revert}
-
-@media(max-width:760px){
-  .hero{padding:60px 0}
-  .hero-grid,
-  .split{grid-template-columns:1fr}
-  .visual{min-height:210px}
-  .grid{grid-template-columns:1fr}
-  #tutorials .grid,
-  #electrical-library .grid{grid-template-columns:1fr}
-  .links{gap:10px;flex-wrap:wrap;justify-content:flex-end}
-  .links a{font-size:.82rem}
-  .brand{font-size:.92rem}
-  .callout{display:block}
-  .callout .btn{margin-top:18px}
-  nav{padding:10px 0}
-  .top .wrap{font-size:.78rem}
-}
-
-@media(max-width:480px){
-  .links a:nth-child(2),
-  .links a:nth-child(3){display:none}
-  .hero h1{font-size:2.35rem}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Electromechanical Engineering | Tutorials, Notes & Projects</title>
+  <meta name="description"
+        content="Explore electrical and mechanical engineering tutorials, study notes and practical projects in English and Afaan Oromo. Learn about motors, transformers, automation and maintenance.">
+
+  <meta property="og:title"
+        content="Electromechanical Engineering | Tutorials & Notes">
+  <meta property="og:description"
+        content="Practical engineering lessons, notes and projects in English and Afaan Oromo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url"
+        content="https://eme4317.github.io/electromechanical-engineering/">
+  <meta property="og:site_name" content="Electromechanical Engineering">
+
+  <link rel="canonical"
+        href="https://eme4317.github.io/electromechanical-engineering/">
+  <meta name="theme-color" content="#0b1f3a">
+
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1264a3;
+      --teal: #087b83;
+      --mint: #85e5de;
+      --ink: #172536;
+      --muted: #56677a;
+      --pale: #f0f6fa;
+      --line: #dce6ee;
+      --white: #ffffff;
+      --shadow: 0 12px 32px rgba(11, 31, 58, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: 4px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #d67b00;
+      outline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 12px 18px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--blue);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .top {
+      background: var(--navy);
+      color: #dce9f4;
+      font-size: .8rem;
+      padding: 9px 0;
+    }
+
+    .top .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .98);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      color: var(--white);
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, var(--navy) 0 68%, #f28c00 68%);
+      box-shadow: 0 4px 12px rgba(11, 31, 58, .18);
+      letter-spacing: -1px;
+      font-size: 17px;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    .navigation a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+
+    .navigation a:hover {
+      color: var(--blue);
+    }
+
+    .language,
+    .menu-toggle {
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: .85rem;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      padding: 82px 0;
+      background:
+        radial-gradient(
+          circle at 95% 5%,
+          rgba(22, 167, 184, .25),
+          transparent 42%
+        ),
+        linear-gradient(125deg, #07192f, #103f64);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-grid > *,
+    .split > *,
+    .grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow,
+    .kicker {
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      color: var(--mint);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    .hero h1 {
+      margin: 18px 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: -.035em;
+    }
+
+    .hero-description {
+      max-width: 640px;
+      color: #dbe9f4;
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 19px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: .94rem;
+      transition: transform .2s, background .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #062c35;
+      background: var(--mint);
+      border: 1px solid var(--mint);
+    }
+
+    .btn-outline {
+      border: 1px solid #8caec5;
+      color: var(--white);
+      background: transparent;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      color: #bed3e4;
+      font-size: .85rem;
+    }
+
+    .visual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 22px;
+    }
+
+    .tile {
+      padding: 21px 16px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .tile-number {
+      color: var(--mint);
+      font-size: .8rem;
+      letter-spacing: .1em;
+      font-weight: 800;
+    }
+
+    .tile h2 {
+      margin: 12px 0 8px;
+      color: var(--white);
+      font-size: 1.08rem;
+    }
+
+    .tile p {
+      margin: 0;
+      color: #cbdeec;
+      font-size: .83rem;
+    }
+
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      color: var(--teal);
+    }
+
+    .section-head h2 {
+      margin: 10px 0 14px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      letter-spacing: -.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .soft {
+      background: var(--pale);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lesson-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 16px 0 10px;
+      color: var(--navy);
+      font-size: 1.22rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .lesson-card {
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid var(--teal);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(11, 31, 58, .11);
+    }
+
+    .lesson-card .lesson-link {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 22px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .lesson-link:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #e8f5f3;
+      color: #08636b;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    .badge-planned {
+      color: #795017;
+      background: #fff3de;
+    }
+
+    .topic-code {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      background: #eaf2f9;
+      border-radius: 12px;
+      color: var(--blue);
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .topic-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .topic-link:hover {
+      text-decoration: underline;
+    }
+
+    .search-panel {
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+    }
+
+    .search-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    #lessonSearch {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px;
+      border: 1px solid #aebdcb;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fbfdff;
+    }
+
+    .search-hint,
+    .search-status {
+      color: var(--muted);
+      font-size: .87rem;
+      margin: 9px 0 0;
+    }
+
+    .search-status:empty {
+      display: none;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .list {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .list li {
+      margin: 10px 0;
+    }
+
+    .project {
+      padding: 32px;
+      color: var(--white);
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(23, 166, 182, .2),
+          transparent 60%
+        ),
+        var(--navy);
+      border-radius: 20px;
+    }
+
+    .project h3 {
+      margin: 20px 0 14px;
+      font-size: 1.65rem;
+    }
+
+    .project p {
+      color: #d7e5ef;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      border: 1px solid #426279;
+      border-radius: 20px;
+      color: #bdeeee;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+
+    .project-note {
+      padding-top: 14px;
+      border-top: 1px solid #3d536a;
+      font-size: .85rem;
+    }
+
+    .callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 36px;
+      color: var(--white);
+      background: linear-gradient(115deg, #0b3157, #1264a3);
+      border-radius: 22px;
+    }
+
+    .callout h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+    }
+
+    .callout p {
+      max-width: 640px;
+      margin: 0;
+      color: #e0edf6;
+    }
+
+    .callout .btn {
+      flex-shrink: 0;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: #d4e0eb;
+      background: #07182c;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-name {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .small {
+      margin-top: 6px;
+      color: #b0c3d4;
+      font-size: .85rem;
+    }
+
+    footer a {
+      color: var(--mint);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0;
+        padding-block: 14px;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .navigation {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 15px;
+      }
+
+      .js .navigation:not(.is-open) {
+        display: none;
+      }
+
+      .navigation a {
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: var(--pale);
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .hero {
+        padding: 52px 0;
+      }
+
+      .hero-grid,
+      .split,
+      .grid,
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .visual {
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .tile {
+        padding: 17px 12px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .callout {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 27px;
+      }
+
+      .top .wrap {
+        gap: 3px;
+      }
+
+      .brand {
+        font-size: .9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 
-<div class="top">
-  <div class="wrap">
-    <span>⚙️ Engineering knowledge • Practical learning • Career growth</span>
-    <span>English | Afaan Oromo</span>
-  </div>
-</div>
+  <a class="skip-link" href="#main"
+     data-en="Skip to content"
+     data-om="Gara qabiyyeetti darbi">
+    Skip to content
+  </a>
 
-<header>
-  <nav class="wrap">
-    <a class="brand" href="index.html">
-      <span class="logo">EM</span>
-      <span>Electromechanical<br>Engineering</span>
-    </a>
-
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="#topics" data-en="Topics" data-om="Mata-dureewwan">Topics</a>
-      <a href="#tutorials" data-en="Tutorials" data-om="Barnoota">Tutorials</a>
-      <a href="#projects" data-en="Projects" data-om="Pirojektoota">Projects</a>
-      <a href="#about" data-en="About" data-om="Waa'ee">About</a>
-      <a href="#community" data-en="Community" data-om="Hawaasa">Community</a>
-      <button class="lang" id="language" type="button">Afaan Oromo</button>
-    </div>
-  </nav>
-</header>
-
-<main>
-
-<section id="site-search" class="wrap">
-  <h2 data-en="Search Engineering Lessons" data-om="Barnoota Injinariingii Barbaaduu">Search Engineering Lessons</h2>
-
-  <input
-    type="search"
-    id="lessonSearch"
-    placeholder="Search motors, transformers, pumps..."
-    aria-label="Search engineering lessons"
-  >
-
-  <div id="searchResults"></div>
-</section>
-
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow" data-en="Welcome to your engineering learning hub" data-om="Gara wiirtuu barnoota injinariingii keessaniitti baga nagaan dhuftan">
-        Welcome to your engineering learning hub
-      </div>
-
-      <h1 data-en="Electromechanical Engineering" data-om="Injinariingii Elektiroomekaanikii">
-        Electromechanical Engineering
-      </h1>
-
-      <p data-en="Explore the connection between electrical systems, mechanical machines and industrial automation. Learn concepts, discover practical projects and grow your engineering skills."
-         data-om="Walitti dhufeenya sirna elektirikaa, maashinoota makaanikaa fi otoomeeshinii industirii qoradhaa. Yaad-rimeewwan baradhaa, pirojektoota qabatamaa ilaalaa, dandeettii injinariingii keessan guddisaa.">
-        Explore the connection between electrical systems, mechanical machines and industrial automation. Learn concepts, discover practical projects and grow your engineering skills.
-      </p>
-
-      <div class="actions">
-        <a class="btn primary" href="#topics" data-en="Explore learning topics" data-om="Mata-dureewwan barnootaa ilaalaa">
-          Explore learning topics
-        </a>
-
-        <a class="btn outline" href="https://www.facebook.com/asnob" target="_blank" rel="noopener noreferrer">
-          Visit Facebook Page ↗
-        </a>
-      </div>
-    </div>
-
-    <div class="visual" aria-label="Engineering subject highlights">
-      <div class="tile">
-        <span>01 / ELECTRICAL</span>
-        <b>⚡ Power & Control</b>
-        <span>Motors • protection • wiring</span>
-      </div>
-
-      <div class="tile">
-        <span>02 / MECHANICAL</span>
-        <b>⚙️ Machines</b>
-        <span>Pumps • bearings • drives</span>
-      </div>
-
-      <div class="tile">
-        <span>03 / AUTOMATION</span>
-        <b>⌘ PLC & Control</b>
-        <span>Sensors • VFD • logic</span>
-      </div>
-
-      <div class="tile">
-        <span>04 / PRACTICE</span>
-        <b>🛠️ Maintenance</b>
-        <span>Inspection • troubleshooting</span>
-      </div>
+  <div class="top">
+    <div class="wrap">
+      <span data-en="Engineering knowledge · Practical learning"
+            data-om="Beekumsa injinariingii · Barnoota qabatamaa">
+        Engineering knowledge · Practical learning
+      </span>
+      <span>English | Afaan Oromo</span>
     </div>
   </div>
-</section>
 
-<section id="tutorials">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Latest lessons</div>
-      <h2 data-en="Engineering Tutorials & Notes" data-om="Barnoota fi Yaadannoo Injinariingii">
-        Engineering Tutorials & Notes
-      </h2>
-      <p data-en="Start with clear, practical lessons on electrical and mechanical engineering."
-         data-om="Barnoota ifa ta'ee fi qabatamaa elektirikaa fi makaanikaa irratti jalqabaa.">
-        Start with clear, practical lessons on electrical and mechanical engineering.
-      </p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Three-Phase Induction Motor Basics</h3>
-        <p>Learn motor construction, operation and applications.</p>
-        <a href="motors-basics.html">Read Tutorial →</a>
-      </article>
-
-      <article class="card">
-        <h3>Three-Phase Transformers</h3>
-        <p>Learn transformer construction, connections, calculations and safety.</p>
-        <a href="three-phase-transformers.html">Read Tutorial →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="topics">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Learning areas</div>
-      <h2 data-en="Build a strong engineering foundation" data-om="Bu'uura injinariingii cimaa ijaaraa">
-        Build a strong engineering foundation
-      </h2>
-
-      <p data-en="Start with the fundamentals, then connect theory to real industrial equipment and systems."
-         data-om="Bu'uura irraa jalqabaa; sana booda yaad-rimee meeshaalee fi sirnoota industirii qabatamaa waliin walqabsiisaa.">
-        Start with the fundamentals, then connect theory to real industrial equipment and systems.
-      </p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <div class="ico">⚡</div>
-        <h3>Electrical Engineering</h3>
-        <p>Learn electrical fundamentals, motors, transformers, three-phase systems and protection.</p>
-        <a href="#electrical-library" data-en="Explore Electrical Tutorials & Notes →" data-om="Barnoota fi Yaadannoo Elektirikaa Ilaalaa →">
-          Explore Electrical Tutorials & Notes →
-        </a>
-      </article>
-
-      <article class="card">
-        <div class="ico">⚙️</div>
-        <h3>Mechanical Engineering</h3>
-        <p>Learn pumps, compressors, bearings, gears, machinery and maintenance.</p>
-        <a href="#mechanical-library" data-en="Explore Mechanical Tutorials & Notes →" data-om="Barnoota fi Yaadannoo Makaanikaa Ilaalaa →">
-          Explore Mechanical Tutorials & Notes →
-        </a>
-      </article>
-
-      <article class="card">
-        <div class="ico">🤖</div>
-        <h3 data-en="Industrial Automation" data-om="Otoomeeshinii Industirii">Industrial Automation</h3>
-        <p data-en="PLC fundamentals, sensors, actuators, VFDs, control panels and automated processes."
-           data-om="Bu'uura PLC, sensaroota, aktuweetaroota, VFD, paanaalii to'annoo fi adeemsa otoomeetii.">
-          PLC fundamentals, sensors, actuators, VFDs, control panels and automated processes.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="ico">🛠️</div>
-        <h3 data-en="Maintenance & Reliability" data-om="Suphaa fi Amanamummaa">Maintenance & Reliability</h3>
-        <p data-en="Preventive maintenance, fault diagnosis, breakdown response, inspection and safe work practices."
-           data-om="Suphaa ittisaa, adda baasuu rakkoo, deebii caccabaa, sakatta'iinsa fi hojii nageenya qabu.">
-          Preventive maintenance, fault diagnosis, breakdown response, inspection and safe work practices.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="ico">📐</div>
-        <h3 data-en="Design & Simulation" data-om="Dizaayinii fi Simuleeshinii">Design & Simulation</h3>
-        <p data-en="Engineering calculations, circuit design, Arduino, Proteus and technical documentation."
-           data-om="Herrega injinariingii, dizaayinii sarkiyuutii, Arduino, Proteus fi galmee teeknikaa.">
-          Engineering calculations, circuit design, Arduino, Proteus and technical documentation.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="ico">🦺</div>
-        <h3 data-en="Safety & Practice" data-om="Nageenyaa fi Shaakala">Safety & Practice</h3>
-        <p data-en="Electrical safety, lockout/tagout, PPE, risk awareness and practical workshop skills."
-           data-om="Nageenya elektirikaa, lockout/tagout, meeshaalee ittisa dhuunfaa, hubannoo balaa fi dandeettii workshop.">
-          Electrical safety, lockout/tagout, PPE, risk awareness and practical workshop skills.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="electrical-library">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Electrical engineering</div>
-      <h2 data-en="Electrical Engineering Tutorials & Notes" data-om="Barnoota fi Yaadannoo Injinariingii Elektirikaa">
-        Electrical Engineering Tutorials & Notes
-      </h2>
-      <p data-en="Learn electrical engineering step by step."
-         data-om="Injinariingii elektirikaa tarkaanfiidhaan baradhaa.">
-        Learn electrical engineering step by step.
-      </p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Electric Motors</h3>
-        <p>Motor principles, types, operation and maintenance.</p>
-        <a href="motors-basics.html" data-en="Open Motor Tutorial →" data-om="Barnoota Motorii Banaa →">
-          Open Motor Tutorial →
-        </a>
-      </article>
-
-      <article class="card">
-        <h3>Three-Phase Transformers</h3>
-        <p>Transformer principles, connections and applications.</p>
-        <a href="three-phase-transformers.html" data-en="Open Transformer Tutorial →" data-om="Barnoota Taaraansfoormarii Banaa →">
-          Open Transformer Tutorial →
-        </a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="mechanical-library">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Mechanical engineering</div>
-      <h2 data-en="Mechanical Engineering Tutorials & Notes" data-om="Barnoota fi Yaadannoo Injinariingii Makaanikaa">
-        Mechanical Engineering Tutorials & Notes
-      </h2>
-      <p data-en="Learn mechanical engineering step by step."
-         data-om="Injinariingii makaanikaa tarkaanfiidhaan baradhaa.">
-        Learn mechanical engineering step by step.
-      </p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Pumps and Compressors</h3>
-        <p>Learn pump types, working principles and applications.</p>
-        <p data-en="Mechanical tutorials and notes coming soon."
-           data-om="Barnoota fi yaadannoo makaanikaa dhiyooatti dhufu.">
-          Mechanical tutorials and notes coming soon.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Bearings and Gears</h3>
-        <p>Learn machine elements, functions and maintenance.</p>
-        <p data-en="Mechanical tutorials and notes coming soon."
-           data-om="Barnoota fi yaadannoo makaanikaa dhiyooatti dhufu.">
-          Mechanical tutorials and notes coming soon.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Industrial Maintenance</h3>
-        <p>Learn preventive maintenance, troubleshooting and reliability.</p>
-        <p data-en="Mechanical tutorials and notes coming soon."
-           data-om="Barnoota fi yaadannoo makaanikaa dhiyooatti dhufu.">
-          Mechanical tutorials and notes coming soon.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="soft" id="projects">
-  <div class="wrap split">
-    <div>
-      <div class="kicker">From theory to practice</div>
-
-      <div class="section-head">
-        <h2 data-en="Projects and practical learning" data-om="Pirojektootaa fi barnoota qabatamaa">
-          Projects and practical learning
-        </h2>
-
-        <p data-en="Understand how engineering ideas become working systems through guided examples, simulations and project breakdowns."
-           data-om="Fakkeenya qajeelfamaa, simuleeshinii fi ibsa pirojektootaatiin yaad-rimeewwan injinariingii gara sirna hojjetuutti akkamitti akka akka jijjiiraman hubadhaa.">
-          Understand how engineering ideas become working systems through guided examples, simulations and project breakdowns.
-        </p>
-      </div>
-
-      <ul class="list">
-        <li data-en="Step-by-step electrical and mechanical explanations"
-            data-om="Ibsa elektirikaa fi makaanikaa tarkaanfiidhaan">
-          Step-by-step electrical and mechanical explanations
-        </li>
-
-        <li data-en="Arduino and Proteus simulation ideas"
-            data-om="Yaad-rimeewwan simuleeshinii Arduino fi Proteus">
-          Arduino and Proteus simulation ideas
-        </li>
-
-        <li data-en="Industrial maintenance case studies"
-            data-om="Qorannoowwan dhimma suphaa industirii">
-          Industrial maintenance case studies
-        </li>
-
-        <li data-en="Engineering calculations and exam preparation"
-            data-om="Herrega injinariingii fi qophii qormaataa">
-          Engineering calculations and exam preparation
-        </li>
-      </ul>
-    </div>
-
-    <div class="project">
-      <span class="tag">ARDUINO</span>
-      <span class="tag">PROTEUS</span>
-      <span class="tag">POWER SYSTEMS</span>
-
-      <h3>Automatic Transfer Switch (ATS)</h3>
-
-      <p data-en="A three-phase supply system project exploring automatic source transfer using Arduino and Proteus simulation."
-         data-om="Pirojektiin sirna dhiyeessii faazii sadii kun jijjiirraa madda humnaa ofumaan Arduino fi simuleeshinii Proteus fayyadamuun qorata.">
-        A three-phase supply system project exploring automatic source transfer using Arduino and Proteus simulation.
-      </p>
-
-      <p class="small">Design • Simulation • Control logic</p>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap split">
-    <div>
-      <div class="kicker">Our purpose</div>
-
-      <div class="section-head">
-        <h2 data-en="Engineering knowledge for everyone" data-om="Beekumsa injinariingii nama hundaaf">
-          Engineering knowledge for everyone
-        </h2>
-
-        <p data-en="This page is an educational space for students, graduates, technicians and anyone interested in electrical, mechanical and industrial engineering."
-           data-om="Fuulli kun bakka barnootaa barattoota, eebbifamtoota, teeknishaanota fi namoota injinariingii elektirikaa, makaanikaa fi industirii jaallataniif qophaa'edha.">
-          This page is an educational space for students, graduates, technicians and anyone interested in electrical, mechanical and industrial engineering.
-        </p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 data-en="What you can expect" data-om="Maal argachuu dandeessu">What you can expect</h3>
-
-      <ul class="list">
-        <li data-en="Clear explanations in English and Afaan Oromo"
-            data-om="Ibsa ifa ta'e Afaan Ingilizii fi Afaan Oromootiin">
-          Clear explanations in English and Afaan Oromo
-        </li>
-
-        <li data-en="Useful diagrams, examples and learning notes"
-            data-om="Diyaagiraamota, fakkeenyota fi yaadannoo barnootaa">
-          Useful diagrams, examples and learning notes
-        </li>
-
-        <li data-en="Practical skills and career development guidance"
-            data-om="Dandeettii qabatamaa fi qajeelfama guddina hojii">
-          Practical skills and career development guidance
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="soft" id="community">
-  <div class="wrap">
-    <div class="callout">
-      <div>
-        <h2 data-en="Learn, share and grow together" data-om="Waliin baradhaa, qooddadhaa, guddadhaa">
-          Learn, share and grow together
-        </h2>
-
-        <p data-en="Follow the Facebook page for engineering lessons, updates and new learning resources."
-           data-om="Barnoota injinariingii, odeeffannoo haaraa fi qabeenya barnootaaf fuula Facebook hordofaa.">
-          Follow the Facebook page for engineering lessons, updates and new learning resources.
-        </p>
-      </div>
-
-      <a class="btn primary" href="https://www.facebook.com/asnob" target="_blank" rel="noopener noreferrer">
-        Follow on Facebook ↗
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true">EM</span>
+        <span>Electromechanical<br>Engineering</span>
       </a>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="navigation"
+              data-en="Menu"
+              data-om="Tarree">
+        Menu
+      </button>
+
+      <nav class="navigation"
+           id="navigation"
+           aria-label="Main navigation">
+        <a href="#tutorials" data-en="Tutorials" data-om="Barnoota">
+          Tutorials
+        </a>
+        <a href="#topics" data-en="Topics" data-om="Mata-dureewwan">
+          Topics
+        </a>
+        <a href="#projects" data-en="Projects" data-om="Pirojektoota">
+          Projects
+        </a>
+        <a href="#about" data-en="About" data-om="Waa'ee">
+          About
+        </a>
+        <a href="#community" data-en="Community" data-om="Hawaasa">
+          Community
+        </a>
+        <button class="language" id="language" type="button">
+          Afaan Oromo
+        </button>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-</main>
+  <main id="main">
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <strong>Electromechanical Engineering</strong>
-      <div class="small" data-en="Learn • Build • Maintain" data-om="Baradhu • Ijaari • Suphi">
-        Learn • Build • Maintain
+    <!-- INTRODUCTION -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"
+               data-en="Learn · Build · Maintain"
+               data-om="Baradhu · Ijaari · Suphi">
+            Learn · Build · Maintain
+          </div>
+
+          <h1 id="heroTitle"
+              data-en="Electromechanical Engineering"
+              data-om="Injinariingii Elektiroomekaanikii">
+            Electromechanical Engineering
+          </h1>
+
+          <p class="hero-description"
+             data-en="Connect electrical knowledge with mechanical skills. Explore practical lessons, useful notes and engineering project ideas in English and Afaan Oromo."
+             data-om="Beekumsa elektirikaa dandeettii makaanikaa waliin walqabsiisaa. Barnoota qabatamaa, yaadannoo fi yaada pirojektii injinariingii Afaan Ingilizii fi Afaan Oromootiin ilaalaa.">
+            Connect electrical knowledge with mechanical skills.
+            Explore practical lessons, useful notes and engineering
+            project ideas in English and Afaan Oromo.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary"
+               href="#tutorials"
+               data-en="Start learning →"
+               data-om="Barachuu jalqabaa →">
+              Start learning →
+            </a>
+            <a class="btn btn-outline"
+               href="#projects"
+               data-en="Explore projects"
+               data-om="Pirojektoota ilaalaa">
+              Explore projects
+            </a>
+          </div>
+
+          <p class="hero-note"
+             data-en="For students, technicians and curious engineers."
+             data-om="Barattoota, teeknishaanotaa fi injinaroota beekumsa barbaadaniif.">
+            For students, technicians and curious engineers.
+          </p>
+        </div>
+
+        <div class="visual">
+          <div class="tile">
+            <span class="tile-number">01</span>
+            <h2 data-en="Electrical" data-om="Elektirikaa">
+              Electrical
+            </h2>
+            <p data-en="Motors · Transformers · Power"
+               data-om="Mootaroota · Tiraansfoormaroota · Humna">
+              Motors · Transformers · Power
+            </p>
+          </div>
+
+          <div class="tile">
+            <span class="tile-number">02</span>
+            <h2 data-en="Mechanical" data-om="Makaanikaa">
+              Mechanical
+            </h2>
+            <p data-en="Pumps · Bearings · Drives"
+               data-om="Paampii · Bearing · Sirna sochii">
+              Pumps · Bearings · Drives
+            </p>
+          </div>
+
+          <div class="tile">
+            <span class="tile-number">03</span>
+            <h2 data-en="Automation" data-om="Otoomeeshinii">
+              Automation
+            </h2>
+            <p data-en="PLC · Sensors · Control"
+               data-om="PLC · Sensaroota · To'annoo">
+              PLC · Sensors · Control
+            </p>
+          </div>
+
+          <div class="tile">
+            <span class="tile-number">04</span>
+            <h2 data-en="Practice" data-om="Shaakala">
+              Practice
+            </h2>
+            <p data-en="Inspection · Maintenance · Safety"
+               data-om="Sakatta'iinsa · Suphaa · Nageenya">
+              Inspection · Maintenance · Safety
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONE PUBLISHED TUTORIAL SECTION ONLY -->
+    <section id="tutorials" aria-labelledby="tutorialTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker"
+               data-en="Your learning library"
+               data-om="Kuusaa barnootaa keessan">
+            Your learning library
+          </div>
+          <h2 id="tutorialTitle"
+              data-en="Engineering Tutorials & Notes"
+              data-om="Barnoota fi Yaadannoo Injinariingii">
+            Engineering Tutorials & Notes
+          </h2>
+          <p data-en="Choose a lesson below or search the tutorial collection."
+             data-om="Barnoota armaan gadii keessaa filadhaa ykn kuusaa barnootaa barbaadaa.">
+            Choose a lesson below or search the tutorial collection.
+          </p>
+        </div>
+
+        <div class="search-panel" role="search">
+          <label class="search-label"
+                 for="lessonSearch"
+                 data-en="Find a lesson"
+                 data-om="Barnoota barbaadaa">
+            Find a lesson
+          </label>
+          <input type="search"
+                 id="lessonSearch"
+                 placeholder="Search motors, transformers, connections..."
+                 aria-describedby="searchHint"
+                 aria-controls="lessonGrid">
+          <p class="search-hint"
+             id="searchHint"
+             data-en="Search by lesson title or topic. Mechanical lessons are listed separately below as planned content."
+             data-om="Mata-duree ykn maqaa barnootaatiin barbaadaa. Barnoonni makaanikaa karoorfame armaan gaditti tarreeffameera.">
+            Search by lesson title or topic. Mechanical lessons are
+            listed separately below as planned content.
+          </p>
+          <p class="search-status"
+             id="searchStatus"
+             role="status"
+             aria-live="polite"></p>
+        </div>
+
+        <div class="grid lesson-grid" id="lessonGrid">
+          <article class="card lesson-card"
+                   data-keywords="electric motor motors induction three phase stator rotor torque speed electrical mootara mootaroota elektirikaa">
+            <span class="badge"
+                  data-en="Electrical · Fundamentals"
+                  data-om="Elektirikaa · Bu'uura">
+              Electrical · Fundamentals
+            </span>
+            <h3 data-en="Electric Motor Basics"
+                data-om="Bu'uura Mootaroota Elektirikaa">
+              Electric Motor Basics
+            </h3>
+            <p data-en="Explore motor parts, working principles, common types, speed formulas and safety."
+               data-om="Qaamolee mootaraa, akkaataa hojii, gosoota, foormulaa saffisaa fi nageenya baradhaa.">
+              Explore motor parts, working principles, common types,
+              speed formulas and safety.
+            </p>
+            <a class="lesson-link"
+               href="motors-basics.html"
+               data-en="Read tutorial →"
+               data-om="Barnoota dubbisaa →">
+              Read tutorial →
+            </a>
+          </article>
+
+          <article class="card lesson-card"
+                   data-keywords="transformer transformers three phase star delta voltage winding ratio electrical tiraansfoormara taaraansfoormarii faazii sadii">
+            <span class="badge"
+                  data-en="Electrical · Power systems"
+                  data-om="Elektirikaa · Sirna humnaa">
+              Electrical · Power systems
+            </span>
+            <h3 data-en="Three-Phase Transformers"
+                data-om="Tiraansfoormaroota Faazii Sadii">
+              Three-Phase Transformers
+            </h3>
+            <p data-en="Learn transformer construction, star and delta connections, calculations and safety."
+               data-om="Ijaarsa tiraansfoormaraa, walqabsiisa star fi delta, shallaggii fi nageenya baradhaa.">
+              Learn transformer construction, star and delta
+              connections, calculations and safety.
+            </p>
+            <a class="lesson-link"
+               href="three-phase-transformers.html"
+               data-en="Read tutorial →"
+               data-om="Barnoota dubbisaa →">
+              Read tutorial →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC OVERVIEW: NO REPEATED LESSON CARDS -->
+    <section class="soft" id="topics" aria-labelledby="topicsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker"
+               data-en="Explore the field"
+               data-om="Damee injinariingii ilaalaa">
+            Explore the field
+          </div>
+          <h2 id="topicsTitle"
+              data-en="Build your engineering foundation"
+              data-om="Bu'uura injinariingii keessanii ijaaraa">
+            Build your engineering foundation
+          </h2>
+          <p data-en="Discover the subjects that connect machines, electricity and industrial systems."
+             data-om="Mata-dureewwan maashinoota, elektirikaa fi sirnoota industirii walqabsiisan ilaalaa.">
+            Discover the subjects that connect machines, electricity
+            and industrial systems.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">EL</div>
+            <h3 data-en="Electrical Engineering"
+                data-om="Injinariingii Elektirikaa">
+              Electrical Engineering
+            </h3>
+            <p data-en="Electrical fundamentals, motors, transformers, three-phase systems and protection."
+               data-om="Bu'uura elektirikaa, mootaroota, tiraansfoormaroota, sirna faazii sadii fi eegumsa.">
+              Electrical fundamentals, motors, transformers,
+              three-phase systems and protection.
+            </p>
+            <a class="topic-link"
+               href="#tutorials"
+               data-en="Browse lessons →"
+               data-om="Barnoota ilaalaa →">
+              Browse lessons →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">ME</div>
+            <h3 data-en="Mechanical Engineering"
+                data-om="Injinariingii Makaanikaa">
+              Mechanical Engineering
+            </h3>
+            <p data-en="Pumps, compressors, bearings, gears and mechanical power transmission."
+               data-om="Paampii, kompreesaroota, bearing, gear fi dabarsa humna makaanikaa.">
+              Pumps, compressors, bearings, gears and mechanical
+              power transmission.
+            </p>
+            <a class="topic-link"
+               href="#mechanical-library"
+               data-en="See planned lessons →"
+               data-om="Barnoota karoorfame ilaalaa →">
+              See planned lessons →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">AU</div>
+            <h3 data-en="Industrial Automation"
+                data-om="Otoomeeshinii Industirii">
+              Industrial Automation
+            </h3>
+            <p data-en="PLC concepts, sensors, actuators, VFDs and industrial control systems."
+               data-om="Yaad-rimee PLC, sensaroota, aktuweetaroota, VFD fi sirna to'annoo industirii.">
+              PLC concepts, sensors, actuators, VFDs and industrial
+              control systems.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">MR</div>
+            <h3 data-en="Maintenance & Reliability"
+                data-om="Suphaa fi Amanamummaa">
+              Maintenance & Reliability
+            </h3>
+            <p data-en="Preventive maintenance, inspection, fault diagnosis and equipment reliability."
+               data-om="Suphaa ittisaa, sakatta'iinsa, adda baasuu rakkoo fi amanamummaa meeshaalee.">
+              Preventive maintenance, inspection, fault diagnosis
+              and equipment reliability.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">DS</div>
+            <h3 data-en="Design & Simulation"
+                data-om="Dizaayinii fi Simuleeshinii">
+              Design & Simulation
+            </h3>
+            <p data-en="Engineering calculations, circuit ideas, Arduino, Proteus and technical documentation."
+               data-om="Herrega injinariingii, yaada sarkiyuutii, Arduino, Proteus fi galmee teeknikaa.">
+              Engineering calculations, circuit ideas, Arduino,
+              Proteus and technical documentation.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="topic-code" aria-hidden="true">SP</div>
+            <h3 data-en="Safety & Practice"
+                data-om="Nageenyaa fi Shaakala">
+              Safety & Practice
+            </h3>
+            <p data-en="Safety awareness, isolation concepts, PPE and responsible workshop practice."
+               data-om="Hubannoo nageenyaa, yaad-rimee adda baasuu humnaa, PPE fi shaakala workshop itti gaafatamummaa qabu.">
+              Safety awareness, isolation concepts, PPE and
+              responsible workshop practice.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNED CONTENT: NO LINKS TO UNPUBLISHED FILES -->
+    <section id="mechanical-library"
+             aria-labelledby="mechanicalTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker"
+               data-en="Coming next"
+               data-om="Kan itti aanu">
+            Coming next
+          </div>
+          <h2 id="mechanicalTitle"
+              data-en="Mechanical learning roadmap"
+              data-om="Karoora Barnoota Makaanikaa">
+            Mechanical learning roadmap
+          </h2>
+          <p data-en="These topics are planned. Tutorial links will be added when the lessons are published."
+             data-om="Mata-dureewwan kun karoorfamaniiru. Barnoonni yeroo maxxanfamu linkiin ni dabalama.">
+            These topics are planned. Tutorial links will be added
+            when the lessons are published.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="badge badge-planned"
+                  data-en="Planned lesson"
+                  data-om="Barnoota karoorfame">
+              Planned lesson
+            </span>
+            <h3 data-en="Pumps & Compressors"
+                data-om="Paampii fi Kompreesaroota">
+              Pumps & Compressors
+            </h3>
+            <p data-en="Types, working principles, applications and common operating problems."
+               data-om="Gosoota, akkaataa hojii, itti fayyadamaa fi rakkoolee hojii baramoo.">
+              Types, working principles, applications and common
+              operating problems.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-planned"
+                  data-en="Planned lesson"
+                  data-om="Barnoota karoorfame">
+              Planned lesson
+            </span>
+            <h3 data-en="Bearings & Gears"
+                data-om="Bearing fi Gear">
+              Bearings & Gears
+            </h3>
+            <p data-en="Machine elements, lubrication, wear and power transmission."
+               data-om="Qaamolee maashinaa, dibata, dulloomuu fi dabarsa humnaa.">
+              Machine elements, lubrication, wear and power
+              transmission.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-planned"
+                  data-en="Planned lesson"
+                  data-om="Barnoota karoorfame">
+              Planned lesson
+            </span>
+            <h3 data-en="Industrial Maintenance"
+                data-om="Suphaa Industirii">
+              Industrial Maintenance
+            </h3>
+            <p data-en="Inspection planning, troubleshooting concepts and maintenance records."
+               data-om="Karoora sakatta'iinsaa, yaad-rimee furmaata rakkoo fi galmee suphaa.">
+              Inspection planning, troubleshooting concepts and
+              maintenance records.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT -->
+    <section class="soft" id="projects"
+             aria-labelledby="projectsTitle">
+      <div class="wrap split">
+        <div>
+          <div class="section-head">
+            <div class="kicker"
+                 data-en="From theory to practice"
+                 data-om="Yaad-rimee irraa gara shaakalaatti">
+              From theory to practice
+            </div>
+            <h2 id="projectsTitle"
+                data-en="Projects with a practical purpose"
+                data-om="Pirojektoota kaayyoo qabatamaa qaban">
+              Projects with a practical purpose
+            </h2>
+            <p data-en="Explore how engineering concepts can be developed into simulations, control logic and documented project ideas."
+               data-om="Yaad-rimeewwan injinariingii gara simuleeshinii, loojikii to'annoo fi yaada pirojektii galmaa'eetti akkamitti akka guddatan ilaalaa.">
+              Explore how engineering concepts can be developed
+              into simulations, control logic and documented
+              project ideas.
+            </p>
+          </div>
+
+          <ul class="list">
+            <li data-en="Arduino and Proteus simulation ideas"
+                data-om="Yaada simuleeshinii Arduino fi Proteus">
+              Arduino and Proteus simulation ideas
+            </li>
+            <li data-en="Electrical and mechanical calculations"
+                data-om="Herrega elektirikaa fi makaanikaa">
+              Electrical and mechanical calculations
+            </li>
+            <li data-en="Control sequences and technical documentation"
+                data-om="Tartiiba to'annoo fi galmee teeknikaa">
+              Control sequences and technical documentation
+            </li>
+          </ul>
+        </div>
+
+        <article class="project">
+          <div class="tags">
+            <span class="tag">ARDUINO</span>
+            <span class="tag">PROTEUS</span>
+            <span class="tag"
+                  data-en="PROJECT CONCEPT"
+                  data-om="YAADA PIROJEKTII">
+              PROJECT CONCEPT
+            </span>
+          </div>
+
+          <h3 data-en="Automatic Transfer Switch (ATS)"
+              data-om="Jijjiirraa Madda Humnaa Ofumaan (ATS)">
+            Automatic Transfer Switch (ATS)
+          </h3>
+
+          <p data-en="A project concept exploring automatic source-transfer logic for a three-phase supply system using Arduino and Proteus simulation."
+             data-om="Yaada pirojektii loojikii jijjiirraa madda humnaa ofumaan sirna faazii sadii keessatti Arduino fi simuleeshinii Proteus fayyadamuun qoratu.">
+            A project concept exploring automatic source-transfer
+            logic for a three-phase supply system using Arduino
+            and Proteus simulation.
+          </p>
+
+          <p class="project-note"
+             data-en="Simulation concept only. This is not an installation guide for live electrical equipment."
+             data-om="Yaada simuleeshinii qofa. Kun qajeelfama meeshaa elektirikaa humna qabu dhaabuu miti.">
+            Simulation concept only. This is not an installation
+            guide for live electrical equipment.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="wrap split">
+        <div class="section-head">
+          <div class="kicker"
+               data-en="Our purpose"
+               data-om="Kaayyoo keenya">
+            Our purpose
+          </div>
+
+          <h2 id="aboutTitle"
+              data-en="Engineering knowledge for everyone"
+              data-om="Beekumsa injinariingii nama hundaaf">
+            Engineering knowledge for everyone
+          </h2>
+
+          <p data-en="An educational space for students, graduates, technicians and anyone interested in electrical, mechanical and industrial engineering."
+             data-om="Bakka barnootaa barattoota, eebbifamtoota, teeknishaanotaa fi namoota injinariingii elektirikaa, makaanikaa fi industirii jaallataniif qophaa'e.">
+            An educational space for students, graduates,
+            technicians and anyone interested in electrical,
+            mechanical and industrial engineering.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 data-en="What you can expect"
+              data-om="Maal argachuu dandeessu">
+            What you can expect
+          </h3>
+          <ul class="list">
+            <li data-en="Learning material in English and Afaan Oromo"
+                data-om="Qabiyyee barnootaa Afaan Ingilizii fi Afaan Oromootiin">
+              Learning material in English and Afaan Oromo
+            </li>
+            <li data-en="Diagrams, worked examples and review questions"
+                data-om="Diyaagiraamota, fakkeenyota furamanii fi gaaffilee irra-deebii">
+              Diagrams, worked examples and review questions
+            </li>
+            <li data-en="Connections between theory and practical equipment"
+                data-om="Walitti dhufeenya yaad-rimee fi meeshaalee qabatamaa">
+              Connections between theory and practical equipment
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="soft" id="community"
+             aria-labelledby="communityTitle">
+      <div class="wrap">
+        <div class="callout">
+          <div>
+            <h2 id="communityTitle"
+                data-en="Learn, share and grow together"
+                data-om="Waliin baradhaa, qooddadhaa, guddadhaa">
+              Learn, share and grow together
+            </h2>
+            <p data-en="Follow the Facebook page for engineering lessons, updates and new learning resources."
+               data-om="Barnoota injinariingii, odeeffannoo haaraa fi qabeenya barnootaaf fuula Facebook hordofaa.">
+              Follow the Facebook page for engineering lessons,
+              updates and new learning resources.
+            </p>
+          </div>
+
+          <a class="btn btn-primary"
+             href="https://www.facebook.com/asnob"
+             target="_blank"
+             rel="noopener noreferrer"
+             data-en="Follow on Facebook ↗"
+             data-om="Facebook irratti hordofaa ↗">
+            Follow on Facebook ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="footer-name">Electromechanical Engineering</div>
+        <div class="small"
+             data-en="Learn · Build · Maintain"
+             data-om="Baradhu · Ijaari · Suphi">
+          Learn · Build · Maintain
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-links">
+          <a href="#tutorials"
+             data-en="Tutorials"
+             data-om="Barnoota">
+            Tutorials
+          </a>
+          <a href="https://www.facebook.com/asnob"
+             target="_blank"
+             rel="noopener noreferrer">
+            Facebook
+          </a>
+        </div>
+        <div class="small">
+          © <span id="year"></span> Electromechanical Engineering
+        </div>
       </div>
     </div>
+  </footer>
 
-    <div>
-      <a href="https://www.facebook.com/asnob" target="_blank" rel="noopener noreferrer">Facebook Page</a>
-      <div class="small">© <span id="year"></span> Electromechanical Engineering</div>
-    </div>
-  </div>
-</footer>
+  <script>
+    (() => {
+      "use strict";
 
-<script>
-const btn = document.getElementById("language");
-let om = false;
+      const languageButton = document.getElementById("language");
+      const menuToggle = document.getElementById("menuToggle");
+      const navigation = document.getElementById("navigation");
+      const searchInput = document.getElementById("lessonSearch");
+      const searchStatus = document.getElementById("searchStatus");
+      const lessonCards = [
+        ...document.querySelectorAll(".lesson-card")
+      ];
 
-btn.addEventListener("click", () => {
-  om = !om;
+      let language = "en";
 
-  document.body.classList.toggle("om", om);
-  document.documentElement.lang = om ? "om" : "en";
+      try {
+        const savedLanguage = localStorage.getItem("eme-language");
+        if (savedLanguage === "om") {
+          language = "om";
+        }
+      } catch {
+        // The page still works when browser storage is unavailable.
+      }
 
-  btn.textContent = om ? "English" : "Afaan Oromo";
+      function normalize(text) {
+        return text
+          .toLocaleLowerCase()
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+      }
 
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = om ? el.dataset.om : el.dataset.en;
-  });
-});
+      function filterLessons() {
+        const query = normalize(searchInput.value);
+        const words = query.split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
 
-document.getElementById("year").textContent = new Date().getFullYear();
+        lessonCards.forEach(card => {
+          const translatedText = [
+            ...card.querySelectorAll("[data-en]")
+          ].map(element =>
+            `${element.dataset.en} ${element.dataset.om || ""}`
+          ).join(" ");
 
-const lessons = [
-  {
-    title: "Electric Motors",
-    url: "motors-basics.html",
-    keywords: "motor types working principle electrical induction three phase"
-  },
-  {
-    title: "Three-Phase Transformers",
-    url: "three-phase-transformers.html",
-    keywords: "transformer types connections electrical three phase safety"
-  }
-];
+          const searchableText = normalize(
+            `${card.dataset.keywords} ${translatedText}`
+          );
 
-const searchInput = document.getElementById("lessonSearch");
-const results = document.getElementById("searchResults");
+          const matches = words.every(word =>
+            searchableText.includes(word)
+          );
 
-searchInput.addEventListener("input", () => {
-  const query = searchInput.value.toLowerCase().trim();
-  results.innerHTML = "";
+          card.hidden = !matches;
 
-  if (!query) return;
+          if (matches) {
+            visibleCount++;
+          }
+        });
 
-  const matches = lessons.filter(lesson =>
-    (lesson.title + " " + lesson.keywords).toLowerCase().includes(query)
-  );
+        if (!query) {
+          searchStatus.textContent = "";
+          return;
+        }
 
-  if (matches.length > 0) {
-    results.innerHTML = matches
-      .map(lesson => `<a href="${lesson.url}">${lesson.title}</a>`)
-      .join("");
-  } else {
-    results.innerHTML = `<p>No matching lessons found.</p>`;
-  }
-});
-</script>
+        if (visibleCount === 0) {
+          searchStatus.textContent = language === "om"
+            ? "Barnoonni walsimu hin argamne. Jecha biraa yaalaa."
+            : "No matching lessons found. Try another keyword.";
+          return;
+        }
 
+        searchStatus.textContent = language === "om"
+          ? `Barnoota argame: ${visibleCount}`
+          : `${visibleCount} matching ${
+              visibleCount === 1 ? "lesson" : "lessons"
+            } found.`;
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = language;
+
+        document.querySelectorAll("[data-en]").forEach(element => {
+          element.textContent =
+            element.getAttribute(`data-${language}`) ||
+            element.dataset.en;
+        });
+
+        languageButton.textContent =
+          language === "om" ? "English" : "Afaan Oromo";
+
+        languageButton.setAttribute(
+          "aria-label",
+          language === "om"
+            ? "Switch to English"
+            : "Afaan Oromootti jijjiiri"
+        );
+
+        searchInput.placeholder = language === "om"
+          ? "Mootara, tiraansfoormara, walqabsiisa barbaadaa..."
+          : "Search motors, transformers, connections...";
+
+        navigation.setAttribute(
+          "aria-label",
+          language === "om"
+            ? "Tarree fuulaa"
+            : "Main navigation"
+        );
+
+        filterLessons();
+      }
+
+      function setMenu(open) {
+        navigation.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      languageButton.addEventListener("click", () => {
+        language = language === "en" ? "om" : "en";
+        applyLanguage();
+
+        try {
+          localStorage.setItem("eme-language", language);
+        } catch {
+          // Language switching does not require browser storage.
+        }
+      });
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          menuToggle.getAttribute("aria-expanded") === "true";
+        setMenu(!isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener("keydown", event => {
+        if (
+          event.key === "Escape" &&
+          navigation.classList.contains("is-open")
+        ) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".site-header")) {
+          setMenu(false);
+        }
+      });
+
+      searchInput.addEventListener("input", filterLessons);
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+      applyLanguage();
+    })();
+  </script>
 </body>
 </html>
