@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Star-Delta Motor Starter: Working Principle, Circuit and Applications</title>
+
+  <meta name="description" content="Learn how a three-phase star-delta motor starter works, including components, operating sequence, calculations, protection, troubleshooting and Afaan Oromo explanations.">
+
+  <meta name="keywords" content="star delta starter, three phase motor starter, motor control, electrical engineering, electromechanical engineering">
+
+  <link rel="canonical" href="https://eme4317.github.io/electromechanical-engineering/star-delta-motor-starter.html">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      background: #f4f7fb;
+      color: #263445;
+    }
+
+    header {
+      background: linear-gradient(120deg, #081c35, #10517d);
+      color: white;
+      padding: 35px 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .kicker {
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      color: #10517d;
+      margin-top: 35px;
+      border-bottom: 2px solid #d9e5ef;
+      padding-bottom: 8px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .note {
+      background: #eaf3ff;
+      border-left: 4px solid #1764a0;
+      padding: 15px;
+      margin: 18px 0;
+    }
+
+    .warning {
+      background: #fff3e8;
+      border-left: 4px solid #b45309;
+      padding: 15px;
+      margin: 18px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #d7e0e9;
+      padding: 11px;
+      text-align: left;
+    }
+
+    th {
+      background: #eaf1f8;
+    }
+
+    code {
+      background: #edf1f5;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    a {
+      color: #075ca8;
+    }
+
+    footer {
+      background: #081c35;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Star-Delta Motor Starter: Working Principle, Circuit and Applications",
+    "description": "An educational tutorial about three-phase star-delta motor starting.",
+    "inLanguage": ["en", "om"],
+    "mainEntityOfPage": "https://eme4317.github.io/electromechanical-engineering/star-delta-motor-starter.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Electromechanical Engineering"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Electromechanical Engineering"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <div class="kicker">ELECTROMECHANICAL ENGINEERING • MOTOR CONTROL</div>
+    <h1>Star-Delta Motor Starter</h1>
+    <p>Working Principle, Components, Operation, Calculations and Protection</p>
+    <p>English and Afaan Oromo Learning Resource</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Learning Objectives</h2>
+    <p>After studying this lesson, you should be able to:</p>
+    <ul>
+      <li>Explain the purpose of a star-delta starter.</li>
+      <li>Identify its main electrical components.</li>
+      <li>Explain the starting and running sequence.</li>
+      <li>Understand the difference between star and delta connections.</li>
+      <li>Calculate approximate starting current and torque.</li>
+      <li>Recognize common faults and safety requirements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. What Is a Star-Delta Starter?</h2>
+
+    <p>
+      A star-delta starter is an electromechanical motor-starting method
+      used to reduce the high starting current of a three-phase induction
+      motor.
+    </p>
+
+    <p>
+      Initially, the motor windings are connected in star (Y).
+      After a predetermined starting period, the connection changes
+      to delta (Δ) for normal operation.
+    </p>
+
+    <div class="note">
+      <strong>Key idea:</strong> Star connection reduces the voltage
+      applied to each motor winding during starting. Delta connection
+      provides the motor's normal running voltage.
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Main Components</h2>
+
+    <table>
+      <tr>
+        <th>Component</th>
+        <th>Function</th>
+      </tr>
+      <tr>
+        <td>Main contactor</td>
+        <td>Connects the motor to the three-phase supply.</td>
+      </tr>
+      <tr>
+        <td>Star contactor</td>
+        <td>Connects the motor windings in star during starting.</td>
+      </tr>
+      <tr>
+        <td>Delta contactor</td>
+        <td>Connects the windings in delta for normal running.</td>
+      </tr>
+      <tr>
+        <td>Timer relay</td>
+        <td>Controls the changeover from star to delta.</td>
+      </tr>
+      <tr>
+        <td>Overload relay</td>
+        <td>Protects the motor against sustained overload.</td>
+      </tr>
+      <tr>
+        <td>Fuse or circuit breaker</td>
+        <td>Provides appropriate short-circuit protection.</td>
+      </tr>
+      <tr>
+        <td>Push buttons</td>
+        <td>Provide start and stop control.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Star and Delta Connections</h2>
+
+    <div class="card">
+      <h3>Star Connection (Y)</h3>
+      <p>
+        In star connection, one end of each of the three motor windings
+        is joined at a common point.
+      </p>
+      <p>
+        For a balanced three-phase system:
+      </p>
+      <p><strong>V<sub>phase</sub> = V<sub>line</sub> / √3</strong></p>
+      <p>
+        Each winding receives approximately 57.7% of the line voltage
+        it would receive in delta.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Delta Connection (Δ)</h3>
+      <p>
+        In delta connection, the three motor windings are connected
+        end-to-end to form a closed loop.
+      </p>
+      <p><strong>V<sub>phase</sub> = V<sub>line</sub></strong></p>
+      <p>
+        Each winding receives the full line voltage.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Working Principle</h2>
+
+    <ol>
+      <li>The operator presses the START button.</li>
+      <li>The main and star contactors energize.</li>
+      <li>The motor starts with its windings connected in star.</li>
+      <li>The timer measures the starting period.</li>
+      <li>The star contactor opens after the set time.</li>
+      <li>A short transition interval allows the star contactor to open.</li>
+      <li>The delta contactor closes.</li>
+      <li>The motor continues running in delta connection.</li>
+    </ol>
+
+    <div class="warning">
+      <strong>Important:</strong> Star and delta contactors must never
+      close simultaneously. Electrical and mechanical interlocks are
+      required to prevent a short circuit during changeover.
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Electrical Calculations</h2>
+
+    <h3>Voltage in Star Connection</h3>
+    <p>For a 400 V three-phase supply:</p>
+    <p>
+      V<sub>phase</sub> = 400 / √3
+    </p>
+    <p><strong>V<sub>phase</sub> ≈ 230.9 V</strong></p>
+
+    <h3>Starting Current and Torque</h3>
+    <p>
+      Under ideal comparable conditions, the star-delta starting
+      line current is approximately one-third of the DOL starting
+      line current.
+    </p>
+    <p>
+      The starting torque is also approximately one-third of
+      the DOL starting torque.
+    </p>
+
+    <div class="note">
+      These are approximate comparisons for the same motor and supply.
+      Actual current and torque depend on motor characteristics,
+      supply conditions and the load.
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Advantages and Disadvantages</h2>
+
+    <h3>Advantages</h3>
+    <ul>
+      <li>Reduces starting current compared with DOL starting.</li>
+      <li>Uses relatively simple and widely available components.</li>
+      <li>Can be suitable for certain pumps, fans and lightly loaded starts.</li>
+    </ul>
+
+    <h3>Disadvantages</h3>
+    <ul>
+      <li>Starting torque is significantly reduced.</li>
+      <li>Changeover may cause current and torque transients.</li>
+      <li>Requires a motor with six accessible winding terminals.</li>
+      <li>Not suitable for every motor or load.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. Common Faults and Troubleshooting</h2>
+
+    <table>
+      <tr>
+        <th>Problem</th>
+        <th>Possible cause</th>
+      </tr>
+      <tr>
+        <td>Motor does not start</td>
+        <td>Supply failure, control fuse failure, faulty contactor or overload trip.</td>
+      </tr>
+      <tr>
+        <td>Motor remains in star</td>
+        <td>Timer fault, wiring problem or delta contactor control fault.</td>
+      </tr>
+      <tr>
+        <td>Motor trips during starting</td>
+        <td>Excessive load, incorrect settings or supply problems.</td>
+      </tr>
+      <tr>
+        <td>Motor makes unusual noise</td>
+        <td>Possible phase loss, mechanical problem or incorrect connection.</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      Troubleshooting must be performed by qualified personnel.
+      Isolate the supply, apply lockout/tagout procedures and verify
+      absence of voltage before inspecting power circuits.
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Safety Requirements</h2>
+    <ul>
+      <li>Use correctly rated contactors and protective devices.</li>
+      <li>Provide electrical and mechanical interlocking.</li>
+      <li>Set overload protection according to the manufacturer's instructions and circuit arrangement.</li>
+      <li>Check motor nameplate voltage and connection requirements.</li>
+      <li>Verify winding terminal identification before energizing.</li>
+      <li>Never work on an energized motor control panel.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>9. Afaan Oromo Summary</h2>
+
+    <h3>Star-Delta Starter jechuun Maal Jechuudha?</h3>
+
+    <p>
+      Star-Delta Starter jechuun mala mootarri elektirikii
+      sadarkaa sadiin hojjetu yeroo jalqabu ka'aatii elektirikii
+      (starting current) hir'isuuf gargaaru dha.
+    </p>
+
+    <p>
+      Jalqaba mootarri walitti hidhamiinsa Star (Y) irratti
+      hojjechuu jalqaba. Yeroo murtaa'e booda walitti hidhamiinsi
+      Delta (Δ) ta'uun mootarri hojii idilee itti fufa.
+    </p>
+
+    <h3>Faayidaa isaa</h3>
+    <ul>
+      <li>Ka'aatii elektirikii yeroo jalqabaa hir'isa.</li>
+      <li>Mootaroota sadarkaa sadii tokko tokkoof ni fayyada.</li>
+      <li>Sirna to'annoo elektirikii keessatti ni hojjeta.</li>
+    </ul>
+
+    <h3>Of-eeggannoo</h3>
+    <p>
+      Contactor Star fi Delta yeroo tokko walitti cufamuu hin qaban.
+      Kana ittisuuf interlock sirrii fayyadamuun barbaachisaa dha.
+      Hojii kana ogeessa gahumsa qabuun qofa raawwatamuu qaba.
+    </p>
+  </section>
+
+  <section>
+    <h2>10. Review Questions</h2>
+
+    <ol>
+      <li>What is the main purpose of a star-delta starter?</li>
+      <li>What is the function of the timer relay?</li>
+      <li>Why must star and delta contactors be interlocked?</li>
+      <li>What is the approximate star-delta starting current compared with DOL?</li>
+      <li>Why is star-delta starting unsuitable for some heavy-load applications?</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Related Engineering Tutorials</h2>
+    <ul>
+      <li><a href="motors-basics.html">Electric Motors: Fundamentals</a></li>
+      <li><a href="three-phase-transformers.html">Three-Phase Transformers</a></li>
+      <li><a href="index.html">Explore More Electromechanical Engineering Resources</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Electromechanical Engineering</p>
+  <p>Learn • Build • Maintain</p>
+  <p>English and Afaan Oromo Educational Resources</p>
+</footer>
+
+</body>
+</html>
