@@ -1,0 +1,173 @@
+
+/* =================================
+   ELECTROMECHANICAL ENGINEERING
+   Professional Website Theme
+================================= */
+
+:root {
+  --primary: #12345a;
+  --secondary: #1769aa;
+  --accent: #21a1d6;
+  --background: #f3f6fa;
+  --surface: #ffffff;
+  --text: #243447;
+  --muted: #526477;
+  --border: #dce5ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 24px 6%;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #8edcff;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 35px auto;
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+h2 {
+  border-left: 5px solid var(--accent);
+  padding-left: 13px;
+  margin-top: 32px;
+}
+
+p, li {
+  color: var(--text);
+}
+
+a {
+  color: var(--secondary);
+}
+
+section, .card, article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--primary);
+  color: white;
+}
+
+button {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary);
+}
+
+pre, code {
+  overflow-wrap: anywhere;
+}
+
+pre {
+  overflow-x: auto;
+  background: #eaf0f7;
+  padding: 16px;
+  border-radius: 9px;
+}
+
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+footer p {
+  color: white;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  main {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  section, .card, article {
+    padding: 15px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
