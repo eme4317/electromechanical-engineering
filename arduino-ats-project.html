@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Arduino-Based Automatic Transfer Switch | Electromechanical Engineering</title>
+
+  <meta name="description"
+        content="Design and simulation of an Arduino-based automatic transfer switch for a three-phase power supply system. Explore ATS operation, components, control logic and Proteus simulation.">
+
+  <meta name="keywords"
+        content="Arduino ATS, Automatic Transfer Switch, three phase supply, Arduino project, Proteus simulation, electromechanical engineering">
+
+  <link rel="canonical"
+        href="https://eme4317.github.io/electromechanical-engineering/arduino-ats-project.html">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #263445;
+      background: #f4f7fb;
+    }
+
+    header {
+      background: #12345a;
+      color: white;
+      padding: 30px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 27px;
+    }
+
+    header p {
+      color: #d8e7f8;
+    }
+
+    nav {
+      background: #0b2545;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background: white;
+      padding: 23px;
+      margin-bottom: 20px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      color: #12345a;
+      border-bottom: 2px solid #e3eaf2;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: #245b8e;
+    }
+
+    .highlight {
+      background: #eaf3ff;
+      padding: 16px;
+      border-left: 4px solid #2876bd;
+      border-radius: 5px;
+    }
+
+    .diagram {
+      background: #edf2f7;
+      padding: 18px;
+      text-align: center;
+      border-radius: 7px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .warning {
+      background: #fff3e5;
+      border-left: 4px solid #e69a28;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: #12345a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 35px;
+    }
+
+    footer a {
+      color: #d8e7f8;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      section {
+        padding: 17px;
+      }
+
+      nav a {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Arduino-Based Automatic Transfer Switch</h1>
+  <p>Design and Simulation for a Three-Phase Supply System</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="motors-basics.html">Motors</a>
+  <a href="three-phase-transformers.html">Transformers</a>
+</nav>
+
+<main>
+
+<section>
+  <h2>1. Project Introduction</h2>
+
+  <p>
+    An Automatic Transfer Switch (ATS) is an electrical switching
+    system designed to transfer an electrical load between two
+    power sources when the preferred source becomes unavailable
+    or unacceptable.
+  </p>
+
+  <p>
+    This project focuses on the design and simulation of an
+    Arduino-based Automatic Transfer Switch for a three-phase
+    electrical supply system.
+  </p>
+
+  <p>
+    The proposed system monitors the condition of the utility
+    supply and controls the transfer process to an alternative
+    generator supply when required.
+  </p>
+</section>
+
+<section>
+  <h2>2. Project Objectives</h2>
+
+  <ul>
+    <li>Design an automatic transfer switching system.</li>
+    <li>Monitor the condition of a three-phase power supply.</li>
+    <li>Develop an Arduino-based control approach.</li>
+    <li>Study automatic transfer between utility and generator sources.</li>
+    <li>Simulate the proposed system using Proteus software.</li>
+    <li>Understand source monitoring and switching interlocks.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Main System Components</h2>
+
+  <ul>
+    <li><strong>Arduino:</strong> Main control unit for processing input signals and controlling switching commands.</li>
+    <li><strong>Voltage sensing circuits:</strong> Monitor the condition of the electrical sources.</li>
+    <li><strong>Contactors:</strong> Perform electrical source switching.</li>
+    <li><strong>Feedback circuits:</strong> Provide switching-status information.</li>
+    <li><strong>Generator control interface:</strong> Supports generator start and stop commands.</li>
+    <li><strong>LCD:</strong> Displays system status and operating information.</li>
+    <li><strong>Protection devices:</strong> Provide appropriate electrical fault protection.</li>
+    <li><strong>Proteus:</strong> Used for circuit design and simulation.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. System Architecture</h2>
+
+  <p>
+    The proposed system consists of two independent power
+    sources: the utility supply and the generator supply.
+    The controller monitors both sources and manages the
+    switching sequence.
+  </p>
+
+  <div class="diagram">
+    Three-Phase Utility Supply
+    <br>↓
+    <br>Voltage Monitoring
+    <br>↓
+    <br>Arduino Controller
+    <br>↑
+    <br>Voltage Monitoring
+    <br>↑
+    <br>Three-Phase Generator Supply
+    <br><br>
+    Arduino Controller
+    <br>↓
+    <br>Interlocked Switching Control
+    <br>↓
+    <br>Electrical Load
+  </div>
+
+  <p>
+    This is a conceptual block diagram. Actual electrical
+    connections, sensing circuits and switching arrangements
+    must be developed and verified separately.
+  </p>
+</section>
+
+<section>
+  <h2>5. Working Principle</h2>
+
+  <h3>Normal Utility Operation</h3>
+  <p>
+    When the utility supply satisfies the configured operating
+    conditions, the controller permits the utility source to
+    supply the load.
+  </p>
+
+  <h3>Utility Supply Failure</h3>
+  <p>
+    When the utility supply becomes unacceptable, the controller
+    detects the condition and initiates the generator starting
+    sequence.
+  </p>
+
+  <h3>Generator Availability</h3>
+  <p>
+    After the generator starts, its voltage and operating
+    condition must be checked before transfer is permitted.
+  </p>
+
+  <h3>Load Transfer</h3>
+  <p>
+    The utility contactor must be confirmed open before the
+    generator contactor is permitted to close. Electrical
+    and mechanical interlocking are essential to prevent
+    simultaneous source connection.
+  </p>
+
+  <h3>Utility Restoration</h3>
+  <p>
+    When the utility supply returns and remains acceptable
+    for the configured stabilization period, the system
+    can transfer the load back to the utility source.
+  </p>
+
+  <h3>Generator Cooldown</h3>
+  <p>
+    After successful retransfer, the generator may continue
+    running for a configured cooldown period before stopping.
+  </p>
+</section>
+
+<section>
+  <h2>6. Arduino Control System</h2>
+
+  <p>
+    The Arduino acts as the main controller. It receives
+    information from the voltage monitoring and feedback
+    circuits, evaluates the operating conditions and issues
+    appropriate control commands.
+  </p>
+
+  <p>
+    The control program should include:
+  </p>
+
+  <ul>
+    <li>Utility and generator voltage monitoring.</li>
+    <li>Source qualification and stability checking.</li>
+    <li>Generator start and stop control.</li>
+    <li>Break-before-make switching sequence.</li>
+    <li>Contactor feedback monitoring.</li>
+    <li>Fault detection and safe shutdown.</li>
+    <li>Operating status display.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Proteus Simulation</h2>
+
+  <p>
+    Proteus can be used to develop and simulate the proposed
+    Arduino-based control circuit.
+  </p>
+
+  <p>
+    The simulation should examine different operating
+    conditions, including:
+  </p>
+
+  <ul>
+    <li>Normal utility supply operation.</li>
+    <li>Utility supply failure.</li>
+    <li>Generator starting and availability.</li>
+    <li>Transfer from utility to generator.</li>
+    <li>Utility supply restoration.</li>
+    <li>Retransfer to utility.</li>
+    <li>Switching feedback and fault conditions.</li>
+  </ul>
+
+  <p>
+    Simulation results should be documented using actual
+    circuit diagrams, test cases and observed outputs.
+  </p>
+</section>
+
+<section>
+  <h2>8. Safety and Protection Considerations</h2>
+
+  <div class="warning">
+    <strong>Important electrical safety notice:</strong>
+    A three-phase ATS involves potentially dangerous electrical
+    voltages. This educational project must not be connected
+    directly to live power sources without appropriate
+    engineering design, protection and qualified supervision.
+  </div>
+
+  <ul>
+    <li>Use properly isolated voltage sensing circuits.</li>
+    <li>Provide electrical and mechanical interlocking.</li>
+    <li>Use suitable circuit breakers and overcurrent protection.</li>
+    <li>Verify contactor feedback before switching.</li>
+    <li>Provide emergency shutdown and fault handling.</li>
+    <li>Verify neutral and earthing arrangements for the installation.</li>
+    <li>Conduct hardware testing only under qualified supervision.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. Conclusion</h2>
+
+  <p>
+    The Arduino-based Automatic Transfer Switch project
+    demonstrates an approach to monitoring and controlling
+    two electrical power sources for a three-phase supply system.
+  </p>
+
+  <p>
+    The design provides an educational foundation for studying
+    source monitoring, automatic switching, generator control,
+    electrical interlocking and power system reliability.
+  </p>
+
+  <p>
+    Further circuit verification, simulation testing and
+    supervised hardware validation are required before
+    practical deployment.
+  </p>
+</section>
+
+<section>
+  <h2>Related Engineering Tutorials</h2>
+
+  <ul>
+    <li>
+      <a href="star-delta-motor-starter.html">
+        Star-Delta Motor Starter
+      </a>
+    </li>
+    <li>
+      <a href="three-phase-transformers.html">
+        Three-Phase Transformers
+      </a>
+    </li>
+    <li>
+      <a href="motors-basics.html">
+        Electrical Motors
+      </a>
+    </li>
+    <li>
+      <a href="index.html">
+        Explore More Engineering Resources
+      </a>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Electromechanical Engineering | Tutorials, Notes & Projects</p>
+  <p>Learning Electrical and Mechanical Engineering</p>
+  <p><a href="index.html">Return to Homepage</a></p>
+</footer>
+
+</body>
+</html>
