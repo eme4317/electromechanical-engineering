@@ -1,19 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
-    <loc>https://eme4317.github.io/electromechanical-engineering/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://electromechanical-engineering.pages.dev/</loc>
   </url>
+
   <url>
-    <loc>https://eme4317.github.io/electromechanical-engineering/motors-basics.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://electromechanical-engineering.pages.dev/about.html</loc>
   </url>
+
   <url>
-    <loc>https://eme4317.github.io/electromechanical-engineering/three-phase-transformers.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://electromechanical-engineering.pages.dev/contact.html</loc>
   </url>
+
   <url>
-    <loc>https://eme4317.github.io/electromechanical-engineering/star-delta-motor-starter.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://electromechanical-engineering.pages.dev/privacy.html</loc>
   </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/motors-basics.html</loc>
+  </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/three-phase-transformers.html</loc>
+  </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/star-delta-motor-starter.html</loc>
+  </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/electrical-power-energy.html</loc>
+  </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/arduino-ats-project.html</loc>
+  </url>
+
 </urlset>
