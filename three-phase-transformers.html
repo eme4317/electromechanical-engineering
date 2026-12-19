@@ -1,20 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<title>Three-Phase Transformers: Working Principle, Types & Connections | EME</title>
 
-<meta name="description" content="Learn three-phase transformers, their types, construction, working principles, star and delta connections, formulas and applications. Electrical engineering lessons in English and Afaan Oromo.">
+<meta name="description" content="Learn three-phase transformers, construction, working principles, star and delta connections, formulas, calculations, applications and electrical safety in English and Afaan Oromo.">
 
-<title>Three-Phase Transformer: Working Principle, Types & Connections</title>
+<meta name="robots" content="index, follow">
+<meta name="author" content="EME | Electromechanical">
+
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/three-phase-transformers.html">
 
 <meta property="og:title" content="Three-Phase Transformers: Working Principle and Connections">
 <meta property="og:description" content="Understand three-phase transformer construction, operation, star and delta connections, formulas and practical applications in English and Afaan Oromo.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://eme4317.github.io/electromechanical-engineering/three-phase-transformers.html">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/three-phase-transformers.html">
+<meta property="og:site_name" content="EME | Electromechanical">
 
-<link rel="canonical" href="https://eme4317.github.io/electromechanical-engineering/three-phase-transformers.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Three-Phase Transformers | EME">
+<meta name="twitter:description" content="Learn transformer construction, working principles, connections and calculations in English and Afaan Oromo.">
 
 <style>
 :root{
@@ -25,7 +33,13 @@
   --line:#d9e1ee;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   margin:0;
@@ -88,11 +102,24 @@ button,
   font-weight:700;
   text-decoration:none;
   cursor:pointer;
+  display:inline-block;
 }
 
 button.secondary{
   background:#e7edf7;
   color:#18385f;
+}
+
+button:hover,
+.back:hover{
+  opacity:.9;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+  outline:3px solid #f4b400;
+  outline-offset:3px;
 }
 
 .card{
@@ -138,6 +165,7 @@ h3{
   border-radius:7px;
   font-weight:700;
   overflow-wrap:anywhere;
+  margin:12px 0;
 }
 
 table{
@@ -169,7 +197,12 @@ li{
 
 label{
   display:block;
-  margin:6px 0;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+label input{
+  margin-right:7px;
 }
 
 .feedback{
@@ -190,10 +223,32 @@ label{
   margin-top:12px;
 }
 
+.related-learning{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+}
+
+.related-learning h2{
+  margin-top:0;
+}
+
+.related-learning a{
+  color:var(--blue);
+  font-weight:600;
+}
+
 footer{
   text-align:center;
   color:var(--muted);
   padding:25px 15px;
+  border-top:1px solid var(--line);
+}
+
+footer a{
+  color:var(--blue);
 }
 
 [lang="om"]{
@@ -217,6 +272,57 @@ footer{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:14px;
+  }
+}
+
+@media(max-width:480px){
+  .card{
+    padding:14px;
+  }
+
+  table{
+    font-size:.9rem;
+  }
+
+  th,
+  td{
+    padding:7px;
+  }
+}
+
+@media print{
+  body{
+    background:white;
+    color:black;
+  }
+
+  header{
+    background:white;
+    color:black;
+    border-bottom:2px solid #333;
+  }
+
+  .toolbar,
+  #quiz button,
+  .back{
+    display:none;
+  }
+
+  .card{
+    box-shadow:none;
+    break-inside:avoid;
+  }
+
+  footer{
+    border-top:1px solid #999;
+  }
+
+  [lang="om"]{
+    display:block;
+  }
+
+  [lang="en"]{
+    display:block;
   }
 }
 </style>
@@ -324,40 +430,44 @@ footer{
   <h2>3. Main parts</h2>
 
   <table>
-    <tr>
-      <th>Part</th>
-      <th>Function</th>
-    </tr>
+    <thead>
+      <tr>
+        <th>Part</th>
+        <th>Function</th>
+      </tr>
+    </thead>
 
-    <tr>
-      <td>Magnetic core</td>
-      <td>Provides a low-reluctance path for magnetic flux.</td>
-    </tr>
+    <tbody>
+      <tr>
+        <td>Magnetic core</td>
+        <td>Provides a low-reluctance path for magnetic flux.</td>
+      </tr>
 
-    <tr>
-      <td>Primary winding</td>
-      <td>Receives electrical energy from the supply.</td>
-    </tr>
+      <tr>
+        <td>Primary winding</td>
+        <td>Receives electrical energy from the supply.</td>
+      </tr>
 
-    <tr>
-      <td>Secondary winding</td>
-      <td>Delivers transformed electrical energy to the load.</td>
-    </tr>
+      <tr>
+        <td>Secondary winding</td>
+        <td>Delivers transformed electrical energy to the load.</td>
+      </tr>
 
-    <tr>
-      <td>Insulation</td>
-      <td>Separates windings and live parts electrically.</td>
-    </tr>
+      <tr>
+        <td>Insulation</td>
+        <td>Separates windings and live parts electrically.</td>
+      </tr>
 
-    <tr>
-      <td>Tank and cooling system</td>
-      <td>Protects the active parts and removes heat in oil-filled units.</td>
-    </tr>
+      <tr>
+        <td>Tank and cooling system</td>
+        <td>Protects the active parts and removes heat in oil-filled units.</td>
+      </tr>
 
-    <tr>
-      <td>Bushings</td>
-      <td>Provide insulated terminals through the tank.</td>
-    </tr>
+      <tr>
+        <td>Bushings</td>
+        <td>Provide insulated terminals through the tank.</td>
+      </tr>
+    </tbody>
   </table>
 
   <div lang="om">
@@ -440,6 +550,7 @@ footer{
         A neutral conductor can be available.
       </p>
       <p class="formula">V<sub>L</sub> = √3 × V<sub>ph</sub></p>
+      <p class="formula">I<sub>L</sub> = I<sub>ph</sub></p>
     </div>
 
     <div>
@@ -449,6 +560,7 @@ footer{
         There is no neutral point in a standard three-wire delta connection.
       </p>
       <p class="formula">V<sub>L</sub> = V<sub>ph</sub></p>
+      <p class="formula">I<sub>L</sub> = √3 × I<sub>ph</sub></p>
     </div>
   </div>
 
@@ -542,6 +654,7 @@ footer{
   <h2>10. Review questions</h2>
 
   <form id="quiz">
+
     <div class="quiz-q">
       <b>1. What does a transformer transfer between circuits?</b>
 
@@ -593,10 +706,55 @@ footer{
     </div>
 
     <button type="button" id="checkAnswers">Check answers</button>
-    <button type="reset" id="resetAnswers">Reset</button>
+    <button type="reset" id="resetAnswers" class="secondary">Reset</button>
 
     <p id="result" aria-live="polite"></p>
   </form>
+</section>
+
+<section class="card">
+  <h2>11. Lesson summary</h2>
+
+  <div lang="en">
+    <ul>
+      <li>A transformer transfers AC energy through electromagnetic induction.</li>
+      <li>Three-phase transformers are widely used in power systems.</li>
+      <li>Star and delta are common three-phase winding connections.</li>
+      <li>Turns ratio determines the ideal voltage ratio.</li>
+      <li>Three-phase apparent power is calculated using S = √3 × VL × IL.</li>
+      <li>Electrical safety procedures must always be followed.</li>
+    </ul>
+  </div>
+
+  <div lang="om">
+    <ul>
+      <li>Tiraansfoormarri anniisaa AC induction elektiroomaagneetawaan dabarsa.</li>
+      <li>Tiraansfoormarri faazii sadii sirna humnaa keessatti bal'inaan fayyada.</li>
+      <li>Star fi Delta walqabsiisota marsaa sadii beekamoo dha.</li>
+      <li>Reeshoon marsaa reeshoo volteejii murteessa.</li>
+      <li>Humni mul'ataan S = √3 × VL × IL tiin shallagama.</li>
+      <li>Nageenya elektirikii yeroo hunda hordofuun barbaachisaa dha.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="related-learning">
+  <h2>Related Engineering Tutorials</h2>
+
+  <ul>
+    <li>
+      <a href="motors-basics.html">Learn about Electric Motors</a>
+    </li>
+    <li>
+      <a href="star-delta-motor-starter.html">Learn about Star-Delta Motor Starters</a>
+    </li>
+    <li>
+      <a href="electrical-power-energy.html">Learn about Electrical Power and Energy</a>
+    </li>
+    <li>
+      <a href="index.html">Explore More Electromechanical Engineering Resources</a>
+    </li>
+  </ul>
 </section>
 
 <p><a class="back" href="index.html">← Back to Home</a></p>
@@ -604,10 +762,18 @@ footer{
 </main>
 
 <footer class="footer">
-  Electromechanical Engineering · Learning resources in English and Afaan Oromo
+  <p>© <span id="year"></span> EME | Electromechanical</p>
+  <p>Learn · Build · Maintain</p>
+  <p>
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="index.html">Home</a>
+  </p>
 </footer>
 
 <script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
 const languageButton = document.getElementById("languageButton");
 
 languageButton.addEventListener("click", () => {
@@ -645,37 +811,15 @@ document.getElementById("checkAnswers").addEventListener("click", () => {
   document.getElementById("result").textContent = `Your score: ${score} / 5`;
 });
 
-document.getElementById("resetAnswers").addEventListener("click", () => {
-  for (let i = 1; i <= 5; i++) {
-    const feedback = document.getElementById(`f${i}`);
+document.getElementById("quiz").addEventListener("reset", () => {
+  document.querySelectorAll(".feedback").forEach(feedback => {
     feedback.textContent = "";
     feedback.className = "feedback";
-  }
+  });
 
   document.getElementById("result").textContent = "";
 });
 </script>
-
-<section class="related-learning">
-  <h2>Related Engineering Tutorials</h2>
-  <ul>
-    <li>
-      <a href="motors-basics.html">
-        Learn about Electric Motors
-      </a>
-    </li>
-    <li>
-      <a href="star-delta-motor-starter.html">
-        Learn about Star-Delta Motor Starters
-      </a>
-    </li>
-    <li>
-      <a href="index.html">
-        Explore More Electromechanical Engineering Resources
-      </a>
-    </li>
-  </ul>
-</section>
 
 </body>
 </html>
