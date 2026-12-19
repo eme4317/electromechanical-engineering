@@ -3,30 +3,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Electric Motor Basics: Types, Working Principles & Applications | EME</title>
-
-<meta name="description" content="Learn electric motor types, components, working principles, formulas, calculations and applications. Practical electrical engineering lessons in English and Afaan Oromo.">
-
+<title>Electric Motor Basics | EME Electromechanical</title>
+<meta name="description" content="Learn electric motor principles, construction, types, formulas, calculations and safety in English and Afaan Oromo.">
 <meta name="robots" content="index, follow">
-
-<meta property="og:title" content="Electric Motor Basics | EME Electromechanical">
-<meta property="og:description" content="Understand electric motors through practical explanations, formulas, examples and interactive learning in English and Afaan Oromo.">
+<meta property="og:title" content="Electric Motor Basics | EME">
+<meta property="og:description" content="A practical bilingual tutorial about electric motors in English and Afaan Oromo.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://electromechanical-engineering.pages.dev/motors-basics.html">
-
 <link rel="canonical" href="https://electromechanical-engineering.pages.dev/motors-basics.html">
 
 <style>
 :root {
   --navy:#0b1f3a;
   --blue:#1264a3;
-  --teal:#13a4ae;
-  --ink:#18283a;
-  --muted:#5e7184;
-  --bg:#f3f7fa;
-  --line:#dce6ed;
+  --teal:#087b83;
+  --mint:#85e5de;
+  --ink:#172536;
+  --muted:#56677a;
+  --pale:#f0f6fa;
+  --line:#dce6ee;
 }
 
 * {
@@ -39,58 +36,57 @@ html {
 
 body {
   margin:0;
-  background:var(--bg);
+  background:var(--pale);
   color:var(--ink);
-  font:16px/1.65 system-ui,Arial,sans-serif;
+  font:16px/1.7 system-ui,Arial,sans-serif;
 }
 
 .wrap {
-  width:min(980px,92%);
+  width:min(1050px,92%);
   margin:auto;
 }
 
 header {
-  background:linear-gradient(120deg,#081c35,#10517d);
+  background:linear-gradient(120deg,var(--navy),#1264a3);
   color:white;
-  padding:34px 0;
-}
-
-header h1 {
-  font-size:clamp(2.2rem,5vw,3.5rem);
-  line-height:1.1;
-  margin:8px 0;
-}
-
-header p {
-  color:#e1edf5;
-}
-
-.brand,
-.kicker {
-  font-size:.78rem;
-  font-weight:850;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  padding:35px 0;
 }
 
 .brand {
-  color:#ffffff;
+  font-size:.85rem;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
 }
 
-.kicker {
-  color:#174ea6;
+header h1 {
+  font-size:clamp(2rem,5vw,3.4rem);
+  line-height:1.15;
+  margin:12px 0;
 }
 
-button,
-.btn {
+header p {
+  color:#e4f0f7;
+  max-width:760px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+button,.btn {
+  display:inline-block;
   border:0;
-  border-radius:9px;
-  padding:10px 14px;
+  border-radius:8px;
+  padding:11px 16px;
+  font:inherit;
+  font-size:.9rem;
   font-weight:750;
   cursor:pointer;
   text-decoration:none;
-  display:inline-block;
-  font-size:14px;
 }
 
 .light {
@@ -99,72 +95,74 @@ button,
 }
 
 .outline {
-  border:1px solid #c6dbe8;
   color:white;
   background:transparent;
-}
-
-.actions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:16px;
+  border:1px solid #d4e6f0;
 }
 
 nav {
   position:sticky;
   top:0;
+  z-index:10;
   background:white;
   border-bottom:1px solid var(--line);
-  z-index:3;
 }
 
 .nav {
   display:flex;
-  gap:16px;
+  gap:18px;
   overflow-x:auto;
   white-space:nowrap;
-  padding:12px 0;
+  padding:13px 0;
 }
 
 .nav a {
-  text-decoration:none;
   color:var(--blue);
-  font-weight:700;
+  text-decoration:none;
   font-size:.9rem;
+  font-weight:750;
 }
 
 main {
-  padding:24px 0 50px;
+  padding:22px 0 45px;
 }
 
 .card {
   background:white;
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:22px;
-  margin:15px 0;
+  border-radius:14px;
+  padding:23px;
+  margin:16px 0;
   box-shadow:0 5px 20px #0b1f3a08;
+}
+
+.kicker {
+  color:var(--teal);
+  font-size:.78rem;
+  font-weight:850;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:8px;
 }
 
 h2 {
   color:var(--navy);
   font-size:1.55rem;
-  line-height:1.25;
-  margin:0 0 12px;
+  line-height:1.3;
+  margin:0 0 14px;
 }
 
 h3 {
   color:#124d78;
-  margin:18px 0 7px;
+  margin:20px 0 8px;
 }
 
 p {
-  margin:8px 0;
+  margin:9px 0;
 }
 
 li {
-  margin-bottom:5px;
+  margin-bottom:7px;
 }
 
 a {
@@ -175,57 +173,95 @@ a {
   color:var(--muted);
 }
 
+/* Language control */
 .om {
   display:none;
 }
 
 .show-om .en {
-  display:none;
+  display:none !important;
 }
 
 .show-om .om {
   display:block;
 }
 
+.show-om .nav-en,
+.show-om .footer-en {
+  display:none !important;
+}
+
+.nav-om,
+.footer-om {
+  display:none;
+}
+
+.show-om .nav-om,
+.show-om .footer-om {
+  display:block;
+}
+
 .term {
-  background:#f2f7fa;
+  background:#f0f7fa;
   border-left:4px solid var(--teal);
-  padding:12px 14px;
-  border-radius:7px;
-  margin:10px 0;
+  padding:13px 15px;
+  border-radius:8px;
+  margin:13px 0;
+}
+
+.math {
+  display:block;
+  background:#eef5fa;
+  border-radius:8px;
+  padding:13px;
+  margin:12px 0;
+  font:1rem ui-monospace,monospace;
+  overflow-wrap:anywhere;
 }
 
 .diagram {
-  background:#f7fafc;
+  background:#f5f9fc;
   border:1px solid var(--line);
   border-radius:12px;
-  padding:12px;
-  margin:12px 0;
+  padding:17px;
+  margin:15px 0;
   text-align:center;
 }
 
-.diagram svg {
-  width:100%;
-  max-width:650px;
-  height:auto;
+.flow {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
 }
 
-.caption {
-  font-size:.85rem;
-  color:var(--muted);
+.flow-item {
+  background:#e5f1f7;
+  border:1px solid #b9d2e1;
+  border-radius:9px;
+  padding:14px;
+  min-width:130px;
+  font-weight:750;
+  color:var(--navy);
+}
+
+.arrow {
+  color:var(--teal);
+  font-size:1.5rem;
+  font-weight:900;
 }
 
 table {
   width:100%;
   border-collapse:collapse;
-  margin:12px 0;
+  margin:14px 0;
   font-size:.94rem;
 }
 
-th,
-td {
+th,td {
   border:1px solid var(--line);
-  padding:10px;
+  padding:11px;
   text-align:left;
   vertical-align:top;
 }
@@ -235,24 +271,18 @@ th {
   color:var(--navy);
 }
 
-.math {
-  display:block;
-  background:#eef5fa;
-  border-radius:8px;
-  padding:12px;
-  margin:9px 0;
-  font:.98rem ui-monospace,monospace;
-  overflow-wrap:anywhere;
+td .om {
+  margin-top:7px;
 }
 
 .two {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;
 }
 
 .warning {
-  background:#fff5df;
+  background:#fff8e9;
   border-color:#f0d79f;
 }
 
@@ -262,41 +292,46 @@ th {
 
 .question {
   border-top:1px solid var(--line);
-  padding:14px 0;
+  padding:15px 0;
 }
 
 .question label {
   display:block;
-  margin:7px 0;
+  margin:9px 0;
   cursor:pointer;
 }
 
 .question input {
-  margin-right:6px;
+  margin-right:7px;
 }
 
 .correct {
   color:#137344;
-  font-weight:700;
+  font-weight:800;
 }
 
 .wrong {
   color:#a33b2e;
-  font-weight:700;
+  font-weight:800;
 }
 
-.related-learning {
-  margin-top:20px;
+.result {
+  margin-top:8px;
+  min-height:24px;
 }
 
 footer {
   background:#07182c;
   color:#d6e2ec;
-  padding:22px 0;
+  padding:25px 0;
 }
 
 footer a {
   color:#9de6e8;
+}
+
+footer p {
+  margin:8px 0;
 }
 
 button:focus-visible,
@@ -309,33 +344,32 @@ input:focus-visible {
 @media(max-width:650px) {
   .card {
     padding:17px;
-    margin:12px 0;
-  }
-
-  table {
-    font-size:.84rem;
-  }
-
-  th,
-  td {
-    padding:7px;
   }
 
   .two {
     grid-template-columns:1fr;
   }
 
+  table {
+    font-size:.83rem;
+  }
+
+  th,td {
+    padding:7px;
+  }
+
+  .flow-item {
+    min-width:110px;
+  }
+
   header {
-    padding:26px 0;
+    padding:27px 0;
   }
 }
 
 @media print {
-  nav,
-  .actions,
-  #check,
-  #reset {
-    display:none!important;
+  nav,.actions,#check,#reset {
+    display:none !important;
   }
 
   body {
@@ -346,11 +380,6 @@ input:focus-visible {
     box-shadow:none;
     break-inside:avoid;
   }
-
-  header {
-    print-color-adjust:exact;
-    -webkit-print-color-adjust:exact;
-  }
 }
 </style>
 </head>
@@ -359,46 +388,59 @@ input:focus-visible {
 
 <header>
   <div class="wrap">
-
     <div class="brand">EME | Electromechanical • Learning Notes</div>
 
-    <h1>Electric Motors</h1>
+    <h1 class="en">Electric Motor Basics</h1>
+    <h1 class="om">Bu'uura Mootara Elektirikaa</h1>
 
     <p class="en">
-      A practical introduction to how electric motors convert electrical energy into mechanical motion.
+      Learn how electric motors convert electrical energy into mechanical motion.
+      Explore their construction, types, formulas, applications and safety.
     </p>
 
     <p class="om">
-      Mootaroota Elektirikaa: seensa akkaataa mootaroonni anniisaa elektirikaa gara sochii makaanikaatti jijjiiran.
+      Akkaataa mootaronni elektirikaa anniisaa elektirikaa gara sochii
+      makaanikaatti jijjiiran baradhu. Ijaarsa, gosoota, foormulaawwan,
+      itti fayyadama fi nageenya isaanii qoradhu.
     </p>
 
     <div class="actions">
-      <button class="light" id="language" type="button">
-        Afaan Oromo
-      </button>
-
-      <button class="outline" type="button" onclick="window.print()">
-        Print / Save as PDF
-      </button>
-
+      <button class="light" id="language" type="button">Afaan Oromoo</button>
+      <button class="outline" type="button" onclick="window.print()">Print / Save as PDF</button>
       <a class="btn outline" href="index.html">
-        ← Home
+        <span class="en">← Home</span>
+        <span class="om">← Gara Manaatti</span>
       </a>
     </div>
-
   </div>
 </header>
 
 <nav aria-label="Lesson navigation">
   <div class="wrap nav">
-    <a href="#objectives">Objectives</a>
-    <a href="#principle">Principle</a>
-    <a href="#parts">Parts</a>
-    <a href="#types">Types</a>
-    <a href="#formulas">Formulas</a>
-    <a href="#example">Example</a>
-    <a href="#safety">Safety</a>
-    <a href="#quiz">Quiz</a>
+    <a href="#objectives">
+      <span class="en">Objectives</span><span class="om">Kaayyoo</span>
+    </a>
+    <a href="#principle">
+      <span class="en">Principle</span><span class="om">Seera Hojii</span>
+    </a>
+    <a href="#parts">
+      <span class="en">Parts</span><span class="om">Qaamolee</span>
+    </a>
+    <a href="#types">
+      <span class="en">Types</span><span class="om">Gosoota</span>
+    </a>
+    <a href="#formulas">
+      <span class="en">Formulas</span><span class="om">Foormulaawwan</span>
+    </a>
+    <a href="#example">
+      <span class="en">Example</span><span class="om">Fakkeenya</span>
+    </a>
+    <a href="#safety">
+      <span class="en">Safety</span><span class="om">Nageenya</span>
+    </a>
+    <a href="#quiz">
+      <span class="en">Quiz</span><span class="om">Qormaata</span>
+    </a>
   </div>
 </nav>
 
@@ -406,179 +448,194 @@ input:focus-visible {
 
 <section class="card" id="objectives">
   <div class="kicker">Lesson 01 • Fundamentals</div>
-
-  <h2>Learning Objectives / Kaayyoo Barnootaa</h2>
+  <h2 class="en">Learning Objectives</h2>
+  <h2 class="om">Kaayyoo Barnootaa</h2>
 
   <div class="en">
     <p>By the end of this lesson, you should be able to:</p>
     <ul>
       <li>Define an electric motor and explain its energy conversion.</li>
-      <li>Identify the stator, rotor, shaft, bearings and cooling fan.</li>
+      <li>Identify the main parts of a typical electric motor.</li>
       <li>Distinguish common AC and DC motor types.</li>
-      <li>Use basic speed, power and torque formulas.</li>
-      <li>Recognize essential motor safety practices.</li>
+      <li>Explain synchronous speed and slip.</li>
+      <li>Apply basic motor speed, power and torque formulas.</li>
+      <li>Recognize essential motor safety and maintenance practices.</li>
     </ul>
   </div>
 
   <div class="om">
-    <p>Barnoota kana booda dandeettii:</p>
+    <p>Barnoota kana xumuruun booda dandeettii armaan gadii qabaatta:</p>
     <ul>
       <li>Mootara elektirikaa hiikuu fi jijjiirama anniisaa isaa ibsuu.</li>
-      <li>Stator, rotor, shaft, bearing fi fan adda baasuu.</li>
-      <li>Gosoota mootara AC fi DC adda baasuu.</li>
-      <li>Foormulaa saffisa, humnaa fi torque bu'uuraa fayyadamuu.</li>
-      <li>Qajeelfama nageenya mootaraa hubachuu.</li>
+      <li>Qaamolee ijoo mootara elektirikaa adda baasuu.</li>
+      <li>Gosoota mootara AC fi DC beekuu fi garaagarummaa isaanii ibsuu.</li>
+      <li>Saffisa synchronous fi slip ibsuu.</li>
+      <li>Foormulaawwan saffisa, humnaa fi torque mootaraa fayyadamuu.</li>
+      <li>Qajeelfama nageenyaa fi suphaa mootaraa hubachuu.</li>
     </ul>
   </div>
 </section>
 
 <section class="card" id="principle">
   <div class="kicker">01 • Working Principle</div>
-
-  <h2>What Is an Electric Motor? / Mootarri Elektirikaa Maali?</h2>
+  <h2 class="en">What Is an Electric Motor?</h2>
+  <h2 class="om">Mootarri Elektirikaa Maali?</h2>
 
   <div class="en">
     <p>
-      An <b>electric motor</b> is a machine that converts electrical energy into mechanical energy.
-      It produces rotation or another form of motion to drive pumps, fans, conveyors, compressors and machine tools.
+      An <b>electric motor</b> is an electrical machine that converts
+      electrical energy into mechanical energy. It produces rotational
+      or other mechanical motion to operate equipment.
     </p>
-
     <p>
-      In many motors, a magnetic field interacts with electric current in conductors.
-      This interaction creates force and torque, which is the turning effect on the rotor.
+      Motors are used in pumps, fans, compressors, conveyors, machine tools,
+      electric vehicles and many household appliances.
+    </p>
+    <p>
+      In many motors, a magnetic field interacts with electric current
+      in conductors. This interaction produces force and torque,
+      causing the rotor to turn.
     </p>
   </div>
 
   <div class="om">
     <p>
-      <b>Mootarri elektirikaa</b> maashina anniisaa elektirikaa gara anniisaa makaanikaatti jijjiirudha.
-      Paampii, fan, konveeyarii, kompreesara fi meeshaalee warshaa sochoosa.
+      <b>Mootarri elektirikaa</b> maashina elektirikaa kan anniisaa
+      elektirikaa gara anniisaa makaanikaatti jijjiirudha.
+      Sochii naanna'uu ykn sochii makaanikaa biroo uumuun meeshaalee hojjeta.
     </p>
-
     <p>
-      Mootaroota hedduu keessatti dirreen maagneetii yaa'a elektirikaa kondaktara keessa darbu waliin walitti dhufuun
-      humnaa fi torque, humna naannessuu rotor irratti uuma.
+      Mootaroonni paampii, fan, kompreesara, konveeyarii, meeshaalee
+      warshaa, konkolaataa elektirikaa fi meeshaalee mana keessaa keessatti
+      bal'inaan fayyadamu.
+    </p>
+    <p>
+      Mootaroota hedduu keessatti dirreen maagneetii fi yaa'iin elektirikaa
+      kondaktara keessa darbu walitti dhufuun humna uumu. Humni kun
+      torque uumuun rotor akka naanna'u taasisa.
     </p>
   </div>
 
   <div class="diagram">
-    <svg viewBox="0 0 660 190" role="img" aria-label="Electrical energy enters a motor and mechanical energy leaves it">
-      <defs>
-        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0 0L6 3L0 6" fill="#1264a3"/>
-        </marker>
-      </defs>
-
-      <rect x="5" y="48" width="155" height="88" rx="12" fill="#e4f1f7" stroke="#1264a3" stroke-width="2"/>
-      <text x="82" y="84" text-anchor="middle" font-size="16" fill="#0b1f3a">Electrical</text>
-      <text x="82" y="106" text-anchor="middle" font-size="16" fill="#0b1f3a">energy</text>
-
-      <path d="M166 92H242" stroke="#1264a3" stroke-width="4" marker-end="url(#arrow1)"/>
-
-      <rect x="255" y="28" width="150" height="128" rx="18" fill="#0b3157"/>
-      <circle cx="330" cy="83" r="34" fill="none" stroke="#6ed2d5" stroke-width="8"/>
-      <circle cx="330" cy="83" r="10" fill="white"/>
-      <text x="330" y="139" text-anchor="middle" font-size="15" fill="white">Motor</text>
-
-      <path d="M411 92H487" stroke="#1264a3" stroke-width="4" marker-end="url(#arrow1)"/>
-
-      <rect x="500" y="48" width="155" height="88" rx="12" fill="#e7f5ef" stroke="#188354" stroke-width="2"/>
-      <text x="577" y="84" text-anchor="middle" font-size="16" fill="#0b1f3a">Mechanical</text>
-      <text x="577" y="106" text-anchor="middle" font-size="16" fill="#0b1f3a">energy</text>
-    </svg>
-
-    <div class="caption">
-      Electrical input → motor → mechanical output / Galtee elektirikaa → mootara → ba'aa makaanikaa
+    <div class="flow">
+      <div class="flow-item">
+        <span class="en">Electrical Energy</span>
+        <span class="om">Anniisaa Elektirikaa</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-item">
+        <span class="en">Electric Motor</span>
+        <span class="om">Mootara Elektirikaa</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-item">
+        <span class="en">Mechanical Energy</span>
+        <span class="om">Anniisaa Makaanikaa</span>
+      </div>
     </div>
+    <p class="muted">
+      <span class="en">Energy conversion in an electric motor.</span>
+      <span class="om">Jijjiirama anniisaa mootara elektirikaa keessatti.</span>
+    </p>
   </div>
 
   <div class="term">
-    <b>Key Idea / Yaad-rimee Ijoo:</b>
-    A motor converts energy; it does not create energy. Some input energy is lost as heat, sound and friction.
-    / Mootarri anniisaa jijjiira malee hin uumu. Anniisaan galchaa keessaa muraasni ho'a, sagalee fi walitti bu'iinsaan bada.
+    <b class="en">Key Idea:</b>
+    <b class="om">Yaad-rimee Ijoo:</b>
+    <span class="en">
+      A motor converts energy; it does not create energy.
+      Some input energy is lost as heat, sound and friction.
+    </span>
+    <span class="om">
+      Mootarri anniisaa jijjiira malee anniisaa hin uumu.
+      Anniisaan galchaa keessaa muraasni ho'a, sagalee fi
+      walitti bu'iinsaatiin kasaaraa ta'a.
+    </span>
   </div>
 </section>
 
 <section class="card" id="parts">
   <div class="kicker">02 • Construction</div>
+  <h2 class="en">Main Parts of a Typical Electric Motor</h2>
+  <h2 class="om">Qaamolee Ijoo Mootara Elektirikaa</h2>
 
-  <h2>Main Parts of a Typical Motor / Qaamolee Mootaraa</h2>
-
-  <div class="diagram">
-    <svg viewBox="0 0 680 270" role="img" aria-label="Simplified motor cutaway with stator, rotor and shaft labels">
-      <rect x="100" y="68" width="420" height="140" rx="65" fill="#dce8ef" stroke="#234d6c" stroke-width="4"/>
-      <rect x="135" y="88" width="350" height="100" rx="48" fill="#fff" stroke="#1264a3" stroke-width="3"/>
-      <rect x="210" y="108" width="210" height="62" rx="30" fill="#b8c8d4" stroke="#526f83" stroke-width="3"/>
-      <rect x="235" y="130" width="310" height="16" rx="7" fill="#d49b3f" stroke="#80561d" stroke-width="2"/>
-
-      <path d="M165 100q-18 18 0 36q-18 18 0 36M455 100q18 18 0 36q18 18 0 36"
-            fill="none" stroke="#c65b38" stroke-width="7"/>
-
-      <path d="M545 138H655" stroke="#1264a3" stroke-width="5"/>
-
-      <path d="M165 100L85 38H15M310 108V30H420M545 146L590 235H670"
-            stroke="#1264a3" stroke-width="2" fill="none"/>
-
-      <text x="15" y="28" font-size="14" fill="#0b1f3a">Stator / winding</text>
-      <text x="425" y="26" font-size="14" fill="#0b1f3a">Rotor</text>
-      <text x="670" y="255" text-anchor="end" font-size="14" fill="#0b1f3a">Shaft</text>
-    </svg>
-
-    <div class="caption">
-      Simplified teaching diagram; actual construction differs by motor type.
-    </div>
+  <div class="en">
+    <p>
+      A typical electric motor contains stationary and rotating components.
+      Their design varies according to the motor type and application.
+    </p>
+  </div>
+  <div class="om">
+    <p>
+      Mootarri elektirikaa idilee qaamolee dhaabbataa fi qaamolee
+      naanna'an qaba. Ijaarsi isaanii gosa mootaraa fi hojii inni
+      raawwatu irratti hundaa'a.
+    </p>
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>Part</th>
-        <th>Function (English)</th>
-        <th>Hojii Isaa (Afaan Oromo)</th>
+        <th>Part / Qaama</th>
+        <th>Function / Hojii</th>
       </tr>
     </thead>
-
     <tbody>
       <tr>
         <td><b>Stator</b></td>
-        <td>Stationary part; creates the magnetic field.</td>
-        <td>Qaama dhaabbataa; dirree maagneetii uuma.</td>
+        <td>
+          <div class="en">The stationary part. It produces the magnetic field in many motor designs.</div>
+          <div class="om">Qaama dhaabbataa mootaraa ti. Mootaroota hedduu keessatti dirree maagneetii uuma.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Rotor</b></td>
-        <td>Rotating part inside the stator.</td>
-        <td>Qaama stator keessa naanna'u.</td>
+        <td>
+          <div class="en">The rotating part inside the stator. It produces mechanical rotation.</div>
+          <div class="om">Qaama stator keessa jiru kan naanna'uudha. Naanna'uu makaanikaa uuma.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Shaft</b></td>
-        <td>Transfers rotation and torque to the load.</td>
-        <td>Naanna'uu fi torque gara meeshaa hojii dabarsa.</td>
+        <td>
+          <div class="en">Transfers rotation and torque from the motor to the driven load.</div>
+          <div class="om">Naanna'uu fi torque mootara irraa gara meeshaa hojii dabarsa.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Bearings</b></td>
-        <td>Support the shaft and reduce friction.</td>
-        <td>Shaft deeggaru; walitti bu'iinsa hir'isu.</td>
+        <td>
+          <div class="en">Support the shaft and allow it to rotate with reduced friction.</div>
+          <div class="om">Shaft deeggaru; walitti bu'iinsa hir'isuun akka naanna'u gargaaru.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Frame / Housing</b></td>
-        <td>Protects and supports motor components.</td>
-        <td>Qaamolee mootaraa eega fi deeggera.</td>
+        <td>
+          <div class="en">Protects and supports internal motor components.</div>
+          <div class="om">Qaamolee keessaa mootaraa eega fi deeggera.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Cooling Fan</b></td>
-        <td>Moves air to remove heat.</td>
-        <td>Qilleensa sochoosuun ho'a hir'isa.</td>
+        <td>
+          <div class="en">Moves air to remove heat and help prevent overheating.</div>
+          <div class="om">Qilleensa sochoosuun ho'a hir'isa; mootarri akka hin garmalee ho'ine gargaara.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>Terminal Box</b></td>
-        <td>Protected electrical connection point.</td>
-        <td>Bakka walqabsiisa elektirikaa eeggamaa.</td>
+        <td>
+          <div class="en">Contains terminals used to connect the motor to the electrical supply.</div>
+          <div class="om">Bakka dhuma wayaawwan mootaraa madda humna elektirikaa waliin walqabsiisan qaba.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><b>Winding</b></td>
+        <td>
+          <div class="en">Insulated conductors arranged in coils to create or interact with magnetic fields.</div>
+          <div class="om">Wayaawwan haguuggiin ittisaa qaban kan marfamanii dirree maagneetii uumuuf ykn waliin hojjechuuf tajaajilan.</div>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -586,53 +643,96 @@ input:focus-visible {
 
 <section class="card" id="types">
   <div class="kicker">03 • Motor Categories</div>
+  <h2 class="en">Common Types of Electric Motors</h2>
+  <h2 class="om">Gosoota Mootara Elektirikaa</h2>
 
-  <h2>Common Types of Electric Motors / Gosoota Mootaraa</h2>
+  <div class="en">
+    <p>
+      Electric motors can be classified according to the type of electrical
+      supply, construction and operating principle.
+    </p>
+  </div>
+  <div class="om">
+    <p>
+      Mootaroonni elektirikaa akka gosa madda humnaa, ijaarsa isaanii fi
+      seera hojii isaaniitti ramadamuu danda'u.
+    </p>
+  </div>
 
   <table>
     <thead>
       <tr>
-        <th>Type</th>
-        <th>Description</th>
-        <th>Typical Use / Itti Fayyadama</th>
+        <th>Motor Type / Gosa Mootaraa</th>
+        <th>Description / Ibsa</th>
+        <th>Applications / Itti Fayyadama</th>
       </tr>
     </thead>
-
     <tbody>
       <tr>
-        <td><b>AC Induction</b></td>
-        <td>Alternating current; rotor current is induced by the stator field.</td>
-        <td>Pumps, fans, conveyors, compressors.</td>
+        <td><b>AC Induction Motor</b></td>
+        <td>
+          <div class="en">Uses alternating current. Rotor current is induced by the stator's magnetic field.</div>
+          <div class="om">Yaa'a AC fayyadama. Yaa'iin rotor dirree maagneetii stator irraa kakaafama.</div>
+        </td>
+        <td>
+          <div class="en">Pumps, fans, compressors and conveyors.</div>
+          <div class="om">Paampii, fan, kompreesara fi konveeyarii.</div>
+        </td>
       </tr>
-
       <tr>
-        <td><b>AC Synchronous</b></td>
-        <td>Runs at synchronous speed when in synchronism.</td>
-        <td>Constant-speed industrial drives.</td>
+        <td><b>AC Synchronous Motor</b></td>
+        <td>
+          <div class="en">Runs at synchronous speed when operating in synchronism.</div>
+          <div class="om">Yeroo hojii isaa keessatti saffisa synchronous irratti naanna'a.</div>
+        </td>
+        <td>
+          <div class="en">Constant-speed industrial drives and selected power applications.</div>
+          <div class="om">Meeshaalee industirii saffisa dhaabbataa barbaadanii fi hojiiwwan humnaa murtaa'an.</div>
+        </td>
       </tr>
-
       <tr>
         <td><b>DC Motor</b></td>
-        <td>Uses direct current; suitable systems can offer simple speed control.</td>
-        <td>Selected drives and battery equipment.</td>
+        <td>
+          <div class="en">Uses direct current. Suitable designs can provide convenient speed control.</div>
+          <div class="om">Yaa'a DC fayyadama. Ijaarsi isaa sirrii yoo ta'e saffisa to'achuun ni danda'ama.</div>
+        </td>
+        <td>
+          <div class="en">Selected drives, control systems and battery-powered equipment.</div>
+          <div class="om">Meeshaalee sochii to'ataman, sirna to'annoo fi meeshaalee baatirii fayyadaman.</div>
+        </td>
       </tr>
-
       <tr>
-        <td><b>BLDC</b></td>
-        <td>Brushless DC motor with electronic commutation.</td>
-        <td>Fans, appliances, drones.</td>
+        <td><b>BLDC Motor</b></td>
+        <td>
+          <div class="en">Brushless DC motor. Electronic circuits perform the switching function.</div>
+          <div class="om">Mootara DC brush hin qabne. Jijjiirraan yaa'aa sarkiyuutii elektirooniksiitiin raawwatama.</div>
+        </td>
+        <td>
+          <div class="en">Fans, appliances, drones and electric vehicles.</div>
+          <div class="om">Fan, meeshaalee mana keessaa, drone fi konkolaataa elektirikaa.</div>
+        </td>
       </tr>
-
       <tr>
-        <td><b>Single-Phase AC</b></td>
-        <td>Designed for single-phase supply, often with starting assistance.</td>
-        <td>Small pumps, household fans.</td>
+        <td><b>Single-Phase AC Motor</b></td>
+        <td>
+          <div class="en">Designed to operate from a single-phase AC supply. Many types require starting assistance.</div>
+          <div class="om">Madda AC faazii tokko irraa hojjechuuf qophaa'a. Gosoonni hedduun yeroo jalqabaaf gargaarsa barbaadu.</div>
+        </td>
+        <td>
+          <div class="en">Small pumps, household fans and domestic equipment.</div>
+          <div class="om">Paampii xixiqqaa, fan mana keessaa fi meeshaalee manaa.</div>
+        </td>
       </tr>
-
       <tr>
-        <td><b>Three-Phase AC</b></td>
-        <td>Designed for three-phase supply; common in industry.</td>
-        <td>Industrial pumps and machines.</td>
+        <td><b>Three-Phase AC Motor</b></td>
+        <td>
+          <div class="en">Designed for a three-phase AC supply and widely used in industrial systems.</div>
+          <div class="om">Madda AC faazii sadii irraa hojjechuuf qophaa'a; sirna industirii keessatti bal'inaan fayyadama.</div>
+        </td>
+        <td>
+          <div class="en">Industrial pumps, compressors and production machines.</div>
+          <div class="om">Paampii industirii, kompreesara fi maashinoota oomishaa.</div>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -640,273 +740,484 @@ input:focus-visible {
   <div class="two">
     <div class="term">
       <b>AC — Alternating Current</b>
-      <p>Current changes direction periodically. / Yaa'iin elektirikaa kallattii isaa yeroo yeroon jijjiira.</p>
+      <div class="en">Electric current that changes direction periodically.</div>
+      <div class="om">Yaa'a elektirikaa kallattii isaa yeroo yeroon jijjiiru.</div>
     </div>
-
     <div class="term">
       <b>DC — Direct Current</b>
-      <p>Current flows in one direction. / Yaa'iin elektirikaa kallattii tokkoon yaa'a.</p>
+      <div class="en">Electric current that flows in one direction.</div>
+      <div class="om">Yaa'a elektirikaa kallattii tokkoon yaa'u.</div>
     </div>
   </div>
 </section>
 
 <section class="card" id="formulas">
   <div class="kicker">04 • Essential Formulas</div>
+  <h2 class="en">Important Motor Formulas</h2>
+  <h2 class="om">Foormulaawwan Ijoo Mootaraa</h2>
 
-  <h2>Motor Formulas / Foormulaawwan Mootaraa</h2>
-
-  <h3>1. Synchronous Speed / Saffisa Synchronous</h3>
+  <h3 class="en">1. Synchronous Speed</h3>
+  <h3 class="om">1. Saffisa Synchronous</h3>
 
   <span class="math">Ns = (120 × f) / P</span>
 
-  <p>Ns = synchronous speed (rpm); f = frequency (Hz); P = number of poles.</p>
+  <div class="en">
+    <p>Where:</p>
+    <ul>
+      <li>Ns = synchronous speed in revolutions per minute (rpm).</li>
+      <li>f = supply frequency in hertz (Hz).</li>
+      <li>P = number of magnetic poles.</li>
+    </ul>
+    <p>Synchronous speed depends on supply frequency and the number of poles.</p>
+  </div>
+  <div class="om">
+    <p>Hiikni mallattoolee:</p>
+    <ul>
+      <li>Ns = saffisa synchronous, naanna'uu daqiiqaa tokko keessatti (rpm).</li>
+      <li>f = firikuweensii madda humnaa, hertz (Hz).</li>
+      <li>P = baay'ina poolii maagneetii.</li>
+    </ul>
+    <p>Saffisni synchronous firikuweensii madda humnaa fi baay'ina poolii irratti hundaa'a.</p>
+  </div>
 
-  <p class="om">Ns = saffisa synchronous (rpm); f = firikuweensii (Hz); P = baay'ina poolii.</p>
-
-  <h3>2. Slip of an Induction Motor / Slip Mootara Induction</h3>
+  <h3 class="en">2. Slip of an Induction Motor</h3>
+  <h3 class="om">2. Slip Mootara Induction</h3>
 
   <span class="math">s = [(Ns − Nr) / Ns] × 100%</span>
 
-  <p>
-    Nr = rotor speed (rpm). Slip is the difference between synchronous speed and rotor speed,
-    expressed as a percentage of synchronous speed.
-  </p>
+  <div class="en">
+    <p>
+      Nr is the rotor speed in rpm. Slip is the difference between
+      synchronous speed and rotor speed, expressed as a percentage
+      of synchronous speed.
+    </p>
+    <p>Slip is necessary for torque production in an induction motor.</p>
+  </div>
+  <div class="om">
+    <p>
+      Nr jechuun saffisa rotor (rpm) dha. Slip jechuun garaagarummaa
+      saffisa synchronous fi saffisa rotor, dhibbeentaadhaan ibsameedha.
+    </p>
+    <p>Mootara induction keessatti torque uumuuf slip barbaachisaadha.</p>
+  </div>
 
-  <p class="om">
-    Nr saffisa rotor dha. Slip jechuun garaagarummaa saffisa synchronous fi rotor dhibbeentaadhaan ibsame.
-  </p>
-
-  <h3>3. Mechanical Output Power / Humna Makaanikaa Ba'aa</h3>
+  <h3 class="en">3. Mechanical Output Power</h3>
+  <h3 class="om">3. Humna Ba'aa Makaanikaa</h3>
 
   <span class="math">P = (2π × N × T) / 60</span>
 
-  <p>P = power (W); N = rotational speed (rpm); T = torque (N·m).</p>
+  <div class="en">
+    <p>Where:</p>
+    <ul>
+      <li>P = mechanical power in watts (W).</li>
+      <li>N = rotational speed in rpm.</li>
+      <li>T = torque in newton-metres (N·m).</li>
+    </ul>
+  </div>
+  <div class="om">
+    <p>Hiikni mallattoolee:</p>
+    <ul>
+      <li>P = humna makaanikaa, watt (W).</li>
+      <li>N = saffisa naanna'uu, rpm.</li>
+      <li>T = torque, newton-metre (N·m).</li>
+    </ul>
+  </div>
 
-  <h3>4. Three-Phase Input Power / Humna Galchaa Faazii Sadii</h3>
+  <h3 class="en">4. Three-Phase Electrical Input Power</h3>
+  <h3 class="om">4. Humna Galchaa Elektirikaa Faazii Sadii</h3>
 
   <span class="math">Pin = √3 × VL × IL × PF</span>
 
-  <p>
-    VL = line voltage (V); IL = line current (A); PF = power factor.
-    Motor output power is lower than input power because of losses.
-  </p>
+  <div class="en">
+    <p>Where:</p>
+    <ul>
+      <li>Pin = three-phase active input power in watts.</li>
+      <li>VL = line-to-line voltage in volts (V).</li>
+      <li>IL = line current in amperes (A).</li>
+      <li>PF = power factor.</li>
+    </ul>
+    <p>
+      The mechanical output power is lower than the electrical input power
+      because of motor losses.
+    </p>
+  </div>
+  <div class="om">
+    <p>Hiikni mallattoolee:</p>
+    <ul>
+      <li>Pin = humna elektirikaa galchaa faazii sadii, watt.</li>
+      <li>VL = voolteejii sararaa gara sararaa, volt (V).</li>
+      <li>IL = yaa'a sararaa, amper (A).</li>
+      <li>PF = power factor.</li>
+    </ul>
+    <p>
+      Humni makaanikaa ba'aa mootaraa humna elektirikaa galchaa gadi ta'a;
+      kunis kasaaraa mootaraa irraa kan ka'eedha.
+    </p>
+  </div>
 
-  <p class="om">
-    VL = voolteejii sararaa (V); IL = yaa'a sararaa (A); PF = power factor.
-    Humni ba'aa mootaraa kasaaraa irraa kan ka'e humna galchaa gadi ta'a.
-  </p>
+  <div class="term">
+    <b class="en">Important:</b>
+    <b class="om">Hubachiisa:</b>
+    <div class="en">
+      Always use consistent units when applying formulas.
+      Check whether a value is line or phase voltage/current.
+    </div>
+    <div class="om">
+      Yeroo foormulaa fayyadamtu yuunitiiwwan wal-siman fayyadami.
+      Gatiin kenname voolteejii ykn yaa'a sararaa moo faazii akka ta'e mirkaneessi.
+    </div>
+  </div>
 </section>
 
 <section class="card" id="example">
   <div class="kicker">05 • Worked Example</div>
+  <h2 class="en">Example: Calculate Synchronous Speed</h2>
+  <h2 class="om">Fakkeenya: Saffisa Synchronous Shallaguu</h2>
 
-  <h2>Example: Calculate Synchronous Speed / Fakkeenya: Saffisa Shallaguu</h2>
-
-  <p>
-    <b>Question / Gaaffii:</b>
-    A three-phase induction motor is supplied at 50 Hz and has 4 poles.
-    Calculate its synchronous speed.
-    / Mootarri induction faazii sadii 50 Hz fi poolii 4 qaba. Saffisa synchronous isaa shallagi.
-  </p>
-
-  <span class="math">Ns = (120 × f) / P</span>
-  <span class="math">Ns = (120 × 50) / 4 = 1500 rpm</span>
-
-  <p><b>Answer / Deebii:</b> Synchronous speed = <b>1500 rpm</b>.</p>
-
-  <div class="term">
-    <b>Important / Hubachiisa:</b>
-    Under normal motoring load, an induction motor's rotor speed is slightly less than synchronous speed
-    because slip is needed to produce torque.
-    / Yeroo hojii idileetti saffisni rotor mootara induction saffisa synchronous xiqqoo gadi ta'a;
-    torque uumuuf slip barbaachisa.
+  <div class="en">
+    <p><b>Question:</b></p>
+    <p>
+      A three-phase induction motor is supplied at 50 Hz and has
+      4 magnetic poles. Calculate its synchronous speed.
+    </p>
+  </div>
+  <div class="om">
+    <p><b>Gaaffii:</b></p>
+    <p>
+      Mootarri induction faazii sadii firikuweensii 50 Hz fi poolii
+      maagneetii 4 qaba. Saffisa synchronous isaa shallagi.
+    </p>
   </div>
 
-  <h3>Quick Practice / Shaakala Gabaabaa</h3>
+  <p><b>Formula / Foormulaa:</b></p>
+  <span class="math">Ns = (120 × f) / P</span>
 
-  <p>
-    A 50 Hz, 2-pole motor has what synchronous speed?
-    / Mootarri 50 Hz, poolii 2 qabu saffisa synchronous meeqa qaba?
-  </p>
+  <p><b>Substitution / Bakka buusuu:</b></p>
+  <span class="math">Ns = (120 × 50) / 4</span>
+  <span class="math">Ns = 6000 / 4 = 1500 rpm</span>
 
-  <details>
-    <summary>Show Answer / Deebii Ilaali</summary>
-    <p><b>3000 rpm</b>, because (120 × 50) / 2 = 3000 rpm.</p>
-  </details>
-</section>
-
-<section class="card warning" id="safety">
-  <div class="kicker">06 • Safety First</div>
-
-  <h2>Motor Safety and Maintenance / Nageenyaa fi Suphaa</h2>
+  <div class="term">
+    <b class="en">Answer:</b>
+    <b class="om">Deebii:</b>
+    <div class="en">The synchronous speed is <b>1500 rpm</b>.</div>
+    <div class="om">Saffisni synchronous <b>1500 rpm</b> dha.</div>
+  </div>
 
   <div class="en">
     <p>
-      Electric motors can cause electric shock, burns, entanglement and mechanical injury.
-      Only trained and authorized people should install, connect, test or repair motor circuits.
+      <b>Important:</b> Under normal motoring load, an induction motor's
+      rotor speed is slightly lower than synchronous speed because slip
+      is needed to produce torque.
     </p>
+  </div>
+  <div class="om">
+    <p>
+      <b>Hubachiisa:</b> Yeroo mootarri induction fe'umsaa idilee
+      jalatti hojjetu, saffisni rotor saffisa synchronous xiqqoo gadi ta'a.
+      Sababni isaa torque uumuuf slip barbaachisa.
+    </p>
+  </div>
 
+  <h3 class="en">Quick Practice</h3>
+  <h3 class="om">Shaakala Gabaabaa</h3>
+
+  <div class="en">
+    <p>A 50 Hz, 2-pole motor has what synchronous speed?</p>
+  </div>
+  <div class="om">
+    <p>Mootarri 50 Hz fi poolii 2 qabu saffisa synchronous meeqa qaba?</p>
+  </div>
+
+  <details>
+    <summary class="en">Show Answer</summary>
+    <summary class="om">Deebii Ilaali</summary>
+    <p>Ns = (120 × 50) / 2 = <b>3000 rpm</b>.</p>
+  </details>
+</section>
+
+<section class="card" id="applications">
+  <div class="kicker">06 • Applications</div>
+  <h2 class="en">Applications of Electric Motors</h2>
+  <h2 class="om">Itti Fayyadama Mootaroota Elektirikaa</h2>
+
+  <div class="en">
+    <p>Electric motors are essential in homes, industries, agriculture and transport.</p>
     <ul>
-      <li>Isolate the supply before work; follow lockout/tagout (LOTO) procedures.</li>
-      <li>Verify absence of voltage with a suitable, correctly rated tester.</li>
-      <li>Use appropriate PPE and follow applicable electrical safety rules.</li>
+      <li><b>Homes:</b> fans, refrigerators, washing machines and water pumps.</li>
+      <li><b>Industry:</b> conveyors, compressors, production machines and ventilation systems.</li>
+      <li><b>Agriculture:</b> irrigation pumps, grain mills and farm machinery.</li>
+      <li><b>Transport:</b> electric vehicles, trains and other electrically driven systems.</li>
+    </ul>
+  </div>
+  <div class="om">
+    <p>Mootaroonni elektirikaa mana, industirii, qonnaa fi geejjiba keessatti barbaachisoodha.</p>
+    <ul>
+      <li><b>Mana keessatti:</b> fan, firiji, maashina uffata miiccuu fi paampii bishaanii.</li>
+      <li><b>Industirii keessatti:</b> konveeyarii, kompreesara, maashinoota oomishaa fi sirna qilleensa naanneessuu.</li>
+      <li><b>Qonna keessatti:</b> paampii jallisii, daakuu midhaanii fi maashinoota qonnaa.</li>
+      <li><b>Geejjiba keessatti:</b> konkolaataa elektirikaa, baabura fi sirnoota elektirikaadhaan socho'an.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card warning" id="safety">
+  <div class="kicker">07 • Safety First</div>
+  <h2 class="en">Motor Safety and Maintenance</h2>
+  <h2 class="om">Nageenyaa fi Suphaa Mootaraa</h2>
+
+  <div class="en">
+    <p>
+      Electric motors can cause electric shock, burns, entanglement
+      and mechanical injuries. Only trained and authorized people
+      should install, connect, test or repair motor circuits.
+    </p>
+    <h3>Essential Safety Rules</h3>
+    <ul>
+      <li>Isolate the electrical supply before maintenance.</li>
+      <li>Follow lockout/tagout (LOTO) procedures.</li>
+      <li>Verify absence of voltage using a suitable, correctly rated tester.</li>
+      <li>Use appropriate personal protective equipment (PPE).</li>
       <li>Keep guards fitted over rotating shafts, couplings and fans.</li>
-      <li>Inspect unusual noise, vibration, overheating, smell and loose connections.</li>
+      <li>Never touch exposed conductors or terminals while energized.</li>
       <li>Follow the motor nameplate and manufacturer's instructions.</li>
+    </ul>
+    <h3>Basic Maintenance Checks</h3>
+    <ul>
+      <li>Check for unusual noise and vibration.</li>
+      <li>Inspect for overheating and abnormal smell.</li>
+      <li>Check mounting bolts and electrical connections.</li>
+      <li>Inspect cooling paths and ventilation openings.</li>
+      <li>Check bearings according to the manufacturer's maintenance schedule.</li>
     </ul>
   </div>
 
   <div class="om">
     <p>
-      Mootaroonni elektirikaa balaa rukuttaa elektirikaa, gubaa fi miidhaa makaanikaa fiduu danda'u.
-      Namoonni leenjii fi hayyama qaban qofa sarkiyuutii mootaraa dhaabuu, walqabsiisuu, qorachuu ykn suphuu qabu.
+      Mootaroonni elektirikaa balaa rukuttaa elektirikaa, gubaa,
+      qabamuu fi miidhaa makaanikaa fiduu danda'u. Namoonni leenjii
+      fi hayyama qaban qofa sarkiyuutii mootaraa dhaabuu, walqabsiisuu,
+      qorachuu ykn suphuu qabu.
     </p>
-
+    <h3>Seerota Nageenyaa Barbaachisoo</h3>
     <ul>
-      <li>Hojii dura madda humnaa irraa adda baasi; tartiiba LOTO hordofi.</li>
-      <li>Meeshaa safartuu sirrii ta'een voolteejiin akka hin jirre mirkaneessi.</li>
-      <li>Meeshaalee ittisa dhuunfaa (PPE) fayyadami; seera nageenyaa hordofi.</li>
+      <li>Suphaa dura madda humna elektirikaa irraa adda baasi.</li>
+      <li>Tartiiba Lockout/Tagout (LOTO) hordofi.</li>
+      <li>Meeshaa safartuu sirrii fi sadarkaa isaa eeggatuun voolteejiin akka hin jirre mirkaneessi.</li>
+      <li>Meeshaalee ittisa dhuunfaa (PPE) sirrii ta'an fayyadami.</li>
       <li>Shaft, coupling fi fan naanna'an irratti haguuggii nageenyaa kaa'i.</li>
-      <li>Sagalee, raafama, ho'a garmalee, foolii fi walqabsiisa laafaa sakatta'i.</li>
+      <li>Yeroo humni elektirikaa jiru wayaawwan ykn terminal banaa hin tuqin.</li>
       <li>Gabatee maqaa mootaraa fi qajeelfama oomishtaa hordofi.</li>
+    </ul>
+    <h3>Sakatta'iinsa Suphaa Bu'uuraa</h3>
+    <ul>
+      <li>Sagalee hin baratamne fi raafama sakatta'i.</li>
+      <li>Ho'a garmalee fi foolii hin baratamne ilaali.</li>
+      <li>Booltiiwwan qabsiisaa fi walqabsiisa elektirikaa sakatta'i.</li>
+      <li>Bakka qilleensi itti seenuu fi ba'u qulqulluu ta'uu mirkaneessi.</li>
+      <li>Akka sagantaa suphaa oomishtaa bearing sakatta'i.</li>
     </ul>
   </div>
 
-  <p>
-    <b>Never work on energized equipment.</b>
-    This lesson is educational and does not replace formal training, manufacturer documentation or applicable electrical codes.
-  </p>
+  <div class="term">
+    <b class="en">Warning:</b>
+    <b class="om">Akeekkachiisa:</b>
+    <div class="en">
+      Never work on energized equipment. This lesson is educational
+      and does not replace formal training, manufacturer documentation
+      or applicable electrical safety codes.
+    </div>
+    <div class="om">
+      Meeshaa humni elektirikaa keessa jiru irratti gonkumaa hin hojjetin.
+      Barnoonni kun kaayyoo barnootaatiif qofa; leenjii idilee,
+      qajeelfama oomishtaa ykn seera nageenyaa elektirikaa bakka hin bu'u.
+    </div>
+  </div>
 </section>
 
 <section class="card" id="quiz">
-  <div class="kicker">07 • Test Your Understanding</div>
+  <div class="kicker">08 • Test Your Understanding</div>
+  <h2 class="en">Review Questions</h2>
+  <h2 class="om">Gaaffilee Irra-deebii</h2>
 
-  <h2>Review Questions / Gaaffilee Irra-deebii</h2>
-
-  <p class="muted">Choose one answer for each question, then tap Check Answers.</p>
+  <p class="en muted">Choose one answer for each question, then tap Check Answers.</p>
+  <p class="om muted">Gaaffii tokkoof deebii tokko filadhu; sana booda Qoradhu tuqi.</p>
 
   <form id="quizForm">
 
     <div class="question">
-      <b>1. What is the main function of an electric motor? / Hojii guddaan mootara elektirikaa maali?</b>
+      <b class="en">1. What is the main function of an electric motor?</b>
+      <b class="om">1. Hojii guddaan mootara elektirikaa maali?</b>
 
-      <label><input type="radio" name="q1" value="a"> A. Convert mechanical energy into heat</label>
-      <label><input type="radio" name="q1" value="b"> B. Convert electrical energy into mechanical energy</label>
-      <label><input type="radio" name="q1" value="c"> C. Store electrical energy</label>
-
-      <div id="f1" aria-live="polite"></div>
+      <label><input type="radio" name="q1" value="a">
+        <span class="en">A. Convert mechanical energy into heat</span>
+        <span class="om">A. Anniisaa makaanikaa gara ho'aatti jijjiiruu</span>
+      </label>
+      <label><input type="radio" name="q1" value="b">
+        <span class="en">B. Convert electrical energy into mechanical energy</span>
+        <span class="om">B. Anniisaa elektirikaa gara anniisaa makaanikaatti jijjiiruu</span>
+      </label>
+      <label><input type="radio" name="q1" value="c">
+        <span class="en">C. Store electrical energy</span>
+        <span class="om">C. Anniisaa elektirikaa kuusuu</span>
+      </label>
+      <div id="f1" class="result" aria-live="polite"></div>
     </div>
 
     <div class="question">
-      <b>2. Which part rotates? / Qaamni kam naanna'a?</b>
+      <b class="en">2. Which part of a motor rotates?</b>
+      <b class="om">2. Qaamni mootaraa kam naanna'a?</b>
 
-      <label><input type="radio" name="q2" value="a"> A. Stator</label>
-      <label><input type="radio" name="q2" value="b"> B. Terminal box</label>
-      <label><input type="radio" name="q2" value="c"> C. Rotor</label>
-
-      <div id="f2" aria-live="polite"></div>
+      <label><input type="radio" name="q2" value="a">
+        <span class="en">A. Stator</span><span class="om">A. Stator (qaama dhaabbataa)</span>
+      </label>
+      <label><input type="radio" name="q2" value="b">
+        <span class="en">B. Terminal box</span><span class="om">B. Terminal box (saanduqa walqabsiisaa)</span>
+      </label>
+      <label><input type="radio" name="q2" value="c">
+        <span class="en">C. Rotor</span><span class="om">C. Rotor (qaama naanna'u)</span>
+      </label>
+      <div id="f2" class="result" aria-live="polite"></div>
     </div>
 
     <div class="question">
-      <b>3. Calculate Ns for 50 Hz and 4 poles. / 50 Hz fi poolii 4 yoo ta'e Ns shallagi.</b>
+      <b class="en">3. Calculate synchronous speed for a 50 Hz, 4-pole motor.</b>
+      <b class="om">3. Mootara 50 Hz fi poolii 4 qabuuf saffisa synchronous shallagi.</b>
 
       <label><input type="radio" name="q3" value="a"> A. 750 rpm</label>
       <label><input type="radio" name="q3" value="b"> B. 1500 rpm</label>
       <label><input type="radio" name="q3" value="c"> C. 3000 rpm</label>
-
-      <div id="f3" aria-live="polite"></div>
+      <div id="f3" class="result" aria-live="polite"></div>
     </div>
 
     <div class="question">
-      <b>4. Why is an induction rotor slower than synchronous speed? / Maaliif rotor saffisa synchronous gadi ta'a?</b>
+      <b class="en">4. Why is an induction motor rotor slower than synchronous speed?</b>
+      <b class="om">4. Maaliif rotor mootara induction saffisa synchronous gadi ta'a?</b>
 
-      <label><input type="radio" name="q4" value="a"> A. Slip is needed to produce torque</label>
-      <label><input type="radio" name="q4" value="b"> B. Bearings stop it</label>
-      <label><input type="radio" name="q4" value="c"> C. Shaft is fixed</label>
-
-      <div id="f4" aria-live="polite"></div>
+      <label><input type="radio" name="q4" value="a">
+        <span class="en">A. Slip is needed to produce torque</span>
+        <span class="om">A. Torque uumuuf slip barbaachisa</span>
+      </label>
+      <label><input type="radio" name="q4" value="b">
+        <span class="en">B. Bearings stop it</span>
+        <span class="om">B. Bearing isa dhaaba</span>
+      </label>
+      <label><input type="radio" name="q4" value="c">
+        <span class="en">C. The shaft is fixed</span>
+        <span class="om">C. Shaft dhaabbataa dha</span>
+      </label>
+      <div id="f4" class="result" aria-live="polite"></div>
     </div>
 
     <div class="question">
-      <b>5. What should be done before motor maintenance? / Mootara suphuu dura maal gochuu qabna?</b>
+      <b class="en">5. What should be done before motor maintenance?</b>
+      <b class="om">5. Mootara suphuu dura maal gochuu qabna?</b>
 
-      <label><input type="radio" name="q5" value="a"> A. Touch the terminals</label>
-      <label><input type="radio" name="q5" value="b"> B. Isolate supply and follow LOTO</label>
-      <label><input type="radio" name="q5" value="c"> C. Remove guard while running</label>
-
-      <div id="f5" aria-live="polite"></div>
+      <label><input type="radio" name="q5" value="a">
+        <span class="en">A. Touch the terminals</span>
+        <span class="om">A. Terminal tuquu</span>
+      </label>
+      <label><input type="radio" name="q5" value="b">
+        <span class="en">B. Isolate supply and follow LOTO</span>
+        <span class="om">B. Madda humnaa adda baasuu fi LOTO hordofuu</span>
+      </label>
+      <label><input type="radio" name="q5" value="c">
+        <span class="en">C. Remove the guard while running</span>
+        <span class="om">C. Yeroo mootarri hojjetu haguuggii baasuu</span>
+      </label>
+      <div id="f5" class="result" aria-live="polite"></div>
     </div>
 
     <div class="actions">
       <button type="button" id="check" style="background:#1264a3;color:white">
-        Check Answers
+        <span class="en">Check Answers</span>
+        <span class="om">Deebii Qoradhu</span>
       </button>
-
       <button type="reset" id="reset" class="light">
-        Reset
+        <span class="en">Reset</span>
+        <span class="om">Irra Deebi'i</span>
       </button>
     </div>
 
     <p id="score" aria-live="polite"></p>
-
   </form>
 </section>
 
 <section class="card">
-  <h2>Lesson Summary / Cuunfaa Barnootaa</h2>
+  <div class="kicker">09 • Lesson Summary</div>
+  <h2 class="en">Lesson Summary</h2>
+  <h2 class="om">Cuunfaa Barnootaa</h2>
 
   <div class="en">
     <ul>
-      <li>A motor converts electrical energy into mechanical energy.</li>
-      <li>The stator creates a magnetic field; the rotor turns and drives the load.</li>
-      <li>Induction motors are widely used in industry.</li>
+      <li>An electric motor converts electrical energy into mechanical energy.</li>
+      <li>The stator is stationary; the rotor rotates.</li>
+      <li>Electric motors include AC, DC, induction, synchronous and BLDC types.</li>
       <li>Synchronous speed depends on frequency and number of poles.</li>
-      <li>Isolation, LOTO, testing and guarding are essential for safe work.</li>
+      <li>Slip is necessary for torque production in an induction motor.</li>
+      <li>Motor output power is affected by electrical and mechanical losses.</li>
+      <li>Electrical isolation, LOTO and suitable testing are essential for safety.</li>
     </ul>
   </div>
 
   <div class="om">
     <ul>
-      <li>Mootarri anniisaa elektirikaa gara makaanikaatti jijjiira.</li>
-      <li>Stator dirree maagneetii uuma; rotor naanna'ee meeshaa hojii sochoosa.</li>
-      <li>Mootaroonni induction industirii keessatti bal'inaan fayyadamu.</li>
+      <li>Mootarri elektirikaa anniisaa elektirikaa gara anniisaa makaanikaatti jijjiira.</li>
+      <li>Stator qaama dhaabbataa yoo ta'u, rotor qaama naanna'uudha.</li>
+      <li>Mootaroonni AC, DC, induction, synchronous fi BLDC jedhaman jiru.</li>
       <li>Saffisni synchronous firikuweensii fi baay'ina poolii irratti hundaa'a.</li>
-      <li>Adda baasuun, LOTO, qorannoon fi haguuggiin nageenyaa barbaachisoodha.</li>
+      <li>Mootara induction keessatti torque uumuuf slip barbaachisa.</li>
+      <li>Humni ba'aa mootaraa kasaaraa elektirikaa fi makaanikaatiin hir'ata.</li>
+      <li>Nageenyaaf madda humnaa adda baasuun, LOTO fi qorannoo sirrii gochuun barbaachisaadha.</li>
     </ul>
   </div>
 
   <p class="muted">
-    Prepared by EME | Electromechanical • English + Afaan Oromo.
+    <span class="en">Prepared by EME | Electromechanical • English and Afaan Oromo.</span>
+    <span class="om">Qopheessaa: EME | Electromechanical • Afaan Ingilizii fi Afaan Oromoo.</span>
   </p>
 </section>
 
-<section class="card related-learning">
-  <h2>Related Engineering Tutorials</h2>
+<section class="card">
+  <div class="kicker">10 • Continue Learning</div>
+  <h2 class="en">Related Engineering Tutorials</h2>
+  <h2 class="om">Barnoota Injinariingii Walqabatan</h2>
 
-  <p>Continue learning with these related engineering lessons:</p>
+  <div class="en">
+    <p>Continue learning with these related engineering lessons:</p>
+  </div>
+  <div class="om">
+    <p>Barnoota injinariingii armaan gadii itti fufi:</p>
+  </div>
 
   <ul>
     <li>
       <a href="three-phase-transformers.html">
-        Three-Phase Transformers
+        <span class="en">Three-Phase Transformers</span>
+        <span class="om">Traansfoormaroota Faazii Sadii</span>
       </a>
     </li>
-
     <li>
       <a href="star-delta-motor-starter.html">
-        Star-Delta Motor Starters
+        <span class="en">Star-Delta Motor Starters</span>
+        <span class="om">Star-Delta Istaartara Mootaraa</span>
       </a>
     </li>
-
     <li>
       <a href="electrical-power-energy.html">
-        Electrical Power, Energy and Power Factor
+        <span class="en">Electrical Power, Energy and Power Factor</span>
+        <span class="om">Humna Elektirikaa, Anniisaa fi Power Factor</span>
       </a>
     </li>
-
+    <li>
+      <a href="arduino-ats-project.html">
+        <span class="en">Arduino Automatic Transfer Switch Project</span>
+        <span class="om">Pirojektii Automatic Transfer Switch Arduino</span>
+      </a>
+    </li>
     <li>
       <a href="index.html#tutorials">
-        Explore All Engineering Tutorials
+        <span class="en">Explore All Engineering Tutorials</span>
+        <span class="om">Barnoota Injinariingii Hunda Ilaali</span>
       </a>
     </li>
   </ul>
@@ -918,21 +1229,28 @@ input:focus-visible {
   <div class="wrap">
     <p>
       © <span id="year"></span> EME | Electromechanical.
-      All rights reserved.
+      <span class="footer-en">All rights reserved.</span>
+      <span class="footer-om">Mirgi hundi eegamaadha.</span>
     </p>
 
-    <p>
+    <p class="footer-en">
       <a href="index.html">Home</a> |
       <a href="about.html">About Us</a> |
       <a href="contact.html">Contact Us</a> |
       <a href="privacy.html">Privacy Policy</a>
+    </p>
+
+    <p class="footer-om">
+      <a href="index.html">Mana</a> |
+      <a href="about.html">Waa'ee Keenya</a> |
+      <a href="contact.html">Nu Qunnamaa</a> |
+      <a href="privacy.html">Imaammata Iccitii</a>
     </p>
   </div>
 </footer>
 
 <script>
 /* Language switcher */
-
 const languageButton = document.getElementById("language");
 
 let oromo = false;
@@ -941,35 +1259,31 @@ languageButton.addEventListener("click", function() {
   oromo = !oromo;
 
   document.body.classList.toggle("show-om", oromo);
-
   document.documentElement.lang = oromo ? "om" : "en";
 
-  languageButton.textContent = oromo ? "English" : "Afaan Oromo";
+  languageButton.textContent = oromo ? "English" : "Afaan Oromoo";
+
+  document.title = oromo
+    ? "Bu'uura Mootara Elektirikaa | EME"
+    : "Electric Motor Basics | EME Electromechanical";
 });
 
-
 /* Automatic copyright year */
+document.getElementById("year").textContent = new Date().getFullYear();
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
-/* Interactive quiz */
-
+/* Interactive bilingual quiz */
 const answers = {
-  q1: "b",
-  q2: "c",
-  q3: "b",
-  q4: "a",
-  q5: "b"
+  q1:"b",
+  q2:"c",
+  q3:"b",
+  q4:"a",
+  q5:"b"
 };
 
 document.getElementById("check").addEventListener("click", function() {
-
   let score = 0;
 
   Object.entries(answers).forEach(function(entry, index) {
-
     const question = entry[0];
     const correctAnswer = entry[1];
 
@@ -980,46 +1294,32 @@ document.getElementById("check").addEventListener("click", function() {
     const feedback = document.getElementById("f" + (index + 1));
 
     if (selected && selected.value === correctAnswer) {
-
       score++;
-
-      feedback.textContent = "Correct!";
-
-      feedback.className = "correct";
-
+      feedback.textContent = oromo ? "Sirrii!" : "Correct!";
+      feedback.className = "result correct";
     } else {
+      feedback.textContent = oromo
+        ? "Dogoggora. Deebiin sirrii: " + correctAnswer.toUpperCase()
+        : "Incorrect. Correct answer: " + correctAnswer.toUpperCase();
 
-      feedback.textContent =
-        "Incorrect. Correct answer: " + correctAnswer.toUpperCase();
-
-      feedback.className = "wrong";
-
+      feedback.className = "result wrong";
     }
-
   });
 
-  document.getElementById("score").textContent =
-    "Your score: " + score + " / 5";
-
+  document.getElementById("score").textContent = oromo
+    ? "Bu'aa kee: " + score + " / 5"
+    : "Your score: " + score + " / 5";
 });
 
-
 /* Reset quiz feedback */
-
 document.getElementById("reset").addEventListener("click", function() {
-
   for (let i = 1; i <= 5; i++) {
-
     const feedback = document.getElementById("f" + i);
-
     feedback.textContent = "";
-
-    feedback.className = "";
-
+    feedback.className = "result";
   }
 
   document.getElementById("score").textContent = "";
-
 });
 </script>
 
