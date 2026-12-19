@@ -2,171 +2,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Star-Delta Motor Starter: Working Principle, Circuit and Applications</title>
+<title>Star-Delta Motor Starter: Working Principle, Circuit and Applications | EME</title>
 
-  <meta name="description" content="Learn how a three-phase star-delta motor starter works, including components, operating sequence, calculations, protection, troubleshooting and Afaan Oromo explanations.">
+<meta name="description" content="Learn how a three-phase star-delta motor starter works, including components, operating sequence, calculations, protection, troubleshooting and Afaan Oromo explanations.">
 
-  <meta name="keywords" content="star delta starter, three phase motor starter, motor control, electrical engineering, electromechanical engineering">
+<meta name="keywords" content="star delta starter, three phase motor starter, motor control, electrical engineering, electromechanical engineering">
 
-  <link rel="canonical" href="https://eme4317.github.io/electromechanical-engineering/star-delta-motor-starter.html">
+<meta name="author" content="EME | Electromechanical">
+<meta name="robots" content="index, follow">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/star-delta-motor-starter.html">
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-      background: #f4f7fb;
-      color: #263445;
-    }
+<meta property="og:title" content="Star-Delta Motor Starter: Working Principle and Applications">
+<meta property="og:description" content="Learn star-delta motor starting, electrical components, operating sequence, calculations and safety in English and Afaan Oromo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/star-delta-motor-starter.html">
+<meta property="og:site_name" content="EME | Electromechanical">
 
-    header {
-      background: linear-gradient(120deg, #081c35, #10517d);
-      color: white;
-      padding: 35px 20px;
-    }
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Star-Delta Motor Starter | EME">
+<meta name="twitter:description" content="Understand star-delta motor starting, calculations, troubleshooting and electrical safety.">
 
-    .container {
-      max-width: 950px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .kicker {
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    h1, h2, h3 {
-      line-height: 1.3;
-    }
-
-    h1 {
-      font-size: 2rem;
-    }
-
-    h2 {
-      color: #10517d;
-      margin-top: 35px;
-      border-bottom: 2px solid #d9e5ef;
-      padding-bottom: 8px;
-    }
-
-    .card {
-      background: white;
-      padding: 22px;
-      margin: 20px 0;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-    }
-
-    .note {
-      background: #eaf3ff;
-      border-left: 4px solid #1764a0;
-      padding: 15px;
-      margin: 18px 0;
-    }
-
-    .warning {
-      background: #fff3e8;
-      border-left: 4px solid #b45309;
-      padding: 15px;
-      margin: 18px 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 15px 0;
-      background: white;
-    }
-
-    th, td {
-      border: 1px solid #d7e0e9;
-      padding: 11px;
-      text-align: left;
-    }
-
-    th {
-      background: #eaf1f8;
-    }
-
-    code {
-      background: #edf1f5;
-      padding: 3px 6px;
-      border-radius: 4px;
-    }
-
-    a {
-      color: #075ca8;
-    }
-
-    footer {
-      background: #081c35;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.6rem;
-      }
-
-      .container {
-        padding: 14px;
-      }
-
-      .card {
-        padding: 16px;
-      }
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Star-Delta Motor Starter: Working Principle, Circuit and Applications",
-    "description": "An educational tutorial about three-phase star-delta motor starting.",
-    "inLanguage": ["en", "om"],
-    "mainEntityOfPage": "https://eme4317.github.io/electromechanical-engineering/star-delta-motor-starter.html",
-    "author": {
-      "@type": "Organization",
-      "name": "Electromechanical Engineering"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Electromechanical Engineering"
-    }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Star-Delta Motor Starter: Working Principle, Circuit and Applications",
+  "description": "An educational tutorial about three-phase star-delta motor starting, components, calculations, protection and troubleshooting.",
+  "inLanguage": ["en", "om"],
+  "mainEntityOfPage": "https://electromechanical-engineering.pages.dev/star-delta-motor-starter.html",
+  "author": {
+    "@type": "Organization",
+    "name": "EME | Electromechanical"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EME | Electromechanical"
   }
-  </script>
+}
+</script>
+
+<style>
+:root{
+  --navy:#081c35;
+  --blue:#10517d;
+  --pale:#eaf3ff;
+  --ink:#263445;
+  --muted:#627184;
+  --line:#d7e0e9;
+  --warning:#b45309;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  background:#f4f7fb;
+  color:var(--ink);
+}
+
+header{
+  background:linear-gradient(120deg,var(--navy),var(--blue));
+  color:white;
+  padding:35px 20px;
+}
+
+.container{
+  max-width:950px;
+  margin:auto;
+  padding:20px;
+}
+
+.kicker{
+  color:#ffffff;
+  font-size:.85rem;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+h1,h2,h3{
+  line-height:1.3;
+}
+
+h1{
+  font-size:clamp(1.7rem,5vw,2.4rem);
+  margin:12px 0;
+}
+
+h2{
+  color:var(--blue);
+  margin-top:35px;
+  border-bottom:2px solid var(--line);
+  padding-bottom:8px;
+}
+
+h3{
+  color:#183d60;
+}
+
+p{
+  margin:12px 0;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  margin:20px 0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.note{
+  background:var(--pale);
+  border-left:4px solid #1764a0;
+  padding:15px;
+  margin:18px 0;
+  border-radius:5px;
+}
+
+.warning{
+  background:#fff3e8;
+  border-left:4px solid var(--warning);
+  padding:15px;
+  margin:18px 0;
+  border-radius:5px;
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:10px 0 20px;
+}
+
+button,
+.back{
+  display:inline-block;
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:#e4ebf3;
+  color:#183d60;
+}
+
+button:hover,
+.back:hover{
+  opacity:.9;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+  outline:3px solid #f4b400;
+  outline-offset:3px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  background:white;
+}
+
+th,td{
+  border:1px solid var(--line);
+  padding:11px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th{
+  background:#eaf1f8;
+}
+
+code{
+  background:#edf1f5;
+  padding:3px 6px;
+  border-radius:4px;
+}
+
+a{
+  color:#075ca8;
+}
+
+li{
+  margin:7px 0;
+}
+
+.formula{
+  display:block;
+  background:var(--pale);
+  border-left:4px solid var(--blue);
+  padding:13px;
+  margin:14px 0;
+  border-radius:5px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.quiz-question label{
+  display:block;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+.quiz-question input{
+  margin-right:7px;
+}
+
+.feedback{
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.correct{
+  color:#137344;
+}
+
+.wrong{
+  color:#a33b2e;
+}
+
+#result{
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.related{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  margin:25px 0;
+}
+
+.related h2{
+  margin-top:0;
+}
+
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+
+footer a{
+  color:#b9ddff;
+}
+
+[lang="om"]{
+  display:none;
+}
+
+.show-om [lang="om"]{
+  display:block;
+}
+
+.show-om [lang="en"]{
+  display:none;
+}
+
+@media(max-width:650px){
+  .container{
+    padding:14px;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .two{
+    grid-template-columns:1fr;
+  }
+
+  table{
+    font-size:.9rem;
+  }
+
+  th,td{
+    padding:8px;
+  }
+}
+
+@media print{
+  body{
+    background:white;
+    color:black;
+  }
+
+  header{
+    background:white;
+    color:black;
+    border-bottom:2px solid #333;
+  }
+
+  .toolbar,
+  #quiz button,
+  .back{
+    display:none;
+  }
+
+  .card{
+    box-shadow:none;
+    break-inside:avoid;
+  }
+
+  [lang="en"],
+  [lang="om"]{
+    display:block;
+  }
+
+  footer{
+    background:white;
+    color:black;
+    border-top:1px solid #999;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="container">
-    <div class="kicker">ELECTROMECHANICAL ENGINEERING • MOTOR CONTROL</div>
+    <div class="kicker">EME | ELECTROMECHANICAL · MOTOR CONTROL</div>
+
     <h1>Star-Delta Motor Starter</h1>
+
     <p>Working Principle, Components, Operation, Calculations and Protection</p>
+
     <p>English and Afaan Oromo Learning Resource</p>
   </div>
 </header>
 
 <main class="container">
 
-  <section class="card">
-    <h2>Learning Objectives</h2>
+<div class="toolbar">
+  <button id="languageButton" type="button">Show Afaan Oromo</button>
+  <button class="secondary" type="button" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<section class="card">
+  <h2>Learning Objectives</h2>
+
+  <div lang="en">
     <p>After studying this lesson, you should be able to:</p>
     <ul>
       <li>Explain the purpose of a star-delta starter.</li>
@@ -176,11 +388,25 @@
       <li>Calculate approximate starting current and torque.</li>
       <li>Recognize common faults and safety requirements.</li>
     </ul>
-  </section>
+  </div>
 
-  <section>
-    <h2>1. What Is a Star-Delta Starter?</h2>
+  <div lang="om">
+    <p>Barnoota kana booda dandeettiiwwan armaan gadii qabaachuu qabda:</p>
+    <ul>
+      <li>Kaayyoo Star-Delta Starter ibsuu.</li>
+      <li>Qaamolee elektirikii isaa adda baasuu.</li>
+      <li>Tartiiba jalqabaa fi hojii mootarichaa ibsuu.</li>
+      <li>Garaagarummaa walqabsiisa Star fi Delta hubachuu.</li>
+      <li>Yaa'insa jalqabaa fi torque tilmaamaan shallaguu.</li>
+      <li>Rakkoolee beekamoo fi ulaagaalee nageenyaa hubachuu.</li>
+    </ul>
+  </div>
+</section>
 
+<section class="card">
+  <h2>1. What Is a Star-Delta Starter?</h2>
+
+  <div lang="en">
     <p>
       A star-delta starter is an electromechanical motor-starting method
       used to reduce the high starting current of a three-phase induction
@@ -198,16 +424,40 @@
       applied to each motor winding during starting. Delta connection
       provides the motor's normal running voltage.
     </div>
-  </section>
+  </div>
 
-  <section>
-    <h2>2. Main Components</h2>
+  <div lang="om">
+    <p>
+      Star-Delta Starter jechuun mala mootarri induction faazii sadii
+      yeroo jalqabu yaa'insa elektirikii guddaa hir'isuuf fayyadu dha.
+    </p>
 
-    <table>
+    <p>
+      Jalqaba marsaaleen mootarichaa Star (Y) irratti walqabsiifamu.
+      Yeroo murtaa'e booda walqabsiisni gara Delta (Δ) jijjiirama;
+      mootarichi hojii idilee itti fufa.
+    </p>
+
+    <div class="note">
+      <strong>Yaada ijoo:</strong> Walqabsiisni Star volteejii marsaa
+      mootarichaa irratti raawwatamu hir'isa. Delta immoo volteejii
+      hojii idilee kenna.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Main Components</h2>
+
+  <table>
+    <thead>
       <tr>
         <th>Component</th>
         <th>Function</th>
       </tr>
+    </thead>
+
+    <tbody>
       <tr>
         <td>Main contactor</td>
         <td>Connects the motor to the three-phase supply.</td>
@@ -236,44 +486,98 @@
         <td>Push buttons</td>
         <td>Provide start and stop control.</td>
       </tr>
-    </table>
-  </section>
+    </tbody>
+  </table>
 
-  <section>
-    <h2>3. Star and Delta Connections</h2>
+  <div lang="om">
+    <p><strong>Qaamolee ijoo fi hojii isaanii:</strong></p>
+    <ul>
+      <li>Main contactor: Mootara madda humnaa waliin walqabsiisa.</li>
+      <li>Star contactor: Marsaalee mootaraa Star irratti walqabsiisa.</li>
+      <li>Delta contactor: Marsaalee mootaraa Delta irratti walqabsiisa.</li>
+      <li>Timer relay: Yeroo jijjiirama Star irraa gara Delta to'ata.</li>
+      <li>Overload relay: Mootara yaa'insa garmalee irraa eega.</li>
+      <li>Fuse ykn circuit breaker: Short circuit irraa eega.</li>
+      <li>Push buttons: To'annoo jalqabuu fi dhaabuu kennu.</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="card">
+<section class="card">
+  <h2>3. Star and Delta Connections</h2>
+
+  <div class="two">
+    <div>
       <h3>Star Connection (Y)</h3>
       <p>
         In star connection, one end of each of the three motor windings
         is joined at a common point.
       </p>
-      <p>
-        For a balanced three-phase system:
-      </p>
-      <p><strong>V<sub>phase</sub> = V<sub>line</sub> / √3</strong></p>
+
+      <p>For a balanced three-phase system:</p>
+
+      <div class="formula">
+        V<sub>phase</sub> = V<sub>line</sub> / √3
+      </div>
+
+      <div class="formula">
+        I<sub>line</sub> = I<sub>phase</sub>
+      </div>
+
       <p>
         Each winding receives approximately 57.7% of the line voltage
         it would receive in delta.
       </p>
     </div>
 
-    <div class="card">
+    <div>
       <h3>Delta Connection (Δ)</h3>
       <p>
         In delta connection, the three motor windings are connected
         end-to-end to form a closed loop.
       </p>
-      <p><strong>V<sub>phase</sub> = V<sub>line</sub></strong></p>
+
+      <div class="formula">
+        V<sub>phase</sub> = V<sub>line</sub>
+      </div>
+
+      <div class="formula">
+        I<sub>line</sub> = √3 × I<sub>phase</sub>
+      </div>
+
       <p>
         Each winding receives the full line voltage.
       </p>
     </div>
-  </section>
+  </div>
 
-  <section>
-    <h2>4. Working Principle</h2>
+  <div lang="om">
+    <h3>Walqabsiisa Star (Y)</h3>
+    <p>
+      Walqabsiisa Star keessatti xumuriin marsaa mootaraa sadii
+      bakka waloo tokko irratti walitti hidhamu.
+    </p>
 
+    <p class="formula">
+      V<sub>phase</sub> = V<sub>line</sub> / √3
+    </p>
+
+    <h3>Walqabsiisa Delta (Δ)</h3>
+    <p>
+      Walqabsiisa Delta keessatti marsaaleen mootaraa sadii
+      walitti aananii marsaa cufamaa uumu.
+    </p>
+
+    <p class="formula">
+      V<sub>phase</sub> = V<sub>line</sub>
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Working Principle and Operating Sequence</h2>
+
+  <div lang="en">
     <ol>
       <li>The operator presses the START button.</li>
       <li>The main and star contactors energize.</li>
@@ -284,96 +588,194 @@
       <li>The delta contactor closes.</li>
       <li>The motor continues running in delta connection.</li>
     </ol>
+  </div>
 
-    <div class="warning">
-      <strong>Important:</strong> Star and delta contactors must never
-      close simultaneously. Electrical and mechanical interlocks are
-      required to prevent a short circuit during changeover.
+  <div lang="om">
+    <ol>
+      <li>Operatoriin button START dhiiba.</li>
+      <li>Main contactor fi star contactor ni hojjetu.</li>
+      <li>Mootarri walqabsiisa Star irratti jalqaba.</li>
+      <li>Timer yeroo jalqabaa safara.</li>
+      <li>Yeroo murtaa'e booda star contactor ni banama.</li>
+      <li>Yeroo ce'umsaa gabaabaan contactor Star akka banamu mirkaneessa.</li>
+      <li>Delta contactor ni cufama.</li>
+      <li>Mootarri walqabsiisa Delta irratti itti fufa.</li>
+    </ol>
+  </div>
+
+  <div class="warning">
+    <strong>Important:</strong> Star and delta contactors must never
+    close simultaneously. Electrical and mechanical interlocks are
+    required to prevent a short circuit during changeover.
+  </div>
+
+  <div lang="om" class="warning">
+    <strong>Hubachiisa:</strong> Star contactor fi Delta contactor
+    yeroo tokko walitti cufamuu hin qaban. Short circuit ittisuuf
+    interlock elektirikii fi makaanikaa barbaachisa.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Electrical Calculations</h2>
+
+  <h3>Voltage in Star Connection</h3>
+
+  <p>For a 400 V three-phase supply:</p>
+
+  <div class="formula">
+    V<sub>phase</sub> = 400 / √3
+  </div>
+
+  <div class="formula">
+    V<sub>phase</sub> ≈ 230.9 V
+  </div>
+
+  <h3>Starting Current and Torque</h3>
+
+  <p>
+    Under ideal comparable conditions, the star-delta starting
+    line current is approximately one-third of the DOL starting
+    line current.
+  </p>
+
+  <div class="formula">
+    I<sub>star-delta</sub> ≈ I<sub>DOL</sub> / 3
+  </div>
+
+  <p>
+    The starting torque is also approximately one-third of
+    the DOL starting torque.
+  </p>
+
+  <div class="formula">
+    T<sub>star-delta</sub> ≈ T<sub>DOL</sub> / 3
+  </div>
+
+  <div class="note">
+    These are approximate comparisons for the same motor and supply.
+    Actual current and torque depend on motor characteristics,
+    supply conditions and the load.
+  </div>
+
+  <div lang="om">
+    <h3>Yaa'insa Jalqabaa fi Torque</h3>
+
+    <p>
+      Haala walbira qabamuu danda'u keessatti, yaa'insi jalqabaa
+      Star-Delta tilmaamaan yaa'insa jalqabaa DOL keessaa harka
+      sadii keessaa tokko ta'a.
+    </p>
+
+    <p>
+      Torque jalqabaa illee torque DOL keessaa tilmaamaan
+      harka sadii keessaa tokko ta'a.
+    </p>
+
+    <p>
+      Gatiin dhugaa amala mootarichaa, haala madda humnaa fi
+      ulfaatina load irratti hundaa'a.
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Advantages and Disadvantages</h2>
+
+  <div class="two">
+    <div>
+      <h3>Advantages</h3>
+      <ul>
+        <li>Reduces starting current compared with DOL starting.</li>
+        <li>Uses relatively simple and widely available components.</li>
+        <li>Can be suitable for certain pumps, fans and lightly loaded starts.</li>
+      </ul>
     </div>
-  </section>
 
-  <section>
-    <h2>5. Electrical Calculations</h2>
-
-    <h3>Voltage in Star Connection</h3>
-    <p>For a 400 V three-phase supply:</p>
-    <p>
-      V<sub>phase</sub> = 400 / √3
-    </p>
-    <p><strong>V<sub>phase</sub> ≈ 230.9 V</strong></p>
-
-    <h3>Starting Current and Torque</h3>
-    <p>
-      Under ideal comparable conditions, the star-delta starting
-      line current is approximately one-third of the DOL starting
-      line current.
-    </p>
-    <p>
-      The starting torque is also approximately one-third of
-      the DOL starting torque.
-    </p>
-
-    <div class="note">
-      These are approximate comparisons for the same motor and supply.
-      Actual current and torque depend on motor characteristics,
-      supply conditions and the load.
+    <div>
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Starting torque is significantly reduced.</li>
+        <li>Changeover may cause current and torque transients.</li>
+        <li>Requires a motor with six accessible winding terminals.</li>
+        <li>Not suitable for every motor or load.</li>
+      </ul>
     </div>
-  </section>
+  </div>
 
-  <section>
-    <h2>6. Advantages and Disadvantages</h2>
-
-    <h3>Advantages</h3>
+  <div lang="om">
+    <h3>Faayidaa</h3>
     <ul>
-      <li>Reduces starting current compared with DOL starting.</li>
-      <li>Uses relatively simple and widely available components.</li>
-      <li>Can be suitable for certain pumps, fans and lightly loaded starts.</li>
+      <li>Yaa'insa jalqabaa DOL caalaa hir'isa.</li>
+      <li>Qaamolee salphaa fi argachuun danda'amu fayyadama.</li>
+      <li>Pump, fan fi load salphaa tokko tokkoof mijataa dha.</li>
     </ul>
 
-    <h3>Disadvantages</h3>
+    <h3>Miidhaa</h3>
     <ul>
-      <li>Starting torque is significantly reduced.</li>
-      <li>Changeover may cause current and torque transients.</li>
-      <li>Requires a motor with six accessible winding terminals.</li>
-      <li>Not suitable for every motor or load.</li>
+      <li>Torque jalqabaa ni hir'isa.</li>
+      <li>Yeroo jijjiirama Star irraa gara Delta rakkoon yeroo gabaabaa uumamuu danda'a.</li>
+      <li>Mootara terminal marsaa ja'a qabu barbaada.</li>
+      <li>Mootara fi load hundaaf mijataa miti.</li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>7. Common Faults and Troubleshooting</h2>
+<section class="card">
+  <h2>7. Common Faults and Troubleshooting</h2>
 
-    <table>
+  <table>
+    <thead>
       <tr>
         <th>Problem</th>
         <th>Possible cause</th>
       </tr>
+    </thead>
+
+    <tbody>
       <tr>
         <td>Motor does not start</td>
         <td>Supply failure, control fuse failure, faulty contactor or overload trip.</td>
       </tr>
+
       <tr>
         <td>Motor remains in star</td>
         <td>Timer fault, wiring problem or delta contactor control fault.</td>
       </tr>
+
       <tr>
         <td>Motor trips during starting</td>
         <td>Excessive load, incorrect settings or supply problems.</td>
       </tr>
+
       <tr>
         <td>Motor makes unusual noise</td>
         <td>Possible phase loss, mechanical problem or incorrect connection.</td>
       </tr>
-    </table>
+    </tbody>
+  </table>
 
-    <div class="warning">
-      Troubleshooting must be performed by qualified personnel.
-      Isolate the supply, apply lockout/tagout procedures and verify
-      absence of voltage before inspecting power circuits.
-    </div>
-  </section>
+  <div lang="om">
+    <h3>Rakkoolee Beekamoo</h3>
+    <ul>
+      <li>Mootarri hin jalqabu: Rakkoo madda humnaa, fuse, contactor ykn overload.</li>
+      <li>Mootarri Star irratti hafa: Rakkoo timer ykn hidhaa elektirikii.</li>
+      <li>Mootarri yeroo jalqabu ni trip godha: Load guddaa, setting sirrii hin taane ykn rakkoo madda humnaa.</li>
+      <li>Sagalee hin baramne: Rakkoo phase, rakkoo makaanikaa ykn walqabsiisa dogoggoraa.</li>
+    </ul>
+  </div>
 
-  <section>
-    <h2>8. Safety Requirements</h2>
+  <div class="warning">
+    Troubleshooting must be performed by qualified personnel.
+    Isolate the supply, apply lockout/tagout procedures and verify
+    absence of voltage before inspecting power circuits.
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Safety Requirements</h2>
+
+  <div lang="en">
     <ul>
       <li>Use correctly rated contactors and protective devices.</li>
       <li>Provide electrical and mechanical interlocking.</li>
@@ -381,69 +783,224 @@
       <li>Check motor nameplate voltage and connection requirements.</li>
       <li>Verify winding terminal identification before energizing.</li>
       <li>Never work on an energized motor control panel.</li>
+      <li>Isolate all energy sources, apply LOTO and verify absence of voltage before maintenance.</li>
     </ul>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>9. Afaan Oromo Summary</h2>
-
-    <h3>Star-Delta Starter jechuun Maal Jechuudha?</h3>
-
-    <p>
-      Star-Delta Starter jechuun mala mootarri elektirikii
-      sadarkaa sadiin hojjetu yeroo jalqabu ka'aatii elektirikii
-      (starting current) hir'isuuf gargaaru dha.
-    </p>
-
-    <p>
-      Jalqaba mootarri walitti hidhamiinsa Star (Y) irratti
-      hojjechuu jalqaba. Yeroo murtaa'e booda walitti hidhamiinsi
-      Delta (Δ) ta'uun mootarri hojii idilee itti fufa.
-    </p>
-
-    <h3>Faayidaa isaa</h3>
+  <div lang="om">
     <ul>
-      <li>Ka'aatii elektirikii yeroo jalqabaa hir'isa.</li>
-      <li>Mootaroota sadarkaa sadii tokko tokkoof ni fayyada.</li>
-      <li>Sirna to'annoo elektirikii keessatti ni hojjeta.</li>
+      <li>Contactor fi meeshaalee eeggumsaa gatii sirrii qaban fayyadami.</li>
+      <li>Electrical fi mechanical interlock sirrii qabaachuu mirkaneessi.</li>
+      <li>Overload protection qajeelfama oomishtuu hordofuun qindeessi.</li>
+      <li>Volteejii nameplate mootarichaa ilaali.</li>
+      <li>Terminal marsaa mootaraa sirriitti adda baasi.</li>
+      <li>Panel elektirikii humnaan jiru irratti hin hojjetin.</li>
+      <li>Madda humnaa adda baasi, LOTO fayyadami, volteejii akka hin jirre mirkaneessi.</li>
     </ul>
+  </div>
+</section>
 
-    <h3>Of-eeggannoo</h3>
-    <p>
-      Contactor Star fi Delta yeroo tokko walitti cufamuu hin qaban.
-      Kana ittisuuf interlock sirrii fayyadamuun barbaachisaa dha.
-      Hojii kana ogeessa gahumsa qabuun qofa raawwatamuu qaba.
-    </p>
-  </section>
+<section class="card">
+  <h2>9. Afaan Oromo Summary</h2>
 
-  <section>
-    <h2>10. Review Questions</h2>
+  <h3>Star-Delta Starter jechuun Maal Jechuudha?</h3>
 
-    <ol>
-      <li>What is the main purpose of a star-delta starter?</li>
-      <li>What is the function of the timer relay?</li>
-      <li>Why must star and delta contactors be interlocked?</li>
-      <li>What is the approximate star-delta starting current compared with DOL?</li>
-      <li>Why is star-delta starting unsuitable for some heavy-load applications?</li>
-    </ol>
-  </section>
+  <p>
+    Star-Delta Starter jechuun mala mootarri elektirikii
+    sadarkaa sadiin hojjetu yeroo jalqabu ka'aatii elektirikii
+    (starting current) hir'isuuf gargaaru dha.
+  </p>
 
-  <section class="card">
-    <h2>Related Engineering Tutorials</h2>
+  <p>
+    Jalqaba mootarri walitti hidhamiinsa Star (Y) irratti
+    hojjechuu jalqaba. Yeroo murtaa'e booda walitti hidhamiinsi
+    Delta (Δ) ta'uun mootarri hojii idilee itti fufa.
+  </p>
+
+  <h3>Faayidaa isaa</h3>
+  <ul>
+    <li>Ka'aatii elektirikii yeroo jalqabaa hir'isa.</li>
+    <li>Mootaroota sadarkaa sadii tokko tokkoof ni fayyada.</li>
+    <li>Sirna to'annoo elektirikii keessatti ni hojjeta.</li>
+  </ul>
+
+  <h3>Of-eeggannoo</h3>
+  <p>
+    Contactor Star fi Delta yeroo tokko walitti cufamuu hin qaban.
+    Kana ittisuuf interlock sirrii fayyadamuun barbaachisaa dha.
+    Hojii kana ogeessa gahumsa qabuun qofa raawwatamuu qaba.
+  </p>
+</section>
+
+<section class="card">
+  <h2>10. Review Questions</h2>
+
+  <form id="quiz">
+
+    <div class="quiz-question">
+      <b>1. What is the main purpose of a star-delta starter?</b>
+
+      <label><input type="radio" name="q1" value="a"> Increase starting current</label>
+      <label><input type="radio" name="q1" value="b"> Reduce starting current</label>
+      <label><input type="radio" name="q1" value="c"> Change AC into DC</label>
+
+      <div class="feedback" id="f1"></div>
+    </div>
+
+    <div class="quiz-question">
+      <b>2. Which component controls the changeover time?</b>
+
+      <label><input type="radio" name="q2" value="a"> Timer relay</label>
+      <label><input type="radio" name="q2" value="b"> Fuse</label>
+      <label><input type="radio" name="q2" value="c"> Motor shaft</label>
+
+      <div class="feedback" id="f2"></div>
+    </div>
+
+    <div class="quiz-question">
+      <b>3. Why must star and delta contactors be interlocked?</b>
+
+      <label><input type="radio" name="q3" value="a"> To increase motor speed</label>
+      <label><input type="radio" name="q3" value="b"> To prevent simultaneous closure and short circuits</label>
+      <label><input type="radio" name="q3" value="c"> To reduce motor size</label>
+
+      <div class="feedback" id="f3"></div>
+    </div>
+
+    <div class="quiz-question">
+      <b>4. Approximate star-delta starting line current compared with DOL is:</b>
+
+      <label><input type="radio" name="q4" value="a"> Equal to DOL current</label>
+      <label><input type="radio" name="q4" value="b"> Three times DOL current</label>
+      <label><input type="radio" name="q4" value="c"> One-third of DOL current</label>
+
+      <div class="feedback" id="f4"></div>
+    </div>
+
+    <div class="quiz-question">
+      <b>5. What is an important requirement for a conventional star-delta starter?</b>
+
+      <label><input type="radio" name="q5" value="a"> Six accessible motor winding terminals and suitable voltage rating</label>
+      <label><input type="radio" name="q5" value="b"> A single-phase motor</label>
+      <label><input type="radio" name="q5" value="c"> No protective devices</label>
+
+      <div class="feedback" id="f5"></div>
+    </div>
+
+    <button type="button" id="checkAnswers">Check Answers</button>
+    <button type="reset" class="secondary">Reset</button>
+
+    <p id="result" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>11. Lesson Summary</h2>
+
+  <div lang="en">
     <ul>
-      <li><a href="motors-basics.html">Electric Motors: Fundamentals</a></li>
-      <li><a href="three-phase-transformers.html">Three-Phase Transformers</a></li>
-      <li><a href="index.html">Explore More Electromechanical Engineering Resources</a></li>
+      <li>A star-delta starter reduces the starting current of a suitable three-phase motor.</li>
+      <li>The motor starts in star and changes to delta for normal operation.</li>
+      <li>A timer relay controls the transition.</li>
+      <li>Electrical and mechanical interlocks prevent unsafe simultaneous contactor operation.</li>
+      <li>Starting torque is approximately one-third of DOL torque under ideal comparable conditions.</li>
+      <li>Correct protection and safe maintenance procedures are essential.</li>
     </ul>
-  </section>
+  </div>
+
+  <div lang="om">
+    <ul>
+      <li>Star-Delta Starter yaa'insa jalqabaa mootaroota faazii sadii mijatoo ta'an hir'isa.</li>
+      <li>Mootarri Star irratti jalqaba, booda Delta irratti hojjetu.</li>
+      <li>Timer relay jijjiirama kana to'ata.</li>
+      <li>Interlock elektirikii fi makaanikaa hojii contactor yeroo tokko ittisa.</li>
+      <li>Torque jalqabaa haala madaalawaa keessatti tilmaamaan harka sadii keessaa tokko ta'a.</li>
+      <li>Eeggumsi sirrii fi nageenyi suphaa barbaachisaa dha.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="related">
+  <h2>Related Engineering Tutorials</h2>
+
+  <ul>
+    <li><a href="motors-basics.html">Electric Motors: Fundamentals</a></li>
+    <li><a href="three-phase-transformers.html">Three-Phase Transformers</a></li>
+    <li><a href="electrical-power-energy.html">Electrical Power and Energy</a></li>
+    <li><a href="index.html">Explore More Electromechanical Engineering Resources</a></li>
+  </ul>
+</section>
+
+<p><a class="back" href="index.html">← Back to Home</a></p>
 
 </main>
 
 <footer>
-  <p>Electromechanical Engineering</p>
-  <p>Learn • Build • Maintain</p>
+  <p>© <span id="year"></span> EME | Electromechanical</p>
+  <p>Learn · Build · Maintain</p>
   <p>English and Afaan Oromo Educational Resources</p>
+  <p>
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="index.html">Home</a>
+  </p>
 </footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const languageButton = document.getElementById("languageButton");
+
+languageButton.addEventListener("click", () => {
+  const isOromo = document.body.classList.toggle("show-om");
+
+  document.documentElement.lang = isOromo ? "om" : "en";
+  languageButton.textContent = isOromo ? "Show English" : "Show Afaan Oromo";
+});
+
+const answers = {
+  q1: "b",
+  q2: "a",
+  q3: "b",
+  q4: "c",
+  q5: "a"
+};
+
+document.getElementById("checkAnswers").addEventListener("click", () => {
+  let score = 0;
+
+  Object.entries(answers).forEach(([question, correctAnswer], index) => {
+    const selected = document.querySelector(
+      `input[name="${question}"]:checked`
+    );
+
+    const feedback = document.getElementById(`f${index + 1}`);
+
+    if (selected && selected.value === correctAnswer) {
+      score++;
+      feedback.textContent = "Correct!";
+      feedback.className = "feedback correct";
+    } else {
+      feedback.textContent =
+        "Incorrect. Correct answer: " + correctAnswer.toUpperCase();
+
+      feedback.className = "feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent =
+    "Your score: " + score + " / 5";
+});
+
+document.getElementById("quiz").addEventListener("reset", () => {
+  document.querySelectorAll(".feedback").forEach(feedback => {
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
+
+  document.getElementById("result").textContent = "";
+});
+</script>
 
 </body>
 </html>
