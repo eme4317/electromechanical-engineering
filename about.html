@@ -2,226 +2,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>About Us | EME - Electromechanical</title>
+<title>About Us | EME - Electromechanical</title>
+<meta name="description" content="Learn about EME | Electromechanical, our mission, vision and engineering educational resources in English and Afaan Oromo.">
+<meta name="keywords" content="About EME, Electromechanical Engineering, Afaan Oromo, engineering education">
+<meta name="author" content="EME | Electromechanical">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Us | EME - Electromechanical">
+<meta property="og:description" content="Discover our mission to make engineering education accessible.">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/about.html">
+<link rel="stylesheet" href="style.css">
 
-  <meta name="description"
-        content="Learn about EME | Electromechanical, an educational platform providing electrical and mechanical engineering tutorials, study notes and practical learning resources in English and Afaan Oromo.">
+<style>
+[hidden] { display: none !important; }
 
-  <meta name="keywords"
-        content="about EME, electromechanical engineering, electrical engineering education, mechanical engineering tutorials, Afaan Oromo engineering">
+.language-switch {
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin:22px auto;
+}
 
-  <meta name="author" content="EME | Electromechanical">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b1f3a">
+.language-switch button {
+padding:12px 22px;
+border:0;
+border-radius:8px;
+background:#1264a3;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
 
-  <link rel="canonical"
-        href="https://electromechanical-engineering.pages.dev/about.html">
+.language-switch button.active {
+background:#087b83;
+outline:3px solid #85e5de;
+}
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="About Us | EME - Electromechanical">
-  <meta property="og:description"
-        content="Discover EME | Electromechanical and our mission to make engineering education accessible through tutorials, study notes and practical learning resources.">
-  <meta property="og:url"
-        content="https://electromechanical-engineering.pages.dev/about.html">
-  <meta property="og:site_name" content="EME | Electromechanical">
+.about-content {
+max-width:950px;
+margin:auto;
+padding:20px;
+}
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="About Us | EME - Electromechanical">
-  <meta name="twitter:description"
-        content="Learn about EME | Electromechanical, our mission, educational resources and commitment to accessible engineering education.">
+.about-content section {
+margin:25px 0;
+padding:24px;
+background:#fff;
+border:1px solid #dce6ee;
+border-radius:12px;
+}
 
-  <link rel="stylesheet" href="style.css">
+.about-content h2 {
+color:#0b1f3a;
+margin-top:0;
+}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About EME | Electromechanical",
-    "url": "https://electromechanical-engineering.pages.dev/about.html",
-    "description": "Learn about EME | Electromechanical, an educational platform sharing electrical and mechanical engineering tutorials, study notes and practical learning resources in English and Afaan Oromo.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "EME | Electromechanical",
-      "url": "https://electromechanical-engineering.pages.dev/"
-    },
-    "inLanguage": ["en", "om"]
+.about-content p,
+.about-content li {
+line-height:1.8;
+}
+
+.about-content li {
+margin-bottom:8px;
+}
+
+.about-hero {
+background:#0b1f3a;
+color:white;
+text-align:center;
+padding:45px 20px;
+}
+
+.about-hero h1 {
+margin:0 0 12px;
+}
+
+.about-hero p {
+line-height:1.7;
+}
+
+.about-links a {
+display:inline-block;
+margin:6px;
+padding:10px 16px;
+background:#1264a3;
+color:white;
+border-radius:7px;
+text-decoration:none;
+}
+
+.about-links a:hover {
+background:#087b83;
+}
+
+@media(max-width:600px) {
+.about-content {padding:12px;}
+.about-content section {padding:17px;}
+.about-hero {padding:32px 15px;}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AboutPage",
+  "name":"About EME | Electromechanical",
+  "url":"https://electromechanical-engineering.pages.dev/about.html",
+  "description":"About EME, its mission, vision and engineering educational resources in English and Afaan Oromo.",
+  "inLanguage":["en","om"],
+  "isPartOf":{
+    "@type":"WebSite",
+    "name":"EME | Electromechanical",
+    "url":"https://electromechanical-engineering.pages.dev/"
   }
-  </script>
+}
+</script>
 </head>
 
 <body>
 
-<header>
-  <h1>EME | Electromechanical</h1>
-  <p>Learn · Build · Maintain</p>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="index.html">
+<span class="logo">EME</span>
+<span>EME | Electromechanical</span>
+</a>
+<nav class="navigation" aria-label="Main navigation">
+<a href="index.html"><span class="en">Home</span><span class="om" hidden>Mana</span></a>
+<a href="index.html#tutorials"><span class="en">Tutorials</span><span class="om" hidden>Barnoota</span></a>
+<a href="about.html"><span class="en">About Us</span><span class="om" hidden>Waa'ee Keenya</span></a>
+<a href="contact.html"><span class="en">Contact</span><span class="om" hidden>Nu Quunnamaa</span></a>
+</nav>
+</div>
 </header>
 
 <main>
 
-  <section>
-    <h2>Welcome to EME | Electromechanical</h2>
+<section class="about-hero">
+<div class="wrap">
+<p class="eyebrow">EME | Electromechanical</p>
 
-    <p>
-      EME | Electromechanical is an educational platform
-      focused on sharing knowledge about electrical,
-      mechanical and electromechanical engineering.
-    </p>
+<h1 class="en">About Us</h1>
+<h1 class="om" hidden>Waa'ee Keenya</h1>
 
-    <p>
-      We provide educational tutorials, study notes,
-      technical explanations and practical learning
-      resources to help visitors understand engineering
-      concepts and their real-world applications.
-    </p>
+<p class="en">Learn · Build · Maintain</p>
+<p class="om" hidden>Baradhu · Ijaari · Suphi</p>
 
-    <p>
-      Our goal is to connect theoretical knowledge
-      with practical engineering skills through
-      accessible and understandable educational content.
-    </p>
-  </section>
+<p class="en">Making engineering knowledge accessible through education, practical learning and technical resources.</p>
+<p class="om" hidden>Barnoota, shaakala qabatamaa fi qabeenya teeknikaa fayyadamuun beekumsa injinariingii nama hundaaf akka dhaqqabu gochuu.</p>
 
-  <section>
-    <h2>Our Mission</h2>
+<div class="language-switch">
+<button type="button" id="englishBtn" class="active" onclick="setLanguage('en')">English</button>
+<button type="button" id="oromoBtn" onclick="setLanguage('om')">Afaan Oromoo</button>
+</div>
+</div>
+</section>
 
-    <p>
-      Our mission is to make engineering education
-      easier to understand, accessible and practical
-      for students, technicians and engineering
-      enthusiasts.
-    </p>
+<div class="about-content">
 
-    <p>
-      We aim to explain technical topics clearly,
-      encourage independent learning and promote
-      practical problem-solving skills.
-    </p>
-  </section>
+<section>
+<h2 class="en">Welcome to EME | Electromechanical</h2>
+<h2 class="om" hidden>EME | Electromechanical Baga Nagaan Dhuftan</h2>
 
-  <section>
-    <h2>What We Offer</h2>
+<p class="en">EME | Electromechanical is an educational platform focused on sharing knowledge about electrical, mechanical and electromechanical engineering.</p>
+<p class="om" hidden>EME | Electromechanical waltajjii barnootaa beekumsa elektirikii, makaanikaa fi electromechanical engineering irratti xiyyeeffatuudha.</p>
 
-    <p>Our educational resources cover topics such as:</p>
+<p class="en">We provide tutorials, study notes, technical explanations and practical learning resources to help learners understand engineering concepts and their real-world applications.</p>
+<p class="om" hidden>Barattoonni yaad-rimeewwan injinariingii fi itti fayyadama isaanii jireenya qabatamaa keessatti akka hubatan gargaaruuf barnoota, yaadannoo, ibsa teeknikaa fi qabeenya shaakala qabatamaa dhiyeessina.</p>
 
-    <ul>
-      <li>Electrical engineering fundamentals.</li>
-      <li>Electric motors and motor control systems.</li>
-      <li>Three-phase electrical transformers.</li>
-      <li>Star-delta motor starters.</li>
-      <li>Electrical power, energy and power factor.</li>
-      <li>Automation and control systems.</li>
-      <li>Electromechanical projects and technical guides.</li>
-      <li>Engineering study notes and learning materials.</li>
-    </ul>
+<p class="en">Our goal is to connect theoretical knowledge with practical engineering skills through clear and accessible educational content.</p>
+<p class="om" hidden>Kaayyoon keenya qabiyyee barnootaa ifaa fi salphatti argamuun beekumsa tiyoorii dandeettii injinariingii qabatamaa waliin walitti hidhuudha.</p>
+</section>
 
-    <p>
-      We continue to develop and improve our educational
-      content as the platform grows.
-    </p>
-  </section>
+<section>
+<h2 class="en">Our Mission</h2>
+<h2 class="om" hidden>Ergama Keenya</h2>
 
-  <section>
-    <h2>Our Languages</h2>
+<p class="en">Our mission is to make engineering education easier to understand, accessible and practical for students, technicians and engineering enthusiasts.</p>
+<p class="om" hidden>Ergamni keenya barnoota injinariingii barattoota, teeknishaanotaa fi namoota injinariingii jaallataniif salphatti hubatamu, dhaqqabamaa fi qabatamaa gochuudha.</p>
 
-    <p>
-      We believe that language should not be a barrier
-      to learning engineering.
-    </p>
+<p class="en">We aim to explain technical topics clearly, encourage independent learning and promote practical problem-solving skills.</p>
+<p class="om" hidden>Mata-dureewwan teeknikaa ifatti ibsuu, ofiin barachuu jajjabeessuu fi dandeettii rakkoo qabatamaa furu guddisuuf hojjenna.</p>
+</section>
 
-    <p>
-      EME aims to make technical knowledge more
-      accessible through educational resources in
-      English and Afaan Oromo.
-    </p>
+<section>
+<h2 class="en">What We Offer</h2>
+<h2 class="om" hidden>Waan Dhiyeessinu</h2>
 
-    <p>
-      We want learners to understand engineering
-      concepts clearly while developing their
-      technical vocabulary and practical knowledge.
-    </p>
-  </section>
+<p class="en">Our educational resources cover topics such as:</p>
+<p class="om" hidden>Qabeenyi barnootaa keenya mata-dureewwan armaan gadii hammata:</p>
 
-  <section>
-    <h2>Who Can Benefit?</h2>
+<ul class="en">
+<li>Electrical engineering fundamentals.</li>
+<li>Electric motors and motor control systems.</li>
+<li>Three-phase electrical transformers.</li>
+<li>Star-delta motor starters.</li>
+<li>Electrical power, energy and power factor.</li>
+<li>Automation and control systems.</li>
+<li>Electromechanical projects and technical guides.</li>
+<li>Engineering study notes and learning materials.</li>
+</ul>
 
-    <ul>
-      <li>University and college engineering students.</li>
-      <li>Technical and vocational students.</li>
-      <li>Electrical and mechanical technicians.</li>
-      <li>Engineering graduates and professionals.</li>
-      <li>Anyone interested in engineering and technology.</li>
-    </ul>
-  </section>
+<ul class="om" hidden>
+<li>Bu'uuraalee electrical engineering.</li>
+<li>Motora elektirikii fi sirna to'annoo motoraa.</li>
+<li>Tiraansifoormaroota elektirikii three-phase.</li>
+<li>Star-delta motor starters.</li>
+<li>Humna elektirikii, anniisaa fi power factor.</li>
+<li>Automation fi sirnoota to'annoo.</li>
+<li>Pirojektoota electromechanical fi qajeelfamoota teeknikaa.</li>
+<li>Yaadannoo barnootaa fi meeshaalee barachuu injinariingii.</li>
+</ul>
 
-  <section>
-    <h2>Our Vision</h2>
+<p class="en">We continue to develop and improve our educational content as the platform grows.</p>
+<p class="om" hidden>Waltajjiin keenya akkuma guddachaa deemuun qabiyyee barnootaa keenya itti fufnee ni misoomsina, ni fooyyessina.</p>
+</section>
 
-    <p>
-      Our vision is to become a useful and trusted
-      engineering learning platform that connects
-      learners with quality educational knowledge
-      and practical technical skills.
-    </p>
+<section>
+<h2 class="en">Our Languages</h2>
+<h2 class="om" hidden>Afaanota Keenya</h2>
 
-    <p>
-      We aim to serve learners in Ethiopia and
-      beyond through accessible digital education.
-    </p>
-  </section>
+<p class="en">We believe that language should not be a barrier to learning engineering.</p>
+<p class="om" hidden>Afaan barachuu injinariingii irratti gufuu ta'uu hin qabu jennee amanna.</p>
 
-  <section>
-    <h2>Our Commitment</h2>
+<p class="en">EME aims to make technical knowledge more accessible through educational resources in English and Afaan Oromo.</p>
+<p class="om" hidden>EME beekumsi teeknikaa qabeenya barnootaa Afaan Ingilizii fi Afaan Oromootiin dhiyaatuun namootaaf akka salphaatti dhaqqabu gochuuf kaayyefata.</p>
 
-    <p>
-      We aim to provide clear, relevant and useful
-      educational information. We also welcome
-      constructive feedback and suggestions that
-      can help improve our learning resources.
-    </p>
+<p class="en">We want learners to understand engineering concepts clearly while developing their technical vocabulary and practical knowledge.</p>
+<p class="om" hidden>Barattoonni yaad-rimeewwan injinariingii sirriitti akka hubatan, jechoota teeknikaa fi beekumsa qabatamaa isaanii akka guddisan barbaanna.</p>
+</section>
 
-    <p>
-      Educational materials are intended for learning
-      purposes. Practical electrical and mechanical
-      work should always follow appropriate safety
-      procedures and professional guidance.
-    </p>
-  </section>
+<section>
+<h2 class="en">Who Can Benefit?</h2>
+<h2 class="om" hidden>Eenyutu Fayyadamuu Danda'a?</h2>
 
-  <section>
-    <h2>Explore EME</h2>
+<p class="en">Our learning resources are intended for:</p>
+<p class="om" hidden>Qabeenyi barnootaa keenya namoota armaan gadiitiif qophaa'e:</p>
 
-    <ul>
-      <li>
-        <a href="index.html">Visit our Home page</a>
-      </li>
-      <li>
-        <a href="index.html#tutorials">Explore Tutorials</a>
-      </li>
-      <li>
-        <a href="contact.html">Contact Us</a>
-      </li>
-      <li>
-        <a href="privacy.html">Read our Privacy Policy</a>
-      </li>
-    </ul>
-  </section>
+<ul class="en">
+<li>University and college engineering students.</li>
+<li>Technical and vocational students.</li>
+<li>Electrical and mechanical technicians.</li>
+<li>Engineering graduates and professionals.</li>
+<li>Anyone interested in engineering and technology.</li>
+</ul>
 
+<ul class="om" hidden>
+<li>Barattoota injinariingii yunivarsiitii fi kolleejjii.</li>
+<li>Barattoota ogummaa teeknikaa fi leenjii hojii.</li>
+<li>Teeknishaanota elektirikii fi makaanikaa.</li>
+<li>Eebbifamtootaa fi ogeeyyii injinariingii.</li>
+<li>Namoota injinariingii fi teeknooloojii jaallatan hunda.</li>
+</ul>
+</section>
+
+<section>
+<h2 class="en">Our Vision</h2>
+<h2 class="om" hiddenMul'ata Keenya</h2>
+
+<p class="en">Our vision is to become a useful and trusted engineering learning platform that connects learners with quality educational knowledge and practical technical skills.</p>
+<p class="om" hidden>Mul'atni keenya waltajjii barnootaa injinariingii faayidaa qabu fi amanamaa ta'ee, barattoota beekumsa barnootaa qulqulluu fi dandeettii teeknikaa qabatamaa waliin wal qunnamsiisu ta'uudha.</p>
+
+<p class="en">We aim to serve learners in Ethiopia and beyond through accessible digital education.</p>
+<p class="om" hidden>Barnoota dijitaalaa salphaatti argamuun barattoota Itoophiyaa fi biyyoota biroo tajaajiluuf kaayyeffanna.</p>
+</section>
+
+<section>
+<h2 class="en">Our Commitment</h2>
+<h2 class="om" hidden>Waadaa Keenya</h2>
+
+<p class="en">We aim to provide clear, relevant and useful educational information. We welcome constructive feedback and suggestions that can help improve our learning resources.</p>
+<p class="om" hidden>Odeeffannoo barnootaa ifaa, barbaachisaa fi faayidaa qabu dhiyeessuuf hojjenna. Yaada ijaarsaa fi gorsa qabeenya barnootaa keenya fooyyessuuf gargaaru simanna.</p>
+
+<p class="en">Educational materials are intended for learning purposes. Practical electrical and mechanical work should always follow appropriate safety procedures and professional guidance.</p>
+<p class="om" hidden>Meeshaaleen barnootaa kun kaayyoo barachuutiif qophaa'ani. Hojii elektirikii fi makaanikaa qabatamaa keessatti yeroo hunda qajeelfamoota nageenyaa fi gorsa ogeeyyii kabajuun barbaachisaadha.</p>
+</section>
+
+<section>
+<h2 class="en">Explore EME</h2>
+<h2 class="om" hidden>EME Qoradhu</h2>
+
+<p class="en">Continue exploring our educational platform:</p>
+<p class="om" hidden>Waltajjii barnootaa keenya qorachuu itti fufi:</p>
+
+<div class="about-links">
+<a href="index.html"><span class="en">Home Page</span><span class="om" hidden>Fuula Manaa</span></a>
+<a href="index.html#tutorials"><span class="en">Tutorials</span><span class="om" hidden>Barnoota</span></a>
+<a href="contact.html"><span class="en">Contact Us</span><span class="om" hidden>Nu Quunnamaa</span></a>
+<a href="privacy.html"><span class="en">Privacy Policy</span><span class="om" hidden>Imaammata Iccitii</span></a>
+</div>
+</section>
+
+</div>
 </main>
 
 <footer>
-  <p>Learn · Build · Maintain</p>
-  <p>
-    © <span id="year"></span> EME | Electromechanical.
-    All rights reserved.
-  </p>
+<div class="wrap">
+<p class="en">Learn · Build · Maintain</p>
+<p class="om" hidden>Baradhu · Ijaari · Suphi</p>
+<p>© <span id="year"></span> EME | Electromechanical.</p>
+<p class="en">All rights reserved.</p>
+<p class="om" hidden mirga hundi seeraan eegama.</p>
+</div>
 </footer>
 
 <script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+function setLanguage(language) {
+  const english = language === "en";
+
+  document.querySelectorAll(".en").forEach(function(element) {
+    element.hidden = !english;
+  });
+
+  document.querySelectorAll(".om").forEach(function(element) {
+    element.hidden = english;
+  });
+
+  document.documentElement.lang = language;
+
+  document.getElementById("englishBtn").classList.toggle("active", english);
+  document.getElementById("oromoBtn").classList.toggle("active", !english);
+
+  document.title = english
+    ? "About Us | EME - Electromechanical"
+    : "Waa'ee Keenya | EME - Electromechanical";
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+setLanguage("en");
 </script>
 
 </body>
