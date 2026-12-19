@@ -5,325 +5,209 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Three-Phase Transformers: Working Principle, Types & Connections | EME</title>
-
-<meta name="description" content="Learn three-phase transformers, construction, working principles, star and delta connections, formulas, calculations, applications and electrical safety in English and Afaan Oromo.">
-
-<meta name="robots" content="index, follow">
+<title>Three-Phase Transformers: Working Principle, Types and Connections | EME</title>
+<meta name="description" content="Learn three-phase transformer construction, working principles, connections, formulas, calculations, applications and safety in English and Afaan Oromoo.">
 <meta name="author" content="EME | Electromechanical">
-
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://electromechanical-engineering.pages.dev/three-phase-transformers.html">
-
-<meta property="og:title" content="Three-Phase Transformers: Working Principle and Connections">
-<meta property="og:description" content="Understand three-phase transformer construction, operation, star and delta connections, formulas and practical applications in English and Afaan Oromo.">
+<meta property="og:title" content="Three-Phase Transformers | EME">
+<meta property="og:description" content="A complete bilingual tutorial about three-phase transformers.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://electromechanical-engineering.pages.dev/three-phase-transformers.html">
-<meta property="og:site_name" content="EME | Electromechanical">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Three-Phase Transformers | EME">
-<meta name="twitter:description" content="Learn transformer construction, working principles, connections and calculations in English and Afaan Oromo.">
 
 <style>
 :root{
-  --blue:#174ea6;
-  --pale:#eef4ff;
-  --ink:#202938;
-  --muted:#5d6878;
-  --line:#d9e1ee;
+  --navy:#0b1f3a;
+  --blue:#1264a3;
+  --teal:#087b83;
+  --mint:#85e5de;
+  --ink:#172536;
+  --muted:#56677a;
+  --pale:#f0f6fa;
+  --line:#dce6ee;
 }
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Arial,sans-serif;
-  line-height:1.65;
+  font-family:system-ui,Arial,sans-serif;
+  line-height:1.7;
   color:var(--ink);
-  background:#f7f9fc;
+  background:var(--pale);
 }
-
+.wrap{width:min(1050px,92%);margin:auto}
 header{
-  background:linear-gradient(120deg,#123b75,#2473b9);
+  background:linear-gradient(120deg,var(--navy),var(--blue));
   color:white;
-  padding:28px 18px;
+  padding:35px 0;
 }
-
-header .wrap,
-main,
-.footer{
-  max-width:900px;
-  margin:auto;
-}
-
-h1{
-  font-size:clamp(1.8rem,5vw,2.6rem);
-  line-height:1.2;
-  margin:8px 0;
-}
-
-header p{
-  margin:8px 0;
-}
-
-.tag{
-  display:inline-block;
-  background:#ffffff22;
-  border:1px solid #ffffff66;
-  border-radius:20px;
-  padding:4px 11px;
+.brand{
   font-size:.85rem;
+  font-weight:800;
+  letter-spacing:.1em;
 }
-
-main{
-  padding:18px;
+header h1{
+  font-size:clamp(2rem,5vw,3.2rem);
+  line-height:1.2;
+  margin:12px 0;
 }
-
+header p{color:#e4f0f7;max-width:800px}
 .toolbar{
   display:flex;
-  gap:10px;
   flex-wrap:wrap;
-  margin:8px 0 18px;
+  gap:10px;
+  margin-top:18px;
 }
-
-button,
-.back{
-  border:0;
-  border-radius:9px;
-  padding:10px 14px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  text-decoration:none;
-  cursor:pointer;
+button,.back{
   display:inline-block;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font:inherit;
+  font-weight:750;
+  cursor:pointer;
+  text-decoration:none;
 }
-
-button.secondary{
-  background:#e7edf7;
-  color:#18385f;
+button.primary,.back{background:var(--blue);color:white}
+button.secondary{background:white;color:var(--navy)}
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:white;
+  border-bottom:1px solid var(--line);
 }
-
-button:hover,
-.back:hover{
-  opacity:.9;
+.nav{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:13px 0;
 }
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible{
-  outline:3px solid #f4b400;
-  outline-offset:3px;
+.nav a{
+  color:var(--blue);
+  font-weight:750;
+  font-size:.9rem;
+  text-decoration:none;
 }
-
-.card{
+main{padding:22px 0 45px}
+.card,.related{
   background:white;
   border:1px solid var(--line);
   border-radius:14px;
-  padding:18px;
-  margin:14px 0;
-  box-shadow:0 3px 12px #1b35520b;
+  padding:23px;
+  margin:16px 0;
+  box-shadow:0 5px 20px #0b1f3a08;
 }
-
+.kicker{
+  color:var(--teal);
+  font-size:.78rem;
+  font-weight:850;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
 h2{
-  color:var(--blue);
-  font-size:1.35rem;
-  margin-top:0;
+  color:var(--navy);
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 14px;
 }
-
-h3{
-  margin-bottom:5px;
+h3{color:#124d78;margin:20px 0 8px}
+p{margin:9px 0}
+li{margin-bottom:7px}
+a{color:var(--blue)}
+.muted{color:var(--muted)}
+/* Language switch: revert preserves block, inline and table-cell display types. */
+[lang="om"]{display:none}
+.show-om [lang="om"]{display:revert}
+.show-om [lang="en"]{display:none!important}
+.formula{
+  display:block;
+  background:#eef5fa;
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  padding:13px;
+  margin:12px 0;
+  font:1rem ui-monospace,monospace;
+  overflow-wrap:anywhere;
 }
-
-.muted{
-  color:var(--muted);
-}
-
-.diagram{
-  background:#f3f7fd;
-  border-radius:12px;
+.term{
+  background:#f0f7fa;
+  border-left:4px solid var(--teal);
+  border-radius:8px;
   padding:14px;
+  margin:14px 0;
+}
+.diagram{
+  background:#f5f9fc;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  margin:15px 0;
   text-align:center;
   overflow-x:auto;
 }
-
-.diagram svg{
-  max-width:100%;
-  height:auto;
+.diagram svg{max-width:100%;height:auto}
+.two{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
-
-.formula{
-  background:var(--pale);
-  padding:12px;
-  border-left:4px solid var(--blue);
-  border-radius:7px;
-  font-weight:700;
-  overflow-wrap:anywhere;
-  margin:12px 0;
-}
-
 table{
-  border-collapse:collapse;
   width:100%;
-  margin:10px 0;
+  border-collapse:collapse;
+  margin:14px 0;
+  font-size:.94rem;
 }
-
-th,
-td{
+th,td{
   border:1px solid var(--line);
-  padding:9px;
+  padding:11px;
   text-align:left;
   vertical-align:top;
 }
-
-th{
-  background:var(--pale);
-}
-
-li{
-  margin:5px 0;
-}
-
+th{background:#edf4f8;color:var(--navy)}
 .quiz-q{
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
-}
-
-label{
-  display:block;
-  margin:8px 0;
-  cursor:pointer;
-}
-
-label input{
-  margin-right:7px;
-}
-
-.feedback{
-  font-weight:700;
-  margin-top:6px;
-}
-
-.correct{
-  color:#137344;
-}
-
-.wrong{
-  color:#a33b2e;
-}
-
-#result{
-  font-weight:700;
-  margin-top:12px;
-}
-
-.related-learning{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-  margin:18px 0;
-}
-
-.related-learning h2{
-  margin-top:0;
-}
-
-.related-learning a{
-  color:var(--blue);
-  font-weight:600;
-}
-
-footer{
-  text-align:center;
-  color:var(--muted);
-  padding:25px 15px;
+  padding:15px 0;
   border-top:1px solid var(--line);
 }
-
-footer a{
-  color:var(--blue);
-}
-
-[lang="om"]{
-  display:none;
-}
-
-.show-om [lang="om"]{
+label{
   display:block;
+  margin:9px 0;
+  cursor:pointer;
 }
-
-.show-om [lang="en"]{
-  display:none;
+label input{margin-right:7px}
+.feedback{font-weight:800;margin-top:7px;min-height:24px}
+.correct{color:#137344}
+.wrong{color:#a33b2e}
+#result{font-weight:800;margin-top:14px}
+.warning{
+  background:#fff8e9;
+  border-color:#f0d79f;
 }
-
-@media(min-width:650px){
-  main{
-    padding:26px;
-  }
-
-  .two{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-  }
+.warning h2{color:#714b08}
+footer{
+  background:#07182c;
+  color:#d6e2ec;
+  padding:25px 0;
 }
-
-@media(max-width:480px){
-  .card{
-    padding:14px;
-  }
-
-  table{
-    font-size:.9rem;
-  }
-
-  th,
-  td{
-    padding:7px;
-  }
+footer a{color:#9de6e8}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:3px;
 }
-
+@media(max-width:650px){
+  .two{grid-template-columns:1fr}
+  .card,.related{padding:17px}
+  table{font-size:.84rem}
+  th,td{padding:7px}
+  header{padding:27px 0}
+}
 @media print{
-  body{
-    background:white;
-    color:black;
-  }
-
-  header{
-    background:white;
-    color:black;
-    border-bottom:2px solid #333;
-  }
-
-  .toolbar,
-  #quiz button,
-  .back{
-    display:none;
-  }
-
-  .card{
-    box-shadow:none;
-    break-inside:avoid;
-  }
-
-  footer{
-    border-top:1px solid #999;
-  }
-
-  [lang="om"]{
-    display:block;
-  }
-
-  [lang="en"]{
-    display:block;
-  }
+  nav,.toolbar,#quiz button,.back{display:none!important}
+  body{background:white}
+  .card,.related{box-shadow:none;break-inside:avoid}
+  [lang="om"],[lang="en"]{display:revert!important}
 }
 </style>
 </head>
@@ -331,491 +215,791 @@ footer a{
 <body>
 
 <header>
-  <div class="wrap">
-    <span class="tag">Tutorial 02 · Electrical Engineering</span>
+<div class="wrap">
+  <div class="brand">EME | ELECTROMECHANICAL</div>
+  <h1 lang="en">Three-Phase Transformers</h1>
+  <h1 lang="om">Tiraansfoormaroota Faazii Sadii</h1>
 
-    <h1>Three-Phase Transformers</h1>
-
-    <p lang="en">Construction, working principle, connections, calculations and safety</p>
-    <p lang="om">Tiraansfoormara Faazii Sadii: ijaarsa, akkaataa hojii, walqabsiisa, shallaggii fi nageenya</p>
-  </div>
-</header>
-
-<main id="lesson">
-
-<div class="toolbar">
-  <button id="languageButton" type="button">Show Afaan Oromo</button>
-  <button class="secondary" type="button" onclick="window.print()">Print / Save PDF</button>
-</div>
-
-<section class="card">
-  <h2>1. Learning objectives</h2>
-
-  <div lang="en">
-    <p>After this lesson, you should be able to:</p>
-    <ul>
-      <li>Define a transformer and explain electromagnetic induction.</li>
-      <li>Identify the main parts of a three-phase transformer.</li>
-      <li>Recognize star and delta connections.</li>
-      <li>Calculate turns ratio and three-phase apparent power.</li>
-    </ul>
-  </div>
-
-  <div lang="om">
-    <p>Barnoota kana booda:</p>
-    <ul>
-      <li>Tiraansfoormara ibsuu fi induction elektiroomaagneetawaa hubachuu.</li>
-      <li>Qaamolee tiraansfoormara faazii sadii adda baasuu.</li>
-      <li>Walqabsiisa Star fi Delta beekuu.</li>
-      <li>Reeshoo marsaa fi humna mul'ataa shallaguu.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="card">
-  <h2>2. What is a transformer?</h2>
-
-  <div lang="en">
-    <p>
-      A transformer is a static electrical device that transfers AC electrical energy from one circuit
-      to another through a changing magnetic field. It can increase or decrease voltage while the
-      frequency remains the same.
-    </p>
-
-    <p>
-      A three-phase transformer is used in three-phase power systems, such as substations, factories
-      and large commercial buildings.
-    </p>
-  </div>
-
-  <div lang="om">
-    <p>
-      Tiraansfoormarri meeshaa elektirikii socho'aa hin taane yoo ta'u, anniisaa elektirikii AC marsaa tokko
-      irraa gara marsaa biraatti dirree maagneetawaa jijjiiramuun dabarsa. Inni volteejii ol kaasuu ykn gadi
-      buusuu danda'a; garuu frequency isaa hin jijjiiru.
-    </p>
-
-    <p>
-      Tiraansfoormarri faazii sadii buufataalee humnaa, warshaalee fi gamoowwan gurguddoo keessatti fayyada.
-    </p>
-  </div>
-
-  <div class="diagram">
-    <svg viewBox="0 0 680 245" role="img" aria-label="Simplified transformer diagram">
-      <rect x="20" y="20" width="640" height="205" rx="14" fill="#fff" stroke="#cbd7e8"/>
-      <rect x="270" y="48" width="140" height="150" rx="8" fill="#e5edf8" stroke="#315b91" stroke-width="9"/>
-
-      <path d="M280 72h120 M280 174h120" stroke="#315b91" stroke-width="8"/>
-
-      <path d="M230 70c-35 0-35 24 0 24s35 24 0 24-35 24 0 24 35 24 0 24"
-            fill="none" stroke="#d97706" stroke-width="7"/>
-
-      <path d="M450 70c35 0 35 24 0 24s-35 24 0 24 35 24 0 24 35 24 0 24"
-            fill="none" stroke="#16805d" stroke-width="7"/>
-
-      <text x="115" y="48" font-size="17" fill="#8a4b00">Primary winding</text>
-      <text x="460" y="48" font-size="17" fill="#126447">Secondary winding</text>
-      <text x="340" y="125" font-size="17" text-anchor="middle" fill="#20324b">Magnetic core</text>
-      <text x="110" y="205" font-size="14" fill="#596579">AC input</text>
-      <text x="520" y="205" font-size="14" fill="#596579">AC output</text>
-    </svg>
-
-    <p class="muted">
-      Simplified single-phase principle diagram; a three-phase unit has three phase windings.
-    </p>
-  </div>
-</section>
-
-<section class="card">
-  <h2>3. Main parts</h2>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Part</th>
-        <th>Function</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr>
-        <td>Magnetic core</td>
-        <td>Provides a low-reluctance path for magnetic flux.</td>
-      </tr>
-
-      <tr>
-        <td>Primary winding</td>
-        <td>Receives electrical energy from the supply.</td>
-      </tr>
-
-      <tr>
-        <td>Secondary winding</td>
-        <td>Delivers transformed electrical energy to the load.</td>
-      </tr>
-
-      <tr>
-        <td>Insulation</td>
-        <td>Separates windings and live parts electrically.</td>
-      </tr>
-
-      <tr>
-        <td>Tank and cooling system</td>
-        <td>Protects the active parts and removes heat in oil-filled units.</td>
-      </tr>
-
-      <tr>
-        <td>Bushings</td>
-        <td>Provide insulated terminals through the tank.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div lang="om">
-    <p>
-      <b>Qaamolee ijoo:</b> Core (wiirtuu maagneetawaa), primary winding (marsaa galtee),
-      secondary winding (marsaa ba'aa), insulation (adda baasaa), tank/cooling system
-      (qodaa fi sirna qabbaneessaa), bushings (hidhaawwan insulaashinii).
-    </p>
-  </div>
-</section>
-
-<section class="card">
-  <h2>4. Working principle</h2>
-
-  <div lang="en">
-    <ol>
-      <li>AC current in the primary winding creates a changing magnetic flux in the core.</li>
-      <li>The changing flux links the secondary winding.</li>
-      <li>By electromagnetic induction, an AC voltage is induced in the secondary winding.</li>
-      <li>When a load is connected, current flows to the load.</li>
-    </ol>
-  </div>
-
-  <div lang="om">
-    <ol>
-      <li>Yaanni AC marsaa primary keessa darbu flux maagneetawaa jijjiiramu uuma.</li>
-      <li>Flux jijjiiramu sun marsaa secondary waliin walitti hidhata.</li>
-      <li>Induction elektiroomaagneetawaan volteejii AC marsaa secondary keessatti uuma.</li>
-      <li>Yeroo load walqabsiifamu, yaanni elektirikii gara load ni darba.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="card">
-  <h2>5. Voltage and turns ratio</h2>
-
-  <div lang="en">
-    <p>For an ideal transformer, voltage ratio is approximately equal to turns ratio:</p>
-  </div>
-
-  <div lang="om">
-    <p>Tiraansfoormara ideal keessatti, reeshoon volteejii reeshoo marsaa waliin wal qabata:</p>
-  </div>
-
-  <div class="formula">V₁ / V₂ = N₁ / N₂</div>
-
-  <div lang="en">
-    <p>
-      Where V₁ and V₂ are primary and secondary voltages;
-      N₁ and N₂ are primary and secondary turns.
-    </p>
-  </div>
-
-  <div class="two">
-    <div>
-      <h3>Step-down example</h3>
-      <p>Given: V₁ = 11,000 V, V₂ = 400 V.</p>
-      <p class="formula">Ratio = 11,000 / 400 = 27.5</p>
-      <p>The primary voltage is 27.5 times the secondary voltage.</p>
-    </div>
-
-    <div lang="om">
-      <h3>Fakkeenya</h3>
-      <p>
-        Tiraansfoormara step-down keessatti volteejii ba'aa volteejii galtee caalaa gadi-aanaa dha.
-        Fakkeenya kana keessatti 11,000 V gara 400 Vtti gadi bu'a.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>6. Star and delta connections</h2>
-
-  <div class="two">
-    <div>
-      <h3>Star (Y)</h3>
-      <p>
-        One end of each phase winding is connected to a common neutral point.
-        A neutral conductor can be available.
-      </p>
-      <p class="formula">V<sub>L</sub> = √3 × V<sub>ph</sub></p>
-      <p class="formula">I<sub>L</sub> = I<sub>ph</sub></p>
-    </div>
-
-    <div>
-      <h3>Delta (Δ)</h3>
-      <p>
-        The three phase windings are connected end-to-end in a closed loop.
-        There is no neutral point in a standard three-wire delta connection.
-      </p>
-      <p class="formula">V<sub>L</sub> = V<sub>ph</sub></p>
-      <p class="formula">I<sub>L</sub> = √3 × I<sub>ph</sub></p>
-    </div>
-  </div>
-
-  <div lang="om">
-    <p>
-      <b>Star (Y):</b> Xumuriin marsaa sadii bakka giddugaleessaa tokko irratti walitti hidhamu;
-      neutral argachuun ni danda'ama.
-    </p>
-
-    <p>
-      <b>Delta (Δ):</b> Marsaaleen sadii walitti aananii marsaa cufamaa uumu.
-      Delta sadarkaa sadii keessatti neutral hin jiru.
-    </p>
-  </div>
-</section>
-
-<section class="card">
-  <h2>7. Three-phase apparent power</h2>
-
-  <div class="formula">S = √3 × V<sub>L</sub> × I<sub>L</sub></div>
-
-  <p>
-    S = apparent power in volt-amperes (VA),
-    V<sub>L</sub> = line voltage (V),
-    I<sub>L</sub> = line current (A).
+  <p lang="en">
+    Learn transformer construction, working principles, winding connections,
+    calculations, applications and electrical safety.
+  </p>
+  <p lang="om">
+    Ijaarsa tiraansfoormaraa, seera hojii, walqabsiisa marsaa,
+    shallaggii, itti fayyadama fi nageenya elektirikaa baradhu.
   </p>
 
-  <h3>Worked example</h3>
-  <p>A three-phase transformer supplies 400 V line voltage and 50 A line current.</p>
-
-  <div class="formula">S = 1.732 × 400 × 50 = 34,640 VA ≈ 34.6 kVA</div>
-
-  <div lang="om">
-    <p>
-      Fakkeenya: volteejii line 400 V fi yaa'insa line 50 A yoo ta'e,
-      S = 1.732 × 400 × 50 = 34.6 kVA.
-    </p>
+  <div class="toolbar">
+    <button class="secondary" id="languageButton" type="button">Afaan Oromoo</button>
+    <button class="secondary" type="button" onclick="window.print()">Print / Save PDF</button>
+    <a class="back" href="index.html">
+      <span lang="en">← Home</span>
+      <span lang="om">← Gara Manaatti</span>
+    </a>
   </div>
+</div>
+</header>
+
+<nav>
+<div class="wrap nav">
+  <a href="#objectives"><span lang="en">Objectives</span><span lang="om">Kaayyoo</span></a>
+  <a href="#definition"><span lang="en">Definition</span><span lang="om">Hiika</span></a>
+  <a href="#parts"><span lang="en">Parts</span><span lang="om">Qaamolee</span></a>
+  <a href="#principle"><span lang="en">Principle</span><span lang="om">Seera Hojii</span></a>
+  <a href="#ratio"><span lang="en">Turns Ratio</span><span lang="om">Reeshoo Marsaa</span></a>
+  <a href="#connections"><span lang="en">Connections</span><span lang="om">Walqabsiisa</span></a>
+  <a href="#power"><span lang="en">Power</span><span lang="om">Humna</span></a>
+  <a href="#safety"><span lang="en">Safety</span><span lang="om">Nageenya</span></a>
+  <a href="#quiz"><span lang="en">Quiz</span><span lang="om">Qormaata</span></a>
+</div>
+</nav>
+
+<main class="wrap">
+
+<section class="card" id="objectives">
+<div class="kicker">Lesson 01 • Learning Goals</div>
+<h2 lang="en">Learning Objectives</h2>
+<h2 lang="om">Kaayyoo Barnootaa</h2>
+
+<div lang="en">
+<p>After studying this lesson, you should be able to:</p>
+<ul>
+  <li>Define a transformer and explain electromagnetic induction.</li>
+  <li>Identify the main parts of a three-phase transformer.</li>
+  <li>Explain the operating principle of a transformer.</li>
+  <li>Distinguish star and delta winding connections.</li>
+  <li>Calculate voltage ratio, turns ratio and apparent power.</li>
+  <li>Identify transformer applications, maintenance and safety requirements.</li>
+</ul>
+</div>
+<div lang="om">
+<p>Barnoota kana erga barattee booda dandeettii armaan gadii qabaatta:</p>
+<ul>
+  <li>Tiraansfoormara hiikuu fi induction elektiroomaagneetawaa ibsuu.</li>
+  <li>Qaamolee ijoo tiraansfoormara faazii sadii adda baasuu.</li>
+  <li>Seera hojii tiraansfoormaraa ibsuu.</li>
+  <li>Walqabsiisa marsaa Star fi Delta adda baasuu.</li>
+  <li>Reeshoo voolteejii, reeshoo marsaa fi humna mul'ataa shallaguu.</li>
+  <li>Itti fayyadama, suphaa fi qajeelfama nageenyaa tiraansfoormaraa beekuu.</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="definition">
+<div class="kicker">01 • Basic Concept</div>
+<h2 lang="en">What Is a Transformer?</h2>
+<h2 lang="om">Tiraansfoormarri Maali?</h2>
+
+<div lang="en">
+<p>
+A transformer is a static electrical device that transfers alternating-current
+(AC) electrical energy from one circuit to another through electromagnetic
+induction.
+</p>
+<p>
+It can increase voltage (step-up) or decrease voltage (step-down).
+In an ideal transformer, the frequency remains unchanged.
+</p>
+<p>
+A three-phase transformer is designed for three-phase electrical power
+systems. It is widely used in substations, industries and distribution networks.
+</p>
+</div>
+<div lang="om">
+<p>
+Tiraansfoormarri meeshaa elektirikaa dhaabbataa kan anniisaa elektirikaa
+AC (Alternating Current) sarkiyuutii tokko irraa gara sarkiyuutii biraatti
+induction elektiroomaagneetawaatiin dabarsudha.
+</p>
+<p>
+Voolteejii ol kaasuu (step-up) ykn gadi buusuu (step-down) danda'a.
+Tiraansfoormara ideal keessatti firikuweensiin hin jijjiiramu.
+</p>
+<p>
+Tiraansfoormarri faazii sadii sirnoota humna elektirikaa faazii sadiitiif
+qophaa'a. Buufataalee jijjiirraa humnaa, warshaalee fi sirnoota raabsa
+elektirikaa keessatti bal'inaan fayyada.
+</p>
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 680 245" role="img" aria-label="Transformer principle diagram">
+<rect x="20" y="20" width="640" height="205" rx="14" fill="#fff" stroke="#cbd7e8"/>
+<rect x="270" y="48" width="140" height="150" rx="8" fill="#e5edf8" stroke="#315b91" stroke-width="9"/>
+<path d="M280 72h120 M280 174h120" stroke="#315b91" stroke-width="8"/>
+<path d="M230 70c-35 0-35 24 0 24s35 24 0 24-35 24 0 24 35 24 0 24" fill="none" stroke="#d97706" stroke-width="7"/>
+<path d="M450 70c35 0 35 24 0 24s-35 24 0 24 35 24 0 24 35 24 0 24" fill="none" stroke="#16805d" stroke-width="7"/>
+<text x="115" y="48" font-size="17" fill="#8a4b00">Primary</text>
+<text x="460" y="48" font-size="17" fill="#126447">Secondary</text>
+<text x="340" y="125" font-size="17" text-anchor="middle" fill="#20324b">Core</text>
+<text x="110" y="205" font-size="14" fill="#596579">AC input</text>
+<text x="520" y="205" font-size="14" fill="#596579">AC output</text>
+</svg>
+<p class="muted" lang="en">Simplified transformer principle diagram. A three-phase transformer has three phase windings.</p>
+<p class="muted" lang="om">Fakkii salphaa seera hojii tiraansfoormaraa. Tiraansfoormarri faazii sadii marsaa faazii sadii qaba.</p>
+</div>
+
+<div class="term">
+<b lang="en">Important:</b><b lang="om">Hubachiisa:</b>
+<span lang="en">A transformer requires changing magnetic flux. A steady DC supply does not provide normal transformer action.</span>
+<span lang="om">Tiraansfoormarri flux maagneetawaa jijjiiramu barbaada. Madda DC dhaabbataa hojii tiraansfoormaraa idilee hin kennu.</span>
+</div>
+</section>
+
+<section class="card" id="parts">
+<div class="kicker">02 • Construction</div>
+<h2 lang="en">Main Parts of a Three-Phase Transformer</h2>
+<h2 lang="om">Qaamolee Ijoo Tiraansfoormara Faazii Sadii</h2>
+
+<p lang="en">The main parts support magnetic energy transfer, electrical insulation, cooling and safe operation.</p>
+<p lang="om">Qaamoleen ijoo anniisaa maagneetawaa dabarsuu, adda baasuu elektirikaa, qabbaneessuu fi hojii nageenya qabu deeggaru.</p>
+
+<table>
+<thead>
+<tr>
+<th><span lang="en">Part</span><span lang="om">Qaama</span></th>
+<th><span lang="en">Function</span><span lang="om">Hojii</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Magnetic Core</b><br><span lang="om">Wiirtuu maagneetawaa</span></td>
+<td>
+<span lang="en">Provides a low-reluctance path for magnetic flux.</span>
+<span lang="om">Flux maagneetawaa karaa salphaan akka darbuuf daandii kenna.</span>
+</td>
+</tr>
+<tr>
+<td><b>Primary Winding</b><br><span lang="om">Marsaa galtee</span></td>
+<td>
+<span lang="en">Receives electrical energy from the supply.</span>
+<span lang="om">Anniisaa elektirikaa madda humnaa irraa fudhata.</span>
+</td>
+</tr>
+<tr>
+<td><b>Secondary Winding</b><br><span lang="om">Marsaa ba'aa</span></td>
+<td>
+<span lang="en">Transfers transformed electrical energy to the load.</span>
+<span lang="om">Anniisaa elektirikaa jijjiirame gara fe'umsaa dabarsa.</span>
+</td>
+</tr>
+<tr>
+<td><b>Insulation</b><br><span lang="om">Uwwisa ittisaa</span></td>
+<td>
+<span lang="en">Prevents unwanted electrical contact between windings and grounded parts.</span>
+<span lang="om">Marsaalee fi qaamolee lafa waliin walqabatan gidduutti wal-qunnamtii elektirikaa hin barbaachifne ittisa.</span>
+</td>
+</tr>
+<tr>
+<td><b>Tank</b><br><span lang="om">Qodaa alaa</span></td>
+<td>
+<span lang="en">Encloses and protects the active parts. In oil-filled units it contains insulating oil.</span>
+<span lang="om">Qaamolee hojii keessa jiran haguuga fi eega. Tiraansfoormara zayita qabu keessatti zayita ittisaa qabata.</span>
+</td>
+</tr>
+<tr>
+<td><b>Cooling System</b><br><span lang="om">Sirna qabbaneessaa</span></td>
+<td>
+<span lang="en">Removes heat produced during transformer operation.</span>
+<span lang="om">Ho'a yeroo tiraansfoormarri hojjetu uumamu hir'isa.</span>
+</td>
+</tr>
+<tr>
+<td><b>Bushings</b><br><span lang="om">Hidhaawwan insulaashinii</span></td>
+<td>
+<span lang="en">Provide insulated paths for conductors passing through the tank.</span>
+<span lang="om">Kondaktaroonni qodaa keessa akka darbu karaa insulaashinii qabu kennu.</span>
+</td>
+</tr>
+<tr>
+<td><b>Conservator</b><br><span lang="om">Qodaa kuusaa zayitaa</span></td>
+<td>
+<span lang="en">Provides space for oil expansion in applicable oil-filled transformers.</span>
+<span lang="om">Tiraansfoormara zayita qabu keessatti zayitni yeroo ho'u akka babal'atu bakka kenna.</span>
+</td>
+</tr>
+<tr>
+<td><b>Breather</b><br><span lang="om">Meeshaa hargansuu</span></td>
+<td>
+<span lang="en">Helps reduce moisture entering the conservator through incoming air.</span>
+<span lang="om">Qilleensa seenu waliin jiidhinni gara conservator akka hin seenne hir'isa.</span>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section class="card" id="principle">
+<div class="kicker">03 • Operation</div>
+<h2 lang="en">Working Principle</h2>
+<h2 lang="om">Seera Hojii Tiraansfoormaraa</h2>
+
+<div lang="en">
+<p>A three-phase transformer works through electromagnetic induction:</p>
+<ol>
+<li>Three-phase AC voltage is applied to the primary windings.</li>
+<li>Alternating current produces changing magnetic flux in the core.</li>
+<li>The changing flux links the secondary windings.</li>
+<li>An AC voltage is induced in the secondary windings.</li>
+<li>When a load is connected, secondary current flows and power is transferred.</li>
+</ol>
+</div>
+<div lang="om">
+<p>Tiraansfoormarri faazii sadii induction elektiroomaagneetawaan hojjetti:</p>
+<ol>
+<li>Voolteejiin AC faazii sadii marsaalee primary irratti kennama.</li>
+<li>Yaa'iin jijjiiramaa flux maagneetawaa wiirtuu keessatti uuma.</li>
+<li>Flux jijjiiramu sun marsaalee secondary waliin walitti hidhata.</li>
+<li>Voolteejiin AC marsaalee secondary keessatti kakaafama.</li>
+<li>Fe'umsaan yoo walqabsiifame, yaa'iin secondary keessa darba; humni ni dabarfama.</li>
+</ol>
+</div>
+
+<div class="diagram">
+<div class="two">
+<div class="term">
+<b lang="en">Primary Side</b><b lang="om">Gama Primary</b>
+<p lang="en">Electrical input energy</p>
+<p lang="om">Anniisaa elektirikaa galchaa</p>
+</div>
+<div class="term">
+<b lang="en">Secondary Side</b><b lang="om">Gama Secondary</b>
+<p lang="en">Electrical output energy</p>
+<p lang="om">Anniisaa elektirikaa ba'aa</p>
+</div>
+</div>
+<p lang="en">Energy is transferred magnetically; the windings are not normally electrically connected to each other.</p>
+<p lang="om">Anniisaan maagneetawaan dabarfama; marsaaleen primary fi secondary yeroo baay'ee kallattiin elektirikaan walitti hin hidhaman.</p>
+</div>
+</section>
+
+<section class="card" id="ratio">
+<div class="kicker">04 • Transformer Calculations</div>
+<h2 lang="en">Voltage and Turns Ratio</h2>
+<h2 lang="om">Reeshoo Voolteejii fi Marsaa</h2>
+
+<p lang="en">For an ideal transformer, the voltage ratio equals the turns ratio:</p>
+<p lang="om">Tiraansfoormara ideal keessatti reeshoon voolteejii reeshoo marsaa waliin walqixa:</p>
+
+<div class="formula">V₁ / V₂ = N₁ / N₂</div>
+
+<div lang="en">
+<ul>
+<li>V₁ = primary voltage (V)</li>
+<li>V₂ = secondary voltage (V)</li>
+<li>N₁ = number of primary turns</li>
+<li>N₂ = number of secondary turns</li>
+</ul>
+</div>
+<div lang="om">
+<ul>
+<li>V₁ = voolteejii primary (V)</li>
+<li>V₂ = voolteejii secondary (V)</li>
+<li>N₁ = baay'ina marsaa primary</li>
+<li>N₂ = baay'ina marsaa secondary</li>
+</ul>
+</div>
+
+<h3 lang="en">Step-Down Transformer Example</h3>
+<h3 lang="om">Fakkeenya Tiraansfoormara Step-Down</h3>
+
+<div lang="en">
+<p>Given: Primary voltage = 11,000 V; secondary voltage = 400 V.</p>
+<p>Calculate the voltage ratio:</p>
+</div>
+<div lang="om">
+<p>Kenname: Voolteejii primary = 11,000 V; voolteejii secondary = 400 V.</p>
+<p>Reeshoo voolteejii shallagi:</p>
+</div>
+
+<div class="formula">Ratio = V₁ / V₂ = 11,000 / 400 = 27.5</div>
+
+<div lang="en">
+<p>The primary voltage is 27.5 times the secondary voltage. This is a step-down transformer.</p>
+</div>
+<div lang="om">
+<p>Voolteejiin primary voolteejii secondary dachaa 27.5 dha. Kanaaf tiraansfoormara step-down jedhama.</p>
+</div>
+
+<h3 lang="en">Current Ratio for an Ideal Transformer</h3>
+<h3 lang="om">Reeshoo Yaa'aa Tiraansfoormara Ideal</h3>
+
+<div class="formula">I₁ / I₂ = N₂ / N₁</div>
+
+<div lang="en">
+<p>For an ideal transformer, current ratio is inversely proportional to turns ratio. Real transformers have losses.</p>
+</div>
+<div lang="om">
+<p>Tiraansfoormara ideal keessatti reeshoon yaa'aa reeshoo marsaa faallaa dha. Tiraansfoormarri dhugaa kasaaraa qaba.</p>
+</div>
+
+<div class="term">
+<b lang="en">Remember:</b><b lang="om">Yaadadhu:</b>
+<span lang="en">A step-up transformer increases voltage and reduces current for approximately the same apparent power, ignoring losses.</span>
+<span lang="om">Tiraansfoormarri step-up voolteejii ol kaasa; humna mul'ataa tilmaamaan walqixa yoo ta'e yaa'a hir'isa, kasaaraa osoo hin ilaalin.</span>
+</div>
+</section>
+
+<section class="card" id="connections">
+<div class="kicker">05 • Winding Connections</div>
+<h2 lang="en">Star and Delta Connections</h2>
+<h2 lang="om">Walqabsiisa Star fi Delta</h2>
+
+<div class="two">
+<div>
+<h3>Star (Y)</h3>
+<p lang="en">One end of each of the three phase windings is connected to a common point called the neutral point.</p>
+<p lang="om">Xumuriin tokko marsaa faazii sadii hunda bakka tokko irratti walitti hidhamuun neutral point uuma.</p>
+<div class="formula">V<sub>L</sub> = √3 × V<sub>ph</sub></div>
+<div class="formula">I<sub>L</sub> = I<sub>ph</sub></div>
+</div>
+<div>
+<h3>Delta (Δ)</h3>
+<p lang="en">The three phase windings are connected end-to-end to form a closed loop. A standard three-wire delta connection has no neutral point.</p>
+<p lang="om">Marsaaleen faazii sadii xumura irraa xumuraatti walqabsiifamuun marsaa cufamaa uumu. Walqabsiisa Delta waya sadii idilee keessatti neutral point hin jiru.</p>
+<div class="formula">V<sub>L</sub> = V<sub>ph</sub></div>
+<div class="formula">I<sub>L</sub> = √3 × I<sub>ph</sub></div>
+</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th><span lang="en">Quantity</span><span lang="om">Safartuu</span></th>
+<th>Star (Y)</th>
+<th>Delta (Δ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span lang="en">Line voltage</span><span lang="om">Voolteejii sararaa</span></td>
+<td>√3 × V<sub>ph</sub></td>
+<td>V<sub>ph</sub></td>
+</tr>
+<tr>
+<td><span lang="en">Line current</span><span lang="om">Yaa'a sararaa</span></td>
+<td>I<sub>ph</sub></td>
+<td>√3 × I<sub>ph</sub></td>
+</tr>
+<tr>
+<td><span lang="en">Neutral point</span><span lang="om">Bakka neutral</span></td>
+<td><span lang="en">Available</span><span lang="om">Argamuu danda'a</span></td>
+<td><span lang="en">Not in standard 3-wire delta</span><span lang="om">Delta waya sadii idilee keessatti hin jiru</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="term">
+<b lang="en">Important:</b><b lang="om">Hubachiisa:</b>
+<span lang="en">These are standard balanced three-phase relationships. Always identify whether a given voltage or current is a line value or a phase value.</span>
+<span lang="om">Kun walitti dhufeenya sirna faazii sadii madaalawaa idileeti. Voolteejiin ykn yaa'iin kenname gatii sararaa moo gatii faazii akka ta'e yeroo hunda adda baasi.</span>
+</div>
+</section>
+
+<section class="card" id="power">
+<div class="kicker">06 • Power Calculation</div>
+<h2 lang="en">Three-Phase Apparent Power</h2>
+<h2 lang="om">Humna Mul'ataa Faazii Sadii</h2>
+
+<p lang="en">For a balanced three-phase system, apparent power is calculated using:</p>
+<p lang="om">Sirna faazii sadii madaalawaa keessatti humni mul'ataa foormulaa kanaan shallagama:</p>
+
+<div class="formula">S = √3 × V<sub>L</sub> × I<sub>L</sub></div>
+
+<div lang="en">
+<ul>
+<li>S = apparent power in volt-amperes (VA)</li>
+<li>V<sub>L</sub> = line voltage in volts (V)</li>
+<li>I<sub>L</sub> = line current in amperes (A)</li>
+</ul>
+</div>
+<div lang="om">
+<ul>
+<li>S = humna mul'ataa, volt-ampere (VA)</li>
+<li>V<sub>L</sub> = voolteejii sararaa, volt (V)</li>
+<li>I<sub>L</sub> = yaa'a sararaa, amper (A)</li>
+</ul>
+</div>
+
+<h3 lang="en">Worked Example</h3>
+<h3 lang="om">Fakkeenya Shallaggii</h3>
+
+<p lang="en">A three-phase transformer supplies 400 V line voltage and 50 A line current. Calculate apparent power.</p>
+<p lang="om">Tiraansfoormarri faazii sadii voolteejii sararaa 400 V fi yaa'a sararaa 50 A kenna. Humna mul'ataa shallagi.</p>
+
+<div class="formula">S = 1.732 × 400 × 50</div>
+<div class="formula">S = 34,640 VA ≈ 34.6 kVA</div>
+
+<div class="term">
+<b lang="en">Answer:</b><b lang="om">Deebii:</b>
+<span lang="en">The apparent power is approximately 34.6 kVA.</span>
+<span lang="om">Humni mul'ataa tilmaamaan 34.6 kVA dha.</span>
+</div>
+
+<h3 lang="en">Active Power and Power Factor</h3>
+<h3 lang="om">Humna Dhugaa fi Power Factor</h3>
+
+<div class="formula">P = √3 × V<sub>L</sub> × I<sub>L</sub> × PF</div>
+<p lang="en">P is active power in watts (W), and PF is the power factor.</p>
+<p lang="om">P jechuun humna dhugaa watt (W) ti; PF jechuun power factor dha.</p>
+
+<div class="term">
+<b lang="en">Do not confuse:</b><b lang="om">Wal hin makiin:</b>
+<span lang="en">kVA represents apparent power; kW represents active power. They are related through power factor.</span>
+<span lang="om">kVA humna mul'ataa agarsiisa; kW humna dhugaa agarsiisa. Isaan power factor tiin walqabatu.</span>
+</div>
 </section>
 
 <section class="card">
-  <h2>8. Applications and maintenance</h2>
+<div class="kicker">07 • Transformer Types</div>
+<h2 lang="en">Common Three-Phase Transformer Types</h2>
+<h2 lang="om">Gosoota Tiraansfoormara Faazii Sadii</h2>
 
-  <div lang="en">
-    <p>
-      <b>Applications:</b> power transmission and distribution, industrial plants, commercial buildings,
-      renewable-energy systems and isolation applications.
-    </p>
-
-    <p>
-      <b>Basic maintenance checks:</b> inspect for oil leaks, unusual noise, overheating, damaged bushings,
-      loose connections and abnormal readings. Follow the manufacturer's maintenance plan.
-    </p>
-  </div>
-
-  <div lang="om">
-    <p>
-      <b>Fayyadama:</b> dabarsaafi raabsa humnaa, warshaalee, gamoowwan daldalaa fi
-      sirna anniisaa haaromfamuu keessatti.
-    </p>
-
-    <p>
-      <b>Sakatta'iinsa suphaa:</b> dhangala'aa zayitaa, sagalee hin baramne, ho'a garmalee,
-      bushing miidhame, hidhaa laafaa fi safartuu hin baramne ilaali. Karoora oomishtuu hordofi.
-    </p>
-  </div>
+<table>
+<thead>
+<tr>
+<th><span lang="en">Type</span><span lang="om">Gosa</span></th>
+<th><span lang="en">Description</span><span lang="om">Ibsa</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Step-Up</b></td>
+<td>
+<span lang="en">Increases the voltage from primary to secondary.</span>
+<span lang="om">Voolteejii primary irraa gara secondary ol kaasa.</span>
+</td>
+</tr>
+<tr>
+<td><b>Step-Down</b></td>
+<td>
+<span lang="en">Decreases the voltage from primary to secondary.</span>
+<span lang="om">Voolteejii primary irraa gara secondary gadi buusa.</span>
+</td>
+</tr>
+<tr>
+<td><b>Isolation</b></td>
+<td>
+<span lang="en">Provides electrical separation between circuits, according to its design.</span>
+<span lang="om">Akkaataa ijaarsa isaatti sarkiyuutoota gidduutti adda ba'insa elektirikaa kenna.</span>
+</td>
+</tr>
+<tr>
+<td><b>Oil-Filled</b></td>
+<td>
+<span lang="en">Uses insulating oil for insulation and heat transfer.</span>
+<span lang="om">Zayita ittisaa insulaashinii fi dabarsa ho'aatiif fayyadama.</span>
+</td>
+</tr>
+<tr>
+<td><b>Dry-Type</b></td>
+<td>
+<span lang="en">Uses air and solid insulation instead of liquid insulating oil.</span>
+<span lang="om">Zayita dhangala'aa osoo hin fayyadamin qilleensa fi insulaashinii jajjaboo fayyadama.</span>
+</td>
+</tr>
+</tbody>
+</table>
 </section>
 
 <section class="card">
-  <h2>9. Electrical safety</h2>
+<div class="kicker">08 • Applications and Maintenance</div>
+<h2 lang="en">Applications of Three-Phase Transformers</h2>
+<h2 lang="om">Itti Fayyadama Tiraansfoormara Faazii Sadii</h2>
 
-  <div lang="en">
-    <ul>
-      <li>Only qualified and authorized personnel should work on transformer equipment.</li>
-      <li>Isolate all sources, apply lockout/tagout (LOTO), and verify absence of voltage before work.</li>
-      <li>Follow site procedures, use appropriate PPE, and maintain safe approach distances.</li>
-      <li>Never open or touch energized equipment.</li>
-    </ul>
-  </div>
+<div lang="en">
+<ul>
+<li>Electrical power transmission and distribution.</li>
+<li>Substations and distribution networks.</li>
+<li>Factories and industrial production plants.</li>
+<li>Commercial buildings and large facilities.</li>
+<li>Renewable-energy systems and power conversion.</li>
+<li>Electrical isolation where required by system design.</li>
+</ul>
+</div>
+<div lang="om">
+<ul>
+<li>Dabarsa fi raabsa humna elektirikaa.</li>
+<li>Buufataalee jijjiirraa fi sirnoota raabsa humnaa.</li>
+<li>Warshaalee fi iddoowwan oomisha industirii.</li>
+<li>Gamoowwan daldalaa fi iddoowwan gurguddoo.</li>
+<li>Sirnoota anniisaa haaromfamuu fi jijjiirraa humnaa.</li>
+<li>Yeroo dizaayiniin sirnaa barbaadu adda ba'insa elektirikaa kennuu.</li>
+</ul>
+</div>
 
-  <div lang="om">
-    <p>
-      Meeshaa tiraansfoormaraa irratti hojjechuu kan qabu nama leenjii fi hayyama qabu qofa.
-      Madda humnaa hunda adda baasi, LOTO hojiirra oolchi, hojii dura volteejii akka hin jirre mirkaneessi.
-      PPE fi qajeelfama bakka hojii hordofi.
-    </p>
-  </div>
+<h3 lang="en">Basic Maintenance Checks</h3>
+<h3 lang="om">Sakatta'iinsa Suphaa Bu'uuraa</h3>
+
+<div lang="en">
+<ul>
+<li>Inspect for oil leaks where applicable.</li>
+<li>Check unusual noise, vibration and overheating.</li>
+<li>Inspect bushings for cracks or damage.</li>
+<li>Check electrical connections and grounding.</li>
+<li>Review abnormal temperature or monitoring readings.</li>
+<li>Follow the manufacturer's inspection and maintenance schedule.</li>
+</ul>
+</div>
+<div lang="om">
+<ul>
+<li>Bakka zayitiin jiru dhangala'aa zayitaa sakatta'i.</li>
+<li>Sagalee hin baramne, raafama fi ho'a garmalee ilaali.</li>
+<li>Bushing caccabuu ykn miidhamuu isaa sakatta'i.</li>
+<li>Walqabsiisa elektirikaa fi grounding ilaali.</li>
+<li>Safartuu ho'aa ykn hordoffii hin baramne qoradhu.</li>
+<li>Sagantaa sakatta'iinsaa fi suphaa oomishtaa hordofi.</li>
+</ul>
+</div>
+</section>
+
+<section class="card warning" id="safety">
+<div class="kicker">09 • Safety First</div>
+<h2 lang="en">Electrical Safety Requirements</h2>
+<h2 lang="om">Qajeelfama Nageenya Elektirikaa</h2>
+
+<div lang="en">
+<p>
+Transformers may operate at dangerous voltages. Work must only be performed
+by trained and authorized electrical personnel.
+</p>
+<ul>
+<li>Isolate all electrical sources before work.</li>
+<li>Apply lockout/tagout (LOTO) procedures.</li>
+<li>Verify absence of voltage using an approved tester.</li>
+<li>Follow site procedures and applicable electrical safety rules.</li>
+<li>Use appropriate personal protective equipment (PPE).</li>
+<li>Maintain required safe approach distances.</li>
+<li>Never touch or open energized equipment.</li>
+<li>Follow approved procedures for stored energy and grounding.</li>
+</ul>
+</div>
+<div lang="om">
+<p>
+Tiraansfoormarri voolteejii balaa qabuun hojjechuu danda'a.
+Hojii kana kan raawwachuu qabu ogeessa elektirikaa leenjii fi hayyama
+qabu qofa.
+</p>
+<ul>
+<li>Hojii dura madda humna elektirikaa hunda adda baasi.</li>
+<li>Tartiiba Lockout/Tagout (LOTO) hojiirra oolchi.</li>
+<li>Meeshaa qorannoo hayyamameen voolteejiin akka hin jirre mirkaneessi.</li>
+<li>Qajeelfama bakka hojii fi seera nageenyaa elektirikaa hordofi.</li>
+<li>Meeshaalee ittisa dhuunfaa (PPE) sirrii fayyadami.</li>
+<li>Fageenya nageenyaa barbaachisu eegi.</li>
+<li>Meeshaa humni elektirikaa keessa jiru hin tuqin ykn hin banin.</li>
+<li>Qajeelfama anniisaa kuufame fi grounding sirrii hordofi.</li>
+</ul>
+</div>
+
+<div class="term">
+<b lang="en">Warning:</b><b lang="om">Akeekkachiisa:</b>
+<span lang="en">Never attempt transformer maintenance or testing without appropriate training, authorization and approved safety procedures. This tutorial is educational, not a work permit or replacement for manufacturer instructions.</span>
+<span lang="om">Leenjii, hayyama fi qajeelfama nageenyaa malee suphaa ykn qorannoo tiraansfoormaraa hin yaalin. Barnoonni kun kaayyoo barnootaatiif qofa; hayyama hojii ykn qajeelfama oomishtaa bakka hin bu'u.</span>
+</div>
+</section>
+
+<section class="card" id="quiz">
+<div class="kicker">10 • Knowledge Check</div>
+<h2 lang="en">Review Questions</h2>
+<h2 lang="om">Gaaffilee Irra-deebii</h2>
+<p lang="en" class="muted">Choose one answer for each question, then check your answers.</p>
+<p lang="om" class="muted">Gaaffii tokkoof deebii tokko filadhu; booda deebii kee qoradhu.</p>
+
+<form id="quiz">
+
+<div class="quiz-q">
+<b lang="en">1. What does a transformer transfer between circuits?</b>
+<b lang="om">1. Tiraansfoormarri sarkiyuutoota gidduutti maal dabarsa?</b>
+<label><input type="radio" name="q1" value="a"> <span lang="en">Mechanical energy</span><span lang="om">Anniisaa makaanikaa</span></label>
+<label><input type="radio" name="q1" value="b"> <span lang="en">AC electrical energy by electromagnetic induction</span><span lang="om">Anniisaa elektirikaa AC induction elektiroomaagneetawaan</span></label>
+<label><input type="radio" name="q1" value="c"> <span lang="en">Fuel</span><span lang="om">Boba'aa</span></label>
+<div class="feedback" id="f1" aria-live="polite"></div>
+</div>
+
+<div class="quiz-q">
+<b lang="en">2. What is the ideal transformer voltage ratio?</b>
+<b lang="om">2. Reeshoon voolteejii tiraansfoormara ideal maali?</b>
+<label><input type="radio" name="q2" value="a"> V₁/V₂ = N₁/N₂</label>
+<label><input type="radio" name="q2" value="b"> V₁/V₂ = 0</label>
+<label><input type="radio" name="q2" value="c"> V₁/V₂ = I₁ + I₂</label>
+<div class="feedback" id="f2" aria-live="polite"></div>
+</div>
+
+<div class="quiz-q">
+<b lang="en">3. Which connection can provide a neutral point?</b>
+<b lang="om">3. Walqabsiisni kam neutral point kennuu danda'a?</b>
+<label><input type="radio" name="q3" value="a"> <span lang="en">Delta</span><span lang="om">Delta</span></label>
+<label><input type="radio" name="q3" value="b"> <span lang="en">Star</span><span lang="om">Star</span></label>
+<label><input type="radio" name="q3" value="c"> <span lang="en">Neither</span><span lang="om">Lamaan isaanii iyyuu miti</span></label>
+<div class="feedback" id="f3" aria-live="polite"></div>
+</div>
+
+<div class="quiz-q">
+<b lang="en">4. Calculate apparent power for 400 V and 50 A in a balanced three-phase system.</b>
+<b lang="om">4. Sirna faazii sadii madaalawaa keessatti 400 V fi 50 A yoo ta'e humna mul'ataa shallagi.</b>
+<label><input type="radio" name="q4" value="a"> 2 kVA</label>
+<label><input type="radio" name="q4" value="b"> 20 kVA</label>
+<label><input type="radio" name="q4" value="c"> 34.6 kVA</label>
+<div class="feedback" id="f4" aria-live="polite"></div>
+</div>
+
+<div class="quiz-q">
+<b lang="en">5. What must be verified before electrical maintenance?</b>
+<b lang="om">5. Suphaa elektirikaa dura maal mirkaneessuu qabna?</b>
+<label><input type="radio" name="q5" value="a"> <span lang="en">Absence of voltage after isolation and LOTO</span><span lang="om">Madda humnaa adda baasuu fi LOTO booda voolteejiin akka hin jirre</span></label>
+<label><input type="radio" name="q5" value="b"> <span lang="en">That the equipment is warm</span><span lang="om">Meeshaan ho'uu isaa</span></label>
+<label><input type="radio" name="q5" value="c"> <span lang="en">Nothing</span><span lang="om">Homaa</span></label>
+<div class="feedback" id="f5" aria-live="polite"></div>
+</div>
+
+<div class="toolbar">
+<button class="primary" type="button" id="checkAnswers">
+<span lang="en">Check Answers</span><span lang="om">Deebii Qoradhu</span>
+</button>
+<button class="secondary" type="reset">
+<span lang="en">Reset</span><span lang="om">Irra Deebi'i</span>
+</button>
+</div>
+<p id="result" aria-live="polite"></p>
+</form>
 </section>
 
 <section class="card">
-  <h2>10. Review questions</h2>
+<div class="kicker">11 • Key Points</div>
+<h2 lang="en">Lesson Summary</h2>
+<h2 lang="om">Cuunfaa Barnootaa</h2>
 
-  <form id="quiz">
-
-    <div class="quiz-q">
-      <b>1. What does a transformer transfer between circuits?</b>
-
-      <label><input type="radio" name="q1" value="a"> Mechanical energy</label>
-      <label><input type="radio" name="q1" value="b"> AC electrical energy by electromagnetic induction</label>
-      <label><input type="radio" name="q1" value="c"> Fuel</label>
-
-      <div class="feedback" id="f1"></div>
-    </div>
-
-    <div class="quiz-q">
-      <b>2. What is the ideal voltage ratio?</b>
-
-      <label><input type="radio" name="q2" value="a"> V₁/V₂ = N₁/N₂</label>
-      <label><input type="radio" name="q2" value="b"> V₁/V₂ = 0</label>
-      <label><input type="radio" name="q2" value="c"> V₁/V₂ = I₁ + I₂</label>
-
-      <div class="feedback" id="f2"></div>
-    </div>
-
-    <div class="quiz-q">
-      <b>3. Which connection has a common neutral point?</b>
-
-      <label><input type="radio" name="q3" value="a"> Delta</label>
-      <label><input type="radio" name="q3" value="b"> Star</label>
-      <label><input type="radio" name="q3" value="c"> Neither</label>
-
-      <div class="feedback" id="f3"></div>
-    </div>
-
-    <div class="quiz-q">
-      <b>4. Calculate S for 400 V and 50 A (approximately).</b>
-
-      <label><input type="radio" name="q4" value="a"> 2 kVA</label>
-      <label><input type="radio" name="q4" value="b"> 20 kVA</label>
-      <label><input type="radio" name="q4" value="c"> 34.6 kVA</label>
-
-      <div class="feedback" id="f4"></div>
-    </div>
-
-    <div class="quiz-q">
-      <b>5. What should be verified before electrical maintenance?</b>
-
-      <label><input type="radio" name="q5" value="a"> Absence of voltage after isolation and LOTO</label>
-      <label><input type="radio" name="q5" value="b"> That the equipment is warm</label>
-      <label><input type="radio" name="q5" value="c"> Nothing</label>
-
-      <div class="feedback" id="f5"></div>
-    </div>
-
-    <button type="button" id="checkAnswers">Check answers</button>
-    <button type="reset" id="resetAnswers" class="secondary">Reset</button>
-
-    <p id="result" aria-live="polite"></p>
-  </form>
+<div lang="en">
+<ul>
+<li>A transformer transfers AC electrical energy through electromagnetic induction.</li>
+<li>Three-phase transformers are important in power transmission and distribution.</li>
+<li>The core, primary winding and secondary winding are essential components.</li>
+<li>Step-up transformers increase voltage; step-down transformers decrease voltage.</li>
+<li>Star and delta are common three-phase winding connections.</li>
+<li>The ideal voltage ratio equals the turns ratio.</li>
+<li>Three-phase apparent power is S = √3 × VL × IL for a balanced system.</li>
+<li>Safety procedures must always be followed.</li>
+</ul>
+</div>
+<div lang="om">
+<ul>
+<li>Tiraansfoormarri anniisaa elektirikaa AC induction elektiroomaagneetawaan dabarsa.</li>
+<li>Tiraansfoormarri faazii sadii dabarsa fi raabsa humnaa keessatti barbaachisaa dha.</li>
+<li>Core, marsaa primary fi marsaa secondary qaamolee ijoo dha.</li>
+<li>Step-up voolteejii ol kaasa; step-down voolteejii gadi buusa.</li>
+<li>Star fi Delta walqabsiisota marsaa faazii sadii beekamoo dha.</li>
+<li>Reeshoon voolteejii ideal reeshoo marsaa waliin walqixa.</li>
+<li>Humni mul'ataa faazii sadii madaalawaa S = √3 × VL × IL dha.</li>
+<li>Qajeelfama nageenyaa yeroo hunda hordofuun dirqama.</li>
+</ul>
+</div>
 </section>
 
-<section class="card">
-  <h2>11. Lesson summary</h2>
+<section class="related">
+<div class="kicker">12 • Continue Learning</div>
+<h2 lang="en">Related Engineering Tutorials</h2>
+<h2 lang="om">Barnoota Injinariingii Walqabatan</h2>
 
-  <div lang="en">
-    <ul>
-      <li>A transformer transfers AC energy through electromagnetic induction.</li>
-      <li>Three-phase transformers are widely used in power systems.</li>
-      <li>Star and delta are common three-phase winding connections.</li>
-      <li>Turns ratio determines the ideal voltage ratio.</li>
-      <li>Three-phase apparent power is calculated using S = √3 × VL × IL.</li>
-      <li>Electrical safety procedures must always be followed.</li>
-    </ul>
-  </div>
-
-  <div lang="om">
-    <ul>
-      <li>Tiraansfoormarri anniisaa AC induction elektiroomaagneetawaan dabarsa.</li>
-      <li>Tiraansfoormarri faazii sadii sirna humnaa keessatti bal'inaan fayyada.</li>
-      <li>Star fi Delta walqabsiisota marsaa sadii beekamoo dha.</li>
-      <li>Reeshoon marsaa reeshoo volteejii murteessa.</li>
-      <li>Humni mul'ataan S = √3 × VL × IL tiin shallagama.</li>
-      <li>Nageenya elektirikii yeroo hunda hordofuun barbaachisaa dha.</li>
-    </ul>
-  </div>
+<ul>
+<li><a href="motors-basics.html"><span lang="en">Electric Motor Basics</span><span lang="om">Bu'uura Mootara Elektirikaa</span></a></li>
+<li><a href="star-delta-motor-starter.html"><span lang="en">Star-Delta Motor Starter</span><span lang="om">Istaartara Mootaraa Star-Delta</span></a></li>
+<li><a href="electrical-power-energy.html"><span lang="en">Electrical Power, Energy and Power Factor</span><span lang="om">Humna Elektirikaa, Anniisaa fi Power Factor</span></a></li>
+<li><a href="arduino-ats-project.html"><span lang="en">Arduino Automatic Transfer Switch Project</span><span lang="om">Pirojektii Automatic Transfer Switch Arduino</span></a></li>
+<li><a href="index.html"><span lang="en">Explore All Engineering Tutorials</span><span lang="om">Barnoota Injinariingii Hunda Ilaali</span></a></li>
+</ul>
 </section>
-
-<section class="related-learning">
-  <h2>Related Engineering Tutorials</h2>
-
-  <ul>
-    <li>
-      <a href="motors-basics.html">Learn about Electric Motors</a>
-    </li>
-    <li>
-      <a href="star-delta-motor-starter.html">Learn about Star-Delta Motor Starters</a>
-    </li>
-    <li>
-      <a href="electrical-power-energy.html">Learn about Electrical Power and Energy</a>
-    </li>
-    <li>
-      <a href="index.html">Explore More Electromechanical Engineering Resources</a>
-    </li>
-  </ul>
-</section>
-
-<p><a class="back" href="index.html">← Back to Home</a></p>
 
 </main>
 
-<footer class="footer">
-  <p>© <span id="year"></span> EME | Electromechanical</p>
-  <p>Learn · Build · Maintain</p>
-  <p>
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact</a> |
-    <a href="index.html">Home</a>
-  </p>
+<footer>
+<div class="wrap">
+<p>© <span id="year"></span> EME | Electromechanical</p>
+<p lang="en">Learn · Build · Maintain</p>
+<p lang="om">Baradhu · Ijaari · Suphi</p>
+<p>
+<a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="om">Imaammata Iccitii</span></a> |
+<a href="contact.html"><span lang="en">Contact</span><span lang="om">Nu Qunnamaa</span></a> |
+<a href="index.html"><span lang="en">Home</span><span lang="om">Mana</span></a>
+</p>
+</div>
 </footer>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
 const languageButton = document.getElementById("languageButton");
+let isOromo = false;
 
-languageButton.addEventListener("click", () => {
-  const isOromo = document.body.classList.toggle("show-om");
-
+languageButton.addEventListener("click", function(){
+  isOromo = !isOromo;
+  document.body.classList.toggle("show-om", isOromo);
   document.documentElement.lang = isOromo ? "om" : "en";
-  languageButton.textContent = isOromo ? "Show English" : "Show Afaan Oromo";
+
+  languageButton.textContent = isOromo ? "English" : "Afaan Oromoo";
+
+  document.title = isOromo
+    ? "Tiraansfoormaroota Faazii Sadii | EME"
+    : "Three-Phase Transformers | EME";
+
+  updateQuizLanguage();
 });
 
+document.getElementById("year").textContent = new Date().getFullYear();
+
 const answers = {
-  q1: "b",
-  q2: "a",
-  q3: "b",
-  q4: "c",
-  q5: "a"
+  q1:"b",
+  q2:"a",
+  q3:"b",
+  q4:"c",
+  q5:"a"
 };
 
-document.getElementById("checkAnswers").addEventListener("click", () => {
-  let score = 0;
+let quizChecked = false;
 
-  Object.entries(answers).forEach(([question, correctAnswer], index) => {
-    const selected = document.querySelector(`input[name="${question}"]:checked`);
-    const feedback = document.getElementById(`f${index + 1}`);
+function updateQuizLanguage(){
+  if(!quizChecked) return;
 
-    if (selected && selected.value === correctAnswer) {
-      score++;
-      feedback.textContent = "Correct!";
+  Object.entries(answers).forEach(function([question, correct], index){
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    const feedback = document.getElementById("f" + (index + 1));
+
+    if(selected && selected.value === correct){
+      feedback.textContent = isOromo ? "Sirrii!" : "Correct!";
       feedback.className = "feedback correct";
-    } else {
-      feedback.textContent = `Incorrect. Correct answer: ${correctAnswer.toUpperCase()}`;
+    }else{
+      feedback.textContent = isOromo
+        ? "Dogoggora. Deebiin sirrii: " + correct.toUpperCase()
+        : "Incorrect. Correct answer: " + correct.toUpperCase();
       feedback.className = "feedback wrong";
     }
   });
 
-  document.getElementById("result").textContent = `Your score: ${score} / 5`;
+  const score = Object.entries(answers).filter(function([question, correct]){
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    return selected && selected.value === correct;
+  }).length;
+
+  document.getElementById("result").textContent = isOromo
+    ? "Bu'aa kee: " + score + " / 5"
+    : "Your score: " + score + " / 5";
+}
+
+document.getElementById("checkAnswers").addEventListener("click", function(){
+  quizChecked = true;
+  updateQuizLanguage();
 });
 
-document.getElementById("quiz").addEventListener("reset", () => {
-  document.querySelectorAll(".feedback").forEach(feedback => {
+document.getElementById("quiz").addEventListener("reset", function(){
+  quizChecked = false;
+
+  for(let i = 1; i <= 5; i++){
+    const feedback = document.getElementById("f" + i);
     feedback.textContent = "";
     feedback.className = "feedback";
-  });
+  }
 
   document.getElementById("result").textContent = "";
 });
