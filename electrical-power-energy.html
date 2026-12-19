@@ -6,89 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Electrical Power, Energy and Power Factor | EME</title>
-<meta name="description" content="Learn electrical power, energy consumption, power factor, active, reactive and apparent power, and single-phase and three-phase AC calculations in English and Afaan Oromoo.">
-<meta name="keywords" content="electrical power, electrical energy, power factor, active power, reactive power, apparent power, Afaan Oromo">
+<meta name="description" content="Learn electrical power, energy, AC power and power factor with formulas and practical examples in English and Afaan Oromoo.">
+<meta name="keywords" content="electrical power, electrical energy, power factor, AC circuits, Afaan Oromo, electrical engineering">
 <meta name="author" content="EME | Electromechanical">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b1f3a">
-
 <link rel="canonical" href="https://electromechanical-engineering.pages.dev/electrical-power-energy.html">
 <link rel="stylesheet" href="style.css">
 
-<meta property="og:type" content="article">
-<meta property="og:title" content="Electrical Power, Energy and Power Factor | EME">
-<meta property="og:description" content="A bilingual electrical engineering tutorial in English and Afaan Oromoo.">
-<meta property="og:url" content="https://electromechanical-engineering.pages.dev/electrical-power-energy.html">
-<meta property="og:site_name" content="EME | Electromechanical">
-
 <style>
-/* Language visibility */
-[lang="om"]{display:none}
-.show-om [lang="om"]{display:revert}
-.show-om [lang="en"]{display:none!important}
-
-.language-tools{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:18px;
+.language-switch {
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin:20px auto;
 }
-.language-tools button{
-  padding:10px 17px;
-  border:0;
-  border-radius:7px;
-  background:#1264a3;
-  color:white;
-  font-weight:700;
-  cursor:pointer;
+.language-switch button {
+padding:12px 22px;
+border:0;
+border-radius:8px;
+background:#1264a3;
+color:white;
+font-weight:bold;
+cursor:pointer;
 }
-.language-tools button:hover{background:#087b83}
-
-.formula-box{
-  background:#f0f6fa;
-  border-left:4px solid #1264a3;
-  border-radius:7px;
-  padding:14px;
-  margin:14px 0;
-  font-size:1.08rem;
-  font-weight:700;
-  overflow-wrap:anywhere;
+.language-switch button.active {
+background:#087b83;
+outline:3px solid #85e5de;
 }
-.example-box{
-  background:#f0f8f7;
-  border-left:4px solid #087b83;
-  border-radius:7px;
-  padding:15px;
-  margin:15px 0;
-}
-.warning-box{
-  background:#fff8e9;
-  border-left:4px solid #d49b29;
-  border-radius:7px;
-  padding:15px;
-  margin:15px 0;
-}
-.quiz-question{
-  border-bottom:1px solid #dce6ee;
-  padding:17px 0;
-}
-.quiz-question label{
-  display:block;
-  margin:10px 0;
-  cursor:pointer;
-}
-.quiz-question input{margin-right:7px}
-.quiz-feedback{font-weight:700;margin-top:8px;min-height:22px}
-.quiz-correct{color:#137344}
-.quiz-wrong{color:#a33b2e}
-#quiz-result{font-weight:800;margin-top:15px}
-button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:3px solid #087b83;
-  outline-offset:3px;
-}
-@media print{
-  .site-header,.navigation,.language-tools,.quiz-buttons{display:none!important}
-  [lang="en"],[lang="om"]{display:revert!important}
+[hidden] {display:none!important;}
+.formula {
+background:#f0f6fa;
+border-left:4px solid #087b83;
+padding:15px;
+margin:15px 0;
+border-radius:6px;
+font-size:1.1rem;
 }
 </style>
 </head>
@@ -97,894 +51,449 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <header class="site-header">
 <div class="wrap header-inner">
-
-<a class="brand" href="index.html" aria-label="EME Electromechanical home">
+<a class="brand" href="index.html">
 <span class="logo">EME</span>
 <span>EME | Electromechanical</span>
 </a>
-
 <nav class="navigation" aria-label="Main navigation">
-<a href="index.html">
-<span lang="en">Home</span><span lang="om">Mana</span>
-</a>
-<a href="index.html#tutorials">
-<span lang="en">Tutorials</span><span lang="om">Barnoota</span>
-</a>
-<a href="about.html">
-<span lang="en">About Us</span><span lang="om">Waa'ee Keenya</span>
-</a>
-<a href="contact.html">
-<span lang="en">Contact</span><span lang="om">Nu Qunnamaa</span>
-</a>
+<a href="index.html">Home</a>
+<a href="index.html#tutorials">Tutorials</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
 </nav>
-
 </div>
 </header>
 
 <main>
 
-<!-- HERO -->
 <section class="hero">
 <div class="wrap">
+<p class="eyebrow en">Electrical Engineering Tutorial</p>
+<p class="eyebrow om" hidden>Barnoota Injinariingii Elektirikii</p>
 
-<p class="eyebrow">
-<span lang="en">Electrical Engineering Tutorial</span>
-<span lang="om">Barnoota Injinariingii Elektirikaa</span>
+<h1 class="en">Electrical Power, Energy and Power Factor</h1>
+<h1 class="om" hidden>Humna Elektirikii, Anniisaa fi Power Factor</h1>
+
+<p class="hero-description en">
+Learn electrical power, energy consumption, AC power and power factor through simple explanations, formulas and practical examples.
+</p>
+<p class="hero-description om" hidden>
+Humna elektirikii, fayyadama anniisaa, humna AC fi Power Factor ibsa salphaa, foormulaa fi fakkeenya qabatamaa fayyadamuun baradhu.
 </p>
 
-<h1>
-<span lang="en">Electrical Power, Energy and Power Factor</span>
-<span lang="om">Humna Elektirikii, Anniisaa fi Power Factor</span>
-</h1>
-
-<p class="hero-description" lang="en">
-Understand electrical power, energy consumption and power factor
-through simple explanations, formulas and practical engineering examples.
-</p>
-
-<p class="hero-description" lang="om">
-Humna elektirikii, anniisaa elektirikii fi power factor ibsa salphaa,
-foormulaawwan fi fakkeenya qabatamaa fayyadamuun hubadhu.
-</p>
-
-<div class="language-tools">
-<button type="button" id="languageButton">Afaan Oromoo</button>
-<button type="button" onclick="window.print()">
-<span lang="en">Print / Save PDF</span>
-<span lang="om">Maxxansi / PDF Olkaa'i</span>
-</button>
+<div class="language-switch">
+<button type="button" id="englishBtn" class="active" onclick="setLanguage('en')">English</button>
+<button type="button" id="oromoBtn" onclick="setLanguage('om')">Afaan Oromoo</button>
 </div>
-
 </div>
 </section>
 
-<!-- OBJECTIVES -->
 <section>
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker">
-<span lang="en">Learning Objectives</span>
-<span lang="om">Kaayyoo Barnootaa</span>
-</p>
-
-<h2>
-<span lang="en">What You Will Learn</span>
-<span lang="om">Maal Baratta?</span>
-</h2>
-
-<p lang="en">After studying this lesson, you should be able to:</p>
-<p lang="om">Barnoota kana erga xumurtee booda dandeettiiwwan armaan gadii qabaatta:</p>
+<p class="kicker en">Learning Objectives</p>
+<p class="kicker om" hidden>Kaayyoo Barnootaa</p>
+<h2 class="en">What You Will Learn</h2>
+<h2 class="om" hidden>Waa'ee Maal Baratta?</h2>
+<p class="en">After this lesson, you should be able to:</p>
+<p class="om" hidden>Barnoota kana booda dandeettiiwwan armaan gadii qabaatta:</p>
 </div>
 
-<ul class="list">
-<li lang="en">Explain voltage, current and resistance.</li>
-<li lang="om">Voltage, current fi resistance maal akka ta'an ibsuu.</li>
-
-<li lang="en">Calculate electrical power.</li>
-<li lang="om">Humna elektirikii shallaguu.</li>
-
-<li lang="en">Calculate electrical energy consumption.</li>
-<li lang="om">Hamma anniisaa elektirikii fayyadame shallaguu.</li>
-
-<li lang="en">Understand active, reactive and apparent power.</li>
-<li lang="om">Active, reactive fi apparent power hubachuu.</li>
-
-<li lang="en">Explain power factor and its importance.</li>
-<li lang="om">Power factor fi faayidaa isaa ibsuu.</li>
-
-<li lang="en">Solve basic single-phase and three-phase problems.</li>
-<li lang="om">Gaaffilee bu'uuraa single-phase fi three-phase furuu.</li>
+<ul class="list en">
+<li>Explain voltage, current and resistance.</li>
+<li>Calculate electrical power.</li>
+<li>Calculate electrical energy consumption.</li>
+<li>Understand active, reactive and apparent power.</li>
+<li>Explain power factor and its importance.</li>
+<li>Solve basic single-phase and three-phase problems.</li>
 </ul>
-
+<ul class="list om" hidden>
+<li>Voltage, current fi resistance ibsuu.</li>
+<li>Humna elektirikii shallaguu.</li>
+<li>Fayyadama anniisaa elektirikii shallaguu.</li>
+<li>Active, reactive fi apparent power hubachuu.</li>
+<li>Power Factor fi faayidaa isaa ibsuu.</li>
+<li>Gaaffilee bu'uuraa single-phase fi three-phase furuu.</li>
+</ul>
 </div>
 </section>
 
-<!-- SECTION 1 -->
 <section class="soft">
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker">
-<span lang="en">Section 1</span><span lang="om">Kutaa 1</span>
-</p>
-<h2>
-<span lang="en">Basic Electrical Quantities</span>
-<span lang="om">Safartuuwwan Bu'uuraa Elektirikii</span>
-</h2>
-
-<p lang="en">
-Electrical systems operate using several important quantities,
-including voltage, current and resistance.
-</p>
-<p lang="om">
-Sirnoonni elektirikii safartuuwwan barbaachisoo kanneen akka
-voltage, current fi resistance fayyadamuun hojjetu.
-Isaan kun bu'uura sirna elektirikii hubachuuf barbaachisoodha.
-</p>
+<p class="kicker en">Section 1</p>
+<p class="kicker om" hidden>Kutaa 1</p>
+<h2 class="en">Basic Electrical Quantities</h2>
+<h2 class="om" hidden>Wantoota Bu'uuraa Elektirikii</h2>
+<p class="en">Electrical systems use important quantities such as voltage, current and resistance.</p>
+<p class="om" hidden>Sirnoonni elektirikii wantoota bu'uuraa kanneen akka voltage, current fi resistance fayyadamu.</p>
 </div>
 
 <div class="grid">
-
 <article class="card">
 <h3>Voltage (V)</h3>
-<p lang="en">
-Voltage is the electrical potential difference between two points.
-It provides the energy per unit charge that drives electric current
-through a circuit.
-</p>
-<p lang="om">
-Voltage jechuun garaagarummaa dandeettii elektirikii
-(electric potential) tuqaalee lama gidduu jiruudha.
-Inni chaarjii elektirikii sochoosuuf garaagarummaa dandeettii
-barbaachisu agarsiisa.
-</p>
-<p lang="en"><strong>Unit:</strong> Volt (V)</p>
-<p lang="om"><strong>Safartuu:</strong> Volt (V)</p>
+<p class="en">Voltage is the electrical potential difference between two points. It drives electric current through a circuit.</p>
+<p class="om" hidden>Voltage jechuun garaagarummaa dandeettii elektirikii tuqaalee lama gidduu jiruudha. Inni kaarentii sarkiyuutii keessa akka yaa'u taasisa.</p>
+<p><strong>Unit / Safartuu:</strong> Volt (V)</p>
 </article>
 
 <article class="card">
 <h3>Current (I)</h3>
-<p lang="en">
-Electric current is the rate of flow of electric charge
-through a conductor or circuit.
-</p>
-<p lang="om">
-Current jechuun saffisa chaarjiin elektirikii
-(electric charge) yeroo murtaa'e keessatti dabarsuudha.
-Kaarentiin sibiila elektirikii keessa yaa'a.
-</p>
-<p lang="en"><strong>Unit:</strong> Ampere (A)</p>
-<p lang="om"><strong>Safartuu:</strong> Ampere (A)</p>
+<p class="en">Electric current is the rate of flow of electric charge through a conductor.</p>
+<p class="om" hidden>Current jechuun saffisa chaarjiin elektirikii yeroo murtaa'e keessatti dabarsuudha.</p>
+<p><strong>Unit / Safartuu:</strong> Ampere (A)</p>
 </article>
 
 <article class="card">
 <h3>Resistance (R)</h3>
-<p lang="en">
-Resistance is the opposition offered by a material or circuit
-to the flow of electric current.
-</p>
-<p lang="om">
-Resistance jechuun mormii kaarentiin elektirikii sarkiyuutii
-keessa akka hin yaane ykn yaa'insi isaa akka hir'atu taasisuudha.
-Resistance guddaan yaa'insa kaarentii ni hir'isa.
-</p>
-<p lang="en"><strong>Unit:</strong> Ohm (Ω)</p>
-<p lang="om"><strong>Safartuu:</strong> Ohm (Ω)</p>
+<p class="en">Resistance is the opposition offered to the flow of electric current.</p>
+<p class="om" hidden>Resistance jechuun mormii yaa'insa kaarentii elektirikii irratti uumamuudha.</p>
+<p><strong>Unit / Safartuu:</strong> Ohm (Ω)</p>
 </article>
-
 </div>
 
 <div class="card">
-<h3>Ohm's Law / Seera Ohm</h3>
+<h3 class="en">Ohm's Law</h3>
+<h3 class="om" hidden>Seera Ohm</h3>
+<p class="en">Ohm's law describes the relationship between voltage, current and resistance under constant physical conditions.</p>
+<p class="om" hidden>Seerri Ohm hariiroo voltage, current fi resistance gidduu jiru haala qaamaa dhaabbataa keessatti ibsa.</p>
+<div class="formula"><strong>V = I × R</strong></div>
+<p class="en">Where V = voltage, I = current and R = resistance.</p>
+<p class="om" hidden>As keessatti V = voltage, I = current, R = resistance.</p>
 
-<p lang="en">
-Ohm's law describes the relationship between voltage, current
-and resistance in an ohmic conductor under constant physical conditions.
-</p>
-<p lang="om">
-Seerri Ohm hariiroo voltage, current fi resistance gidduu jiru ibsa.
-Haala ho'aan fi wanti biraa hin jijjiiramne keessatti,
-current voltage waliin kallattiin, resistance waliin immoo
-faallaa ta'een walqabata.
-</p>
-
-<div class="formula-box">V = I × R</div>
-
-<p lang="en"><strong>Where:</strong></p>
-<p lang="om"><strong>Hiika mallattoolee:</strong></p>
-
-<ul class="list">
-<li>V = Voltage (volts) / Voolteejii (Volt)</li>
-<li>I = Current (amperes) / Kaarentii (Ampere)</li>
-<li>R = Resistance (ohms) / Mormii elektirikii (Ohm)</li>
-</ul>
-
-<h3>
-<span lang="en">Worked Example</span>
-<span lang="om">Fakkeenya Shallaggii</span>
-</h3>
-
-<p lang="en">
-A circuit has a resistance of 10 Ω and a current of 2 A.
-Calculate the voltage.
-</p>
-<p lang="om">
-Sarkiyuutiin tokko resistance 10 Ω fi current 2 A qaba.
-Voltage sarkiyuutii kanaa shallagi.
-</p>
-
-<div class="example-box">
+<h3 class="en">Worked Example</h3>
+<h3 class="om" hidden>Fakkeenya Shallaggii</h3>
+<p class="en">A circuit has a resistance of 10 Ω and a current of 2 A. Calculate the voltage.</p>
+<p class="om" hidden>Sarkiyuutiin tokko resistance 10 Ω fi current 2 A qaba. Voltage isaa shallagi.</p>
 <p><strong>Solution / Furmaata:</strong></p>
 <p>V = I × R</p>
 <p>V = 2 × 10</p>
 <p><strong>V = 20 V</strong></p>
-<p lang="en">Therefore, the voltage is 20 volts.</p>
-<p lang="om">Kanaaf, voltage sarkiyuutii kanaa 20 Volt dha.</p>
 </div>
-</div>
-
 </div>
 </section>
 
-<!-- SECTION 2 -->
 <section>
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 2</span><span lang="om">Kutaa 2</span></p>
-<h2><span lang="en">Electrical Power</span><span lang="om">Humna Elektirikii</span></h2>
-
-<p lang="en">
-Electrical power is the rate at which electrical energy is transferred
-or converted into another form of energy.
-</p>
-<p lang="om">
-Humni elektirikii (Electrical Power) saffisa anniisaan elektirikii
-itti dabarfamu ykn gara hojii biraatti jijjiiramu agarsiisa.
-Safartuun isaa Watt (W) dha.
-</p>
+<p class="kicker en">Section 2</p>
+<p class="kicker om" hidden>Kutaa 2</p>
+<h2 class="en">Electrical Power</h2>
+<h2 class="om" hidden>Humna Elektirikii</h2>
+<p class="en">Electrical power is the rate at which electrical energy is transferred or converted into another form of energy.</p>
+<p class="om" hidden>Humni elektirikii saffisa anniisaan elektirikii ittiin dabarfamu ykn gara bifa anniisaa biraatti jijjiiramu agarsiisa.</p>
 </div>
 
 <div class="card">
-<h3><span lang="en">Power Formula</span><span lang="om">Foormulaa Humnaa</span></h3>
+<h3 class="en">Power Formula</h3>
+<h3 class="om" hidden>Foormulaa Humnaa</h3>
+<div class="formula"><strong>P = V × I</strong></div>
+<p class="en">P = power in watts, V = voltage in volts, I = current in amperes.</p>
+<p class="om" hidden>P = humna Watt, V = voltage Volt, I = current Ampere.</p>
 
-<div class="formula-box">P = V × I</div>
-
-<p lang="en"><strong>Where:</strong></p>
-<p lang="om"><strong>Hiika mallattoolee:</strong></p>
-
-<ul class="list">
-<li>P = Power in watts (W) / Humna, Watt (W)</li>
-<li>V = Voltage in volts (V) / Voltage, Volt (V)</li>
-<li>I = Current in amperes (A) / Current, Ampere (A)</li>
-</ul>
-
-<h3><span lang="en">Worked Example</span><span lang="om">Fakkeenya Shallaggii</span></h3>
-
-<p lang="en">
-An electrical appliance operates at 220 V and draws 5 A.
-Calculate its electrical power.
-</p>
-<p lang="om">
-Meeshaan elektirikii tokko voltage 220 V irratti hojjechaa jira;
-current 5 A harkisa. Humna isaa shallagi.
-</p>
-
-<div class="example-box">
-<p><strong>Solution / Furmaata:</strong></p>
+<h3 class="en">Worked Example</h3>
+<h3 class="om" hidden>Fakkeenya Shallaggii</h3>
+<p class="en">An appliance operates at 220 V and draws 5 A. Calculate its power.</p>
+<p class="om" hidden>Meeshaan elektirikii tokko voltage 220 V irratti hojjetee current 5 A yoo harkise, humna isaa shallagi.</p>
 <p>P = V × I</p>
 <p>P = 220 × 5</p>
 <p><strong>P = 1,100 W = 1.1 kW</strong></p>
-<p lang="en">The electrical power is 1,100 watts or 1.1 kilowatts.</p>
-<p lang="om">Humni meeshaa kanaa 1,100 Watt ykn 1.1 kilowatt dha.</p>
-</div>
 </div>
 
 <div class="card">
-<h3><span lang="en">Other Power Formulas</span><span lang="om">Foormulaawwan Humnaa Biroo</span></h3>
-
-<p lang="en">
-For a purely resistive circuit, electrical power can also be
-calculated using the following formulas.
-</p>
-<p lang="om">
-Sarkiyuutii resistance qofa qabu keessatti foormulaawwan
-armaan gadii fayyadamuun humna elektirikii shallaguu dandeenya.
-</p>
-
-<div class="formula-box">P = I²R</div>
-<div class="formula-box">P = V² / R</div>
-
-<p lang="en">These formulas are useful for resistive electrical circuits.</p>
-<p lang="om">Foormulaawwan kun sarkiyuutii resistance qabu keessatti humna elektirikii shallaguuf ni gargaaru.</p>
+<h3 class="en">Other Power Formulas</h3>
+<h3 class="om" hidden>Foormulaawwan Humnaa Biroo</h3>
+<p class="en">For a purely resistive circuit, power can also be calculated using:</p>
+<p class="om" hidden>Sarkiyuutii resistance qabu keessatti foormulaawwan armaan gadiitiin humna shallaguu dandeenya:</p>
+<div class="formula">
+<strong>P = I²R</strong><br>
+<strong>P = V²/R</strong>
 </div>
-
+<p class="en">These formulas are useful for resistive electrical circuits.</p>
+<p class="om" hidden>Foormulaawwan kun sarkiyuutii resistance qabu keessatti humna elektirikii shallaguuf gargaaru.</p>
+</div>
 </div>
 </section>
 
-<!-- SECTION 3 -->
 <section class="soft">
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 3</span><span lang="om">Kutaa 3</span></p>
-<h2><span lang="en">Electrical Energy</span><span lang="om">Anniisaa Elektirikii</span></h2>
-
-<p lang="en">
-Electrical energy is the total amount of electrical work consumed
-or delivered over a period of time. Its commercial unit is the
-kilowatt-hour (kWh).
-</p>
-<p lang="om">
-Anniisaan elektirikii hojii waliigalaa elektirikii yeroo murtaa'e
-keessatti fayyadame ykn dabarfameedha.
-Safartuun anniisaa elektirikii daldala keessatti
-kilowatt-hour (kWh) dha.
-</p>
+<p class="kicker en">Section 3</p>
+<p class="kicker om" hidden>Kutaa 3</p>
+<h2 class="en">Electrical Energy</h2>
+<h2 class="om" hidden>Anniisaa Elektirikii</h2>
+<p class="en">Electrical energy is the total electrical work consumed or delivered over time. Its commercial unit is the kilowatt-hour (kWh).</p>
+<p class="om" hidden>Anniisaan elektirikii hojii elektirikii yeroo murtaa'e keessatti fayyadame ykn dabarfameedha. Safartuun isaa daldala keessatti kilowatt-hour (kWh) dha.</p>
 </div>
 
 <div class="card">
-<h3><span lang="en">Energy Formula</span><span lang="om">Foormulaa Anniisaa</span></h3>
+<h3 class="en">Energy Formula</h3>
+<h3 class="om" hidden>Foormulaa Anniisaa</h3>
+<div class="formula"><strong>E = P × t</strong></div>
+<p class="en">E = energy, P = power, t = time.</p>
+<p class="om" hidden>E = anniisaa, P = humna, t = yeroo.</p>
+<p class="en">When power is measured in kilowatts and time in hours, energy is obtained in kWh. One kWh is commonly called one unit of electricity.</p>
+<p class="om" hidden>Humni kilowatt'n, yeroo immoo sa'aatiin yoo safarame, anniisaan kWh dhaan argama. kWh tokko yeroo baay'ee yuunitii elektirikii tokko jedhama.</p>
 
-<div class="formula-box">E = P × t</div>
-
-<p lang="en"><strong>Where:</strong></p>
-<p lang="om"><strong>Hiika mallattoolee:</strong></p>
-
-<ul class="list">
-<li>E = Energy / Anniisaa</li>
-<li>P = Power / Humna</li>
-<li>t = Time / Yeroo</li>
-</ul>
-
-<p lang="en">
-When power is measured in kilowatts and time in hours,
-energy is obtained in kilowatt-hours (kWh).
-</p>
-<p lang="om">
-Humni kilowatt'n, yeroo immoo sa'aatiin yoo safarame,
-anniisaan kilowatt-hour (kWh) dhaan argama.
-</p>
-
-<p lang="en">One kilowatt-hour is commonly called one unit of electrical energy.</p>
-<p lang="om">Kilowatt-hour tokko yeroo baay'ee yuunitii elektirikii tokko jedhamee waamama.</p>
-
-<h3><span lang="en">Practical Example</span><span lang="om">Fakkeenya Qabatamaa</span></h3>
-
-<p lang="en">
-A 2 kW electric heater operates for 3 hours.
-Calculate the energy consumed.
-</p>
-<p lang="om">
-Meeshaan ho'isaa elektirikii humna 2 kW qabu sa'aatii 3f yoo hojjetee,
-anniisaa inni fayyadame shallagi.
-</p>
-
-<div class="example-box">
-<p><strong>Solution / Furmaata:</strong></p>
-<p>Energy = Power × Time</p>
+<h3 class="en">Practical Example</h3>
+<h3 class="om" hidden>Fakkeenya Qabatamaa</h3>
+<p class="en">A 2 kW electric heater operates for 3 hours. Calculate the energy consumed.</p>
+<p class="om" hidden>Meeshaan ho'isaa elektirikii humna 2 kW qabu sa'aatii 3f yoo hojjetee, anniisaa inni fayyadame shallagi.</p>
+<p>E = P × t</p>
 <p>E = 2 × 3</p>
 <p><strong>E = 6 kWh</strong></p>
-<p lang="en">The heater consumes 6 units of electrical energy.</p>
-<p lang="om">Meeshaan ho'isaa kun yuunitii elektirikii 6 (6 kWh) fayyadameera.</p>
+<p class="en">The heater consumes 6 units of electrical energy.</p>
+<p class="om" hidden>Meeshaan ho'isaa kun yuunitii elektirikii 6 fayyadameera.</p>
 </div>
-</div>
-
 </div>
 </section>
 
-<!-- SECTION 4 -->
 <section>
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 4</span><span lang="om">Kutaa 4</span></p>
-<h2><span lang="en">Power in AC Circuits</span><span lang="om">Humna Sarkiyuutii AC Keessatti</span></h2>
-
-<p lang="en">
-Alternating current (AC) circuits have three important power quantities:
-active power, reactive power and apparent power.
-</p>
-<p lang="om">
-Sirna kaarentii jijjiiramaa (AC) keessatti humni elektirikii gosa sadi qaba.
-Isaanis Active Power, Reactive Power fi Apparent Power jedhamu.
-Tokkoon tokkoon isaanii hojii adda addaa qabu.
-</p>
+<p class="kicker en">Section 4</p>
+<p class="kicker om" hidden>Kutaa 4</p>
+<h2 class="en">Power in AC Circuits</h2>
+<h2 class="om" hidden>Humna Sarkiyuutii AC Keessatti</h2>
+<p class="en">AC circuits have three important power quantities: active power, reactive power and apparent power.</p>
+<p class="om" hidden>Sarkiyuutii AC keessatti gosoonni humnaa sadii jiru: Active Power, Reactive Power fi Apparent Power.</p>
 </div>
 
 <div class="grid">
-
 <article class="card">
 <h3>Active Power (P)</h3>
-<p lang="en">
-Active power is the average power that performs useful work,
-such as producing heat, light or mechanical motion.
-</p>
-<p lang="om">
-Active Power jechuun humna elektirikii hojii faayidaa qabu
-raawwachuuf ooluudha. Fakkeenyaaf, ibsaa ibsuu, motora naannessuu
-fi meeshaalee elektirikii hojjechiisuuf tajaajila.
-</p>
-<p lang="en"><strong>Unit:</strong> Watt (W)</p>
-<p lang="om"><strong>Safartuu:</strong> Watt (W)</p>
+<p class="en">Active power performs useful work, such as producing heat, light or mechanical motion.</p>
+<p class="om" hidden>Active Power humna hojii faayidaa qabu raawwatuudha. Fakkeenyaaf ibsaa ibsuu, ho'a uumuu fi motora naannessuu.</p>
+<p><strong>Unit / Safartuu:</strong> Watt (W)</p>
 </article>
 
 <article class="card">
 <h3>Reactive Power (Q)</h3>
-<p lang="en">
-Reactive power is associated with the exchange of energy between
-the source and reactive components such as inductors and capacitors.
-</p>
-<p lang="om">
-Reactive Power jechuun humna elektirikii hojii kallattiin hin hojjenne,
-garuu dirree maagneetii fi elektirikii meeshaalee akka motoraa fi
-tiraansifoormaraa keessatti uumuuf barbaachisuudha.
-</p>
-<p lang="en"><strong>Unit:</strong> volt-ampere reactive (VAR)</p>
-<p lang="om"><strong>Safartuu:</strong> VAR</p>
+<p class="en">Reactive power is associated with energy exchange between the source and reactive components such as inductors and capacitors.</p>
+<p class="om" hidden>Reactive Power jijjiirraa anniisaa madda elektirikii fi meeshaalee akka inductor fi capacitor gidduutti uumamuun walqabata.</p>
+<p><strong>Unit / Safartuu:</strong> VAR</p>
 </article>
 
 <article class="card">
 <h3>Apparent Power (S)</h3>
-<p lang="en">
-Apparent power is the product of RMS voltage and RMS current
-in an AC circuit. It represents the total volt-ampere loading
-of the circuit.
-</p>
-<p lang="om">
-Apparent Power jechuun bu'aa voltage RMS fi current RMS
-walitti baay'isuu irraa argamuudha. Inni Active Power fi
-Reactive Power waliin hariiroo qaba.
-</p>
-<p lang="en"><strong>Unit:</strong> volt-ampere (VA)</p>
-<p lang="om"><strong>Safartuu:</strong> VA</p>
+<p class="en">Apparent power is the product of RMS voltage and RMS current in an AC circuit.</p>
+<p class="om" hidden>Apparent Power bu'aa voltage RMS fi current RMS walitti baay'isuu irraa argamuudha.</p>
+<p><strong>Unit / Safartuu:</strong> VA</p>
 </article>
-
 </div>
 
 <div class="card">
-<h3><span lang="en">Single-Phase AC Power</span><span lang="om">Humna AC Faazii Tokkoo</span></h3>
-
-<p lang="en">
-For a sinusoidal single-phase AC system, the following formulas
-are used to calculate power.
-</p>
-<p lang="om">
-Sirna AC single-phase keessatti, yoo voltage fi current sinusoidal
-ta'an, foormulaawwan armaan gadii humna elektirikii shallaguuf fayyadu.
-</p>
-
-<div class="formula-box">Apparent Power: S = V × I</div>
-<div class="formula-box">Active Power: P = V × I × cos φ</div>
-<div class="formula-box">Reactive Power: Q = V × I × sin φ</div>
-
-<p lang="en">Where: S = VA, P = W, Q = VAR.</p>
-<p lang="om">Bakka: S = Apparent Power (VA), P = Active Power (W), Q = Reactive Power (VAR).</p>
-
-<h3><span lang="en">Balanced Three-Phase AC Power</span><span lang="om">Humna AC Faazii Sadii Madaalawaa</span></h3>
-
-<p lang="en">
-In a balanced three-phase AC system, total power can be calculated
-using line voltage and line current.
-</p>
-<p lang="om">
-Sirna AC three-phase madaalawaa keessatti, foormulaawwan armaan gadii
-fayyadamuun humna waliigalaa shallaguu dandeenya.
-</p>
-
-<div class="formula-box">Apparent Power: S = √3 × V<sub>L</sub> × I<sub>L</sub></div>
-<div class="formula-box">Active Power: P = √3 × V<sub>L</sub> × I<sub>L</sub> × cos φ</div>
-<div class="formula-box">Reactive Power: Q = √3 × V<sub>L</sub> × I<sub>L</sub> × sin φ</div>
-
-<p lang="en"><strong>Where:</strong></p>
-<p lang="om"><strong>Bakka:</strong></p>
-<ul class="list">
-<li>V<sub>L</sub> = Line voltage / Voltage sararaa (V)</li>
-<li>I<sub>L</sub> = Line current / Current sararaa (A)</li>
-<li>φ = Phase angle between voltage and current / Kofa voltage fi current gidduu jiru</li>
-<li>√3 ≈ 1.732</li>
-</ul>
-
-<div class="warning-box">
-<strong lang="en">Important:</strong>
-<strong lang="om">Hubachiisa:</strong>
-<p lang="en">
-These formulas use RMS voltage and current.
-The three-phase formulas assume a balanced system and sinusoidal waveforms.
-</p>
-<p lang="om">
-Foormulaawwan kana keessatti voltage fi current gatii RMS ta'een fudhatamu.
-Foormulaawwan three-phase immoo sirna madaalawaa (balanced system)
-fi waveform sinusoidal irratti hundaa'u.
-</p>
-</div>
+<h3 class="en">Single-Phase AC Power</h3>
+<h3 class="om" hidden>Humna AC Single-Phase</h3>
+<p class="en">For a sinusoidal single-phase AC system:</p>
+<p class="om" hidden>Sirma AC single-phase sinusoidal keessatti:</p>
+<div class="formula">
+S = V × I<br>
+P = V × I × cos φ<br>
+Q = V × I × sin φ
 </div>
 
+<h3 class="en">Balanced Three-Phase AC Power</h3>
+<h3 class="om" hidden>Humna AC Three-Phase Madaalawaa</h3>
+<p class="en">For a balanced three-phase AC system:</p>
+<p class="om" hidden>Sirma AC three-phase madaalawaa keessatti:</p>
+<div class="formula">
+S = √3 × VL × IL<br>
+P = √3 × VL × IL × cos φ<br>
+Q = √3 × VL × IL × sin φ
+</div>
+
+<p class="en">VL = line voltage, IL = line current, φ = phase angle, √3 ≈ 1.732.</p>
+<p class="om" hidden>VL = voltage sararaa, IL = current sararaa, φ = kofa phase, √3 ≈ 1.732.</p>
+
+<p class="en"><strong>Important:</strong> These formulas use RMS values and assume balanced three-phase loads and sinusoidal waveforms.</p>
+<p class="om" hidden><strong>Hubachiisa:</strong> Foormulaawwan kun gatii RMS fayyadamu. Foormulaan three-phase sirna madaalawaa fi waveform sinusoidal irratti hundaa'a.</p>
+</div>
 </div>
 </section>
 
-<!-- SECTION 5 -->
 <section class="soft">
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 5</span><span lang="om">Kutaa 5</span></p>
-<h2>Power Factor</h2>
-<h2 lang="om">Power Factor (Reeshoo Humnaa)</h2>
-
-<p lang="en">
-Power factor indicates the relationship between active power and
-apparent power in an AC system. It helps describe how effectively
-electrical power is used.
-</p>
-<p lang="om">
-Power Factor jechuun sirna AC keessatti Active Power fi Apparent Power
-gidduu hariiroo jiru agarsiisa. Power Factor gaariin sirna elektirikii
-keessatti kaarentii hir'isuu fi gahumsa fooyyessuu keessatti gargaara.
-</p>
+<p class="kicker en">Section 5</p>
+<p class="kicker om" hidden>Kutaa 5</p>
+<h2 class="en">Power Factor</h2>
+<h2 class="om" hidden>Power Factor</h2>
+<p class="en">Power factor indicates the relationship between active power and apparent power in an AC system.</p>
+<p class="om" hidden>Power Factor sirna AC keessatti hariiroo Active Power fi Apparent Power gidduu jiru agarsiisa.</p>
 </div>
 
 <div class="card">
-<h3><span lang="en">Power Factor Formula</span><span lang="om">Foormulaa Power Factor</span></h3>
-
-<div class="formula-box">Power Factor = P / S</div>
-<div class="formula-box">For sinusoidal AC: Power Factor = cos φ</div>
-
-<p lang="en">
-Power factor is active power (P) divided by apparent power (S).
-For sinusoidal AC, power factor equals cos φ.
-</p>
-<p lang="om">
-Power Factor jechuun Active Power (P) Apparent Power (S) irratti
-hiramee argamuudha. Sirna sinusoidal AC keessatti power factor cos φ wajjin walqixa.
-</p>
-
-<p lang="en">
-For ordinary sinusoidal AC loads, the power factor magnitude is between 0 and 1.
-</p>
-<p lang="om">
-Sirna AC sinusoidal idilee keessatti gatiin Power Factor 0 fi 1 gidduutti argama.
-</p>
-
-<h3><span lang="en">Worked Example</span><span lang="om">Fakkeenya Shallaggii</span></h3>
-
-<p lang="en">
-An AC load consumes 800 W of active power and has an apparent power
-of 1,000 VA. Calculate its power factor.
-</p>
-<p lang="om">
-Meeshaan AC tokko Active Power 800 W fi Apparent Power 1,000 VA qaba.
-Power Factor isaa shallagi.
-</p>
-
-<div class="example-box">
-<p><strong>Solution / Furmaata:</strong></p>
-<p>Power factor = P / S</p>
-<p>Power factor = 800 / 1,000</p>
-<p><strong>Power factor = 0.8</strong></p>
-<p lang="en">The power factor is 0.8.</p>
-<p lang="om">Power Factor meeshaa kanaa 0.8 dha.</p>
+<h3 class="en">Power Factor Formula</h3>
+<h3 class="om" hidden>Foormulaa Power Factor</h3>
+<div class="formula">
+Power Factor = P / S<br>
+For sinusoidal AC: Power Factor = cos φ
 </div>
+<p class="en">For ordinary sinusoidal AC loads, the power factor magnitude is between 0 and 1.</p>
+<p class="om" hidden>Load AC sinusoidal idilee keessatti gatiin Power Factor 0 fi 1 gidduutti argama.</p>
 
-<h3><span lang="en">Why Is Power Factor Important?</span><span lang="om">Power Factor Maaliif Barbaachisa?</span></h3>
+<h3 class="en">Worked Example</h3>
+<h3 class="om" hidden>Fakkeenya Shallaggii</h3>
+<p class="en">An AC load consumes 800 W active power and has apparent power of 1,000 VA. Calculate its power factor.</p>
+<p class="om" hidden>Load AC tokko Active Power 800 W fi Apparent Power 1,000 VA qaba. Power Factor isaa shallagi.</p>
+<p>Power Factor = P / S</p>
+<p>= 800 / 1,000</p>
+<p><strong>Power Factor = 0.8</strong></p>
 
-<p lang="en">Improving power factor can provide several benefits in electrical installations.</p>
-<p lang="om">Power Factor fooyyessuun sirna elektirikii keessatti faayidaalee hedduu qaba.</p>
-
-<ul class="list">
-<li lang="en">Reduces current for a given active power and voltage.</li>
-<li lang="om">Humna hojii fi voltage murtaa'eef current hir'isa.</li>
-
-<li lang="en">Can reduce electrical distribution losses.</li>
-<li lang="om">Kasaaraa anniisaa sarara raabsaa keessatti uumamu hir'isuu danda'a.</li>
-
-<li lang="en">Helps improve the utilization of electrical equipment.</li>
-<li lang="om">Meeshaalee elektirikii sirnaan fayyadamuuf gargaara.</li>
-
-<li lang="en">Can reduce voltage drop in electrical cables.</li>
-<li lang="om">Voltage drop kaabalii elektirikii keessatti uumamu hir'isuu danda'a.</li>
-
-<li lang="en">May reduce power-factor-related charges where applicable.</li>
-<li lang="om">Bakka kaffaltiin power factor jiraatutti baasii hir'isuu danda'a.</li>
+<h3 class="en">Why Is Power Factor Important?</h3>
+<h3 class="om" hidden>Power Factor Maaliif Barbaachisa?</h3>
+<ul class="list en">
+<li>Reduces current for a given active power and voltage.</li>
+<li>Can reduce electrical distribution losses.</li>
+<li>Improves utilization of electrical equipment.</li>
+<li>Can reduce voltage drop in cables.</li>
+<li>May reduce power-factor-related charges where applicable.</li>
+</ul>
+<ul class="list om" hidden>
+<li>Humna hojii fi voltage murtaa'eef current hir'isa.</li>
+<li>Kasaaraa anniisaa sarara raabsaa hir'isuu danda'a.</li>
+<li>Meeshaalee elektirikii sirnaan fayyadamuuf gargaara.</li>
+<li>Voltage drop kaabalii keessatti uumamu hir'isuu danda'a.</li>
+<li>Bakka kaffaltiin Power Factor jiraatutti baasii hir'isuu danda'a.</li>
 </ul>
 
-<h3><span lang="en">Power Factor Correction</span><span lang="om">Sirreeffama Power Factor</span></h3>
-
-<p lang="en">
-Power factor correction is commonly achieved by installing appropriately
-rated capacitors in systems with inductive loads. The correction equipment
-must be properly designed and selected for the installation.
-</p>
-<p lang="om">
-Power factor fooyyessuun yeroo baay'ee sirna load inductive qabu keessatti
-capacitor sirnaan filatame fayyadamuun raawwatama.
-Meeshaan fooyya'iinsaa sirna elektirikii sanaaf mijataa ta'uu qaba.
-</p>
-
-<div class="warning-box">
-<strong lang="en">Engineering note:</strong>
-<strong lang="om">Yaadannoo injinariingii:</strong>
-<p lang="en">
-Capacitor-bank sizing and installation require proper load assessment,
-protection, switching equipment and engineering design.
-</p>
-<p lang="om">
-Baay'ina capacitor bank fi dhaabbii isaa murteessuuf madaallii fe'umsaa,
-meeshaalee eegumsaa, switching fi dizaayinii injinariingii sirrii barbaachisa.
-</p>
+<h3 class="en">Power Factor Correction</h3>
+<h3 class="om" hidden>Fooyya'iinsa Power Factor</h3>
+<p class="en">Power factor correction is commonly achieved by installing appropriately rated capacitors in systems with inductive loads. The equipment must be properly designed and selected.</p>
+<p class="om" hidden>Power Factor fooyyessuun yeroo baay'ee sirna load inductive qabu keessatti capacitor dandeettii sirrii qabu dhaabuun raawwatama. Meeshaan kun sirnaan dizaayinii fi filatamuu qaba.</p>
 </div>
-</div>
-
 </div>
 </section>
 
-<!-- SECTION 6 -->
 <section>
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 6</span><span lang="om">Kutaa 6</span></p>
-<h2><span lang="en">Practical Applications</span><span lang="om">Itti Fayyadama Qabatamaa</span></h2>
-
-<p lang="en">
-Electrical power and energy calculations are important in everyday
-engineering work and electrical installations.
-</p>
-<p lang="om">
-Barnoota humna elektirikii fi anniisaa kana jireenya guyyaa guyyaa
-keessatti hojii irra oolchuu dandeenya. Fayyadama elektirikii mana
-keessatti shallaguu, baasii ibsaa tilmaamuu, humna motoraa hubachuu
-fi gahumsa sirna elektirikii fooyyessuu keessatti nu gargaara.
-</p>
+<p class="kicker en">Section 6</p>
+<p class="kicker om" hidden>Kutaa 6</p>
+<h2 class="en">Practical Applications</h2>
+<h2 class="om" hidden>Fayyadama Qabatamaa</h2>
+<p class="en">Power and energy calculations are important in everyday engineering work and electrical installations.</p>
+<p class="om" hidden>Shallaggiin humnaa fi anniisaa hojii injinariingii guyyaa guyyaa fi dhaabbii elektirikii keessatti barbaachisaa dha.</p>
 </div>
 
 <div class="grid">
-
 <article class="card">
-<h3><span lang="en">Electric Motors</span><span lang="om">Mootaroota Elektirikaa</span></h3>
-<p lang="en">
-Engineers use power calculations to select motors, estimate current
-and evaluate motor performance.
-</p>
-<p lang="om">
-Injineroonni foormulaa humna elektirikii fayyadamuun motora hojii
-barbaadamuuf mijatu filatu, current barbaachisu tilmaamu
-fi raawwii motoraa madaalu.
-</p>
+<h3 class="en">Electric Motors</h3>
+<h3 class="om" hidden>Motora Elektirikii</h3>
+<p class="en">Engineers use power calculations to select motors, estimate current and evaluate motor performance.</p>
+<p class="om" hidden>Injineroonni shallaggii humnaa fayyadamuun motora filatu, current barbaachisu tilmaamu fi raawwii motoraa madaalu.</p>
 </article>
 
 <article class="card">
-<h3><span lang="en">Electrical Installations</span><span lang="om">Dhaabbiiwwan Elektirikaa</span></h3>
-<p lang="en">
-Power and current calculations help with appropriate cable,
-protection and equipment selection.
-</p>
-<p lang="om">
-Shallaggiin humnaa fi current filannoo kaabalii, meeshaalee eegumsaa
-(protection devices) fi meeshaalee elektirikii sirrii ta'an filachuuf gargaara.
-</p>
+<h3 class="en">Electrical Installations</h3>
+<h3 class="om" hidden>Dhaabbii Elektirikii</h3>
+<p class="en">Power and current calculations help select suitable cables, protective devices and electrical equipment.</p>
+<p class="om" hidden>Shallaggiin humnaa fi current kaabalii, meeshaalee eegumsaa fi meeshaalee elektirikii sirrii filachuuf gargaara.</p>
 </article>
 
 <article class="card">
-<h3><span lang="en">Energy Management</span><span lang="om">Bulchiinsa Anniisaa</span></h3>
-<p lang="en">
-Energy calculations help estimate electricity consumption,
-understand energy bills and manage operating costs.
-</p>
-<p lang="om">
-Shallaggiin anniisaa hamma elektirikii fayyadame tilmaamuuf,
-baasii ibsaa shallaguuf fi fayyadama anniisaa sirnaan bulchuuf gargaara.
-</p>
+<h3 class="en">Energy Management</h3>
+<h3 class="om" hidden>Bulchiinsa Anniisaa</h3>
+<p class="en">Energy calculations help estimate electricity consumption, understand bills and manage operating costs.</p>
+<p class="om" hidden>Shallaggiin anniisaa hamma elektirikii fayyadame tilmaamuuf, kaffaltii ibsaa hubachuu fi baasii hojii bulchuuf gargaara.</p>
 </article>
-
 </div>
 </div>
 </section>
 
-<!-- SECTION 7 -->
 <section class="soft">
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Section 7</span><span lang="om">Kutaa 7</span></p>
-<h2><span lang="en">Practice Questions</span><span lang="om">Gaaffilee Shaakalaa</span></h2>
-
-<p lang="en">Try solving these questions before checking your answers.</p>
-<p lang="om">Deebii kee osoo hin qoratin dura gaaffilee armaan gadii ofii keetii yaali.</p>
-</div>
-
-<div class="card" id="quiz">
-
-<form>
-
-<div class="quiz-question">
-<strong lang="en">1. A 12 Ω resistor carries a current of 3 A. Calculate the voltage.</strong>
-<strong lang="om">1. Resistance 12 Ω qabu tokko current 3 A yoo dabarse, voltage isaa shallagi.</strong>
-
-<label><input type="radio" name="q1" value="a"> 4 V</label>
-<label><input type="radio" name="q1" value="b"> 36 V</label>
-<label><input type="radio" name="q1" value="c"> 15 V</label>
-<div class="quiz-feedback" id="f1" aria-live="polite"></div>
-</div>
-
-<div class="quiz-question">
-<strong lang="en">2. An appliance operates at 230 V and draws 4 A. Calculate its power.</strong>
-<strong lang="om">2. Meeshaan elektirikii tokko voltage 230 V irratti hojjetee current 4 A yoo harkise, humna isaa shallagi.</strong>
-
-<label><input type="radio" name="q2" value="a"> 234 W</label>
-<label><input type="radio" name="q2" value="b"> 920 W</label>
-<label><input type="radio" name="q2" value="c"> 460 W</label>
-<div class="quiz-feedback" id="f2" aria-live="polite"></div>
-</div>
-
-<div class="quiz-question">
-<strong lang="en">3. A 1.5 kW motor operates for 4 hours. Calculate the energy consumed.</strong>
-<strong lang="om">3. Motoraan humna 1.5 kW qabu tokko sa'aatii 4f yoo hojjetee, anniisaa inni fayyadame shallagi.</strong>
-
-<label><input type="radio" name="q3" value="a"> 5.5 kWh</label>
-<label><input type="radio" name="q3" value="b"> 6 kWh</label>
-<label><input type="radio" name="q3" value="c"> 4 kWh</label>
-<div class="quiz-feedback" id="f3" aria-live="polite"></div>
-</div>
-
-<div class="quiz-question">
-<strong lang="en">4. A load consumes 900 W and has apparent power of 1,200 VA. Calculate its power factor.</strong>
-<strong lang="om">4. Meeshaan tokko Active Power 900 W fi Apparent Power 1,200 VA yoo qabaate, Power Factor isaa shallagi.</strong>
-
-<label><input type="radio" name="q4" value="a"> 0.75</label>
-<label><input type="radio" name="q4" value="b"> 1.33</label>
-<label><input type="radio" name="q4" value="c"> 2.1</label>
-<div class="quiz-feedback" id="f4" aria-live="polite"></div>
-</div>
-
-<div class="quiz-question">
-<strong lang="en">5. Which equipment is commonly used for power factor correction of inductive loads?</strong>
-<strong lang="om">5. Fe'umsota inductive keessatti Power Factor sirreessuuf meeshaan kam yeroo baay'ee fayyada?</strong>
-
-<label><input type="radio" name="q5" value="a"> Transformer</label>
-<label><input type="radio" name="q5" value="b"> Capacitor</label>
-<label><input type="radio" name="q5" value="c"> Fuse</label>
-<div class="quiz-feedback" id="f5" aria-live="polite"></div>
-</div>
-
-<div class="quiz-buttons">
-<button type="button" class="btn btn-primary" id="checkAnswers">
-<span lang="en">Check Answers</span><span lang="om">Deebii Qoradhu</span>
-</button>
-<button type="reset" class="btn">
-<span lang="en">Reset Quiz</span><span lang="om">Irra Deebi'i</span>
-</button>
-</div>
-
-<p id="quiz-result" aria-live="polite"></p>
-
-</form>
+<p class="kicker en">Test Your Knowledge</p>
+<p class="kicker om" hidden>Hubannoo Kee Qori</p>
+<h2 class="en">Practice Questions</h2>
+<h2 class="om" hidden>Gaaffilee Shaakalaa</h2>
+<p class="en">Try solving these questions using the formulas you have learned.</p>
+<p class="om" hidden>Foormulaawwan baratte fayyadamuun gaaffilee armaan gadii yaali.</p>
 </div>
 
 <div class="card">
-<h3><span lang="en">Important Note</span><span lang="om">Hubachiisa Barbaachisaa</span></h3>
-<p lang="en">
-These examples introduce basic electrical calculations.
-Real installations require appropriate engineering design,
-equipment ratings, protective devices and applicable electrical safety standards.
-</p>
-<p lang="om">
-Fakkeenyoonni kun shallaggii bu'uuraa elektirikii barsiisuuf qophaa'an.
-Hojii elektirikii qabatamaa keessatti dizaayiniin injinariingii sirrii,
-dandeettiin meeshaalee (equipment ratings), meeshaaleen eegumsaa
-fi seerota nageenya elektirikii kabajuun barbaachisaadha.
-</p>
+<ol class="list">
+<li>
+<span class="en">A 12 Ω resistor carries a current of 3 A. Calculate the voltage.</span>
+<span class="om" hidden>Resistance 12 Ω qabu tokko current 3 A yoo dabarse, voltage isaa shallagi.</span>
+</li>
+<li>
+<span class="en">An appliance operates at 230 V and draws 4 A. Calculate its power.</span>
+<span class="om" hidden>Meeshaan tokko voltage 230 V irratti hojjetee current 4 A yoo harkise, humna isaa shallagi.</span>
+</li>
+<li>
+<span class="en">A 1.5 kW motor operates for 4 hours. Calculate energy in kWh.</span>
+<span class="om" hidden>Motoraan 1.5 kW qabu sa'aatii 4f yoo hojjetee, anniisaa kWh'n shallagi.</span>
+</li>
+<li>
+<span class="en">A load consumes 900 W and has apparent power of 1,200 VA. Calculate its power factor.</span>
+<span class="om" hidden>Load tokko Active Power 900 W fi Apparent Power 1,200 VA yoo qabaate, Power Factor isaa shallagi.</span>
+</li>
+<li>
+<span class="en">State two advantages of improving power factor.</span>
+<span class="om" hidden>Faayidaalee Power Factor fooyyessuu keessaa lama ibsi.</span>
+</li>
+</ol>
 </div>
 
-</div>
-</section>
-
-<!-- SUMMARY -->
-<section>
-<div class="wrap">
 <div class="card">
-
-<div class="section-head">
-<p class="kicker"><span lang="en">Lesson Summary</span><span lang="om">Cuunfaa Barnootaa</span></p>
-<h2><span lang="en">Key Points to Remember</span><span lang="om">Wantoota Yaadachuu Qabdu</span></h2>
-</div>
-
-<ul class="list">
-<li lang="en">Voltage is the electrical potential difference between two points.</li>
-<li lang="om">Voltage jechuun garaagarummaa dandeettii elektirikii tuqaalee lama gidduu jiruudha.</li>
-
-<li lang="en">Current is the flow of electric charge.</li>
-<li lang="om">Current jechuun yaa'insa chaarjii elektirikii ti.</li>
-
-<li lang="en">Resistance opposes the flow of current.</li>
-<li lang="om">Resistance yaa'insa current morma.</li>
-
-<li lang="en">Electrical power is measured in watts.</li>
-<li lang="om">Humni elektirikii Watt dhaan safarama.</li>
-
-<li lang="en">Electrical energy consumption is commonly measured in kWh.</li>
-<li lang="om">Fayyadamni anniisaa elektirikii yeroo baay'ee kWh dhaan safarama.</li>
-
-<li lang="en">Active, reactive and apparent power describe different AC power quantities.</li>
-<li lang="om">Active, reactive fi apparent power hamma humnaa AC adda addaa ibsu.</li>
-
-<li lang="en">Power factor is the ratio of active power to apparent power.</li>
-<li lang="om">Power factor reeshoo Active Power fi Apparent Power gidduu jiruudha.</li>
-
-<li lang="en">Balanced three-phase power formulas use √3 times line voltage and line current.</li>
-<li lang="om">Foormulaan humna three-phase madaalawaa √3, voltage sararaa fi current sararaa fayyadama.</li>
-</ul>
-
+<h3 class="en">Important Safety Note</h3>
+<h3 class="om" hidden>Hubachiisa Nageenyaa</h3>
+<p class="en">These examples introduce basic electrical calculations. Real installations require proper engineering design, equipment ratings, protective devices and compliance with electrical safety standards. Electrical work must be performed by qualified personnel.</p>
+<p class="om" hidden>Fakkeenyoonni kun shallaggii bu'uuraa elektirikii barsiisu. Hojii elektirikii qabatamaa keessatti dizaayiniin injinariingii sirrii, dandeettiin meeshaalee, meeshaaleen eegumsaa fi seerota nageenya elektirikii kabajuun barbaachisaadha. Hojii elektirikii namoota gahumsa qaban qofatu hojjechuu qaba.</p>
 </div>
 </div>
 </section>
 
-<!-- CONTINUE LEARNING -->
 <section>
 <div class="wrap">
-
 <div class="callout">
 <div>
-<h2><span lang="en">Continue Learning</span><span lang="om">Barnoota Itti Fufi</span></h2>
-
-<p lang="en">
-Explore more electrical and electromechanical engineering tutorials
-and practical projects.
-</p>
-<p lang="om">
-Barnoota elektirikii fi electromechanical engineering dabalataa
-akkasumas pirojektoota qabatamaa qoradhu.
-</p>
+<h2 class="en">Continue Learning</h2>
+<h2 class="om" hidden>Barachuu Itti Fufi</h2>
+<p class="en">Explore more electrical and electromechanical engineering tutorials and projects.</p>
+<p class="om" hidden>Barnoota elektirikii fi electromechanical engineering dabalataa fi pirojektoota biroo qoradhu.</p>
 </div>
-
 <a class="btn btn-primary" href="index.html#tutorials">
-<span lang="en">Explore Tutorials</span>
-<span lang="om">Barnoota Ilaali</span>
+<span class="en">Explore Tutorials</span>
+<span class="om" hidden>Barnoota Ilaali</span>
 </a>
 </div>
-
 </div>
 </section>
 
-<!-- RELATED LESSONS -->
 <section>
 <div class="wrap">
-
 <div class="section-head">
-<p class="kicker"><span lang="en">Related Lessons</span><span lang="om">Barnoota Walqabatan</span></p>
-<h2><span lang="en">Explore More Tutorials</span><span lang="om">Barnoota Dabalataa Qoradhu</span></h2>
+<p class="kicker en">Related Lessons</p>
+<p class="kicker om" hidden>Barnoota Walqabatan</p>
+<h2 class="en">Explore More Tutorials</h2>
+<h2 class="om" hidden>Barnoota Dabalataa</h2>
 </div>
 
 <div class="grid">
-
 <article class="card">
-<h3><span lang="en">Electric Motor Basics</span><span lang="om">Bu'uura Mootara Elektirikaa</span></h3>
-<p lang="en">Learn motor types, components, working principles and practical applications.</p>
-<p lang="om">Gosa mootaraa, qaamolee isaa, seera hojii fi itti fayyadama isaa baradhu.</p>
-<a href="motors-basics.html">
-<span lang="en">Read Motor Basics</span><span lang="om">Bu'uura Mootaraa Dubbisi</span>
-</a>
+<h3>Electric Motor Basics</h3>
+<p class="en">Learn motor types, components, working principles and applications.</p>
+<p class="om" hidden>Gosa motoraa, qaamolee isaa, akkaataa hojii fi itti fayyadama isaa baradhu.</p>
+<a href="motors-basics.html">Read Tutorial / Baradhu</a>
 </article>
 
 <article class="card">
-<h3><span lang="en">Three-Phase Transformers</span><span lang="om">Tiraansfoormaroota Faazii Sadii</span></h3>
-<p lang="en">Understand transformer construction, operation, connections and calculations.</p>
-<p lang="om">Ijaarsa tiraansfoormaraa, hojii, walqabsiisa fi shallaggii isaa hubadhu.</p>
-<a href="three-phase-transformers.html">
-<span lang="en">Read Transformer Tutorial</span><span lang="om">Barnoota Tiraansfoormaraa Dubbisi</span>
-</a>
+<h3>Three-Phase Transformers</h3>
+<p class="en">Understand transformer construction, operation, connections and calculations.</p>
+<p class="om" hidden i>Caasaalee tiraansifoormaraa, hojii, walqabsiisa fi shallaggii isaa hubadhu.</p>
+<a href="three-phase-transformers.html">Read Tutorial / Baradhu</a>
 </article>
 
 <article class="card">
-<h3><span lang="en">Star-Delta Motor Starter</span><span lang="om">Istaartara Mootaraa Star-Delta</span></h3>
-<p lang="en">Learn the operating principle, components and control sequence of a star-delta starter.</p>
-<p lang="om">Seera hojii, qaamolee fi tartiiba to'annoo istaartara Star-Delta baradhu.</p>
-<a href="star-delta-motor-starter.html">
-<span lang="en">Read Star-Delta Tutorial</span><span lang="om">Barnoota Star-Delta Dubbisi</span>
-</a>
+<h3>Star-Delta Motor Starter</h3>
+<p class="en">Learn the operating principle, components and control sequence of a star-delta starter.</p>
+<p class="om" hidden>Akkaataa hojii, qaamolee fi tartiiba to'annoo star-delta starter baradhu.</p>
+<a href="star-delta-motor-starter.html">Read Tutorial / Baradhu</a>
 </article>
-
 </div>
 </div>
 </section>
@@ -993,103 +502,45 @@ akkasumas pirojektoota qabatamaa qoradhu.
 
 <footer>
 <div class="wrap foot">
-
 <div>
 <div class="footer-name">EME | Electromechanical</div>
-<p class="small" lang="en">Learn · Build · Maintain</p>
-<p class="small" lang="om">Baradhu · Ijaari · Suphi</p>
+<p class="small">Learn · Build · Maintain</p>
 </div>
-
 <div>
 <div class="footer-links">
-<a href="index.html"><span lang="en">Home</span><span lang="om">Mana</span></a>
-<a href="about.html"><span lang="en">About Us</span><span lang="om">Waa'ee Keenya</span></a>
-<a href="contact.html"><span lang="en">Contact</span><span lang="om">Nu Qunnamaa</span></a>
-<a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="om">Imaammata Iccitii</span></a>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
 </div>
 <p class="small">© <span id="year"></span> EME | Electromechanical</p>
 </div>
-
 </div>
 </footer>
 
 <script>
-const languageButton = document.getElementById("languageButton");
-let isOromo = false;
+function setLanguage(language) {
+  const english = language === "en";
 
-languageButton.addEventListener("click", function(){
-  isOromo = !isOromo;
-
-  document.body.classList.toggle("show-om", isOromo);
-  document.documentElement.lang = isOromo ? "om" : "en";
-
-  languageButton.textContent = isOromo ? "English" : "Afaan Oromoo";
-
-  document.title = isOromo
-    ? "Humna Elektirikii, Anniisaa fi Power Factor | EME"
-    : "Electrical Power, Energy and Power Factor | EME";
-
-  updateQuizFeedback();
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const correctAnswers = {
-  q1:"b",
-  q2:"b",
-  q3:"b",
-  q4:"a",
-  q5:"b"
-};
-
-let quizChecked = false;
-
-function updateQuizFeedback(){
-  if(!quizChecked) return;
-
-  let score = 0;
-
-  Object.entries(correctAnswers).forEach(function([question, answer], index){
-    const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
-    );
-
-    const feedback = document.getElementById("f" + (index + 1));
-
-    if(selected && selected.value === answer){
-      score++;
-      feedback.textContent = isOromo ? "Sirrii!" : "Correct!";
-      feedback.className = "quiz-feedback quiz-correct";
-    }else{
-      feedback.textContent = isOromo
-        ? "Dogoggora. Deebiin sirrii: " + answer.toUpperCase()
-        : "Incorrect. Correct answer: " + answer.toUpperCase();
-
-      feedback.className = "quiz-feedback quiz-wrong";
-    }
+  document.querySelectorAll(".en").forEach(function(element) {
+    element.hidden = !english;
   });
 
-  document.getElementById("quiz-result").textContent = isOromo
-    ? "Bu'aa kee: " + score + " / 5"
-    : "Your score: " + score + " / 5";
+  document.querySelectorAll(".om").forEach(function(element) {
+    element.hidden = english;
+  });
+
+  document.documentElement.lang = language;
+  document.getElementById("englishBtn").classList.toggle("active", english);
+  document.getElementById("oromoBtn").classList.toggle("active", !english);
+
+  document.title = english
+    ? "Electrical Power, Energy and Power Factor | EME"
+    : "Humna Elektirikii, Anniisaa fi Power Factor | EME";
 }
 
-document.getElementById("checkAnswers").addEventListener("click", function(){
-  quizChecked = true;
-  updateQuizFeedback();
-});
-
-document.getElementById("quiz").addEventListener("reset", function(){
-  quizChecked = false;
-
-  for(let i = 1; i <= 5; i++){
-    const feedback = document.getElementById("f" + i);
-    feedback.textContent = "";
-    feedback.className = "quiz-feedback";
-  }
-
-  document.getElementById("quiz-result").textContent = "";
-});
+document.getElementById("year").textContent = new Date().getFullYear();
+setLanguage("en");
 </script>
 
 </body>
