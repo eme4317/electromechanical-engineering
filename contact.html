@@ -1,14 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Contact Us | EME - Electromechanical Engineering</title>
-<meta name="description" content="Contact EME Electromechanical Engineering for questions, feedback, learning resources and engineering topics. Available in English and Afaan Oromoo.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://electromechanical-engineering.pages.dev/contact.html">
+<title>Contact Us | EME Electromechanical Engineering</title>
+<meta name="description" content="Contact EME through WhatsApp, phone, email or Facebook. Available in English and Afaan Oromoo.">
 <meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/contact.html">
 
 <style>
 :root {
@@ -16,22 +16,22 @@
   --blue:#1264a3;
   --teal:#087b83;
   --mint:#85e5de;
+  --pale:#f0f6fa;
   --ink:#172536;
   --muted:#56677a;
-  --pale:#f0f6fa;
   --line:#dce6ee;
+  --green:#16834a;
 }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
 body {
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
-  background:#fff;
   line-height:1.7;
+  background:white;
 }
-a { color:inherit; }
-button { font:inherit; cursor:pointer; }
+a { text-decoration:none; }
+button,input,textarea { font:inherit; }
 .wrap { width:min(1100px,92%); margin:auto; }
 
 header {
@@ -41,14 +41,13 @@ header {
 }
 .nav {
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:15px;
   flex-wrap:wrap;
 }
 .brand {
   color:white;
-  text-decoration:none;
   font-weight:800;
   font-size:1.05rem;
 }
@@ -61,42 +60,39 @@ header {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:18px;
+  gap:17px;
   flex-wrap:wrap;
 }
-.nav-links a {
-  color:white;
-  text-decoration:none;
-  font-size:.9rem;
-}
+.nav-links a { color:white; font-size:.9rem; }
 .nav-links a:hover { color:var(--mint); }
+
 .lang-btn {
+  background:transparent;
   border:1px solid var(--mint);
   border-radius:25px;
-  padding:9px 15px;
-  background:transparent;
   color:white;
+  padding:9px 15px;
+  cursor:pointer;
   font-weight:bold;
 }
-.lang-btn:hover { background:var(--teal); }
 
 .hero {
   background:linear-gradient(130deg,var(--navy),var(--blue));
   color:white;
-  padding:75px 0;
   text-align:center;
+  padding:65px 0;
 }
 .hero h1 {
-  margin:0 0 12px;
   font-size:clamp(2rem,5vw,3.2rem);
+  margin:0 0 12px;
 }
 .hero p {
-  max-width:700px;
-  margin:0 auto;
   color:#e0edf7;
-  font-size:1.05rem;
+  max-width:700px;
+  margin:auto;
 }
-section { padding:65px 0; }
+
+section { padding:50px 0; }
 .section-title {
   text-align:center;
   max-width:750px;
@@ -114,44 +110,87 @@ section { padding:65px 0; }
   grid-template-columns:1fr 1fr;
   gap:25px;
 }
-.contact-card {
+.card {
   background:var(--pale);
   border:1px solid var(--line);
   border-radius:18px;
-  padding:28px;
+  padding:27px;
 }
-.contact-card h3 {
-  color:var(--navy);
-  margin-top:0;
-  font-size:1.35rem;
-}
-.contact-card p { color:var(--muted); }
-.contact-link {
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  text-decoration:none;
-  padding:12px 20px;
-  border-radius:30px;
-  font-weight:bold;
-  margin-top:10px;
-}
-.contact-link:hover { background:var(--teal); }
+.card h2 { color:var(--navy); margin-top:0; }
+.card p { color:var(--muted); }
 
-.topics {
-  padding-left:20px;
-  color:var(--muted);
+.contact-item {
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
 }
-.topics li { margin:7px 0; }
+.contact-item:last-child { border-bottom:0; }
+.contact-item strong {
+  display:block;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+.contact-item a:not(.action) {
+  color:var(--blue);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.action {
+  display:inline-block;
+  padding:11px 17px;
+  border-radius:28px;
+  color:white;
+  background:var(--blue);
+  font-weight:bold;
+  margin-top:9px;
+}
+.action:hover { opacity:.88; }
+.whatsapp { background:var(--green); }
+.call { background:#1264a3; }
+.email { background:#087b83; }
+.facebook { background:#2456a6; }
 
 .notice {
   background:#e5f5f3;
   border-left:4px solid var(--teal);
+  padding:14px;
   border-radius:8px;
-  padding:15px;
-  color:var(--ink);
   margin-top:20px;
+  font-size:.92rem;
 }
+
+form label {
+  display:block;
+  color:var(--navy);
+  font-weight:bold;
+  margin:15px 0 6px;
+}
+form input,form textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd8e3;
+  border-radius:9px;
+  background:white;
+  color:var(--ink);
+}
+form textarea {
+  min-height:140px;
+  resize:vertical;
+}
+form input:focus,form textarea:focus {
+  outline:2px solid var(--blue);
+}
+form button {
+  width:100%;
+  border:0;
+  border-radius:28px;
+  padding:14px;
+  margin-top:18px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+form button:hover { opacity:.88; }
 
 footer {
   background:var(--navy);
@@ -161,15 +200,15 @@ footer {
   font-size:.9rem;
 }
 footer a { color:var(--mint); }
-
 [hidden] { display:none !important; }
 
 @media(max-width:700px) {
   .nav { justify-content:center; }
   .nav-links { justify-content:center; gap:12px; }
   .contact-grid { grid-template-columns:1fr; }
-  .hero { padding:55px 0; }
-  section { padding:48px 0; }
+  .hero { padding:48px 0; }
+  section { padding:38px 0; }
+  .card { padding:20px; }
 }
 </style>
 </head>
@@ -196,9 +235,7 @@ footer a { color:var(--mint); }
         <span class="en">Contact</span>
         <span class="om" hidden>Nu Qunnamaa</span>
       </a>
-      <button class="lang-btn" id="languageBtn" type="button">
-        Afaan Oromoo
-      </button>
+      <button class="lang-btn" id="languageBtn" type="button">Afaan Oromoo</button>
     </div>
   </nav>
 </header>
@@ -211,147 +248,159 @@ footer a { color:var(--mint); }
       <span class="en">Contact Us</span>
       <span class="om" hidden>Nu Qunnamaa</span>
     </h1>
-
     <p>
-      <span class="en">
-        We welcome your questions, suggestions, feedback and ideas
-        about engineering education and practical learning.
-      </span>
-      <span class="om" hidden>
-        Gaaffilee, yaada fooyya'aa, yaada deebii fi yaadota
-        barnoota injinariingii fi barumsa qabatamaa ilaalchisee
-        dhiyeessitan simanna.
-      </span>
+      <span class="en">Have a question, suggestion or idea? We would be happy to hear from you.</span>
+      <span class="om" hidden>Gaaffii, yaada fooyya'aa ykn yaada haaraa qabduu? Isin irraa dhaga'uun nu gammachiisa.</span>
     </p>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+<div class="wrap">
 
-    <div class="section-title">
+  <div class="section-title">
+    <h2>
+      <span class="en">Get in Touch</span>
+      <span class="om" hidden>Nu Waliin Wal Qunnamaa</span>
+    </h2>
+    <p>
+      <span class="en">Choose your preferred way to contact EME.</span>
+      <span class="om" hidden>Karaa isin filattan fayyadamuun EME waliin wal qunnamaa.</span>
+    </p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="card">
       <h2>
-        <span class="en">We would like to hear from you</span>
-        <span class="om" hidden>Yaada keessan dhaga'uu barbaanna</span>
+        <span class="en">Contact Information</span>
+        <span class="om" hidden>Odeeffannoo Nu Qunnamsiisu</span>
+      </h2>
+
+      <div class="contact-item">
+        <strong>WhatsApp</strong>
+        <a href="https://wa.me/251972931033"
+           target="_blank" rel="noopener noreferrer">
+          +251 972 931 033
+        </a><br>
+        <a class="action whatsapp"
+           href="https://wa.me/251972931033"
+           target="_blank" rel="noopener noreferrer">
+          <span class="en">Send WhatsApp Message ↗</span>
+          <span class="om" hidden>WhatsApp'n Ergaa Ergaa ↗</span>
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <strong>
+          <span class="en">Phone Call</span>
+          <span class="om" hidden>Bilbila</span>
+        </strong>
+        <a href="tel:+251972931033">+251 972 931 033</a><br>
+        <a class="action call" href="tel:+251972931033">
+          <span class="en">Call Us Now ☎</span>
+          <span class="om" hidden>Amma Nuuf Bilbilaa ☎</span>
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <strong>Email</strong>
+        <a href="mailto:oolmaakeessan@gmail.com">
+          oolmaakeessan@gmail.com
+        </a><br>
+        <a class="action email"
+           href="mailto:oolmaakeessan@gmail.com">
+          <span class="en">Send an Email ↗</span>
+          <span class="om" hidden>Email Ergaa ↗</span>
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <strong>Facebook</strong>
+        <a href="https://www.facebook.com/asnob"
+           target="_blank" rel="noopener noreferrer">
+          EME Facebook Page
+        </a><br>
+        <a class="action facebook"
+           href="https://www.facebook.com/asnob"
+           target="_blank" rel="noopener noreferrer">
+          <span class="en">Message Us on Facebook ↗</span>
+          <span class="om" hidden>Facebook irratti Ergaa Nuuf Ergaa ↗</span>
+        </a>
+      </div>
+
+      <div class="notice">
+        <span class="en">
+          We welcome questions, feedback, tutorial suggestions and ideas for improving engineering education.
+        </span>
+        <span class="om" hidden>
+          Gaaffilee, yaada deebii, yaada barnoota haaraa fi yaadota barnoota injinariingii fooyyessuuf nuuf erguu dandeessu.
+        </span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span class="en">Send Us a Message</span>
+        <span class="om" hidden>Ergaa Nuuf Ergaa</span>
       </h2>
 
       <p>
         <span class="en">
-          Connect with EME to share your learning experience,
-          ask questions or suggest new topics.
+          Complete this form to prepare a WhatsApp message. You can review it before sending.
         </span>
         <span class="om" hidden>
-          Muuxannoo barnootaa keessan qooduuf, gaaffii gaafachuuf
-          ykn mata-dureewwan haaraa yaada dhiyeessuuf EME waliin
-          wal qunnamaa.
+          Ergaa WhatsApp qopheessuuf unka kana guutaa. Erguu keessan dura ergaa ilaaluun ni danda'ama.
         </span>
       </p>
+
+      <form id="contactForm">
+        <label for="visitorName">
+          <span class="en">Your Name</span>
+          <span class="om" hidden>Maqaa Keessan</span>
+        </label>
+        <input id="visitorName" type="text" required maxlength="100"
+               placeholder="Enter your name">
+
+        <label for="visitorEmail">
+          <span class="en">Your Email (optional)</span>
+          <span class="om" hidden>Email Keessan (dirqama miti)</span>
+        </label>
+        <input id="visitorEmail" type="email" maxlength="150"
+               placeholder="Enter your email">
+
+        <label for="visitorMessage">
+          <span class="en">Your Message</span>
+          <span class="om" hidden>Ergaa Keessan</span>
+        </label>
+        <textarea id="visitorMessage" required maxlength="3000"
+                  placeholder="Write your message here"></textarea>
+
+        <button type="submit">
+          <span class="en">Continue to WhatsApp ↗</span>
+          <span class="om" hidden>Gara WhatsApp Deemaa ↗</span>
+        </button>
+      </form>
+
+      <div class="notice">
+        <span class="en">
+          This website does not store your message. WhatsApp opens so you can review and send it yourself.
+        </span>
+        <span class="om" hidden>
+          Marsariitiin kun ergaa keessan hin kuusu. WhatsApp ni banama; ergaa keessan ilaaltanii ofii keessan erguu dandeessu.
+        </span>
+      </div>
     </div>
 
-    <div class="contact-grid">
-
-      <div class="contact-card">
-        <h3>
-          <span class="en">EME | Electromechanical Engineering</span>
-          <span class="om" hidden>EME | Injinariingii Elektiroomekaanikaa</span>
-        </h3>
-
-        <p>
-          <span class="en">
-            An educational platform dedicated to sharing engineering
-            knowledge and developing practical skills.
-          </span>
-          <span class="om" hidden>
-            Waltajjii barnootaa beekumsa injinariingii qooduuf
-            fi dandeettii hojii qabatamaa guddisuuf qophaa'edha.
-          </span>
-        </p>
-
-        <h3>
-          <span class="en">Our learning areas</span>
-          <span class="om" hidden>Dameewwan barnoota keenyaa</span>
-        </h3>
-
-        <ul class="topics">
-          <li>
-            <span class="en">Electrical engineering</span>
-            <span class="om" hidden>Injinariingii Elektirikaa</span>
-          </li>
-          <li>
-            <span class="en">Mechanical engineering</span>
-            <span class="om" hidden>Injinariingii Makaanikaa</span>
-          </li>
-          <li>
-            <span class="en">Industrial automation and control</span>
-            <span class="om" hidden>Otoomeeshinii fi to'annoo industirii</span>
-          </li>
-          <li>
-            <span class="en">Maintenance and troubleshooting</span>
-            <span class="om" hidden>Suphaa fi rakkoo adda baasuu</span>
-          </li>
-          <li>
-            <span class="en">Engineering projects and tutorials</span>
-            <span class="om" hidden>Pirojektootaa fi barnoota injinariingii</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="contact-card">
-        <h3>
-          <span class="en">Connect with us</span>
-          <span class="om" hidden>Nu waliin wal qunnamaa</span>
-        </h3>
-
-        <p>
-          <span class="en">
-            Visit our Facebook page to follow educational updates,
-            share your comments and communicate with us.
-          </span>
-          <span class="om" hidden>
-            Odeeffannoo barnootaa haaraa hordofuuf, yaada keessan
-            qooduuf fi nu waliin mari'achuuf fuula Facebook keenyaa
-            daawwadhaa.
-          </span>
-        </p>
-
-        <a class="contact-link"
-           href="https://www.facebook.com/asnob"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="en">Visit our Facebook Page ↗</span>
-          <span class="om" hidden>Fuula Facebook keenyaa daawwadhaa ↗</span>
-        </a>
-
-        <div class="notice">
-          <strong>
-            <span class="en">Have a question?</span>
-            <span class="om" hidden>Gaaffii qabduu?</span>
-          </strong>
-
-          <p>
-            <span class="en">
-              Send us a message through our Facebook page.
-              We welcome constructive feedback and useful suggestions.
-            </span>
-            <span class="om" hidden>
-              Fuula Facebook keenyaan ergaa nuuf ergaa.
-              Yaada fooyya'aa fi gorsa faayidaa qabu simanna.
-            </span>
-          </p>
-        </div>
-      </div>
-
-    </div>
   </div>
+</div>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p>
-      © <span id="year"></span> EME | Electromechanical Engineering
-    </p>
+    <p>© <span id="year"></span> EME | Electromechanical Engineering</p>
     <p>
       <span class="en">Learn · Build · Maintain</span>
       <span class="om" hidden>Baradhu · Ijaari · Suphi</span>
@@ -365,7 +414,6 @@ footer a { color:var(--mint); }
 
 <script>
 const languageBtn = document.getElementById("languageBtn");
-
 let currentLanguage = "en";
 
 function setLanguage(language) {
@@ -384,14 +432,38 @@ function setLanguage(language) {
   languageBtn.textContent =
     language === "en" ? "Afaan Oromoo" : "English";
 
-  document.title =
-    language === "en"
-      ? "Contact Us | EME - Electromechanical Engineering"
-      : "Nu Qunnamaa | EME - Injinariingii Elektiroomekaanikaa";
+  document.title = language === "en"
+    ? "Contact Us | EME Electromechanical Engineering"
+    : "Nu Qunnamaa | EME Injinariingii Elektiroomekaanikaa";
 }
 
 languageBtn.addEventListener("click", () => {
   setLanguage(currentLanguage === "en" ? "om" : "en");
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("visitorName").value.trim();
+  const email = document.getElementById("visitorEmail").value.trim();
+  const message = document.getElementById("visitorMessage").value.trim();
+
+  if (!name || !message) return;
+
+  const heading = currentLanguage === "en"
+    ? "Message from EME Contact Page"
+    : "Ergaa Fuula EME irraa";
+
+  const whatsappMessage =
+    heading + "\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + (email || "Not provided") + "\n\n" +
+    "Message:\n" + message;
+
+  const url = "https://wa.me/251972931033?text=" +
+              encodeURIComponent(whatsappMessage);
+
+  window.open(url, "_blank", "noopener,noreferrer");
 });
 
 document.getElementById("year").textContent =
