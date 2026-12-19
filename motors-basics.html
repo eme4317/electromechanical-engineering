@@ -1,23 +1,25 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Electric Motor Basics: Types, Working Principles & Applications</title>
+<title>Electric Motor Basics: Types, Working Principles & Applications | EME</title>
 
-<meta name="description" content="Learn electric motor types, components, working principles, formulas and applications. Practical electrical engineering lessons in English and Afaan Oromo.">
+<meta name="description" content="Learn electric motor types, components, working principles, formulas, calculations and applications. Practical electrical engineering lessons in English and Afaan Oromo.">
 
-<meta property="og:title" content="Electric Motor Basics: Types and Working Principles">
-<meta property="og:description" content="Understand electric motors through practical explanations, formulas and examples in English and Afaan Oromo.">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Electric Motor Basics | EME Electromechanical">
+<meta property="og:description" content="Understand electric motors through practical explanations, formulas, examples and interactive learning in English and Afaan Oromo.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/motors-basics.html">
 
-<meta property="og:url" content="https://eme4317.github.io/electromechanical-engineering/motors-basics.html">
-
-<link rel="canonical" href="https://eme4317.github.io/electromechanical-engineering/motors-basics.html">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/motors-basics.html">
 
 <style>
-:root{
+:root {
   --navy:#0b1f3a;
   --blue:#1264a3;
   --teal:#13a4ae;
@@ -27,49 +29,60 @@
   --line:#dce6ed;
 }
 
-*{box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html {
+  scroll-behavior:smooth;
+}
 
-body{
+body {
   margin:0;
   background:var(--bg);
   color:var(--ink);
   font:16px/1.65 system-ui,Arial,sans-serif;
 }
 
-.wrap{
+.wrap {
   width:min(980px,92%);
   margin:auto;
 }
 
-header{
+header {
   background:linear-gradient(120deg,#081c35,#10517d);
   color:white;
   padding:34px 0;
 }
 
-header h1{
+header h1 {
   font-size:clamp(2.2rem,5vw,3.5rem);
   line-height:1.1;
   margin:8px 0;
 }
 
-header p{
+header p {
   color:#e1edf5;
 }
 
 .brand,
-.kicker{
+.kicker {
   font-size:.78rem;
   font-weight:850;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:#174ea6;;
+}
+
+.brand {
+  color:#ffffff;
+}
+
+.kicker {
+  color:#174ea6;
 }
 
 button,
-.btn{
+.btn {
   border:0;
   border-radius:9px;
   padding:10px 14px;
@@ -77,26 +90,28 @@ button,
   cursor:pointer;
   text-decoration:none;
   display:inline-block;
+  font-size:14px;
 }
 
-.light{
+.light {
   background:white;
   color:var(--navy);
 }
 
-.outline{
+.outline {
   border:1px solid #c6dbe8;
   color:white;
   background:transparent;
 }
 
-.actions{
+.actions {
   display:flex;
   gap:10px;
   flex-wrap:wrap;
+  margin-top:16px;
 }
 
-nav{
+nav {
   position:sticky;
   top:0;
   background:white;
@@ -104,26 +119,26 @@ nav{
   z-index:3;
 }
 
-.nav{
+.nav {
   display:flex;
   gap:16px;
-  overflow:auto;
+  overflow-x:auto;
   white-space:nowrap;
   padding:12px 0;
 }
 
-.nav a{
+.nav a {
   text-decoration:none;
   color:var(--blue);
   font-weight:700;
   font-size:.9rem;
 }
 
-main{
+main {
   padding:24px 0 50px;
 }
 
-.card{
+.card {
   background:white;
   border:1px solid var(--line);
   border-radius:15px;
@@ -132,39 +147,47 @@ main{
   box-shadow:0 5px 20px #0b1f3a08;
 }
 
-h2{
+h2 {
   color:var(--navy);
   font-size:1.55rem;
   line-height:1.25;
   margin:0 0 12px;
 }
 
-h3{
+h3 {
   color:#124d78;
   margin:18px 0 7px;
 }
 
-p{
+p {
   margin:8px 0;
 }
 
-.muted{
+li {
+  margin-bottom:5px;
+}
+
+a {
+  color:var(--blue);
+}
+
+.muted {
   color:var(--muted);
 }
 
-.om{
+.om {
   display:none;
 }
 
-.show-om .en{
+.show-om .en {
   display:none;
 }
 
-.show-om .om{
+.show-om .om {
   display:block;
 }
 
-.term{
+.term {
   background:#f2f7fa;
   border-left:4px solid var(--teal);
   padding:12px 14px;
@@ -172,7 +195,7 @@ p{
   margin:10px 0;
 }
 
-.diagram{
+.diagram {
   background:#f7fafc;
   border:1px solid var(--line);
   border-radius:12px;
@@ -181,18 +204,18 @@ p{
   text-align:center;
 }
 
-.diagram svg{
+.diagram svg {
   width:100%;
   max-width:650px;
   height:auto;
 }
 
-.caption{
+.caption {
   font-size:.85rem;
   color:var(--muted);
 }
 
-table{
+table {
   width:100%;
   border-collapse:collapse;
   margin:12px 0;
@@ -200,19 +223,19 @@ table{
 }
 
 th,
-td{
+td {
   border:1px solid var(--line);
   padding:10px;
   text-align:left;
   vertical-align:top;
 }
 
-th{
+th {
   background:#edf4f8;
   color:var(--navy);
 }
 
-.math{
+.math {
   display:block;
   background:#eef5fa;
   border-radius:8px;
@@ -222,90 +245,111 @@ th{
   overflow-wrap:anywhere;
 }
 
-.two{
+.two {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px;
 }
 
-.warning{
+.warning {
   background:#fff5df;
   border-color:#f0d79f;
 }
 
-.warning h2{
+.warning h2 {
   color:#714b08;
 }
 
-.question{
+.question {
   border-top:1px solid var(--line);
   padding:14px 0;
 }
 
-.question label{
+.question label {
   display:block;
   margin:7px 0;
+  cursor:pointer;
 }
 
-.correct{
+.question input {
+  margin-right:6px;
+}
+
+.correct {
   color:#137344;
   font-weight:700;
 }
 
-.wrong{
+.wrong {
   color:#a33b2e;
   font-weight:700;
 }
 
-footer{
+.related-learning {
+  margin-top:20px;
+}
+
+footer {
   background:#07182c;
   color:#d6e2ec;
   padding:22px 0;
 }
 
-footer a{
+footer a {
   color:#9de6e8;
 }
 
-@media(max-width:650px){
-  .card{
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline:3px solid var(--teal);
+  outline-offset:3px;
+}
+
+@media(max-width:650px) {
+  .card {
     padding:17px;
     margin:12px 0;
   }
 
-  table{
+  table {
     font-size:.84rem;
   }
 
   th,
-  td{
+  td {
     padding:7px;
   }
 
-  .two{
+  .two {
     grid-template-columns:1fr;
+  }
+
+  header {
+    padding:26px 0;
   }
 }
 
-@media print{
+@media print {
   nav,
   .actions,
   #check,
-  #reset{
+  #reset {
     display:none!important;
   }
 
-  body{
+  body {
     background:white;
   }
 
-  .card{
+  .card {
     box-shadow:none;
     break-inside:avoid;
   }
 
-  header{
+  header {
     print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
   }
 }
 </style>
@@ -315,7 +359,8 @@ footer a{
 
 <header>
   <div class="wrap">
-    <div class="brand">Electromechanical Engineering • Learning Notes</div>
+
+    <div class="brand">EME | Electromechanical • Learning Notes</div>
 
     <h1>Electric Motors</h1>
 
@@ -328,14 +373,23 @@ footer a{
     </p>
 
     <div class="actions">
-      <button class="light" id="language" type="button">Afaan Oromo</button>
-      <button class="outline" type="button" onclick="window.print()">Print / Save as PDF</button>
-      <a class="btn outline" href="index.html">← Home</a>
+      <button class="light" id="language" type="button">
+        Afaan Oromo
+      </button>
+
+      <button class="outline" type="button" onclick="window.print()">
+        Print / Save as PDF
+      </button>
+
+      <a class="btn outline" href="index.html">
+        ← Home
+      </a>
     </div>
+
   </div>
 </header>
 
-<nav>
+<nav aria-label="Lesson navigation">
   <div class="wrap nav">
     <a href="#objectives">Objectives</a>
     <a href="#principle">Principle</a>
@@ -352,7 +406,8 @@ footer a{
 
 <section class="card" id="objectives">
   <div class="kicker">Lesson 01 • Fundamentals</div>
-  <h2>Learning objectives / Kaayyoo barnootaa</h2>
+
+  <h2>Learning Objectives / Kaayyoo Barnootaa</h2>
 
   <div class="en">
     <p>By the end of this lesson, you should be able to:</p>
@@ -378,8 +433,9 @@ footer a{
 </section>
 
 <section class="card" id="principle">
-  <div class="kicker">01 • Working principle</div>
-  <h2>What is an electric motor? / Mootarri elektirikaa maali?</h2>
+  <div class="kicker">01 • Working Principle</div>
+
+  <h2>What Is an Electric Motor? / Mootarri Elektirikaa Maali?</h2>
 
   <div class="en">
     <p>
@@ -408,7 +464,7 @@ footer a{
   <div class="diagram">
     <svg viewBox="0 0 660 190" role="img" aria-label="Electrical energy enters a motor and mechanical energy leaves it">
       <defs>
-        <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0 0L6 3L0 6" fill="#1264a3"/>
         </marker>
       </defs>
@@ -417,14 +473,14 @@ footer a{
       <text x="82" y="84" text-anchor="middle" font-size="16" fill="#0b1f3a">Electrical</text>
       <text x="82" y="106" text-anchor="middle" font-size="16" fill="#0b1f3a">energy</text>
 
-      <path d="M166 92H242" stroke="#1264a3" stroke-width="4" marker-end="url(#a)"/>
+      <path d="M166 92H242" stroke="#1264a3" stroke-width="4" marker-end="url(#arrow1)"/>
 
       <rect x="255" y="28" width="150" height="128" rx="18" fill="#0b3157"/>
       <circle cx="330" cy="83" r="34" fill="none" stroke="#6ed2d5" stroke-width="8"/>
       <circle cx="330" cy="83" r="10" fill="white"/>
       <text x="330" y="139" text-anchor="middle" font-size="15" fill="white">Motor</text>
 
-      <path d="M411 92H487" stroke="#1264a3" stroke-width="4" marker-end="url(#a)"/>
+      <path d="M411 92H487" stroke="#1264a3" stroke-width="4" marker-end="url(#arrow1)"/>
 
       <rect x="500" y="48" width="155" height="88" rx="12" fill="#e7f5ef" stroke="#188354" stroke-width="2"/>
       <text x="577" y="84" text-anchor="middle" font-size="16" fill="#0b1f3a">Mechanical</text>
@@ -437,7 +493,7 @@ footer a{
   </div>
 
   <div class="term">
-    <b>Key idea / Yaad-rimee ijoo:</b>
+    <b>Key Idea / Yaad-rimee Ijoo:</b>
     A motor converts energy; it does not create energy. Some input energy is lost as heat, sound and friction.
     / Mootarri anniisaa jijjiira malee hin uumu. Anniisaan galchaa keessaa muraasni ho'a, sagalee fi walitti bu'iinsaan bada.
   </div>
@@ -445,7 +501,8 @@ footer a{
 
 <section class="card" id="parts">
   <div class="kicker">02 • Construction</div>
-  <h2>Main parts of a typical motor / Qaamolee mootaraa</h2>
+
+  <h2>Main Parts of a Typical Motor / Qaamolee Mootaraa</h2>
 
   <div class="diagram">
     <svg viewBox="0 0 680 270" role="img" aria-label="Simplified motor cutaway with stator, rotor and shaft labels">
@@ -477,7 +534,7 @@ footer a{
       <tr>
         <th>Part</th>
         <th>Function (English)</th>
-        <th>Hojii isaa (Afaan Oromo)</th>
+        <th>Hojii Isaa (Afaan Oromo)</th>
       </tr>
     </thead>
 
@@ -507,19 +564,19 @@ footer a{
       </tr>
 
       <tr>
-        <td><b>Frame / housing</b></td>
+        <td><b>Frame / Housing</b></td>
         <td>Protects and supports motor components.</td>
         <td>Qaamolee mootaraa eega fi deeggera.</td>
       </tr>
 
       <tr>
-        <td><b>Cooling fan</b></td>
+        <td><b>Cooling Fan</b></td>
         <td>Moves air to remove heat.</td>
         <td>Qilleensa sochoosuun ho'a hir'isa.</td>
       </tr>
 
       <tr>
-        <td><b>Terminal box</b></td>
+        <td><b>Terminal Box</b></td>
         <td>Protected electrical connection point.</td>
         <td>Bakka walqabsiisa elektirikaa eeggamaa.</td>
       </tr>
@@ -528,33 +585,34 @@ footer a{
 </section>
 
 <section class="card" id="types">
-  <div class="kicker">03 • Motor categories</div>
-  <h2>Common types of electric motors / Gosoota mootaraa</h2>
+  <div class="kicker">03 • Motor Categories</div>
+
+  <h2>Common Types of Electric Motors / Gosoota Mootaraa</h2>
 
   <table>
     <thead>
       <tr>
         <th>Type</th>
         <th>Description</th>
-        <th>Typical use / Itti fayyadama</th>
+        <th>Typical Use / Itti Fayyadama</th>
       </tr>
     </thead>
 
     <tbody>
       <tr>
-        <td><b>AC induction</b></td>
+        <td><b>AC Induction</b></td>
         <td>Alternating current; rotor current is induced by the stator field.</td>
         <td>Pumps, fans, conveyors, compressors.</td>
       </tr>
 
       <tr>
-        <td><b>AC synchronous</b></td>
+        <td><b>AC Synchronous</b></td>
         <td>Runs at synchronous speed when in synchronism.</td>
         <td>Constant-speed industrial drives.</td>
       </tr>
 
       <tr>
-        <td><b>DC motor</b></td>
+        <td><b>DC Motor</b></td>
         <td>Uses direct current; suitable systems can offer simple speed control.</td>
         <td>Selected drives and battery equipment.</td>
       </tr>
@@ -566,13 +624,13 @@ footer a{
       </tr>
 
       <tr>
-        <td><b>Single-phase AC</b></td>
+        <td><b>Single-Phase AC</b></td>
         <td>Designed for single-phase supply, often with starting assistance.</td>
         <td>Small pumps, household fans.</td>
       </tr>
 
       <tr>
-        <td><b>Three-phase AC</b></td>
+        <td><b>Three-Phase AC</b></td>
         <td>Designed for three-phase supply; common in industry.</td>
         <td>Industrial pumps and machines.</td>
       </tr>
@@ -593,34 +651,46 @@ footer a{
 </section>
 
 <section class="card" id="formulas">
-  <div class="kicker">04 • Essential formulas</div>
-  <h2>Motor formulas / Foormulaawwan mootaraa</h2>
+  <div class="kicker">04 • Essential Formulas</div>
 
-  <h3>1. Synchronous speed / Saffisa synchronous</h3>
+  <h2>Motor Formulas / Foormulaawwan Mootaraa</h2>
+
+  <h3>1. Synchronous Speed / Saffisa Synchronous</h3>
+
   <span class="math">Ns = (120 × f) / P</span>
+
   <p>Ns = synchronous speed (rpm); f = frequency (Hz); P = number of poles.</p>
+
   <p class="om">Ns = saffisa synchronous (rpm); f = firikuweensii (Hz); P = baay'ina poolii.</p>
 
-  <h3>2. Slip of an induction motor / Slip mootara induction</h3>
+  <h3>2. Slip of an Induction Motor / Slip Mootara Induction</h3>
+
   <span class="math">s = [(Ns − Nr) / Ns] × 100%</span>
+
   <p>
     Nr = rotor speed (rpm). Slip is the difference between synchronous speed and rotor speed,
     expressed as a percentage of synchronous speed.
   </p>
+
   <p class="om">
     Nr saffisa rotor dha. Slip jechuun garaagarummaa saffisa synchronous fi rotor dhibbeentaadhaan ibsame.
   </p>
 
-  <h3>3. Mechanical output power / Humna makaanikaa ba'aa</h3>
+  <h3>3. Mechanical Output Power / Humna Makaanikaa Ba'aa</h3>
+
   <span class="math">P = (2π × N × T) / 60</span>
+
   <p>P = power (W); N = rotational speed (rpm); T = torque (N·m).</p>
 
-  <h3>4. Three-phase input power / Humna galchaa faazii sadii</h3>
+  <h3>4. Three-Phase Input Power / Humna Galchaa Faazii Sadii</h3>
+
   <span class="math">Pin = √3 × VL × IL × PF</span>
+
   <p>
     VL = line voltage (V); IL = line current (A); PF = power factor.
     Motor output power is lower than input power because of losses.
   </p>
+
   <p class="om">
     VL = voolteejii sararaa (V); IL = yaa'a sararaa (A); PF = power factor.
     Humni ba'aa mootaraa kasaaraa irraa kan ka'e humna galchaa gadi ta'a.
@@ -628,8 +698,9 @@ footer a{
 </section>
 
 <section class="card" id="example">
-  <div class="kicker">05 • Worked example</div>
-  <h2>Example: Calculate synchronous speed / Fakkeenya: saffisa shallaguu</h2>
+  <div class="kicker">05 • Worked Example</div>
+
+  <h2>Example: Calculate Synchronous Speed / Fakkeenya: Saffisa Shallaguu</h2>
 
   <p>
     <b>Question / Gaaffii:</b>
@@ -651,21 +722,23 @@ footer a{
     torque uumuuf slip barbaachisa.
   </div>
 
-  <h3>Quick practice / Shaakala gabaabaa</h3>
+  <h3>Quick Practice / Shaakala Gabaabaa</h3>
+
   <p>
     A 50 Hz, 2-pole motor has what synchronous speed?
     / Mootarri 50 Hz, poolii 2 qabu saffisa synchronous meeqa qaba?
   </p>
 
   <details>
-    <summary>Show answer / Deebii ilaali</summary>
+    <summary>Show Answer / Deebii Ilaali</summary>
     <p><b>3000 rpm</b>, because (120 × 50) / 2 = 3000 rpm.</p>
   </details>
 </section>
 
 <section class="card warning" id="safety">
-  <div class="kicker">06 • Safety first</div>
-  <h2>Motor safety and maintenance / Nageenyaa fi suphaa</h2>
+  <div class="kicker">06 • Safety First</div>
+
+  <h2>Motor Safety and Maintenance / Nageenyaa fi Suphaa</h2>
 
   <div class="en">
     <p>
@@ -706,12 +779,14 @@ footer a{
 </section>
 
 <section class="card" id="quiz">
-  <div class="kicker">07 • Test your understanding</div>
-  <h2>Review questions / Gaaffilee irra-deebii</h2>
+  <div class="kicker">07 • Test Your Understanding</div>
 
-  <p class="muted">Choose one answer for each question, then tap Check answers.</p>
+  <h2>Review Questions / Gaaffilee Irra-deebii</h2>
+
+  <p class="muted">Choose one answer for each question, then tap Check Answers.</p>
 
   <form id="quizForm">
+
     <div class="question">
       <b>1. What is the main function of an electric motor? / Hojii guddaan mootara elektirikaa maali?</b>
 
@@ -719,7 +794,7 @@ footer a{
       <label><input type="radio" name="q1" value="b"> B. Convert electrical energy into mechanical energy</label>
       <label><input type="radio" name="q1" value="c"> C. Store electrical energy</label>
 
-      <div id="f1"></div>
+      <div id="f1" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -729,7 +804,7 @@ footer a{
       <label><input type="radio" name="q2" value="b"> B. Terminal box</label>
       <label><input type="radio" name="q2" value="c"> C. Rotor</label>
 
-      <div id="f2"></div>
+      <div id="f2" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -739,7 +814,7 @@ footer a{
       <label><input type="radio" name="q3" value="b"> B. 1500 rpm</label>
       <label><input type="radio" name="q3" value="c"> C. 3000 rpm</label>
 
-      <div id="f3"></div>
+      <div id="f3" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -749,7 +824,7 @@ footer a{
       <label><input type="radio" name="q4" value="b"> B. Bearings stop it</label>
       <label><input type="radio" name="q4" value="c"> C. Shaft is fixed</label>
 
-      <div id="f4"></div>
+      <div id="f4" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -759,20 +834,26 @@ footer a{
       <label><input type="radio" name="q5" value="b"> B. Isolate supply and follow LOTO</label>
       <label><input type="radio" name="q5" value="c"> C. Remove guard while running</label>
 
-      <div id="f5"></div>
+      <div id="f5" aria-live="polite"></div>
     </div>
 
     <div class="actions">
-      <button class="light" style="background:#1264a3;color:white" id="check" type="button">Check answers</button>
-      <button class="light" id="reset" type="reset">Reset</button>
+      <button type="button" id="check" style="background:#1264a3;color:white">
+        Check Answers
+      </button>
+
+      <button type="reset" id="reset" class="light">
+        Reset
+      </button>
     </div>
 
     <p id="score" aria-live="polite"></p>
+
   </form>
 </section>
 
 <section class="card">
-  <h2>Lesson summary / Cuunfaa barnootaa</h2>
+  <h2>Lesson Summary / Cuunfaa Barnootaa</h2>
 
   <div class="en">
     <ul>
@@ -794,31 +875,86 @@ footer a{
     </ul>
   </div>
 
-  <p class="muted">Prepared for Electromechanical Engineering • English + Afaan Oromo.</p>
+  <p class="muted">
+    Prepared by EME | Electromechanical • English + Afaan Oromo.
+  </p>
+</section>
+
+<section class="card related-learning">
+  <h2>Related Engineering Tutorials</h2>
+
+  <p>Continue learning with these related engineering lessons:</p>
+
+  <ul>
+    <li>
+      <a href="three-phase-transformers.html">
+        Three-Phase Transformers
+      </a>
+    </li>
+
+    <li>
+      <a href="star-delta-motor-starter.html">
+        Star-Delta Motor Starters
+      </a>
+    </li>
+
+    <li>
+      <a href="electrical-power-energy.html">
+        Electrical Power, Energy and Power Factor
+      </a>
+    </li>
+
+    <li>
+      <a href="index.html#tutorials">
+        Explore All Engineering Tutorials
+      </a>
+    </li>
+  </ul>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    © <span id="year"></span> Electromechanical Engineering •
-    <a href="index.html">Return to homepage</a>
+    <p>
+      © <span id="year"></span> EME | Electromechanical.
+      All rights reserved.
+    </p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About Us</a> |
+      <a href="contact.html">Contact Us</a> |
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
   </div>
 </footer>
 
 <script>
+/* Language switcher */
+
 const languageButton = document.getElementById("language");
+
 let oromo = false;
 
-languageButton.addEventListener("click", () => {
+languageButton.addEventListener("click", function() {
   oromo = !oromo;
 
   document.body.classList.toggle("show-om", oromo);
+
   document.documentElement.lang = oromo ? "om" : "en";
+
   languageButton.textContent = oromo ? "English" : "Afaan Oromo";
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Automatic copyright year */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+/* Interactive quiz */
 
 const answers = {
   q1: "b",
@@ -828,60 +964,64 @@ const answers = {
   q5: "b"
 };
 
-document.getElementById("check").addEventListener("click", () => {
+document.getElementById("check").addEventListener("click", function() {
+
   let score = 0;
 
-  Object.entries(answers).forEach(([question, correctAnswer], index) => {
-    const selected = document.querySelector(`input[name="${question}"]:checked`);
-    const feedback = document.getElementById(`f${index + 1}`);
+  Object.entries(answers).forEach(function(entry, index) {
+
+    const question = entry[0];
+    const correctAnswer = entry[1];
+
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    const feedback = document.getElementById("f" + (index + 1));
 
     if (selected && selected.value === correctAnswer) {
+
       score++;
+
       feedback.textContent = "Correct!";
+
       feedback.className = "correct";
+
     } else {
-      feedback.textContent = `Incorrect. Correct answer: ${correctAnswer.toUpperCase()}`;
+
+      feedback.textContent =
+        "Incorrect. Correct answer: " + correctAnswer.toUpperCase();
+
       feedback.className = "wrong";
+
     }
+
   });
 
-  document.getElementById("score").textContent = `Your score: ${score} / 5`;
+  document.getElementById("score").textContent =
+    "Your score: " + score + " / 5";
+
 });
 
-document.getElementById("reset").addEventListener("click", () => {
+
+/* Reset quiz feedback */
+
+document.getElementById("reset").addEventListener("click", function() {
+
   for (let i = 1; i <= 5; i++) {
-    const feedback = document.getElementById(`f${i}`);
+
+    const feedback = document.getElementById("f" + i);
+
     feedback.textContent = "";
+
     feedback.className = "";
+
   }
 
   document.getElementById("score").textContent = "";
+
 });
 </script>
-
-
-
-<section class="related-learning">
-  <h2>Related Engineering Tutorials</h2>
-  <ul>
-    <li>
-      <a href="three-phase-transformers.html">
-        Learn about Three-Phase Transformers
-      </a>
-    </li>
-    <li>
-      <a href="star-delta-motor-starter.html">
-        Learn about Star-Delta Motor Starters
-      </a>
-    </li>
-    <li>
-      <a href="index.html">
-        Explore More Electromechanical Engineering Resources
-      </a>
-    </li>
-  </ul>
-</section>
-
 
 </body>
 </html>
