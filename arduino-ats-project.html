@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Arduino Automatic Transfer Switch (ATS) | EME</title>
-<meta name="description" content="Learn the design and simulation of an Arduino-based automatic transfer switch for three-phase power systems in English and Afaan Oromoo.">
+<meta name="description" content="A bilingual English and Afaan Oromoo tutorial on Arduino-based Automatic Transfer Switch design, operation, simulation and electrical safety.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://electromechanical-engineering.pages.dev/arduino-ats-project.html">
 
@@ -26,26 +26,34 @@ html {scroll-behavior:smooth}
 body {
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
+  line-height:1.75;
   color:var(--ink);
   background:#fff;
 }
+[hidden] {
+  display:none !important;
+}
 header {
   background:var(--navy);
-  color:white;
-  padding:28px 16px;
+  color:#fff;
   text-align:center;
+  padding:30px 16px;
 }
-header h1 {margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.4rem)}
-header p {margin:0;color:#dceaf5}
+header h1 {
+  margin:0 0 10px;
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  line-height:1.3;
+}
+header p {margin:5px;color:#dceaf5}
+.container {
+  width:min(100% - 32px,1000px);
+  margin:auto;
+}
 nav {
   background:#fff;
   border-bottom:1px solid var(--line);
   padding:12px;
   text-align:center;
-  position:sticky;
-  top:0;
-  z-index:5;
 }
 nav a {
   display:inline-block;
@@ -54,90 +62,100 @@ nav a {
   text-decoration:none;
   font-weight:bold;
 }
-.container {
-  width:min(100% - 32px,1000px);
-  margin:auto;
-}
+nav a:hover {color:var(--teal)}
 .language-bar {
   display:flex;
   justify-content:flex-end;
+  flex-wrap:wrap;
   gap:8px;
-  margin:18px 0;
+  padding:18px 0;
 }
 button {
+  padding:10px 16px;
   border:0;
   border-radius:7px;
-  padding:10px 16px;
   background:var(--blue);
-  color:white;
+  color:#fff;
   font-weight:bold;
   cursor:pointer;
 }
 button:hover {background:var(--teal)}
+button[aria-pressed="true"] {
+  background:var(--teal);
+  outline:2px solid var(--mint);
+}
 button:focus-visible,a:focus-visible {
-  outline:3px solid var(--mint);
+  outline:3px solid var(--teal);
   outline-offset:3px;
 }
 section {
   padding:22px 0;
   border-bottom:1px solid var(--line);
-  scroll-margin-top:75px;
+  scroll-margin-top:20px;
 }
-h2 {color:var(--navy);font-size:1.45rem}
+h2 {
+  color:var(--navy);
+  font-size:1.5rem;
+  line-height:1.4;
+}
 h3 {color:var(--teal)}
+p {margin:12px 0}
+li {margin-bottom:9px}
 .card {
   background:var(--pale);
   border-left:4px solid var(--teal);
   padding:16px;
   border-radius:8px;
-  margin:16px 0;
+  margin:18px 0;
 }
 .warning {
   background:#fff5e8;
   border-left:4px solid #d97706;
   padding:16px;
   border-radius:8px;
-  margin:16px 0;
+  margin:18px 0;
 }
 table {
   width:100%;
   border-collapse:collapse;
-  margin:16px 0;
+  margin:18px 0;
 }
 th,td {
   border:1px solid var(--line);
   padding:10px;
   text-align:left;
+  vertical-align:top;
 }
 th {background:var(--pale);color:var(--navy)}
 .diagram {
   background:var(--pale);
-  padding:16px;
-  border-radius:8px;
+  border-radius:9px;
+  padding:18px;
   text-align:center;
-  overflow-wrap:anywhere;
   font-weight:bold;
+  overflow-wrap:anywhere;
 }
-.diagram span {color:var(--teal)}
+.diagram .arrow {
+  color:var(--teal);
+  font-size:1.3rem;
+}
 footer {
   background:var(--navy);
-  color:white;
+  color:#fff;
   text-align:center;
-  padding:24px 12px;
+  padding:25px 15px;
   margin-top:30px;
 }
 footer a {color:var(--mint)}
-[lang="om"] {display:none}
-body.show-om [lang="en"] {display:none!important}
-body.show-om [lang="om"] {display:revert}
-@media(max-width:600px) {
-  nav {position:static}
-  nav a {margin:4px;font-size:.9rem}
-  th,td {padding:7px;font-size:.9rem}
+a {overflow-wrap:anywhere}
+@media(max-width:650px) {
   .language-bar {justify-content:center}
+  nav a {margin:5px;font-size:.9rem}
+  th,td {padding:7px;font-size:.88rem}
+  section {padding:17px 0}
 }
 @media print {
-  nav,.language-bar,button {display:none!important}
+  nav,.language-bar {display:none!important}
   body {font-size:11pt}
   section {break-inside:avoid}
 }
@@ -147,447 +165,676 @@ body.show-om [lang="om"] {display:revert}
 <body>
 
 <header>
-  <h1>Arduino-Based Automatic Transfer Switch (ATS)</h1>
-  <p lang="en">Design and Simulation for a Three-Phase Power Supply System</p>
-  <p lang="om">Dizaayinii fi Simuleeshinii Sirna Dhiyeessii Humna Elektirikii Faazii Sadii</p>
+  <h1>
+    <span class="en">Arduino-Based Automatic Transfer Switch (ATS)</span>
+    <span class="om" hidden>Jijjiirraa Madda Humnaa Ofumaan Raawwatamu (ATS) Arduino Irratti Hundaa'e</span>
+  </h1>
+  <p>
+    <span class="en">Design and Simulation for a Three-Phase Power Supply System</span>
+    <span class="om" hidden>Dizaayinii fi Simuleeshinii Sirna Dhiyeessii Humna Faazii Sadii</span>
+  </p>
   <p>EME | Electromechanical Engineering</p>
   <p>Learn · Build · Maintain</p>
 </header>
 
-<nav aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="motors-basics.html">Motors</a>
-  <a href="three-phase-transformers.html">Transformers</a>
+<nav>
+  <a href="index.html">Home / Mana</a>
+  <a href="motors-basics.html">Motors / Mootoorota</a>
+  <a href="three-phase-transformers.html">Transformers / Tiraansfoormaroota</a>
   <a href="star-delta-motor-starter.html">Star-Delta</a>
 </nav>
 
 <main class="container">
 
 <div class="language-bar">
-  <button type="button" id="englishBtn" onclick="setLanguage('en')">English</button>
-  <button type="button" id="oromoBtn" onclick="setLanguage('om')">Afaan Oromoo</button>
-  <button type="button" onclick="window.print()">Print / PDF</button>
+  <button type="button" id="englishBtn" aria-pressed="true" onclick="setLanguage('en')">English</button>
+  <button type="button" id="oromoBtn" aria-pressed="false" onclick="setLanguage('om')">Afaan Oromoo</button>
+  <button type="button" onclick="window.print()">
+    <span class="en">Print / Save PDF</span>
+    <span class="om" hidden max>Maxxansi / PDF Olkaa'i</span>
+  </button>
 </div>
 
-<section id="intro">
-<h2 lang="en">1. Introduction</h2>
-<h2 lang="om">1. Seensa</h2>
+<section id="introduction">
+  <h2>
+    <span class="en">1. Project Introduction</span>
+    <span class="om" hidden>1. Seensa Pirojektii</span>
+  </h2>
 
-<p lang="en">
-An Automatic Transfer Switch (ATS) is an electrical switching system
-that transfers a load from a primary power source to an alternative
-source when the primary source becomes unavailable or unacceptable.
-When the primary source becomes stable again, the system may transfer
-the load back according to its control logic.
-</p>
-<p lang="om">
-Automatic Transfer Switch (ATS) jechuun sirna jijjiirraa madda
-dhiyeessii humna elektirikii ofumaan raawwatuudha. Maddi humnaa
-jalqabaa yoo bade ykn haalli isaa fudhatama dhabee, ATS fe'umsicha
-gara madda humnaa biraatti dabarsa. Maddi jalqabaa yeroo deebi'ee
-tasgabbaa'u, sirni to'annoo isaa irratti hundaa'uun fe'umsicha
-gara madda jalqabaatti deebisuu danda'a.
-</p>
+  <p class="en">
+    An Automatic Transfer Switch (ATS) is an electrical switching
+    system designed to transfer an electrical load between two
+    power sources when the preferred source becomes unavailable
+    or unacceptable.
+  </p>
+  <p class="om" hidden>
+    Automatic Transfer Switch (ATS) jechuun sirna jijjiirraa
+    madda humna elektirikii ofumaan raawwatamuudha. Maddi humnaa
+    filatamaan yoo bade ykn haalli isaa fudhatama dhabee,
+    sirni kun fe'umsicha gara madda humnaa biraatti dabarsa.
+  </p>
 
-<p lang="en">
-This tutorial explains the concept of an Arduino-based ATS for a
-three-phase supply system and its simulation considerations.
-</p>
-<p lang="om">
-Barnootni kun yaada bu'uuraa ATS Arduino irratti hundaa'e kan
-sirna humna elektirikii faazii sadii keessatti fayyaduu fi
-dhimmoota simuleeshinii isaa ibsa.
-</p>
+  <p class="en">
+    This project focuses on the design and simulation of an
+    Arduino-based Automatic Transfer Switch for a three-phase
+    electrical supply system.
+  </p>
+  <p class="om" hidden>
+    Pirojektiin kun dizaayinii fi simuleeshinii sirna ATS
+    Arduino irratti hundaa'e kan sirna dhiyeessii humna
+    elektirikii faazii sadii keessatti fayyadu irratti xiyyeeffata.
+  </p>
 
-<div class="card">
-<strong lang="en">Academic project reference</strong>
-<strong lang="om">Wabii pirojektii barnootaa</strong>
-<p lang="en">
-Project title: Design and Simulation of Automatic Transfer Switch
-Using Arduino for Three Phase Supply System.
-</p>
-<p lang="om">
-Mata-duree pirojektii: Dizaayinii fi Simuleeshinii Jijjiirraa
-Madda Humnaa Ofumaan Raawwatamu Arduino Fayyadamuun Sirna
-Dhiyeessii Faazii Sadii.
-</p>
-<p lang="en">
-Authors: Barnabas Kotiso and Bonsa Kedir. Wachemo University,
-Department of Electromechanical Engineering, 2021.
-</p>
-<p lang="om">
-Barreessitoota: Barnabas Kotiso fi Bonsa Kedir. Yuunivarsiitii
-Wachemo, Muummee Injinariingii Elektiroomekaanikii, bara 2021.
-</p>
-</div>
+  <p class="en">
+    The proposed system monitors the utility supply and controls
+    transfer to an alternative generator supply when required.
+  </p>
+  <p class="om" hidden>
+    Sirni yaadame haala madda humnaa mootummaa hordofee,
+    yeroo barbaachisutti fe'umsicha gara madda humnaa
+    jeneraataraatti dabarsuuf to'annoo raawwata.
+  </p>
+
+  <div class="card">
+    <strong class="en">Academic project reference</strong>
+    <strong class="om" hidden>Wabii pirojektii barnootaa</strong>
+
+    <p class="en">
+      Project title: Design and Simulation of Automatic Transfer
+      Switch Using Arduino for Three Phase Supply System.
+    </p>
+    <p class="om" hidden>
+      Mata-duree pirojektii: Dizaayinii fi Simuleeshinii
+      Jijjiirraa Madda Humnaa Ofumaan Raawwatamu Arduino
+      Fayyadamuun Sirna Dhiyeessii Faazii Sadii.
+    </p>
+
+    <p class="en">
+      Authors: Barnabas Kotiso and Bonsa Kedir.
+      Wachemo University, Department of Electromechanical
+      Engineering, 2021.
+    </p>
+    <p class="om" hidden>
+      Barreessitoota: Barnabas Kotiso fi Bonsa Kedir.
+      Yuunivarsiitii Wachemo, Muummee Injinariingii
+      Elektiroomekaanikii, bara 2021.
+    </p>
+  </div>
 </section>
 
 <section id="objectives">
-<h2 lang="en">2. Learning Objectives</h2>
-<h2 lang="om">2. Kaayyoo Barnootaa</h2>
-<p lang="en">After studying this tutorial, learners should be able to:</p>
-<p lang="om">Barnoota kana erga xumuranii booda barattoonni:</p>
-<ul lang="en">
-<li>Explain the purpose of an automatic transfer switch.</li>
-<li>Identify the main components of an ATS system.</li>
-<li>Describe the basic transfer sequence.</li>
-<li>Understand the role of Arduino in monitoring and control.</li>
-<li>Identify important electrical protection and safety requirements.</li>
-</ul>
-<ul lang="om">
-<li>Kaayyoo jijjiirraa madda humnaa ofumaan raawwatamu ibsuu.</li>
-<li>Qaamolee ijoo sirna ATS adda baasuu.</li>
-<li>Tartiiba jijjiirraa madda humnaa ibsuu.</li>
-<li>Gahee Arduino hordoffii fi to'annoo keessatti qabu hubachuu.</li>
-<li>Ulaagaalee eegumsa elektirikii fi nageenyaa barbaachisoo ta'an adda baasuu.</li>
-</ul>
+  <h2>
+    <span class="en">2. Project Objectives</span>
+    <span class="om" hidden>2. Kaayyoo Pirojektii</span>
+  </h2>
+
+  <p class="en">The main objectives are to:</p>
+  <p class="om" hidden>Kaayyoon pirojektii kanaa inni guddaan:</p>
+
+  <ul class="en">
+    <li>Design an automatic transfer switching system.</li>
+    <li>Monitor the condition of a three-phase power supply.</li>
+    <li>Develop an Arduino-based control approach.</li>
+    <li>Study automatic transfer between utility and generator sources.</li>
+    <li>Simulate the proposed system using Proteus software.</li>
+    <li>Understand source monitoring and switching interlocks.</li>
+  </ul>
+
+  <ul class="om" hidden>
+    <li>Sirna jijjiirraa madda humnaa ofumaan raawwatamu dizaayinii gochuu.</li>
+    <li>Haala dhiyeessii humna elektirikii faazii sadii hordofuu.</li>
+    <li>Mala to'annoo Arduino irratti hundaa'e qopheessuu.</li>
+    <li>Jijjiirraa ofumaan madda mootummaa fi jeneraatara gidduu jiru qorachuu.</li>
+    <li>Sirna yaadame sooftiweerii Proteus fayyadamuun simuleetii gochuu.</li>
+    <li>Hordoffii maddootaa fi walitti hidhuu nageenyaa hubachuu.</li>
+  </ul>
 </section>
 
 <section id="components">
-<h2 lang="en">3. Main Components</h2>
-<h2 lang="om">3. Qaamolee Ijoo</h2>
+  <h2>
+    <span class="en">3. Main System Components</span>
+    <span class="om" hidden>3. Qaamolee Ijoo Sirnichaa</span>
+  </h2>
 
-<table>
-<thead>
-<tr>
-<th lang="en">Component</th>
-<th lang="om">Qaama</th>
-<th lang="en">Function</th>
-<th lang="om">Hojii isaa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Arduino controller</td>
-<td>To'ataa Arduino</td>
-<td lang="en">Processes sensing information and executes programmed control logic.</td>
-<td lang="om">Odeeffannoo safaraa fudhatee seera to'annoo saganteeffame hojiirra oolcha.</td>
-</tr>
-<tr>
-<td>Voltage sensors</td>
-<td>Sensaroota voolteejii</td>
-<td lang="en">Provide isolated voltage-status information to the controller.</td>
-<td lang="om">Odeeffannoo haala voolteejii adda baafamee gara to'ataatti dabarsu.</td>
-</tr>
-<tr>
-<td>Contactors</td>
-<td>Kontaktoorota</td>
-<td lang="en">Connect or disconnect the selected power source.</td>
-<td lang="om">Madda humnaa filatame walqunnamsiisuu ykn addaan kutuu.</td>
-</tr>
-<tr>
-<td>Feedback contacts</td>
-<td>Kontaktoota deebii</td>
-<td lang="en">Confirm the actual contactor state.</td>
-<td lang="om">Haala dhugaa kontaktoorii mirkaneessuu.</td>
-</tr>
-<tr>
-<td>Protection devices</td>
-<td>Meeshaalee eegumsaa</td>
-<td lang="en">Protect the installation against electrical faults.</td>
-<td lang="om">Sirna elektirikii balaa dogoggora elektirikii irraa eegu.</td>
-</tr>
-<tr>
-<td>Generator</td>
-<td>Jeneraatara</td>
-<td lang="en">Provides alternative electrical power.</td>
-<td lang="om">Humna elektirikii bakka bu'aa dhiyeessa.</td>
-</tr>
-</tbody>
-</table>
+  <table>
+    <thead>
+      <tr>
+        <th>
+          <span class="en">Component</span>
+          <span class="om" hidden>Qaama</span>
+        </th>
+        <th>
+          <span class="en">Function</span>
+          <span class="om" hidden>Hojii isaa</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Arduino</td>
+        <td>
+          <span class="en">Main control unit for processing input signals and issuing switching commands.</span>
+          <span class="om" hidden>Yuunitii to'annoo ijoo mallattoolee galtee qindeessuu fi ajaja jijjiirraa kennuudha.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="en">Voltage sensing circuits</span>
+          <span class="om" hidden>Sirna safaraa voolteejii</span>
+        </td>
+        <td>
+          <span class="en">Monitor the condition of the electrical sources.</span>
+          <span class="om" hidden>Haala maddoota humna elektirikii hordofu.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Contactors</td>
+        <td>
+          <span class="en">Connect or disconnect the selected power source.</span>
+          <span class="om" hidden>Madda humnaa filatame walqunnamsiisuu ykn addaan kutu.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="en">Feedback circuits</span>
+          <span class="om" hidden>Sirna mallattoo deebii</span>
+        </td>
+        <td>
+          <span class="en">Provide information about the actual switching state.</span>
+          <span class="om" hidden>Haala dhugaa jijjiirraa kontaktoorii ilaalchisee odeeffannoo kennu.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="en">Generator control interface</span>
+          <span class="om" hidden>Walqunnamtii to'annoo jeneraataraa</span>
+        </td>
+        <td>
+          <span class="en">Supports generator start and stop commands.</span>
+          <span class="om" hidden>Ajaja jeneraatara jalqabuu fi dhaabuu dabarsa.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>LCD</td>
+        <td>
+          <span class="en">Displays system status and operating information.</span>
+          <span class="om" hidden>Haala sirnichaa fi odeeffannoo hojii agarsiisa.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="en">Protection devices</span>
+          <span class="om" hidden>Meeshaalee eegumsaa</span>
+        </td>
+        <td>
+          <span class="en">Provide protection against electrical faults.</span>
+          <span class="om" hidden>Dogoggora elektirikii irraa eegumsa kennu.</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Proteus</td>
+        <td>
+          <span class="en">Used for circuit design and simulation.</span>
+          <span class="om" hidden>Dizaayinii sarkiyuutii fi simuleeshiniif fayyada.</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
 <section id="architecture">
-<h2 lang="en">4. System Architecture</h2>
-<h2 lang="om">4. Caasaa Sirnichaa</h2>
+  <h2>
+    <span class="en">4. System Architecture</span>
+    <span class="om" hidden>4. Caasaa Sirnichaa</span>
+  </h2>
 
-<p lang="en">
-The controller monitors the utility and generator supply conditions.
-Based on the programmed logic and feedback signals, it controls
-the switching devices. The two sources must never be connected
-together unless a specifically engineered synchronised system
-is designed for that purpose.
-</p>
-<p lang="om">
-To'ataan haala humna maddoota mootummaa fi jeneraataraa hordofa.
-Seera saganteeffame fi mallattoolee deebii irratti hundaa'uun
-meeshaalee jijjiirraa to'ata. Maddoonni humnaa lamaan yeroo
-tokko walitti hidhamuu hin qaban; sirna addaa wal-simsiisuuf
-dizaayiniin nageenya qabu yoo jiraate qofa.
-</p>
+  <p class="en">
+    The proposed system consists of two independent power sources:
+    the utility supply and the generator supply. The controller
+    monitors both sources and manages the switching sequence.
+  </p>
+  <p class="om" hidden>
+    Sirni yaadame maddoota humnaa walaba ta'an lama qaba:
+    madda humnaa mootummaa fi madda humnaa jeneraataraa.
+    To'ataan haala maddoota lamaan hordofee tartiiba jijjiirraa
+    to'ata.
+  </p>
 
-<div class="diagram">
-  <div>UTILITY SUPPLY / <span lang="om">MADDA HUMNAA TOKKOFFAA</span></div>
-  <div>↓</div>
-  <div>VOLTAGE SENSING / <span lang="om">SAFARAA VOOLTEEJII</span></div>
-  <div>↓</div>
-  <div>ARDUINO CONTROLLER / <span lang="om">TO'ATAA ARDUINO</span></div>
-  <div>↑</div>
-  <div>GENERATOR SENSING / <span lang="om">SAFARAA JENERAATARAA</span></div>
-  <div>↓</div>
-  <div>CONTACTOR CONTROL / <span lang="om">TO'ANNAA KONTAKTOORII</span></div>
-  <div>↓</div>
-  <div>LOAD / <span lang="om">FE'UMSA</span></div>
-</div>
+  <div class="diagram">
+    <div>
+      <span class="en">Three-Phase Utility Supply</span>
+      <span class="om" hidden>Madda Humnaa Mootummaa Faazii Sadii</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div>
+      <span class="en">Voltage Monitoring</span>
+      <span class="om" hidden>Hordoffii Voolteejii</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div>Arduino Controller / To'ataa Arduino</div>
+    <div class="arrow">↑</div>
+    <div>
+      <span class="en">Generator Voltage Monitoring</span>
+      <span class="om" hidden>Hordoffii Voolteejii Jeneraataraa</span>
+    </div>
+    <div class="arrow">↑</div>
+    <div>
+      <span class="en">Three-Phase Generator Supply</span>
+      <span class="om" hidden>Madda Humnaa Jeneraataraa Faazii Sadii</span>
+    </div>
+    <br>
+    <div class="arrow">↓</div>
+    <div>
+      <span class="en">Interlocked Switching Control</span>
+      <span class="om" hidden>To'annoo Jijjiirraa Walitti Hidhamuu Nageenyaa</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div>Load / Fe'umsaa</div>
+  </div>
 
-<div class="warning">
-<strong lang="en">Important:</strong>
-<strong lang="om">Hubachiisa barbaachisaa:</strong>
-<p lang="en">
-This is a conceptual block diagram, not a construction-ready
-power circuit or wiring diagram.
-</p>
-<p lang="om">
-Kun fakkii yaadaa caasaa sirnichaa agarsiisuudha; kun
-diyaagiraamii wayaa elektirikii ijaarsaaf kallattiin
-fayyadamu miti.
-</p>
-</div>
+  <div class="warning">
+    <strong class="en">Important:</strong>
+    <strong class="om" hidden>Hubachiisa barbaachisaa:</strong>
+    <p class="en">
+      This is a conceptual block diagram, not a construction-ready
+      power circuit or wiring diagram. Actual electrical connections
+      must be designed and verified separately.
+    </p>
+    <p class="om" hidden>
+      Kun fakkii yaadaa caasaa sirnichaa agarsiisuudha malee
+      diyaagiraamii wayaa elektirikii ijaarsaaf kallattiin
+      fayyadamu miti. Walitti hidhamiinsi elektirikii dhugaa
+      addatti dizaayinii fi mirkanaa'uu qaba.
+    </p>
+  </div>
 </section>
 
 <section id="working">
-<h2 lang="en">5. Working Principle</h2>
-<h2 lang="om">5. Akkaataa Hojii</h2>
+  <h2>
+    <span class="en">5. Working Principle</span>
+    <span class="om" hidden>5. Akkaataa Hojii</span>
+  </h2>
 
-<ol lang="en">
-<li>The controller monitors the primary supply through suitable isolated sensing circuits.</li>
-<li>If the primary supply becomes unacceptable, the controller initiates the transfer process.</li>
-<li>The primary contactor is commanded to open.</li>
-<li>Feedback should confirm that the primary contactor has opened.</li>
-<li>The alternative source is checked for acceptable voltage and frequency.</li>
-<li>The alternative contactor is allowed to close only after safe interlocking conditions are confirmed.</li>
-<li>When the primary supply returns and remains stable for the required period, the controller may transfer the load back.</li>
-</ol>
+  <h3>
+    <span class="en">Normal Utility Operation</span>
+    <span class="om" hidden>Hojii Idilee Madda Mootummaa</span>
+  </h3>
+  <p class="en">
+    When the utility supply satisfies the configured operating
+    conditions, the controller permits the utility source to
+    supply the load.
+  </p>
+  <p class="om" hidden>
+    Maddi humnaa mootummaa ulaagaalee hojii barbaachisoo yeroo
+    guutu, to'ataan fe'umsichi madda kana irraa akka humna
+    argatu hayyama.
+  </p>
 
-<ol lang="om">
-<li>To'ataan karaa sirna safaraa adda baafameen haala madda humnaa jalqabaa hordofa.</li>
-<li>Maddi humnaa jalqabaa yoo fudhatama dhabee, to'ataan adeemsa jijjiirraa jalqaba.</li>
-<li>Kontaktooriin madda jalqabaa akka banamu ajajama.</li>
-<li>Deebiin kontaktooriin jalqabaa banamuu isaa mirkaneessuu qaba.</li>
-<li>Maddi humnaa bakka bu'aa voolteejii fi friikuweensii fudhatama qabu qabaachuu isaa sakatta'ama.</li>
-<li>Haalli walitti hidhuu nageenyaa erga mirkanaa'ee booda kontaktooriin madda bakka bu'aa cufamuu danda'a.</li>
-<li>Maddi jalqabaa deebi'ee yeroo barbaachisuuf tasgabbaa'ee erga turtee booda, to'ataan fe'umsicha gara madda jalqabaatti deebisuu danda'a.</li>
-</ol>
+  <h3>
+    <span class="en">Utility Supply Failure</span>
+    <span class="om" hidden>Kufuu Madda Humnaa Mootummaa</span>
+  </h3>
+  <p class="en">
+    When the utility supply becomes unacceptable, the controller
+    detects the condition and initiates the generator starting
+    sequence.
+  </p>
+  <p class="om" hidden>
+    Maddi humnaa mootummaa yoo fudhatama dhabee, to'ataan
+    haala kana adda baasee tartiiba jalqabbii jeneraataraa
+    eegalchiisa.
+  </p>
 
-<div class="card">
-<strong lang="en">Transfer sequence</strong>
-<strong lang="om">Tartiiba jijjiirraa</strong>
-<p>Monitor → Detect fault → Open active source → Confirm open → Check alternate source → Close alternate source.</p>
-<p>Hordofuu → Rakkoo adda baasuu → Madda hojii irra jiru banuu → Banamuu mirkaneessuu → Madda bakka bu'aa sakatta'uu → Madda bakka bu'aa cufuu.</p>
-</div>
+  <h3>
+    <span class="en">Generator Availability</span>
+    <span class="om" hidden>Argamuu Jeneraataraa</span>
+  </h3>
+  <p class="en">
+    After the generator starts, its voltage and operating
+    condition must be checked before transfer is permitted.
+  </p>
+  <p class="om" hidden>
+    Jeneraatarri erga jalqabee booda, jijjiirraan akka
+    hayyamamu dura voolteejiin isaa fi haalli hojii isaa
+    sakatta'amuu qabu.
+  </p>
+
+  <h3>
+    <span class="en">Load Transfer</span>
+    <span class="om" hidden>Jijjiirraa Fe'umsaa</span>
+  </h3>
+  <p class="en">
+    The utility contactor must be confirmed open before the
+    generator contactor is permitted to close. Electrical
+    and mechanical interlocking are essential to prevent
+    simultaneous source connection.
+  </p>
+  <p class="om" hidden>
+    Kontaktooriin jeneraataraa akka cufamu hayyamamuu dura
+    kontaktooriin madda mootummaa banamuu isaa mirkanaa'uu qaba.
+    Maddoonni humnaa lamaan yeroo tokko akka hin walqabanne
+    ittisuuf walitti hidhuun elektirikii fi makaanikaalaa
+    barbaachisaa dha.
+  </p>
+
+  <h3>
+    <span class="en">Utility Restoration</span>
+    <span class="om" hidden>Deebii Madda Mootummaa</span>
+  </h3>
+  <p class="en">
+    When the utility supply returns and remains acceptable for
+    the configured stabilization period, the system can transfer
+    the load back to the utility source.
+  </p>
+  <p class="om" hidden>
+    Maddi humnaa mootummaa deebi'ee yeroo tasgabbiif
+    barbaachisuuf fudhatama qabaatee yoo ture, sirni
+    fe'umsicha gara madda mootummaa deebisuu danda'a.
+  </p>
+
+  <h3>
+    <span class="en">Generator Cooldown</span>
+    <span class="om" hidden>Qabbanaa'uu Jeneraataraa</span>
+  </h3>
+  <p class="en">
+    After successful retransfer, the generator may continue
+    running for a configured cooldown period before stopping.
+  </p>
+  <p class="om" hidden>
+    Fe'umsichi gara madda mootummaa erga deebi'ee booda,
+    jeneraatarri yeroo qabbanaa'uu murtaa'eef hojjechuu
+    itti fufee achiis dhaabbachuu danda'a.
+  </p>
+
+  <div class="card">
+    <strong class="en">Basic transfer sequence</strong>
+    <strong class="om" hidden>Tartiiba jijjiirraa bu'uuraa</strong>
+    <p>Monitor → Detect fault → Open active source → Confirm open → Check alternative source → Close alternative source.</p>
+    <p>Hordofuu → Rakkoo adda baasuu → Madda hojii irra jiru banuu → Banamuu mirkaneessuu → Madda bakka bu'aa sakatta'uu → Madda bakka bu'aa cufuu.</p>
+  </div>
 </section>
 
 <section id="arduino">
-<h2 lang="en">6. Arduino Control Concept</h2>
-<h2 lang="om">6. Yaada To'annoo Arduino</h2>
+  <h2>
+    <span class="en">6. Arduino Control System</span>
+    <span class="om" hidden>6. Sirna To'annoo Arduino</span>
+  </h2>
 
-<p lang="en">
-Arduino can read low-voltage signals from properly isolated sensing
-circuits and execute a programmed sequence. It should not be
-connected directly to three-phase mains voltage.
-</p>
-<p lang="om">
-Arduino mallattoolee voolteejii gadi-aanaa kanneen sirna safaraa
-sirriitti adda baafame irraa dubbisuu fi tartiiba saganteeffame
-raawwachuu danda'a. Kallattiin voolteejii humna faazii sadii
-waliin walqabsiisuun hin hayyamamu.
-</p>
+  <p class="en">
+    Arduino acts as the main controller. It receives information
+    from voltage monitoring and feedback circuits, evaluates
+    operating conditions and issues appropriate control commands.
+  </p>
+  <p class="om" hidden>
+    Arduino akka to'ataa ijoo ta'ee hojjeta. Odeeffannoo
+    sirna hordoffii voolteejii fi mallattoo deebii irraa
+    fudhatee haala hojii madaalee ajaja to'annoo barbaachisaa
+    kenna.
+  </p>
 
-<h3 lang="en">Control requirements</h3>
-<h3 lang="om">Ulaagaalee to'annoo</h3>
-<ul lang="en">
-<li>Monitor all required phases.</li>
-<li>Detect phase loss and unacceptable voltage conditions.</li>
-<li>Use suitable time delays to avoid unnecessary switching.</li>
-<li>Use electrical and mechanical interlocking.</li>
-<li>Check contactor feedback before allowing the next operation.</li>
-<li>Enter a safe state when feedback or sensing is invalid.</li>
-</ul>
-<ul lang="om">
-<li>Faazota barbaachisoo hunda hordofuu.</li>
-<li>Baduu faazii fi haala voolteejii fudhatama hin qabne adda baasuu.</li>
-<li>Jijjiirraa hin barbaachifne hambisuuf yeroo eeggannoo sirrii fayyadamuu.</li>
-<li>Walitti hidhuu elektirikii fi makaanikaalaa fayyadamuu.</li>
-<li>Hojii itti aanu hayyamuu dura deebii kontaktoorii mirkaneessuu.</li>
-<li>Yeroo deebiin ykn safarri sirrii hin taane haala nageenya qabu keessa seenuu.</li>
-</ul>
+  <h3>
+    <span class="en">Important control requirements</span>
+    <span class="om" hidden>Ulaagaalee to'annoo barbaachisoo</span>
+  </h3>
 
-<div class="warning">
-<strong lang="en">Academic limitation:</strong>
-<strong lang="om">Daangaa pirojektii barnootaa:</strong>
-<p lang="en">
-The requirements above describe good control-design principles.
-They do not prove that every function is implemented in the
-original student program.
-</p>
-<p lang="om">
-Ulaagaaleen armaan olii seera dizaayinii to'annoo gaarii ibsu.
-Garuu hojiiwwan hundi koodii jalqabaa barattootaa keessatti
-raawwatamaniiru jechuu miti.
-</p>
-</div>
+  <ul class="en">
+    <li>Utility and generator voltage monitoring.</li>
+    <li>Source qualification and stability checking.</li>
+    <li>Generator start and stop control.</li>
+    <li>Break-before-make switching sequence.</li>
+    <li>Contactor feedback monitoring.</li>
+    <li>Fault detection and safe shutdown.</li>
+    <li>Operating status display.</li>
+  </ul>
+
+  <ul class="om" hidden>
+    <li>Voolteejii madda mootummaa fi jeneraataraa hordofuu.</li>
+    <li>Madda humnaa madaaluu fi tasgabbii isaa mirkaneessuu.</li>
+    <li>To'annoo jalqabuu fi dhaabuu jeneraataraa.</li>
+    <li>Tartiiba jijjiirraa dura banuu, booda cufuu.</li>
+    <li>Mallattoo deebii kontaktoorii hordofuu.</li>
+    <li>Rakkoo adda baasuu fi sirna karaa nageenya qabuun dhaabuu.</li>
+    <li>Haala hojii sirnichaa agarsiisuu.</li>
+  </ul>
+
+  <div class="warning">
+    <strong class="en">Important electrical limitation</strong>
+    <strong class="om" hidden>Daangaa elektirikii barbaachisaa</strong>
+    <p class="en">
+      Arduino must not be connected directly to three-phase mains
+      voltage. Properly designed isolated sensing and interface
+      circuits are required.
+    </p>
+    <p class="om" hidden>
+      Arduino kallattiin voolteejii humna elektirikii faazii
+      sadii waliin walqabsiisuun hin hayyamamu. Sirni safaraa
+      fi walqunnamtii elektirikii sirriitti adda baafame
+      dizaayinii ta'uu qaba.
+    </p>
+  </div>
 </section>
 
 <section id="simulation">
-<h2 lang="en">7. Proteus Simulation</h2>
-<h2 lang="om">7. Simuleeshinii Proteus</h2>
+  <h2>
+    <span class="en">7. Proteus Simulation</span>
+    <span class="om" hidden>7. Simuleeshinii Proteus</span>
+  </h2>
 
-<p lang="en">
-Proteus can be used to model and simulate electronic control
-circuits. In an ATS study, the simulation can help demonstrate
-input sensing, controller decisions, and switching logic.
-</p>
-<p lang="om">
-Proteus sirna to'annoo elektirooniksii fakkeessuu fi simuleeshinii
-gochuuf fayyada. Qorannoo ATS keessatti, safara galtee,
-murtoo to'ataa fi seera jijjiirraa agarsiisuuf gargaara.
-</p>
+  <p class="en">
+    Proteus can be used to develop and simulate the proposed
+    Arduino-based control circuit. Simulation helps demonstrate
+    input sensing, controller decisions and switching logic.
+  </p>
+  <p class="om" hidden>
+    Proteus sarkiyuutii to'annoo Arduino irratti hundaa'e
+    qopheessuu fi simuleetii gochuuf fayyada. Simuleeshiniin
+    safara galtee, murtoo to'ataa fi seera jijjiirraa
+    agarsiisuuf gargaara.
+  </p>
 
-<p lang="en">
-In the 2021 project report, a generator model was not available
-in the simulation environment, so an AC source was used as a
-substitute. The report documents simulation work; it does not
-establish that a complete physical ATS prototype was built and tested.
-</p>
-<p lang="om">
-Gabaasa pirojektii bara 2021 keessatti, moodeelli jeneraataraa
-naannoo simuleeshinii keessatti waan hin argamneef, bakka isaa
-maddi AC fayyadameera. Gabaasni kun hojii simuleeshinii
-galmeessa; garuu ATS qaamaan guutummaatti ijaaramee qorameera
-jedhamee mirkaneessuuf ragaa miti.
-</p>
+  <h3>
+    <span class="en">Suggested simulation tests</span>
+    <span class="om" hidden>Qorannoowwan simuleeshinii yaadaman</span>
+  </h3>
 
-<h3 lang="en">Suggested simulation checks</h3>
-<h3 lang="om">Qorannoowwan simuleeshinii yaadaman</h3>
-<ul lang="en">
-<li>Normal primary supply.</li>
-<li>Primary supply failure.</li>
-<li>Alternative supply available.</li>
-<li>Primary supply restoration.</li>
-<li>Invalid sensing or missing feedback.</li>
-<li>Prevention of simultaneous source connection.</li>
-</ul>
-<ul lang="om">
-<li>Dhiyeessiin humnaa jalqabaa haala idilee keessa jiraachuu.</li>
-<li>Maddi humnaa jalqabaa kufuu.</li>
-<li>Maddi humnaa bakka bu'aa argamuu.</li>
-<li>Maddi humnaa jalqabaa deebi'uu.</li>
-<li>Safarri sirrii dhabamuu ykn mallattoon deebii dhabamuu.</li>
-<li>Maddoonni humnaa lamaan yeroo tokko akka hin walqabanne ittisuu.</li>
-</ul>
+  <ul class="en">
+    <li>Normal utility supply operation.</li>
+    <li>Utility supply failure.</li>
+    <li>Generator starting and availability.</li>
+    <li>Transfer from utility to generator.</li>
+    <li>Utility supply restoration.</li>
+    <li>Retransfer to utility.</li>
+    <li>Switching feedback and fault conditions.</li>
+    <li>Prevention of simultaneous source connection.</li>
+  </ul>
+
+  <ul class="om" hidden>
+    <li>Hojii idilee madda humnaa mootummaa.</li>
+    <li>Kufuu madda humnaa mootummaa.</li>
+    <li>Jalqabbii fi argamuu jeneraataraa.</li>
+    <li>Jijjiirraa madda mootummaa irraa gara jeneraataraatti.</li>
+    <li>Deebii madda humnaa mootummaa.</li>
+    <li>Deebisanii gara madda mootummaa jijjiiruu.</li>
+    <li>Mallattoo deebii jijjiirraa fi haala dogoggoraa.</li>
+    <li>Maddoonni humnaa lamaan yeroo tokko akka hin walqabanne ittisuu.</li>
+  </ul>
+
+  <div class="card">
+    <strong class="en">What the original project documented</strong>
+    <strong class="om" hidden>Wanti pirojektiin jalqabaa galmeesse</strong>
+
+    <p class="en">
+      In the 2021 project report, a generator model was not
+      available in the simulation environment, so an AC source
+      was used as a substitute. The report documents simulation
+      work; it does not establish that a complete physical ATS
+      prototype was built and tested.
+    </p>
+    <p class="om" hidden>
+      Gabaasa pirojektii bara 2021 keessatti, moodeelli
+      jeneraataraa naannoo simuleeshinii keessatti waan hin
+      argamneef, bakka isaa madda AC fayyadameera. Gabaasni
+      kun hojii simuleeshinii galmeessa; ATS qaamaan guutummaatti
+      ijaaramee qorameera jechuu hin mirkaneessu.
+    </p>
+  </div>
 </section>
 
 <section id="safety">
-<h2 lang="en">8. Electrical Safety and Protection</h2>
-<h2 lang="om">8. Nageenya fi Eegumsa Elektirikii</h2>
+  <h2>
+    <span class="en">8. Safety and Protection Considerations</span>
+    <span class="om" hidden>8. Dhimmoota Nageenyaa fi Eegumsaa</span>
+  </h2>
 
-<div class="warning">
-<strong lang="en">Danger: Three-phase electricity can cause fatal injury, fire and equipment damage.</strong>
-<strong lang="om">Balaa: Humni elektirikii faazii sadii miidhaa lubbuu namaa galaafatu, ibidda fi miidhaa meeshaalee geessisuu danda'a.</strong>
-</div>
+  <div class="warning">
+    <strong class="en">DANGER: Three-phase electricity can cause fatal injury, fire and equipment damage.</strong>
+    <strong class="om" hidden>BALAA: Humni elektirikii faazii sadii lubbuu namaa galaafachuu, ibidda uumuu fi meeshaalee miidhuu danda'a.</strong>
+  </div>
 
-<ul lang="en">
-<li>Use properly rated circuit breakers and overcurrent protection.</li>
-<li>Use isolated voltage-sensing circuits designed for the supply voltage.</li>
-<li>Provide both electrical and mechanical contactor interlocking.</li>
-<li>Verify contactor feedback and prevent unsafe switching.</li>
-<li>Provide suitable earthing and neutral arrangements.</li>
-<li>Include emergency shutdown and appropriate fault handling.</li>
-<li>Isolate the supply, apply lockout/tagout and verify absence of voltage before maintenance.</li>
-<li>Practical installation and testing must be performed by qualified personnel under appropriate supervision.</li>
-</ul>
+  <ul class="en">
+    <li>Use properly rated circuit breakers and overcurrent protection.</li>
+    <li>Use isolated voltage-sensing circuits designed for the supply voltage.</li>
+    <li>Provide both electrical and mechanical contactor interlocking.</li>
+    <li>Verify contactor feedback and prevent unsafe switching.</li>
+    <li>Provide suitable earthing and neutral arrangements.</li>
+    <li>Include emergency shutdown and appropriate fault handling.</li>
+    <li>Isolate the supply, apply lockout/tagout and verify absence of voltage before maintenance.</li>
+    <li>Practical installation and testing must be performed by qualified personnel under appropriate supervision.</li>
+  </ul>
 
-<ul lang="om">
-<li>Qabduu sarkiyuutii fi eegumsa kaarentii garmalee madaallii sirrii qabu fayyadami.</li>
-<li>Sirna safaraa voolteejii adda baafame kan voolteejii dhiyeessichaaf mijatu fayyadami.</li>
-<li>Walitti hidhuu kontaktoorii elektirikii fi makaanikaalaa lamaan ijaari.</li>
-<li>Deebii kontaktoorii mirkaneessi; jijjiirraa nageenya hin qabne ittisi.</li>
-<li>Sirna lafa-qabsiisuu fi qindaa'ina neutral sirrii qopheessi.</li>
-<li>Dhaamsa yeroo balaa fi too'annoo dogoggoraa sirrii qabaadhu.</li>
-<li>Suphaa dura madda humnaa addaan kuti, lockout/tagout fayyadami, voolteejiin akka hin jirre mirkaneessi.</li>
-<li>Ijaarsi fi qorannoon qabatamaan ogeessota gahumsa qaban jalatti qofa raawwatamuu qabu.</li>
-</ul>
+  <ul class="om" hidden>
+    <li>Qabduu sarkiyuutii fi eegumsa kaarentii garmalee madaallii sirrii qabu fayyadami.</li>
+    <li>Sirna safaraa voolteejii adda baafame kan voolteejii dhiyeessichaaf mijatu fayyadami.</li>
+    <li>Walitti hidhuu kontaktoorii elektirikii fi makaanikaalaa lamaan qabaadhu.</li>
+    <li>Mallattoo deebii kontaktoorii mirkaneessi; jijjiirraa nageenya hin qabne ittisi.</li>
+    <li>Sirna lafa-qabsiisuu fi qindaa'ina neutral sirrii qopheessi.</li>
+    <li>Dhaamsa yeroo balaa fi too'annoo dogoggoraa sirrii qabaadhu.</li>
+    <li>Suphaa dura madda humnaa addaan kuti, lockout/tagout fayyadami, voolteejiin akka hin jirre mirkaneessi.</li>
+    <li>Ijaarsi fi qorannoon qabatamaan ogeessota gahumsa qaban jalatti qofa raawwatamuu qabu.</li>
+  </ul>
 </section>
 
 <section id="limitations">
-<h2 lang="en">9. Project Limitations</h2>
-<h2 lang="om">9. Daangaawwan Pirojektii</h2>
+  <h2>
+    <span class="en">9. Project Limitations</span>
+    <span class="om" hidden>9. Daangaawwan Pirojektii</span>
+  </h2>
 
-<p lang="en">
-The student project described here focused on design and simulation.
-The report does not establish a completed physical prototype or
-verified field performance. Actual transfer time, reliability,
-protection coordination and safe operation require appropriate
-hardware design and supervised testing.
-</p>
-<p lang="om">
-Pirojektiin barattootaa asitti ibsame dizaayinii fi simuleeshinii
-irratti xiyyeeffate. Gabaasichi moodeelli qaamaa guutummaatti
-xumuramee ykn hojii dirree irratti mirkanaa'eera hin jedhu.
-Yeroon jijjiirraa, amanamummaan, qindaa'inni eegumsaa fi
-hojiin nageenya qabu dizaayinii meeshaalee sirrii fi qorannoo
-ogeessota jalatti raawwatamu barbaadu.
-</p>
+  <p class="en">
+    The student project described here focused on design and
+    simulation. The report does not establish a completed physical
+    prototype or verified field performance. Actual transfer time,
+    reliability, protection coordination and safe operation require
+    appropriate hardware design and supervised testing.
+  </p>
+  <p class="om" hidden>
+    Pirojektiin barattootaa asitti ibsame dizaayinii fi
+    simuleeshinii irratti xiyyeeffate. Gabaasichi moodeelli
+    qaamaa guutummaatti xumuramee ykn hojii dirree irratti
+    mirkanaa'eera hin jedhu. Yeroon jijjiirraa, amanamummaan,
+    qindaa'inni eegumsaa fi hojiin nageenya qabu dizaayinii
+    meeshaalee sirrii fi qorannoo ogeessota jalatti raawwatamu
+    barbaadu.
+  </p>
 </section>
 
 <section id="conclusion">
-<h2 lang="en">10. Conclusion</h2>
-<h2 lang="om">10. Xumura</h2>
+  <h2>
+    <span class="en">10. Conclusion</span>
+    <span class="om" hidden>10. Xumura</span>
+  </h2>
 
-<p lang="en">
-An Arduino-based ATS is an educational example of how sensing,
-control logic and switching devices can work together to manage
-alternative electrical supplies. Safe implementation requires
-proper engineering design, protection, interlocking, feedback
-and testing. Simulation is useful for learning but cannot replace
-the verification of a real installation.
-</p>
-<p lang="om">
-ATS Arduino irratti hundaa'e fakkeenya barnootaa kan safarri,
-seerri to'annoo fi meeshaaleen jijjiirraa waliin hojjetanii
-maddoota humnaa bakka bu'oo to'achuu danda'an agarsiisuudha.
-Hojiirra oolmaan nageenya qabu dizaayinii injinariingii sirrii,
-eegumsa, walitti hidhuu, deebii mirkaneessuu fi qorannoo barbaada.
-Simuleeshiniin barachuuf faayidaa qaba; garuu mirkaneessa
-sirna qaamaa bakka hin bu'u.
-</p>
+  <p class="en">
+    The Arduino-based Automatic Transfer Switch project
+    demonstrates an approach to monitoring and controlling
+    two electrical power sources for a three-phase supply system.
+  </p>
+  <p class="om" hidden>
+    Pirojektiin Automatic Transfer Switch Arduino irratti
+    hundaa'e kun mala hordoffii fi to'annoo maddoota humna
+    elektirikii lamaa kan sirna faazii sadii keessatti
+    fayyadu agarsiisa.
+  </p>
+
+  <p class="en">
+    The design provides an educational foundation for studying
+    source monitoring, automatic switching, generator control,
+    electrical interlocking and power system reliability.
+  </p>
+  <p class="om" hidden>
+    Dizaayiniin kun bu'uura barnootaa kan hordoffii maddootaa,
+    jijjiirraa ofumaan raawwatamu, to'annoo jeneraataraa,
+    walitti hidhuu elektirikii fi amanamummaa sirna humnaa
+    qorachuuf gargaaru kenna.
+  </p>
+
+  <p class="en">
+    Further circuit verification, simulation testing and
+    supervised hardware validation are required before
+    practical deployment.
+  </p>
+  <p class="om" hidden>
+    Hojiirra oolmaa qabataaf dura mirkaneessi sarkiyuutii,
+    qorannoo simuleeshinii fi mirkaneessi meeshaalee qaamaa
+    ogeessota jalatti raawwatamu dabalataan barbaachisa.
+  </p>
 </section>
 
-<section id="references">
-<h2 lang="en">Related Tutorials</h2>
-<h2 lang="om">Barnoota Walqabatan</h2>
-<ul>
-<li><a href="motors-basics.html">Electric Motor Basics</a></li>
-<li><a href="three-phase-transformers.html">Three-Phase Transformers</a></li>
-<li><a href="star-delta-motor-starter.html">Star-Delta Motor Starter</a></li>
-<li><a href="electrical-power-energy.html">Electrical Power and Energy</a></li>
-</ul>
+<section id="related">
+  <h2>
+    <span class="en">Related Engineering Tutorials</span>
+    <span class="om" hidden>Barnoota Injinariingii Walqabatan</span>
+  </h2>
+  <ul>
+    <li><a href="motors-basics.html">Electric Motor Basics / Bu'uura Mootoorota Elektirikii</a></li>
+    <li><a href="three-phase-transformers.html">Three-Phase Transformers / Tiraansfoormaroota Faazii Sadii</a></li>
+    <li><a href="star-delta-motor-starter.html">Star-Delta Motor Starter / Kaachisaa Mootoorii Star-Delta</a></li>
+    <li><a href="electrical-power-energy.html">Electrical Power and Energy / Humnaa fi Anniisaa Elektirikii</a></li>
+  </ul>
 </section>
 
 </main>
 
 <footer>
-<p>EME | Electromechanical Engineering</p>
-<p>Learn · Build · Maintain</p>
-<p><a href="index.html">Home</a> | <a href="contact.html">Contact</a></p>
-<p>Educational content. Follow applicable electrical safety standards.</p>
+  <p>EME | Electromechanical Engineering</p>
+  <p>Learn · Build · Maintain</p>
+  <p>
+    <a href="index.html">Home / Mana</a> |
+    <a href="contact.html">Contact / Qunnamtii</a>
+  </p>
+  <p>
+    <span class="en">Educational content. Follow applicable electrical safety standards.</span>
+    <span class="om" hidden>Qabiyyee barnootaa. Ulaagaa nageenya elektirikii hojiirra jiru hordofaa.</span>
+  </p>
 </footer>
 
 <script>
 function setLanguage(language) {
   const isOromo = language === "om";
-  document.body.classList.toggle("show-om", isOromo);
-  document.documentElement.lang = language;
+
+  document.querySelectorAll(".en").forEach(function(element) {
+    element.hidden = isOromo;
+  });
+
+  document.querySelectorAll(".om").forEach(function(element) {
+    element.hidden = !isOromo;
+  });
+
+  document.documentElement.lang = isOromo ? "om" : "en";
+
+  document.getElementById("englishBtn").setAttribute(
+    "aria-pressed",
+    String(!isOromo)
+  );
+
+  document.getElementById("oromoBtn").setAttribute(
+    "aria-pressed",
+    String(isOromo)
+  );
+
   document.title = isOromo
     ? "Pirojektii ATS Arduino | EME"
     : "Arduino Automatic Transfer Switch (ATS) | EME";
-
-  document.getElementById("englishBtn").setAttribute(
-    "aria-pressed", String(!isOromo)
-  );
-  document.getElementById("oromoBtn").setAttribute(
-    "aria-pressed", String(isOromo)
-  );
 }
 </script>
 
