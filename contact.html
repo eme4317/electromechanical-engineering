@@ -1,170 +1,403 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Contact Us | EME - Electromechanical</title>
+<title>Contact Us | EME - Electromechanical Engineering</title>
+<meta name="description" content="Contact EME Electromechanical Engineering for questions, feedback, learning resources and engineering topics. Available in English and Afaan Oromoo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/contact.html">
+<meta name="theme-color" content="#0b1f3a">
 
-  <meta name="description"
-        content="Contact EME | Electromechanical with questions, feedback, suggestions, educational contributions and technical learning support.">
+<style>
+:root {
+  --navy:#0b1f3a;
+  --blue:#1264a3;
+  --teal:#087b83;
+  --mint:#85e5de;
+  --ink:#172536;
+  --muted:#56677a;
+  --pale:#f0f6fa;
+  --line:#dce6ee;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.7;
+}
+a { color:inherit; }
+button { font:inherit; cursor:pointer; }
+.wrap { width:min(1100px,92%); margin:auto; }
 
-  <meta name="keywords"
-        content="contact EME, electromechanical engineering, engineering education, electrical engineering tutorials, Afaan Oromo engineering">
+header {
+  background:var(--navy);
+  color:white;
+  padding:15px 0;
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand {
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+  font-size:1.05rem;
+}
+.brand small {
+  display:block;
+  color:var(--mint);
+  font-size:.72rem;
+  letter-spacing:1px;
+}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.nav-links a {
+  color:white;
+  text-decoration:none;
+  font-size:.9rem;
+}
+.nav-links a:hover { color:var(--mint); }
+.lang-btn {
+  border:1px solid var(--mint);
+  border-radius:25px;
+  padding:9px 15px;
+  background:transparent;
+  color:white;
+  font-weight:bold;
+}
+.lang-btn:hover { background:var(--teal); }
 
-  <meta name="author" content="EME | Electromechanical">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b1f3a">
+.hero {
+  background:linear-gradient(130deg,var(--navy),var(--blue));
+  color:white;
+  padding:75px 0;
+  text-align:center;
+}
+.hero h1 {
+  margin:0 0 12px;
+  font-size:clamp(2rem,5vw,3.2rem);
+}
+.hero p {
+  max-width:700px;
+  margin:0 auto;
+  color:#e0edf7;
+  font-size:1.05rem;
+}
+section { padding:65px 0; }
+.section-title {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 35px;
+}
+.section-title h2 {
+  color:var(--navy);
+  font-size:2rem;
+  margin:0 0 10px;
+}
+.section-title p { color:var(--muted); }
 
-  <link rel="canonical"
-        href="https://electromechanical-engineering.pages.dev/contact.html">
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.contact-card {
+  background:var(--pale);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:28px;
+}
+.contact-card h3 {
+  color:var(--navy);
+  margin-top:0;
+  font-size:1.35rem;
+}
+.contact-card p { color:var(--muted); }
+.contact-link {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:30px;
+  font-weight:bold;
+  margin-top:10px;
+}
+.contact-link:hover { background:var(--teal); }
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Contact Us | EME - Electromechanical">
-  <meta property="og:description"
-        content="Get in touch with EME | Electromechanical. We welcome your questions, feedback and educational contributions.">
-  <meta property="og:url"
-        content="https://electromechanical-engineering.pages.dev/contact.html">
-  <meta property="og:site_name" content="EME | Electromechanical">
+.topics {
+  padding-left:20px;
+  color:var(--muted);
+}
+.topics li { margin:7px 0; }
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Contact Us | EME - Electromechanical">
-  <meta name="twitter:description"
-        content="Contact EME | Electromechanical for questions, feedback and educational collaboration.">
+.notice {
+  background:#e5f5f3;
+  border-left:4px solid var(--teal);
+  border-radius:8px;
+  padding:15px;
+  color:var(--ink);
+  margin-top:20px;
+}
 
-  <link rel="stylesheet" href="style.css">
+footer {
+  background:var(--navy);
+  color:#dce6ee;
+  padding:25px 0;
+  text-align:center;
+  font-size:.9rem;
+}
+footer a { color:var(--mint); }
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact EME | Electromechanical",
-    "url": "https://electromechanical-engineering.pages.dev/contact.html",
-    "description": "Contact EME | Electromechanical for questions, feedback, suggestions and educational contributions.",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "EME | Electromechanical",
-      "url": "https://electromechanical-engineering.pages.dev/",
-      "email": "oolmaakeessan@gmail.com"
-    }
-  }
-  </script>
+[hidden] { display:none !important; }
+
+@media(max-width:700px) {
+  .nav { justify-content:center; }
+  .nav-links { justify-content:center; gap:12px; }
+  .contact-grid { grid-template-columns:1fr; }
+  .hero { padding:55px 0; }
+  section { padding:48px 0; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>EME | Electromechanical</h1>
-  <p>Learn · Build · Maintain</p>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      EME | ELECTROMECHANICAL
+      <small>LEARN · BUILD · MAINTAIN</small>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">
+        <span class="en">Home</span>
+        <span class="om" hidden>Fuula Jalqabaa</span>
+      </a>
+      <a href="about.html">
+        <span class="en">About</span>
+        <span class="om" hidden>Waa'ee Keenya</span>
+      </a>
+      <a href="contact.html">
+        <span class="en">Contact</span>
+        <span class="om" hidden>Nu Qunnamaa</span>
+      </a>
+      <button class="lang-btn" id="languageBtn" type="button">
+        Afaan Oromoo
+      </button>
+    </div>
+  </nav>
 </header>
 
 <main>
 
-  <section>
-    <h2>Contact Us</h2>
+<section class="hero">
+  <div class="wrap">
+    <h1>
+      <span class="en">Contact Us</span>
+      <span class="om" hidden>Nu Qunnamaa</span>
+    </h1>
 
     <p>
-      Welcome to EME | Electromechanical.
-      We value your feedback, questions and suggestions.
+      <span class="en">
+        We welcome your questions, suggestions, feedback and ideas
+        about engineering education and practical learning.
+      </span>
+      <span class="om" hidden>
+        Gaaffilee, yaada fooyya'aa, yaada deebii fi yaadota
+        barnoota injinariingii fi barumsa qabatamaa ilaalchisee
+        dhiyeessitan simanna.
+      </span>
     </p>
+  </div>
+</section>
 
-    <p>
-      Whether you are a student, engineering enthusiast
-      or professional, we welcome your thoughts about
-      our tutorials, study notes and practical projects.
-    </p>
-  </section>
+<section>
+  <div class="wrap">
 
-  <section>
-    <h2>How Can We Help You?</h2>
+    <div class="section-title">
+      <h2>
+        <span class="en">We would like to hear from you</span>
+        <span class="om" hidden>Yaada keessan dhaga'uu barbaanna</span>
+      </h2>
 
-    <p>You can contact us about:</p>
+      <p>
+        <span class="en">
+          Connect with EME to share your learning experience,
+          ask questions or suggest new topics.
+        </span>
+        <span class="om" hidden>
+          Muuxannoo barnootaa keessan qooduuf, gaaffii gaafachuuf
+          ykn mata-dureewwan haaraa yaada dhiyeessuuf EME waliin
+          wal qunnamaa.
+        </span>
+      </p>
+    </div>
 
-    <ul>
-      <li>Questions about electrical and mechanical engineering.</li>
-      <li>Feedback about our tutorials and study materials.</li>
-      <li>Suggestions for new educational topics.</li>
-      <li>Reporting incorrect information or website problems.</li>
-      <li>Educational collaboration and contributions.</li>
-    </ul>
-  </section>
+    <div class="contact-grid">
 
-  <section>
-    <h2>Get in Touch</h2>
+      <div class="contact-card">
+        <h3>
+          <span class="en">EME | Electromechanical Engineering</span>
+          <span class="om" hidden>EME | Injinariingii Elektiroomekaanikaa</span>
+        </h3>
 
-    <p>
-      For questions, suggestions or feedback, contact
-      us by email. We welcome messages from learners,
-      technicians, students and engineering professionals.
-    </p>
+        <p>
+          <span class="en">
+            An educational platform dedicated to sharing engineering
+            knowledge and developing practical skills.
+          </span>
+          <span class="om" hidden>
+            Waltajjii barnootaa beekumsa injinariingii qooduuf
+            fi dandeettii hojii qabatamaa guddisuuf qophaa'edha.
+          </span>
+        </p>
 
-    <p>
-      <strong>Email:</strong>
-      <a href="mailto:oolmaakeessan@gmail.com">
-        oolmaakeessan@gmail.com
-      </a>
-    </p>
+        <h3>
+          <span class="en">Our learning areas</span>
+          <span class="om" hidden>Dameewwan barnoota keenyaa</span>
+        </h3>
 
-    <p>
-      When contacting us, please include a clear subject
-      and enough information to help us understand
-      your question or suggestion.
-    </p>
-  </section>
+        <ul class="topics">
+          <li>
+            <span class="en">Electrical engineering</span>
+            <span class="om" hidden>Injinariingii Elektirikaa</span>
+          </li>
+          <li>
+            <span class="en">Mechanical engineering</span>
+            <span class="om" hidden>Injinariingii Makaanikaa</span>
+          </li>
+          <li>
+            <span class="en">Industrial automation and control</span>
+            <span class="om" hidden>Otoomeeshinii fi to'annoo industirii</span>
+          </li>
+          <li>
+            <span class="en">Maintenance and troubleshooting</span>
+            <span class="om" hidden>Suphaa fi rakkoo adda baasuu</span>
+          </li>
+          <li>
+            <span class="en">Engineering projects and tutorials</span>
+            <span class="om" hidden>Pirojektootaa fi barnoota injinariingii</span>
+          </li>
+        </ul>
+      </div>
 
-  <section>
-    <h2>Our Educational Mission</h2>
+      <div class="contact-card">
+        <h3>
+          <span class="en">Connect with us</span>
+          <span class="om" hidden>Nu waliin wal qunnamaa</span>
+        </h3>
 
-    <p>
-      EME | Electromechanical aims to make engineering
-      knowledge easier to understand through tutorials,
-      study notes and practical learning resources.
-    </p>
+        <p>
+          <span class="en">
+            Visit our Facebook page to follow educational updates,
+            share your comments and communicate with us.
+          </span>
+          <span class="om" hidden>
+            Odeeffannoo barnootaa haaraa hordofuuf, yaada keessan
+            qooduuf fi nu waliin mari'achuuf fuula Facebook keenyaa
+            daawwadhaa.
+          </span>
+        </p>
 
-    <p>
-      We welcome constructive feedback to help us
-      improve the quality, accuracy and usefulness
-      of our educational content.
-    </p>
-  </section>
+        <a class="contact-link"
+           href="https://www.facebook.com/asnob"
+           target="_blank"
+           rel="noopener noreferrer">
+          <span class="en">Visit our Facebook Page ↗</span>
+          <span class="om" hidden>Fuula Facebook keenyaa daawwadhaa ↗</span>
+        </a>
 
-  <section>
-    <h2>Privacy</h2>
+        <div class="notice">
+          <strong>
+            <span class="en">Have a question?</span>
+            <span class="om" hidden>Gaaffii qabduu?</span>
+          </strong>
 
-    <p>
-      Any information you voluntarily provide when
-      contacting us will be handled with care.
-      Please read our
-      <a href="privacy.html">Privacy Policy</a>
-      for more information.
-    </p>
-  </section>
+          <p>
+            <span class="en">
+              Send us a message through our Facebook page.
+              We welcome constructive feedback and useful suggestions.
+            </span>
+            <span class="om" hidden>
+              Fuula Facebook keenyaan ergaa nuuf ergaa.
+              Yaada fooyya'aa fi gorsa faayidaa qabu simanna.
+            </span>
+          </p>
+        </div>
+      </div>
 
-  <section>
-    <h2>Explore EME</h2>
-
-    <ul>
-      <li><a href="index.html">Back to Home</a></li>
-      <li><a href="index.html#tutorials">Explore Tutorials</a></li>
-      <li><a href="about.html">About EME</a></li>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-    </ul>
-  </section>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <p>Learn · Build · Maintain</p>
-  <p>
-    © <span id="year"></span> EME | Electromechanical.
-    All rights reserved.
-  </p>
+  <div class="wrap">
+    <p>
+      © <span id="year"></span> EME | Electromechanical Engineering
+    </p>
+    <p>
+      <span class="en">Learn · Build · Maintain</span>
+      <span class="om" hidden>Baradhu · Ijaari · Suphi</span>
+    </p>
+    <a href="index.html">
+      <span class="en">Back to Home</span>
+      <span class="om" hidden>Gara Fuula Jalqabaatti Deebi'i</span>
+    </a>
+  </div>
 </footer>
 
 <script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+const languageBtn = document.getElementById("languageBtn");
+
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  currentLanguage = language;
+
+  document.querySelectorAll(".en").forEach(element => {
+    element.hidden = language !== "en";
+  });
+
+  document.querySelectorAll(".om").forEach(element => {
+    element.hidden = language !== "om";
+  });
+
+  document.documentElement.lang = language;
+
+  languageBtn.textContent =
+    language === "en" ? "Afaan Oromoo" : "English";
+
+  document.title =
+    language === "en"
+      ? "Contact Us | EME - Electromechanical Engineering"
+      : "Nu Qunnamaa | EME - Injinariingii Elektiroomekaanikaa";
+}
+
+languageBtn.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "om" : "en");
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+setLanguage("en");
 </script>
 
 </body>
