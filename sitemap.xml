@@ -26,6 +26,12 @@
   </url>
 
   <url>
+    <loc>https://electromechanical-engineering.pages.dev/bearings-guide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://electromechanical-engineering.pages.dev/mechanical-engineering-learning-path.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
