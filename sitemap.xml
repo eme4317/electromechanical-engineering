@@ -41,4 +41,9 @@
     <loc>https://electromechanical-engineering.pages.dev/mechanical-parts.html</loc>
   </url>
 
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/industrial-automation.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
