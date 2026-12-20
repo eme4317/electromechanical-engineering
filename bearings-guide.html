@@ -30,8 +30,18 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 @media(max-width:600px){.intro,.content{padding:17px}.nav-inner{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px solid var(--line);border-radius:12px;max-width:900px}figure.diagram img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain}figure.diagram figcaption{text-align:center;color:var(--muted);font-size:.92rem;padding:8px 4px 2px}</style>  <link rel="stylesheet" href="tutorial-ui.css">
+
+<style>
+/* Shared accessibility essentials */
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #087b83;outline-offset:3px}
+#main{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
 <header><div class="header-inner"><div class="brand"><img src="images/eme-logo.svg" alt="" width="42" height="42" style="vertical-align:middle;margin-right:10px">EME | ELECTROMECHANICAL ENGINEERING</div>
 <h1><span class="en">Bearings: Types, Selection, Installation and Maintenance</span><span class="om" hidden>Bearing: Gosoota, Filannoo, Ijaarsa fi Kunuunsa</span></h1>
 <p class="en">A practical engineering guide to how bearings support shafts, carry loads, reduce friction and keep machines operating reliably.</p>
@@ -40,7 +50,7 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 <nav aria-label="Sections"><div class="nav-inner">
 <a href="#function">Function</a><a href="#types">Types</a><a href="#loads">Loads</a><a href="#selection">Selection</a><a href="#fits">Fits</a><a href="#lubrication">Lubrication</a><a href="#installation">Installation</a><a href="#failure">Failures</a><a href="#maintenance">Maintenance</a><a href="#safety">Safety</a>
 </div></nav>
-<main>
+<main id="main">
 <section class="intro" id="function"><div class="kicker">01 · <span class="en">Fundamentals</span><span class="om" hidden>Bu'uura</span></div>
 <h2><span class="en">What is a bearing?</span><span class="om" hidden>Bearing jechuun maal jechuudha?</span></h2>
 <p class="en">A bearing is a machine element that supports and guides relative motion between components. In a rotating assembly, it commonly supports a shaft while allowing it to rotate with controlled friction. Bearings can also guide linear motion. A bearing does not eliminate friction; it manages friction, load, heat and motion within its design limits.</p>
