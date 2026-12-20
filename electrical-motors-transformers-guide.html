@@ -20,8 +20,18 @@ main{padding:28px 0 55px}.notice{background:#fff8e7;border-left:4px solid #b7791
 @media print{header,.hero button,.actions,footer,.no-print{display:none!important}.hero{background:#fff;color:#000;padding:10px 0}.hero p{color:#222}.wrap{width:100%}body{font-size:11pt}.panel,.card{break-inside:avoid}a{color:#000;text-decoration:none}}
 </style>
   <link rel="stylesheet" href="tutorial-ui.css">
+
+<style>
+/* Shared accessibility essentials */
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #087b83;outline-offset:3px}
+#main{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
 <header><div class="wrap top"><a class="brand" href="index.html"><img src="images/eme-logo.svg" alt="" width="38" height="38" style="vertical-align:middle;margin-right:9px">EME | Electromechanical</a><nav><a href="index.html">Home</a> · <a href="work-with-eme.html">Work with EME</a></nav><button id="language" type="button">Afaan Oromo</button></div></header>
 <section class="hero"><div class="wrap">
 <p><strong>FREE STARTER STUDY PACK · LEARN · BUILD · MAINTAIN</strong></p>
@@ -30,7 +40,7 @@ main{padding:28px 0 55px}.notice{background:#fff8e7;border-left:4px solid #b7791
 <p class="lang-om">Bu'uura hojii, qaamolee, foormulaawwan fi sakatta'iinsa nageenya qabu kan mootorootaa fi tiraansifoormaroota hubadhu.</p>
 <button class="no-print" onclick="window.print()">Print / Save as PDF</button>
 </div></section>
-<main class="wrap">
+<main id="main" class="wrap">
 <div class="notice"><strong class="lang-en">Learning note:</strong><strong class="lang-om">Yaadannoo barnootaa:</strong>
 <span class="lang-en">This is an introductory learning resource, not a substitute for a manufacturer's manual, formal training or a qualified person's assessment. Never work on energized equipment.</span>
 <span class="lang-om">Kun meeshaa barnootaa sadarkaa jalqabaa ti; kitaaba oomishtootaa, leenjii sirrii ykn madaallii ogeessaa hin bakka bu'u. Meeshaa humna elektirikii qabu irratti yeroo humni jiru hin hojjetin.</span></div>
