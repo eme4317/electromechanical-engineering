@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Design and Simulation | EME</title>
+<meta name="description" content="Learn engineering design, technical drawings, CAD, electrical and mechanical simulation, modelling, analysis, testing and design verification in English and Afaan Oromoo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/design-simulation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Engineering Design and Simulation | EME">
+<meta property="og:description" content="A bilingual guide to engineering design methods, technical drawing, CAD, modelling, simulation and verification.">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/design-simulation.html">
+<meta property="og:site_name" content="EME | Electromechanical">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Engineering Design and Simulation | EME">
+<meta name="twitter:description" content="Learn engineering design and simulation in English and Afaan Oromoo.">
+<style>
+:root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--pale:#f0f6fa;--line:#dce6ee}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.75 Arial,Helvetica,sans-serif}
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:white;color:var(--navy);border:2px solid var(--blue);border-radius:8px;font-weight:700}.skip-link:focus{top:1rem}
+header{background:linear-gradient(120deg,var(--navy),#164c72);color:white;padding:25px 18px}
+.header-inner,main,footer .inner{width:min(1050px,92%);margin:auto}.brand{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;margin:10px 0}header p{max-width:820px;color:#e4edf5;margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button,.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+button{background:white;color:var(--navy)}.btn{background:var(--mint);color:var(--navy)}button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;background:white;border-bottom:1px solid var(--line)}.nav-inner{width:min(1050px,92%);margin:auto;display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 0}
+nav a{color:var(--blue);font-weight:700;text-decoration:none}main{padding:20px 0 50px}
+.intro,.content{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin:16px 0;box-shadow:0 4px 16px #0b1f3a08}
+h2{color:var(--navy);font-size:1.5rem;line-height:1.3;margin:0 0 12px}h3{color:var(--teal);margin:18px 0 7px}
+p{margin:9px 0}ul,ol{padding-left:24px}li{margin:6px 0}.kicker{color:var(--teal);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.note{background:#eaf6f7;border-left:4px solid var(--teal);padding:13px 16px;border-radius:7px;margin:14px 0}
+.formula{background:#f0f6fa;border:1px solid var(--line);padding:13px 16px;border-radius:8px;overflow-wrap:anywhere;font-weight:700}
+.table-wrap{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:580px}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--navy);color:white}tr:nth-child(even){background:#f7fafc}
+footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mint)}
+@media(max-width:600px){header{padding:22px 0}.intro,.content{padding:17px}main{padding-top:12px}.nav-inner{gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
+<header><div class="header-inner">
+<div class="brand">EME | Electromechanical Engineering</div>
+<h1><span class="en">Engineering Design &amp; Simulation</span><span class="om" hidden>Dizaayinii fi Simuleeshinii Injinariingii</span></h1>
+<p class="en">Learn how engineers turn requirements into safe, practical designs using calculations, technical drawings, computer-aided design, modelling, simulation and verification.</p>
+<p class="om" hiddenAkka injinaroonni fedhii hojii gara dizaayinii nageenya qabu fi qabatamaatti shallaggii, fakkii teeknikaa, CAD, moodeela, simuleeshinii fi mirkaneessa fayyadamuun jijjiiran baradhu.</p>
+<div class="actions"><button id="languageBtn" type="button" aria-label="Switch tutorial language">Afaan Oromoo</button><a class="btn" href="index.html#tutorials"><span class="en">All tutorials</span><span class="om" hidden>Barnoota hunda</span></a></div>
+</div></header>
+<nav aria-label="Tutorial sections"><div class="nav-inner">
+<a href="#overview"><span class="en">Overview</span><span class="om" hidden>Seensa</span></a>
+<a href="#process"><span class="en">Design process</span><span class="om" hidden>Adeemsa dizaayinii</span></a>
+<a href="#drawings"><span class="en">Drawings</span><span class="om" hidden>Fakkii</span></a>
+<a href="#cad"><span class="en">CAD</span><span class="om" hidden>CAD</span></a>
+<a href="#electrical"><span class="en">Electrical</span><span class="om" hidden>Elektirikii</span></a>
+<a href="#mechanical"><span class="en">Mechanical</span><span class="om" hidden>Makaanikaa</span></a>
+<a href="#analysis"><span class="en">Analysis</span><span class="om" hidden>Xiinxala</span></a>
+<a href="#verification"><span class="en">Verification</span><span class="om" hidden>Mirkaneessa</span></a>
+<a href="#safety"><span class="en">Safety</span><span class="om" hidden>Nageenya</span></a>
+</div></nav>
+<main id="main">
+<section class="intro" id="overview"><div class="kicker">01 · <span class="en">Fundamentals</span><span class="om" hidden>Bu'uura</span></div>
+<h2><span class="en">What are engineering design and simulation?</span><span class="om" hidden>Dizaayinii fi simuleeshiniin injinariingii maal jechuudha?</span></h2>
+<p class="en">Engineering design is a structured process for developing a solution that meets defined needs and constraints. Simulation uses a mathematical or computational model to estimate how a design may behave under specified conditions.</p>
+<p class="om" hidden>Dizaayiniin injinariingii adeemsa sirna qabu kan furmaata fedhii fi daangaa murtaa'e guutu qopheessuudha. Simuleeshiniin immoo moodeela herregaa ykn kompiitaraa fayyadamuun dizaayiniin haala murtaa'e keessatti akkamitti akka hojjetu tilmaamuudha.</p>
+<div class="note"><strong class="en">Important distinction:</strong><strong class="om" hidden>Garaagarummaa barbaachisaa:</strong> <span class="en">A simulation is a prediction from a model, not proof that a real system is safe or will perform exactly as predicted.</span><span class="om" hidden>Simuleeshiniin tilmaama moodeela irraa argamuudha; sirni dhugaa nageenya qaba ykn akkuma tilmaamame hojjetu jechuun ragaa guutuu miti.</span></div></section>
+<section class="content" id="process"><div class="kicker">02 · <span class="en">Design workflow</span><span class="om" hidden>Adeemsa dizaayinii</span></div>
+<h2><span class="en">The engineering design process</span><span class="om" hidden>Adeemsa dizaayinii injinariingii</span></h2>
+<ol><li><span class="en">Define the problem, users, operating environment and required functions.</span><span class="om" hidden>Rakkoo, fayyadamtoota, naannoo hojii fi hojiiwwan barbaachisan ibsi.</span></li>
+<li><span class="en">Set measurable requirements, constraints, standards and acceptance criteria.</span><span class="om" hidden>Fedhii safaramuu danda'u, daangaa, istaandaardii fi ulaagaalee fudhatama kaa'i.</span></li>
+<li><span class="en">Generate alternative concepts and compare their benefits, risks and costs.</span><span class="om" hidden>Yaada dizaayinii filannoo uumi; faayidaa, balaa fi baasii isaanii walbira qabi.</span></li>
+<li><span class="en">Calculate, size and select components using suitable engineering data.</span><span class="om" hidden>Odeeffannoo injinariingii mijataa fayyadamuun shallagi, hamma murteessi, qaamolee filadhu.</span></li>
+<li><span class="en">Create drawings and models; analyse and simulate important operating cases.</span><span class="om" hidden>Fakkii fi moodeela qopheessi; haala hojii barbaachisaa xiinxali fi simuleeshinii godhi.</span></li>
+<li><span class="en">Build or prototype where appropriate, test, document and improve the design.</span><span class="om" hidden>Yoo mijate prototype ijaari; qoradhu, galmeessi, dizaayinii fooyyessi.</span></li></ol></section>
+<section class="content" id="drawings"><div class="kicker">03 · <span class="en">Technical communication</span><span class="om" hidden>Walqunnamtii teeknikaa</span></div>
+<h2><span class="en">Technical drawings and documentation</span><span class="om" hidden>Fakkii teeknikaa fi galmeewwan</span></h2>
+<p class="en">Technical drawings communicate shape, dimensions, materials, tolerances, surface requirements and assembly relationships. Common views include front, top and side orthographic views, sections, details and isometric views.</p>
+<p class="om" hidden>Fakkiin teeknikaa boca, safara, meeshaa ijaarsaa, tolerance, qulqullina fuula fi walitti qabama qaamolee ibsa. Ilaalchi beekamaan fuula duraa, gubbaa, cinaacha, kutaa keessaa, bal'ina fi isometric dha.</p>
+<div class="table-wrap"><table><thead><tr><th>Drawing element</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Dimensions</td><td>Define size and location.</td></tr><tr><td>Tolerances</td><td>Define permitted variation.</td></tr><tr><td>Section view</td><td>Reveal internal features.</td></tr><tr><td>Bill of materials (BOM)</td><td>List parts and quantities for an assembly.</td></tr><tr><td>Revision block</td><td>Identify drawing version and changes.</td></tr></tbody></table></div>
+<p class="om" hidden>Dimensions: safaraa fi bakka qaamaa ibsu. Tolerances: jijjiirama hayyamamu murteessu. Section view: qaamolee keessaa agarsiisu. BOM: qaamolee fi baay'ina isaanii tarreessu. Revision block: gosa fakkii fi jijjiirama isaa adda baasu.</p>
+<div class="note"><strong class="en">Good practice:</strong><strong class="om" hidden>Hojii gaarii:</strong> <span class="en">Use consistent units, clear dimensioning, an appropriate scale and the applicable drawing standard. Never scale a drawing by eye when a dimension is specified.</span><span class="om" hidden>Safartuu wal-fakkaataa, dimension ifa, scale mijataa fi istaandaardii fakkii hojii irra jiru fayyadami. Dimension yoo kenname ijaan tilmaamtee safara hin fudhatin.</span></div></section>
+<section class="content" id="cad"><div class="kicker">04 · <span class="en">Computer-aided design</span><span class="om" hidden>Dizaayinii kompiitaraan</span></div>
+<h2><span class="en">CAD, 2D drafting and 3D modelling</span><span class="om" hidden>CAD, fakkii 2D fi moodeela 3D</span></h2>
+<p class="en">Computer-aided design (CAD) software helps create, edit and document engineering geometry. 2D drafting is useful for layouts and technical drawings. 3D modelling represents parts and assemblies and can support interference checks, visualisation and manufacturing preparation.</p>
+<p class="om" hidden>Software CAD boca injinariingii uumuu, gulaaluu fi galmeessuuf gargaara. 2D drafting karoora fi fakkii teeknikaaf fayyada. Moodeelli 3D qaamolee fi assembly agarsiisa; walitti bu'iinsa qaamolee sakatta'uu, mul'isuufi oomisha qopheessuuf gargaara.</p>
+<ul><li><strong>Part modelling:</strong> create individual components.</li><li><strong>Assembly modelling:</strong> position parts and define relationships.</li><li><strong>Parametric design:</strong> control geometry through dimensions and constraints.</li><li><strong>Drawing generation:</strong> create manufacturing or installation drawings.</li></ul>
+<p class="om" hidden>Part modelling: qaama tokko tokko uumu. Assembly modelling: qaamolee bakka isaanii kaa'uu fi walitti dhufeenya isaanii murteessuu. Parametric design: boca dimension fi constraint fayyadamuun to'achuu. Drawing generation: fakkii oomishaa ykn dhaabbii qopheessuu.</p></section>
+<section class="content" id="electrical"><div class="kicker">05 · <span class="en">Electrical modelling</span><span class="om" hiddenMoodeela elektirikii</span></div>
+<h2><span class="en">Electrical circuit design and simulation</span><span class="om" hidden>Dizaayinii fi simuleeshinii marsaa elektirikii</span></h2>
+<p class="en">Circuit simulation can help examine voltage, current, power, switching behaviour and transient response before a circuit is built. Models may include sources, resistors, capacitors, inductors, semiconductor devices, motors, control logic and protection components.</p>
+<p class="om" hidden>Simuleeshiniin marsaa elektirikii marsaan tokko ijaaruu dura voltage, current, power, switching fi deebii yeroo gabaabaa qorachuuf gargaara. Moodeelli madda humnaa, resistor, capacitor, inductor, semiconductor, motor, logic to'annoo fi qaamolee eegumsaa qabaachuu danda'a.</p>
+<h3><span class="en">Example: Ohm's law</span><span class="om" hidden>Fakkeenya: Seera Ohm</span></h3>
+<div class="formula">V = I × R &nbsp; | &nbsp; I = V ÷ R &nbsp; | &nbsp; R = V ÷ I</div>
+<p class="en">For an ideal 12 V source connected to a 6 Ω resistor, the current is 12 ÷ 6 = 2 A. A real circuit must also consider component ratings, tolerances, heating, source limitations and protection.</p>
+<p class="om" hidden>Madda 12 V ideal resistor 6 Ω waliin yoo walqabate, current = 12 ÷ 6 = 2 A. Marsaan dhugaa sadarkaa qaamolee, tolerance, ho'a, daangaa madda humnaa fi eegumsa illee ilaaluu qaba.</p></section>
+<section class="content" id="mechanical"><div class="kicker">06 · <span class="en">Mechanical modelling</span><span class="om" hiddenMoodeela makaanikaa</span></div>
+<h2><span class="en">Mechanical system simulation</span><span class="om" hidden>Simuleeshinii sirna makaanikaa</span></h2>
+<p class="en">Mechanical analysis may study forces, motion, stress, deformation, heat transfer, fluid flow and vibration. The correct method depends on the question being investigated and the assumptions that can reasonably be made.</p>
+<p class="om" hidden>Xiinxalli makaanikaa humna, sochii, stress, jijjiirama boca, dabarsa ho'aa, yaa'a dhangala'aa fi raafama qorachuu danda'a. Mala sirrii gaaffii qorannuu fi tilmaama madaalawaa gochuu dandeenyu irratti hundaa'a.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Typical engineering question</th></tr></thead><tbody>
+<tr><td>Kinematics</td><td>How do parts move?</td></tr><tr><td>Dynamics</td><td>What forces cause the motion?</td></tr><tr><td>Finite element analysis (FEA)</td><td>What stress or deformation may occur?</td></tr><tr><td>Computational fluid dynamics (CFD)</td><td>How may a fluid flow and transfer heat?</td></tr><tr><td>Thermal analysis</td><td>How does temperature change in the system?</td></tr></tbody></table></div>
+<p class="om" hidden>Kinematics: qaamoleen akkamitti socho'u? Dynamics: humni sochii sana maaltu uuma? FEA: stress ykn jijjiiramni boca akkamii uumamuu danda'a? CFD: dhangala'aan akkamitti yaa'ee ho'a dabarsa? Thermal analysis: ho'i sirna keessatti akkamitti jijjiirama?</p></section>
+<section class="content" id="analysis"><div class="kicker">07 · <span class="en">Model quality</span><span class="om" hiddenQulqullina moodeela</span></div>
+<h2><span class="en">Simulation workflow and result interpretation</span><span class="om" hiddenAdeemsa simuleeshinii fi hiika bu'aa</span></h2>
+<ol><li><span class="en">Define the engineering question and measurable outputs.</span><span class="om" hiddenGaaffii injinariingii fi bu'aa safaramu ibsi.</span></li>
+<li><span class="en">Choose a suitable model and state its assumptions.</span><span class="om" hiddenMoodeela mijataa filadhu; tilmaama isaa ibsi.</span></li>
+<li><span class="en">Enter geometry, material properties, loads, boundary conditions and inputs.</span><span class="om" hiddenGeometry, amaloota meeshaa, fe'umsa, daangaa fi galtee galchi.</span></li>
+<li><span class="en">Check units, mesh or time-step settings, solver settings and model warnings.</span><span class="om" hiddenUnits, mesh ykn time-step, solver fi akeekkachiisa moodeela sakatta'i.</span></li>
+<li><span class="en">Run the model and examine whether results are physically reasonable.</span><span class="om" hiddenMoodeela hojjechiisi; bu'aan seera uumamaa wajjin madaaluu isaa qoradhu.</span></li>
+<li><span class="en">Perform sensitivity checks and compare with hand calculations, trusted data or tests.</span><span class="om" hiddenSensitivity qoradhu; shallaggii harkaa, ragaa amanamaa ykn qorannoo waliin madaali.</span></li></ol>
+<div class="note"><strong class="en">Do not trust a colourful plot by itself:</strong><strong class="om" hiddenSuuraa halluu qabu qofa hin amaniin:</strong> <span class="en">Check units, boundary conditions, material data, mesh quality, convergence and whether the model represents the real system.</span><span class="om" hiddenUnits, boundary conditions, ragaa meeshaa, qulqullina mesh, convergence fi moodeelli sirna dhugaa bakka bu'uu isaa sakatta'i.</span></div></section>
+<section class="content" id="verification"><div class="kicker">08 · <span class="en">Verification and validation</span><span class="om" hiddenMirkaneessuu fi dhugoomsuu</span></div>
+<h2><span class="en">Verify, validate and test the design</span><span class="om" hiddenDizaayinii mirkaneessi, dhugoomsi fi qoradhu</span></h2>
+<ul><li><strong>Verification:</strong> check that the model or design has been built and solved correctly.</li><li><strong>Validation:</strong> check whether the model adequately represents the real system for its intended use.</li><li><strong>Testing:</strong> measure the actual prototype or system under controlled, safe conditions.</li><li><strong>Documentation:</strong> record assumptions, versions, inputs, results, limitations and approvals.</li></ul>
+<p class="om" hidden>Verification: moodeelli ykn dizaayiniin sirriitti ijaaramee fi furame mirkaneessuu. Validation: moodeelli sirna dhugaa hojii yaadameef gahumsa qabuun bakka bu'uu mirkaneessuu. Testing: prototype ykn sirna dhugaa haala to'atame fi nageenya qabu keessatti safaruu. Documentation: tilmaama, version, galtee, bu'aa, daangaa fi hayyama galmeessuu.</p>
+<div class="note"><strong class="en">Design is not complete when the simulation finishes.</strong><span class="en">A design needs review, verification, validation and appropriate physical testing before it is accepted for real use.</span><strong class="om" hidden>Dizaayiniin yeroo simuleeshiniin xumuramu qofa hin xumuramu.</strong><span class="om" hidden>Dizaayiniin hojii dhugaaf fudhatamuu dura gamaaggama, verification, validation fi qorannoo qaamaa mijataa barbaada.</span></div></section>
+<section class="content" id="safety"><div class="kicker">09 · <span class="en">Engineering responsibility</span><span class="om" hiddenItti gaafatamummaa injinariingii</span></div>
+<h2><span class="en">Safety, standards and responsible design</span><span class="om" hiddenNageenya, istaandaardii fi dizaayinii itti gaafatamummaa qabu</span></h2>
+<ul><li><span class="en">Apply relevant standards, codes, manufacturer data and qualified engineering review.</span><span class="om" hiddenIstaandaardii, koodii, ragaa oomishtaa fi gamaaggama ogeessaa hojii irra oolchi.</span></li>
+<li><span class="en">Include electrical, mechanical, thermal, pressure and human-factor hazards in the risk assessment.</span><span class="om" hiddenBalaa elektirikii, makaanikaa, ho'aa, dhiibbaa fi namaa madaallii balaa keessatti hammachiisi.</span></li>
+<li><span class="en">Do not use simulation as a substitute for protective devices, inspection or required certification.</span><span class="om" hiddenSimuleeshinii bakka meeshaalee eegumsaa, sakatta'iinsaa ykn ragaa hayyamaa barbaachisu hin buusin.</span></li>
+<li><span class="en">Test prototypes using approved procedures, appropriate isolation and competent supervision.</span><span class="om" hiddenPrototype adeemsa hayyamame, addaan baasuu sirrii fi to'annoo ogeessaa jalatti qoradhu.</span></li></ul>
+<div class="note"><strong class="en">Learning note:</strong><strong class="om" hiddenYaadannoo barnootaa:</strong> <span class="en">This tutorial introduces engineering concepts. It does not replace professional design approval, applicable standards or supervised practical training.</span><span class="om" hidden>Barnootni kun yaad-rimee injinariingii beeksisa. Hayyama dizaayinii ogeessaa, istaandaardii hojii irra jiru ykn leenjii qabatamaa to'annoo qabu bakka hin bu'u.</span></div></section>
+</main>
+<footer><div class="inner"><p>EME | Electromechanical Engineering</p><p><a href="index.html">Home</a> · <a href="mechanical-parts.html">Mechanical Parts</a> · <a href="industrial-automation.html">Industrial Automation</a> · <a href="maintenance-reliability.html">Maintenance &amp; Reliability</a></p></div></footer>
+<script>
+(function(){
+ var button=document.getElementById("languageBtn"),language="en";
+ function setLanguage(next){
+  language=next;
+  document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
+  document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
+  document.documentElement.lang=language==="en"?"en":"om";
+  button.textContent=language==="en"?"Afaan Oromoo":"English";
+ }
+ button.addEventListener("click",function(){setLanguage(language==="en"?"om":"en");});
+ setLanguage("en");
+})();
+</script>
+</body>
+</html>
