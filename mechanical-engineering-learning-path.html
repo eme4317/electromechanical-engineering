@@ -18,6 +18,7 @@ main{padding:38px 0 60px}.notice{background:var(--pale);border-left:4px solid va
 h2{color:var(--navy);margin:32px 0 14px}.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.unit{border:1px solid var(--line);border-radius:11px;padding:18px;background:white}.unit h3{color:var(--navy);margin:0 0 8px}.unit p{color:var(--muted);margin:6px 0 12px}.unit ul{padding-left:20px;margin:8px 0}.tag{font-size:.78rem;font-weight:700;color:var(--teal);text-transform:uppercase}.resources{background:var(--pale);padding:20px;border-radius:10px;margin:18px 0}.resources li{margin:8px 0}.safety{border:1px solid #e5c78b;background:#fffaf0;padding:18px;border-radius:9px;margin-top:24px}.back{display:inline-block;margin:20px 0;font-weight:700}
 footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint)}@media(max-width:650px){.path{grid-template-columns:1fr}.hero{padding:40px 0}}
 </style>
+  <link rel="stylesheet" href="tutorial-ui.css">
 </head>
 <body>
 <header><div class="wrap top"><strong>EME | Electromechanical Engineering</strong><a href="index.html">Home / Fuula jalqabaa</a><button id="language" type="button">Afaan Oromo</button></div></header>
@@ -57,5 +58,6 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 <script>
 (function(){let current='en';const button=document.getElementById('language');button.addEventListener('click',function(){current=current==='en'?'om':'en';document.documentElement.lang=current;document.querySelectorAll('[data-en][data-om]').forEach(function(el){el.textContent=el.getAttribute('data-'+current)});button.textContent=current==='en'?'Afaan Oromo':'English';});})();
 </script>
+  <script src="tutorial-ui.js" defer></script>
 </body>
 </html>
