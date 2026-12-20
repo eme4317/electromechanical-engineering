@@ -32,6 +32,12 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 @media(max-width:600px){header{padding:22px 18px}.intro,.content{padding:17px}main{padding-top:12px}.nav-inner{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>  <link rel="stylesheet" href="tutorial-ui.css">
+
+<style>
+/* Consistent keyboard focus and reduced-motion accessibility */
+:focus-visible{outline:3px solid #087b83!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head><body>
 <a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
 <header><div class="header-inner"><div class="brand"><img src="images/eme-logo.svg" alt="" width="42" height="42" style="vertical-align:middle;margin-right:10px">EME | ELECTROMECHANICAL ENGINEERING</div>
