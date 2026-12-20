@@ -40,6 +40,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 @media(max-width:600px){header{padding:22px 0}.content{padding:17px}main{padding-top:12px}.nav-inner{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+  <link rel="stylesheet" href="tutorial-ui.css">
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
@@ -109,5 +110,6 @@ const languageBtn=document.getElementById("languageBtn");let currentLanguage="en
 function setLanguage(language){currentLanguage=language;document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");document.documentElement.lang=language;languageBtn.textContent=language==="en"?"Afaan Oromoo":"English";document.title=language==="en"?"Industrial Automation Components | EME":"Qaamolee Automation Warshaa | EME";}
 languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om":"en"));setLanguage("en");
 </script>
+  <script src="tutorial-ui.js" defer></script>
 </body>
 </html>
