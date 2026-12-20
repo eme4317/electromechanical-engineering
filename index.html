@@ -16,6 +16,8 @@
 
 <link rel="canonical" href="https://electromechanical-engineering.pages.dev/">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<link rel="apple-touch-icon" href="images/eme-logo.svg">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="EME | Electromechanical Engineering">
@@ -86,11 +88,8 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   color:var(--navy); text-decoration:none; font-size:.92rem;
   line-height:1.25;
 }
-.logo {
-  display:grid; place-items:center; width:45px; height:45px;
-  border-radius:10px; background:var(--navy); color:white;
-  font-weight:800; font-size:1.15rem;
-}
+.brand-mark { display:block; width:54px; height:54px; flex:0 0 54px; object-fit:contain; }
+.logo { display:grid; place-items:center; width:45px; height:45px; border-radius:10px; background:var(--navy); color:white; font-weight:800; font-size:1.15rem; }
 .brand strong { font-size:1.2rem; }
 .navigation {
   display:flex; align-items:center; flex-wrap:wrap; gap:16px;
@@ -194,6 +193,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 .community p { color:#e0eaf2; }
 .community a { color:var(--mint); }
 .site-footer { background:#071729; color:#dce6ee; padding:30px 0; }
+.footer-brand { display:flex; align-items:center; gap:10px; }
 .footer-inner {
   display:flex; justify-content:space-between;
   align-items:center; flex-wrap:wrap; gap:15px;
@@ -295,7 +295,7 @@ html { scroll-padding-top: 92px; }
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="EME homepage">
-      <span class="logo" aria-hidden="true">EM</span>
+      <img class="brand-mark" src="images/eme-logo.svg" alt="" width="54" height="54">
       <span><strong>EME |</strong><br>Electromechanical</span>
     </a>
 
@@ -674,7 +674,7 @@ html { scroll-padding-top: 92px; }
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <strong>EME | Electromechanical</strong>
+      <div class="footer-brand"><img src="images/eme-logo.svg" alt="" width="48" height="48" loading="lazy"><strong>EME | Electromechanical</strong></div>
       <p data-en="Learn · Build · Maintain"
          data-om="Baradhu · Ijaari · Suphi">Learn · Build · Maintain</p>
       <small>&copy; <span id="year"></span> EME. <span data-en="All rights reserved." data-om="Mirgi hundi eegamaadha.">All rights reserved.</span></small>
