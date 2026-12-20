@@ -46,6 +46,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 @media(max-width:600px){header{padding:22px 0}.intro,.content{padding:17px}main{padding-top:12px}.nav-inner{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px solid var(--line);border-radius:12px;max-width:900px}figure.diagram img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain}figure.diagram figcaption{text-align:center;color:var(--muted);font-size:.92rem;padding:8px 4px 2px}</style>
+  <link rel="stylesheet" href="tutorial-ui.css">
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
@@ -205,5 +206,6 @@ const languageBtn=document.getElementById("languageBtn");let currentLanguage="en
 function setLanguage(language){currentLanguage=language;document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");document.documentElement.lang=language;languageBtn.textContent=language==="en"?"Afaan Oromoo":"English";document.title=language==="en"?"Mechanical Parts and Machine Elements | EME":"Qaamolee Makaanikaa fi Qaamolee Maashinii | EME";}
 languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om":"en"));setLanguage("en");
 </script>
+  <script src="tutorial-ui.js" defer></script>
 </body>
 </html>
