@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">EME — Electromechanical Engineering</title>
+<desc id="desc">A distinctive EME monogram combining a gear, lightning bolt, orbital motion and an open book.</desc>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1264a3"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36d4e5"/><stop offset="1" stop-color="#087b83"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd34e"/><stop offset="1" stop-color="#f07818"/></linearGradient>
+</defs>
+<g transform="translate(256 224)">
+ <path d="M-25-194h50l13 31 31 8 25-22 43 25-6 34 23 23 34-6 25 43-22 25 8 31 31 13v50l-31 13-8 31 22 25-25 43-34-6-23 23 6 34-43 25-25-22-31 8-13 31h-50l-13-31-31-8-25 22-43-25 6-34-23-23-34 6-25-43 22-25-8-31-31-13v-50l31-13 8-31-22-25 25-43 34 6 23-23-6-34 43-25 25 22 31-8z" fill="url(#blue)"/>
+ <circle r="174" fill="#fff" stroke="#36d4e5" stroke-width="8"/>
+ <circle r="157" fill="none" stroke="#dbeaf3" stroke-width="3"/>
+ <path d="M-133-83a157 157 0 0 1 266 0" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M-144 69a157 157 0 0 0 288 0" fill="none" stroke="url(#cyan)" stroke-width="10" stroke-linecap="round"/>
+ <!-- E M E monogram -->
+ <path d="M-126-54h88v25h-59v20h52v24h-52v20h59v25h-88z" fill="#0b1f3a"/>
+ <path d="M-27 60V-54h27l37 47 37-47h27V60H72V-9L37 34 2-9v69z" fill="#1264a3"/>
+ <path d="M108-54h88v25h-59v20h52v24h-52v20h59v25h-88z" fill="#0b1f3a"/>
+ <!-- lightning accent -->
+ <path d="M-104-50l-26 51h24l-13 38 49-61h-27l17-28z" fill="url(#gold)"/>
+ <!-- book -->
+ <path d="M-145 101q61-28 145 9 84-37 145-9v40q-69-25-145 12-76-37-145-12z" fill="url(#cyan)" stroke="#0b1f3a" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M0 110v43M-125 111q52-15 104 9M125 111q-52-15-104 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <!-- orbital sweep -->
+ <path d="M-154 8Q0 125 154 8" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>
