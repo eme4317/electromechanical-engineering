@@ -681,6 +681,26 @@ a {overflow-wrap:anywhere}
   </ul>
 
   <div class="card">
+    <h3><span class="en">Simulation test matrix and expected results</span><span class="om" hidden>Gabatee qorannoo simuleeshinii fi bu'aa eegamu</span></h3>
+    <p class="en">Use this matrix as a planning and recording template in simulation. These are expected behaviours to verify, not test results already achieved.</p>
+    <p class="om" hidden>Gabatee kana karoora fi galmee simuleeshinii keessatti fayyadami. Isaan kun amala eegamu mirkaneeffamuu qabu; bu'aa qorannoo duraan argame miti.</p>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th><span class="en">Test condition</span><span class="om" hidden>Haala qorannoo</span></th><th><span class="en">Expected controller response</span><span class="om" hidden deebii to'ataa eegamu</span></th><th><span class="en">Record</span><span class="om" hidden>Galmeessi</span></th></tr></thead>
+      <tbody>
+      <tr><td>Utility healthy; generator stopped</td><td>Utility selected; generator start request inactive</td><td>Source state and output states</td></tr>
+      <tr><td>Utility fails; generator not ready</td><td>Do not connect generator; keep load isolated until generator is qualified</td><td>Load isolation and start request</td></tr>
+      <tr><td>Generator becomes stable and acceptable</td><td>Transfer only after the configured qualification delay and safe switching sequence</td><td>Qualification and transfer sequence</td></tr>
+      <tr><td>Utility returns and remains healthy</td><td>Re-transfer only after the return-stability delay; then apply generator cooldown/stop sequence</td><td>Return delay and generator commands</td></tr>
+      <tr><td>Both sources report acceptable</td><td>Never command both source contactors closed together; interlocks must block overlap</td><td>Both close outputs and interlock state</td></tr>
+      <tr><td>Contactor feedback disagrees with command</td><td>Enter fault handling; inhibit unsafe further switching and require investigation</td><td>Command, feedback and fault state</td></tr>
+      <tr><td>Sensor input is invalid or contradictory</td><td>Fail to a defined safe state; do not assume a source is healthy</td><td>Input state and fail-safe response</td></tr>
+      </tbody>
+    </table></div>
+    <p class="en"><strong>Acceptance principle:</strong> For every test, record the initial conditions, input changes, output states, timing, observed result and pass/fail decision. A simulation pass does not prove electrical protection, contactor ratings, insulation, interlocking hardware or real-world safety.</p>
+    <p class="om" hidden><strong>Seera fudhatama:</strong> Qorannoo hundaaf haala jalqabaa, jijjiirama input, haala output, yeroo, bu'aa mul'ate fi murtii darbuu/kufuu galmeessi. Simuleeshinii darbuu isaa eegumsa elektirikii, madaallii kontaktoorii, insulation, interlock hardware ykn nageenya hojii dhugaa hin mirkaneessu.</p>
+  </div>
+
+  <div class="card">
     <strong class="en">What the original project documented</strong>
     <strong class="om" hidden>Wanti pirojektiin jalqabaa galmeesse</strong>
 
