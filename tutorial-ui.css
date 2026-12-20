@@ -42,5 +42,5 @@ a:hover{text-decoration-thickness:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eme-back-top,.eme-action{transition:none}}
 
 /* Consistent enlarged EME identity across tutorial and learning pages */
-header img[src*="eme-logo.svg"], .brand img[src*="eme-logo.svg"]{width:64px!important;height:64px!important;max-width:64px;object-fit:contain;flex:0 0 64px}
-@media(max-width:650px){header img[src*="eme-logo.svg"],.brand img[src*="eme-logo.svg"]{width:56px!important;height:56px!important;max-width:56px;flex-basis:56px}}
+header img[src*="eme-logo.svg"], .brand img[src*="eme-logo.svg"]{width:78px!important;height:78px!important;max-width:78px;object-fit:contain;flex:0 0 78px}
+@media(max-width:650px){header img[src*="eme-logo.svg"],.brand img[src*="eme-logo.svg"]{width:68px!important;height:68px!important;max-width:68px;flex-basis:68px}}
