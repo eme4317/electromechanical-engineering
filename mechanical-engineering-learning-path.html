@@ -21,15 +21,25 @@ h2{color:var(--navy);margin:32px 0 14px}.path{display:grid;grid-template-columns
 footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint)}@media(max-width:650px){.path{grid-template-columns:1fr}.hero{padding:40px 0}}
 </style>
   <link rel="stylesheet" href="tutorial-ui.css">
+
+<style>
+/* Shared accessibility essentials */
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #087b83;outline-offset:3px}
+#main{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
 <header><div class="wrap top"><strong><img src="images/eme-logo.svg" alt="" width="38" height="38" style="vertical-align:middle;margin-right:9px">EME | Electromechanical Engineering</strong><a href="index.html">Home / Fuula jalqabaa</a><button id="language" type="button">Afaan Oromo</button></div></header>
 <section class="hero"><div class="wrap">
 <p class="tag" data-en="Structured learning roadmap" data-om="Karaa barnootaa qindaa'aa">Structured learning roadmap</p>
 <h1 data-en="Mechanical Engineering Learning Path" data-om="Karaa Barnoota Injinariingii Makaanikaa">Mechanical Engineering Learning Path</h1>
 <p data-en="A connected route through mechanical engineering: from forces and machine elements to thermal systems, fluid machinery, manufacturing, industrial equipment and maintenance. Automation is included where it supports mechanical systems, not treated as a disconnected machine-parts topic." data-om="Karaa walitti hidhata qabu kan injinariingii makaanikaa: humnootaa fi qaamolee maashinii irraa hanga sirna ho'aa, maashinoota dhangala'oo, oomisha, meeshaalee warshaa fi suphaa. Automation bakka sirna makaanikaa deeggarutti hammata; akka mata duree qaamolee maashinii irraa adda ba'eetti hin dhiyaatu.">A connected route through mechanical engineering: from forces and machine elements to thermal systems, fluid machinery, manufacturing, industrial equipment and maintenance. Automation is included where it supports mechanical systems, not treated as a disconnected machine-parts topic.</p>
 </div></section>
-<main class="wrap">
+<main id="main" class="wrap">
 <div class="notice"><strong data-en="How to use this roadmap" data-om="Akkaataa karaa kana itti fayyadamtu">How to use this roadmap</strong><p data-en="Follow the stages in order. Draw diagrams, solve calculations with units, compare theory with equipment nameplates and manuals, and keep a practical engineering notebook. Use workshop equipment only with training, guarding and qualified supervision." data-om="Sadarkaalee tartiibaan hordofi. Fakkiiwwan kaasi, shallaggii yuunitii waliin furi, yaada barnootaa maqaa meeshaa fi kitaabota qajeelfamaa waliin walbira qabi; galmee hojii qabatamaa qabadhu. Meeshaalee workshop leenjii, eegumsa fi to'annoo ogeessaa waliin qofa fayyadami.">Follow the stages in order. Draw diagrams, solve calculations with units, compare theory with equipment nameplates and manuals, and keep a practical engineering notebook. Use workshop equipment only with training, guarding and qualified supervision.</p></div>
 <figure style="margin:18px auto;padding:12px;max-width:900px;background:#f1f6fa;border:1px solid #dce6ee;border-radius:12px"><img src="images/mechanical-learning-roadmap.svg" alt="Mechanical engineering learning roadmap from mechanics to machine parts, thermal and fluid systems, and maintenance." loading="lazy" style="display:block;width:100%;height:auto;max-height:430px;object-fit:contain"><figcaption style="text-align:center;color:#526579;font-size:.92rem;padding:8px 4px"><span class="en">Mechanical engineering learning roadmap from mechanics to machine parts, thermal and fluid systems, and maintenance.</span><span class="om" hidden>Karaa barnoota injinariingii makaanikaa: mechanics, qaamolee maashinii, thermal fi fluid systems, akkasumas maintenance.</span></figcaption></figure>
 
