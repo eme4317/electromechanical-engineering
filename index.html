@@ -240,6 +240,19 @@ html { scroll-padding-top: 92px; }
 .btn:active { transform: translateY(1px); }
 .lesson-card, .topic-card { cursor: pointer; position: relative; }
 .lesson-card { min-height: 230px; padding-bottom: 58px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.lesson-image {
+  display:block;
+  width:calc(100% + 44px);
+  height:148px;
+  margin:-22px -22px 18px;
+  object-fit:contain;
+  background:linear-gradient(135deg,#f0f6fa,#e5f0f6);
+  border-bottom:1px solid var(--line);
+  border-radius:11px 11px 0 0;
+}
+@media(max-width:560px) {
+  .lesson-image { height:170px; }
+}
 .lesson-card:hover, .lesson-card:focus-visible,
 .topic-card:hover, .topic-card:focus-visible {
   transform: translateY(-4px);
@@ -390,6 +403,7 @@ html { scroll-padding-top: 92px; }
 
     <div class="grid" id="lessonGrid">
 <article class="card lesson-card" data-keywords="motor electric motor basics types working principle applications induction dc ac">
+        <img class="lesson-image" src="images/electric-motor-schematic.svg" alt="Simplified electric motor cross-section showing stator, rotor and shaft." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
         <h3 data-en="Electric Motor Basics" data-om="Bu'uura Mootora Elektirikii">Electric Motor Basics</h3>
         <p data-en="Understand motor types, main components, working principles and practical applications."
@@ -400,6 +414,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="electrical power energy active reactive apparent power ac circuits formulas">
+        <img class="lesson-image" src="images/electrical-power-energy.svg" alt="Illustration of electrical power, energy and power factor concepts." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
         <h3 data-en="Electrical Power & Energy" data-om="Humna fi Anniisaa Elektirikii">Electrical Power &amp; Energy</h3>
         <p data-en="Learn active, reactive and apparent power, their relationships and applications in AC circuits."
@@ -410,6 +425,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="three phase transformer electrical transformer principle construction operation applications">
+        <img class="lesson-image" src="images/three-phase-transformer-schematic.svg" alt="Three-phase transformer core and primary and secondary windings." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
         <h3 data-en="Three-Phase Transformers" data-om="Tiraansfoormara Faazii Sadii">Three-Phase Transformers</h3>
         <p data-en="Explore transformer construction, operating principles, connections and applications."
@@ -420,6 +436,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="star delta motor starter three phase induction motor starting control contactor electrical">
+        <img class="lesson-image" src="images/star-delta-schematic.svg" alt="Conceptual star-delta motor winding connections." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
         <h3 data-en="Star-Delta Motor Starter" data-om="Starter Mootora Star-Delta">Star-Delta Motor Starter</h3>
         <p data-en="Understand the star-delta starting method, its operating sequence and control circuit."
@@ -430,6 +447,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="mechanical parts machine elements fasteners bolts nuts screws shafts keys bearings bushings gears belts pulleys chains couplings springs brakes seals gaskets lubrication maintenance">
+        <img class="lesson-image" src="images/mechanical-elements-overview.svg" alt="Illustrated overview of gears, shafts, couplings, belt drives, springs and fasteners." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Mechanical Engineering" data-om="Injinariingii Makaanikaa">Mechanical Engineering</span>
         <h3 data-en="Mechanical Parts & Machine Elements" data-om="Qaamolee Makaanikaa fi Qaamolee Maashinii">Mechanical Parts &amp; Machine Elements</h3>
         <p data-en="Learn the functions of common machine components, gear and belt drives, bearings, couplings, maintenance and workshop safety."
@@ -441,6 +459,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="pumps compressors centrifugal pump reciprocating compressor fluid machinery hydraulic pneumatic fluid power flow head pressure calculation maintenance">
+        <img class="lesson-image" src="images/centrifugal-pump-cutaway.svg" alt="Centrifugal pump cutaway showing suction, impeller, casing and discharge." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Mechanical Engineering" data-om="Injinariingii Makaanikaa">Mechanical Engineering</span>
         <h3 data-en="Pumps, Compressors & Fluid Power" data-om="Pampii, Kompireeserii fi Humna Dhangala'aa">Pumps, Compressors &amp; Fluid Power</h3>
         <p data-en="Learn pump types, compressor operation, hydraulic systems, engineering calculations, maintenance and safety."
@@ -451,6 +470,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="industrial automation PLC sensors transducers HMI SCADA relays contactors motor starters VFD soft starter pneumatic hydraulic actuators solenoids encoders industrial networks safety light curtain emergency stop">
+        <img class="lesson-image" src="images/industrial-automation-schematic.svg" alt="Industrial automation flow from sensors through a PLC to actuators." width="640" height="360" loading="lazy" decoding="async">
         <div class="card-content">
           <span class="card-tag" data-en="Automation" data-om="Automation">Automation</span>
           <h3 data-en="Industrial Automation" data-om="Automation Warshaa">Industrial Automation</h3>
@@ -461,6 +481,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="maintenance reliability preventive predictive corrective maintenance inspection lubrication vibration thermography condition monitoring troubleshooting failure analysis asset management">
+        <img class="lesson-image" src="images/maintenance-condition-monitoring.svg" alt="Condition-monitoring illustration using vibration and temperature trends." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Maintenance &amp; Reliability" data-om="Kunuunsa fi Amanamummaa">Maintenance &amp; Reliability</span>
         <h3 data-en="Maintenance &amp; Reliability" data-om="Kunuunsa fi Amanamummaa">Maintenance &amp; Reliability</h3>
         <p data-en="Learn maintenance strategies, planning, inspection, lubrication, condition monitoring, troubleshooting and equipment reliability."
@@ -469,6 +490,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
 <article class="card lesson-card" data-keywords="engineering design simulation CAD technical drawing 2D 3D modelling electrical circuit simulation mechanical analysis FEA CFD verification validation">
+        <img class="lesson-image" src="images/design-simulation-workflow.svg" alt="Engineering design and simulation workflow." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Design &amp; Simulation" data-om="Dizaayinii fi Simuleeshinii">Design &amp; Simulation</span>
         <h3 data-en="Design &amp; Simulation" data-om="Dizaayinii fi Simuleeshinii">Design &amp; Simulation</h3>
         <p data-en="Learn engineering design methods, technical drawings, CAD, electrical and mechanical simulation, modelling, analysis and design verification."
@@ -477,6 +499,7 @@ html { scroll-padding-top: 92px; }
       </article>
 
       <article class="card lesson-card" data-keywords="safety practice workshop electrical safety PPE hazard risk assessment lockout tagout LOTO isolation tools measurement practical skills emergency response">
+        <img class="lesson-image" src="images/engineering-safety-isolation.svg" alt="Safe-work sequence: stop, isolate energy and verify zero energy." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Safety &amp; Practice" data-om="Nageenyaa fi Shaakala">Safety &amp; Practice</span>
         <h3 data-en="Safety &amp; Practical Engineering Skills" data-om="Nageenyaa fi Dandeettii Shaakala Injinariingii">Safety &amp; Practical Engineering Skills</h3>
         <p data-en="Learn risk assessment, PPE, isolation, electrical and workshop safety, tools, measurement and supervised practical skills."
