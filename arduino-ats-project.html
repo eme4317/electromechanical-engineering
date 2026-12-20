@@ -637,10 +637,43 @@ a {overflow-wrap:anywhere}
   </div>
 </section>
 
+<section id="source-qualification">
+  <h2><span class="en">7. Source qualification and transfer logic</span><span class="om" hidden>7. Madaallii madda fi seera jijjiirraa</span></h2>
+  <p class="en">A source should be declared healthy only after all configured checks pass continuously for a qualification period. For a three-phase system, consider phase presence, phase sequence, under-voltage, over-voltage, frequency and phase imbalance where required by the load and design. A simple indication that voltage is present is not enough to prove that a source is suitable.</p>
+  <p class="om" hidden>Maddi humnaa qormaata barbaachisoo hunda yeroo madaallii murtaa'eef walitti fufiinsaan yoo darbe qofa fayyaa jedhamee fudhatama. Sirna faazii sadii keessatti argamuu faazii, tartiiba faazii, under-voltage, over-voltage, frequency fi wal-madaaluu dhabuu faazii akka fe'umsaa fi dizaayiniitti ilaali. Voolteejiin jiraachuu qofti madda humnaa mijataa ta'uu hin mirkaneessu.</p>
+  <div class="card">
+    <h3><span class="en">Recommended control-state sequence</span><span class="om" hidden>Tartiiba haala to'annoo gorfamu</span></h3>
+    <ol class="en">
+      <li><strong>Monitor:</strong> sample isolated sensing inputs and check that readings are valid.</li>
+      <li><strong>Qualify:</strong> require acceptable voltage and frequency (and other configured three-phase checks) to remain stable for the set delay.</li>
+      <li><strong>Open:</strong> remove the active-source close command and command its contactor to open.</li>
+      <li><strong>Prove open:</strong> require auxiliary feedback to confirm the contactor is open before proceeding.</li>
+      <li><strong>Dead time:</strong> observe the designed break-before-make interval.</li>
+      <li><strong>Close:</strong> permit the alternative source contactor only if its source is still qualified and all interlocks agree.</li>
+      <li><strong>Verify:</strong> confirm the expected auxiliary feedback within a defined timeout; otherwise latch a fault and inhibit further automatic switching until the fault is safely investigated/reset.</li>
+    </ol>
+    <ol class="om" hidden>
+      <li><strong>Hordofi:</strong> galtee safaraa adda baafame fudhadhu; dubbisni isaa sirrii ta'uu mirkaneessi.</li>
+      <li><strong>Madaali:</strong> voolteejii fi frequency (akkasumas qormaata faazii sadii kan qindaa'e) yeroo murtaa'eef tasgabbaa'anii akka turan gaafadhu.</li>
+      <li><strong>Bani:</strong> ajaja cufamuu madda hojii irra jiru dhaabi; contactor isaa akka banamu ajaji.</li>
+      <li><strong>Banamuu mirkaneessi:</strong> osoo hin itti fufin auxiliary feedback'n contactor banamuu isaa mirkaneessi.</li>
+      <li><strong>Yeroo gidduu:</strong> yeroo break-before-make dizaayiniin murtaa'e eegadhu.</li>
+      <li><strong>Cufi:</strong> madda bakka bu'aan ammallee madaalamee fi interlock hundi yoo walii gale qofa contactor isaa cufi.</li>
+      <li><strong>Mirkaneessi:</strong> auxiliary feedback yeroo timeout murtaa'e keessatti argamuu qaba; yoo hin argamne fault qabsiisi, qorannoo/reset nageenya qabuun dura jijjiirraa ofumaan dhaabi.</li>
+    </ol>
+  </div>
+  <div class="warning">
+    <strong class="en">Do not copy generic voltage limits or timer values.</strong>
+    <strong class="om" hidden>Daangaa voolteejii ykn gatii timer waliigalaa hin waraabin.</strong>
+    <p class="en">Set thresholds, delays, phase-unbalance limits and timeouts from the actual supply specification, load tolerance, generator data, contactor characteristics and applicable standards. Record the chosen values and justify them in the design. Software logic is supplementary: independent electrical/mechanical interlocks and correctly rated protective devices are still required.</p>
+    <p class="om" hidden>Daangaa, yeroo eegumsaa, daangaa garaagarummaa faazii fi timeout odeeffannoo dhiyeessaa dhugaa, obsaa fe'umsaa, odeeffannoo jeneraataraa, amala contactor fi istaandardii hojiirra jiru irraa qindeessi. Gatii filatame galmeessi; sababa filannoo isaa dizaayinii keessatti ibsi. Seerri software dabalata qofa: interlock elektirikii/makaanikaalaa walaba ta'e fi meeshaaleen eegumsaa rating sirrii qaban ammallee barbaachisu.</p>
+  </div>
+</section>
+
 <section id="simulation">
   <h2>
-    <span class="en">7. Proteus Simulation</span>
-    <span class="om" hidden>7. Simuleeshinii Proteus</span>
+    <span class="en">8. Proteus Simulation</span>
+    <span class="om" hidden>8. Simuleeshinii Proteus</span>
   </h2>
 
   <p class="en">
@@ -725,8 +758,8 @@ a {overflow-wrap:anywhere}
 
 <section id="safety">
   <h2>
-    <span class="en">8. Safety and Protection Considerations</span>
-    <span class="om" hidden>8. Dhimmoota Nageenyaa fi Eegumsaa</span>
+    <span class="en">9. Safety and Protection Considerations</span>
+    <span class="om" hidden>9. Dhimmoota Nageenyaa fi Eegumsaa</span>
   </h2>
 
   <div class="warning">
@@ -759,8 +792,8 @@ a {overflow-wrap:anywhere}
 
 <section id="limitations">
   <h2>
-    <span class="en">9. Project Limitations</span>
-    <span class="om" hidden>9. Daangaawwan Pirojektii</span>
+    <span class="en">10. Project Limitations</span>
+    <span class="om" hidden>10. Daangaawwan Pirojektii</span>
   </h2>
 
   <p class="en">
@@ -783,8 +816,8 @@ a {overflow-wrap:anywhere}
 
 <section id="conclusion">
   <h2>
-    <span class="en">10. Conclusion</span>
-    <span class="om" hidden>10. Xumura</span>
+    <span class="en">11. Conclusion</span>
+    <span class="om" hidden>11. Xumura</span>
   </h2>
 
   <p class="en">
