@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrical Motors & Transformers | Free Study Pack | EME</title>
+<meta name="description" content="A free bilingual starter study pack on electrical motors and transformers, including principles, formulas, worked examples and safety guidance.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/electrical-motors-transformers-guide.html">
+<style>
+:root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 Arial,Helvetica,sans-serif;color:var(--ink)}a{color:var(--blue)}.wrap{width:min(980px,92%);margin:auto}
+header{background:var(--navy);color:#fff;padding:24px 0}header a{color:var(--mint)}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:800;font-size:1.1rem;text-decoration:none}
+.hero{background:linear-gradient(120deg,var(--navy),#164c72);color:#fff;padding:42px 0}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0}.hero p{max-width:760px;color:#e4edf5}
+button,.btn{display:inline-block;border:0;border-radius:7px;padding:11px 16px;background:var(--mint);color:var(--navy);font-weight:700;text-decoration:none;cursor:pointer;margin:5px 5px 5px 0}
+main{padding:28px 0 55px}.notice{background:#fff8e7;border-left:4px solid #b7791f;padding:14px 18px;margin:20px 0}.toc,.panel{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}.toc a{display:block;padding:3px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{border:1px solid var(--line);border-radius:10px;padding:18px}.card h3{margin-top:0;color:var(--navy)}h2{color:var(--navy);margin-top:38px;border-bottom:2px solid var(--line);padding-bottom:7px}h3{color:var(--navy)}.formula{background:#f4f7fa;border-left:4px solid var(--teal);padding:12px 16px;font-family:Arial,sans-serif;font-weight:700;overflow-wrap:anywhere}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--pale)}.lang-om{display:none}.actions{margin-top:25px;padding:22px;background:var(--navy);color:#fff;border-radius:10px}.actions h2{color:#fff;border:0;margin-top:0}.actions p{color:#e4edf5}.actions a{color:var(--mint)}footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint)}
+@media(max-width:620px){.grid{grid-template-columns:1fr}table{font-size:.9rem}.top{align-items:flex-start}}
+@media print{header,.hero button,.actions,footer,.no-print{display:none!important}.hero{background:#fff;color:#000;padding:10px 0}.hero p{color:#222}.wrap{width:100%}body{font-size:11pt}.panel,.card{break-inside:avoid}a{color:#000;text-decoration:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html">EME | Electromechanical</a><nav><a href="index.html">Home</a> · <a href="work-with-eme.html">Work with EME</a></nav><button id="language" type="button">Afaan Oromo</button></div></header>
+<section class="hero"><div class="wrap">
+<p><strong>FREE STARTER STUDY PACK · LEARN · BUILD · MAINTAIN</strong></p>
+<h1 class="lang-en">Electrical Motors & Transformers</h1><h1 class="lang-om">Mootoroota Elektirikii fi Tiraansifoormaroota</h1>
+<p class="lang-en">Understand the essential operating principles, components, equations and safe inspection practices for two important parts of electrical power and industrial systems.</p>
+<p class="lang-om">Bu'uura hojii, qaamolee, foormulaawwan fi sakatta'iinsa nageenya qabu kan mootorootaa fi tiraansifoormaroota hubadhu.</p>
+<button class="no-print" onclick="window.print()">Print / Save as PDF</button>
+</div></section>
+<main class="wrap">
+<div class="notice"><strong class="lang-en">Learning note:</strong><strong class="lang-om">Yaadannoo barnootaa:</strong>
+<span class="lang-en">This is an introductory learning resource, not a substitute for a manufacturer's manual, formal training or a qualified person's assessment. Never work on energized equipment.</span>
+<span class="lang-om">Kun meeshaa barnootaa sadarkaa jalqabaa ti; kitaaba oomishtootaa, leenjii sirrii ykn madaallii ogeessaa hin bakka bu'u. Meeshaa humna elektirikii qabu irratti yeroo humni jiru hin hojjetin.</span></div>
+<nav class="toc"><strong class="lang-en">Contents</strong><strong class="lang-om">Qabiyyee</strong>
+<a href="#motor">1. Electric motor fundamentals / Bu'uura mootoraa</a><a href="#motor-types">2. Motor types / Gosoota mootoraa</a><a href="#motor-example">3. Worked motor example / Fakkeenya shallaggii</a><a href="#transformer">4. Transformer fundamentals / Bu'uura tiraansifoormaraa</a><a href="#transformer-example">5. Worked transformer example / Fakkeenya shallaggii</a><a href="#checks">6. Inspection and safety / Sakatta'iinsaa fi nageenya</a><a href="#review">7. Review questions / Gaaffilee irra-deebii</a></nav>
+
+<h2 id="motor">1. Electric motor fundamentals</h2>
+<div class="lang-en"><p>An electric motor converts electrical energy into mechanical energy. In a typical AC induction motor, the stator winding produces a rotating magnetic field. This field induces current in the rotor, and the interaction produces electromagnetic torque.</p>
+<p><strong>Main parts:</strong> stator, rotor, shaft, bearings, frame, cooling fan and terminal box. Depending on design, a motor may also include a capacitor, brushes, commutator or slip rings.</p></div>
+<div class="lang-om"><p>Mootorri elektirikii anniisaa elektirikii gara anniisaa makaanikaatti jijjiira. Mootora induction AC keessatti, winding stator dirree maagneetii naanna'u uuma. Dirreen kun rotor keessatti kaarentii kakaasa; walitti dhufeenyi dirree fi kaarentii torque uuma.</p><p><strong>Qaamolee ijoo:</strong> stator, rotor, shaft, bearings, frame, fan qabbaneessaa fi sanduuqa terminalii. Akka dizaayinii isaatti capacitor, brushes, commutator ykn slip rings qabaachuu danda'a.</p></div>
+<div class="grid"><article class="card"><h3>Stator</h3><p class="lang-en">The stationary part that carries the windings or magnetic field system.</p><p class="lang-om">Qaama dhaabbataa winding ykn sirna dirree maagneetii qabu.</p></article><article class="card"><h3>Rotor</h3><p class="lang-en">The rotating part connected to the shaft.</p><p class="lang-om">Qaama naanna'aa shaft waliin walqabatu.</p></article><article class="card"><h3>Bearings</h3><p class="lang-en">Support the shaft and reduce friction.</p><p class="lang-om">Shaft deeggaru; walitti bu'iinsa hir'isu.</p></article><article class="card"><h3>Cooling system</h3><p class="lang-en">Removes heat to help keep the motor within its rated temperature limits.</p><p class="lang-om">Ho'a baasuun mootora daangaa ho'aa isaa keessatti gargaara.</p></article></div>
+
+<h2 id="motor-types">2. Common motor types</h2>
+<table><thead><tr><th>Type</th><th>Typical features and uses</th></tr></thead><tbody>
+<tr><td>Three-phase induction</td><td>Rugged, widely used for pumps, fans, compressors and industrial drives.</td></tr>
+<tr><td>Single-phase induction</td><td>Common in smaller appliances and light-duty pumps; starting method depends on design.</td></tr>
+<tr><td>DC motor</td><td>Speed control can be straightforward; brushed and brushless designs exist.</td></tr>
+<tr><td>Synchronous motor</td><td>Runs at synchronous speed when in synchronism; used in selected drives and power applications.</td></tr>
+</tbody></table>
+<p class="lang-om">Gosoonni beekamoon: induction phase sadii (pompii, fan, compressor), induction phase tokko (meeshaalee xixiqqoo), DC (to'annoo saffisaa) fi synchronous motor (hojii saffisa murtaa'aa barbaadu).</p>
+<h3>Three-phase synchronous speed</h3><div class="formula">Nₛ = 120 × f ÷ P</div>
+<p class="lang-en">Nₛ is synchronous speed in revolutions per minute (rpm), f is supply frequency in hertz (Hz), and P is the number of poles. The rotor speed of an induction motor under load is normally below synchronous speed.</p>
+<p class="lang-om">Nₛ saffisa synchronous rpm ti; f frequency Hz ti; P lakkoofsa poles ti. Mootarri induction yeroo ba'aa qabu saffisni rotor isaa yeroo baay'ee synchronous speed gadi ta'a.</p>
+
+<h2 id="motor-example">3. Worked motor example</h2>
+<p class="lang-en">A 4-pole induction motor is supplied at 50 Hz. Find its synchronous speed.</p><p class="lang-om">Mootarri induction pole 4 qabu frequency 50 Hz'n dhiyaate. Saffisa synchronous isaa shallagi.</p>
+<div class="formula">Nₛ = (120 × 50) ÷ 4 = 1,500 rpm</div>
+<p class="lang-en">Answer: 1,500 rpm. Actual rotor speed at load will be slightly lower because induction motors require slip to produce torque.</p><p class="lang-om">Deebii: 1,500 rpm. Saffisni rotor yeroo ba'aa qabu xiqqoo gadi ta'a; mootora induction torque uumuuf slip barbaada.</p>
+
+<h2 id="transformer">4. Transformer fundamentals</h2>
+<div class="lang-en"><p>A transformer transfers AC electrical energy between circuits through electromagnetic induction. Alternating current in the primary winding creates changing magnetic flux in the core, inducing voltage in the secondary winding. A conventional transformer does not change frequency.</p><p><strong>Main parts:</strong> magnetic core, primary winding, secondary winding, insulation and (for many larger units) a tank, cooling arrangement, bushings and protective devices.</p></div>
+<div class="lang-om"><p>Tiraansifoormarri anniisaa elektirikii AC karaa electromagnetic induction'n circuit tokko irraa gara biraatti dabarsa. Kaarentiin AC winding primary keessa darbu flux maagneetii jijjiiramaa core keessatti uuma; kun voltage winding secondary keessatti kakaasa. Tiraansifoormarri idilee frequency hin jijjiiru.</p><p><strong>Qaamolee ijoo:</strong> magnetic core, winding primary, winding secondary, insulation; kanneen gurguddoo keessatti tank, sirna qabbaneessaa, bushings fi meeshaalee eegumsaa.</p></div>
+<h3>Ideal transformer relationships</h3><div class="formula">Vₚ ÷ Vₛ = Nₚ ÷ Nₛ</div><div class="formula">Iₚ ÷ Iₛ = Nₛ ÷ Nₚ &nbsp; (ideal transformer)</div>
+<p class="lang-en">V is voltage, I is current and N is turns count. A step-up transformer has more secondary turns than primary turns; a step-down transformer has fewer secondary turns. Real transformers have losses, so output power is less than input power.</p>
+<p class="lang-om">V voltage, I current, N lakkoofsa marsaa winding ti. Step-up keessatti marsaan secondary caala; step-down keessatti marsaan secondary xiqqaata. Tiraansifoormarri dhugaa kasaaraa waan qabuuf humni ba'u humna seenu gadi ta'a.</p>
+
+<h2 id="transformer-example">5. Worked transformer example</h2>
+<p class="lang-en">An ideal transformer has 1,000 primary turns and 200 secondary turns. If the primary voltage is 230 V, calculate the secondary voltage.</p><p class="lang-om">Tiraansifoormarri ideal marsaa primary 1,000 fi secondary 200 qaba. Voltage primary 230 V yoo ta'e, voltage secondary shallagi.</p>
+<div class="formula">Vₛ = Vₚ × (Nₛ ÷ Nₚ) = 230 × (200 ÷ 1,000) = 46 V</div>
+<p class="lang-en">Answer: 46 V (ideal value). A real measured value may differ because of winding resistance, leakage flux and loading.</p><p class="lang-om">Deebii: 46 V (gatii ideal). Gatiin dhugaa resistance winding, leakage flux fi ba'aa irraa kan ka'e garaagarummaa qabaachuu danda'a.</p>
+
+<h2 id="checks">6. Inspection and safety</h2>
+<div class="notice"><strong class="lang-en">Safety first:</strong><strong class="lang-om">Nageenyi dursa:</strong><span class="lang-en">Only trained and authorized persons should inspect or service electrical equipment. Isolate, lock out and tag out all energy sources, verify absence of voltage with an appropriately rated tester, and follow site procedures. Capacitors and transformer circuits can retain hazardous energy.</span><span class="lang-om">Meeshaalee elektirikii sakatta'uu ykn suphuu kan qaban ogeessota leenjii fi hayyama qaban qofa. Madda anniisaa hunda addaan kutii, lockout/tagout godhi, meeshaa safartuu madaalawaa fayyadamuun voltage akka hin jirre mirkaneessi; qajeelfama bakka hojii hordofi. Capacitor fi circuit tiraansifoormaraa anniisaa balaa qabu kuusuu danda'u.</span></div>
+<div class="grid"><article class="card"><h3>Motor inspection</h3><ul><li>Check nameplate ratings and installation condition.</li><li>Look for unusual noise, vibration, smell or overheating.</li><li>Inspect ventilation openings and cooling fan condition.</li><li>Check bearings and mounting according to manufacturer instructions.</li></ul></article><article class="card"><h3>Transformer inspection</h3><ul><li>Check nameplate, visible damage and signs of overheating.</li><li>Look for oil leaks on oil-filled units, only from a safe distance.</li><li>Check unusual noise and the condition of cooling equipment.</li><li>Use approved procedures for insulation and electrical tests.</li></ul></article></div>
+<p class="lang-om"><strong>Sakatta'iinsa mootoraa:</strong> nameplate, sagalee, raafama, urgaa, ho'a, qilleensa qabbaneessaa fi bearing ilaali. <strong>Sakatta'iinsa tiraansifoormaraa:</strong> nameplate, miidhaa mul'atu, mallattoo ho'uu, dhangala'aa zayitii (yoo jiraate) fi sirna qabbaneessaa ilaali. Qorannoo elektirikii hayyama fi qajeelfama ogeessaa barbaada.</p>
+
+<h2 id="review">7. Review questions</h2>
+<ol class="lang-en"><li>What energy conversion does an electric motor perform?</li><li>Calculate synchronous speed for a 6-pole motor on a 50 Hz supply.</li><li>What is the function of a transformer core?</li><li>A transformer has 500 primary turns and 100 secondary turns. If primary voltage is 120 V, what is the ideal secondary voltage?</li><li>Why must equipment be isolated and verified de-energized before work?</li></ol>
+<ol class="lang-om"><li>Mootarri elektirikii jijjiirama anniisaa akkamii raawwata?</li><li>Mootora pole 6 qabu kan 50 Hz irratti hojjetuuf synchronous speed shallagi.</li><li>Hojii magnetic core tiraansifoormaraa maali?</li><li>Tiraansifoormarri primary turns 500 fi secondary turns 100 qaba. Voltage primary 120 V yoo ta'e voltage secondary ideal meeqa?</li><li>Maaliif hojii dura meeshaa humna irraa addaan kutuu fi mirkaneessuun barbaachisa?</li></ol>
+<div class="panel"><strong class="lang-en">Answer key:</strong><strong class="lang-om">Deebii:</strong><p>1) Electrical to mechanical energy. 2) 120 × 50 ÷ 6 = 1,000 rpm. 3) Provides a magnetic path for flux. 4) 120 × 100 ÷ 500 = 24 V. 5) To prevent electric shock, arc and unexpected start-up hazards.</p><p class="lang-om">1) Anniisaa elektirikii gara makaanikaatti. 2) 1,000 rpm. 3) Flux maagneetii dabarsuuf karaa kenna. 4) 24 V. 5) Balaa electric shock, arc fi tasaa ka'uu ittisuuf.</p></div>
+
+<section class="actions"><h2 class="lang-en">Continue learning with EME</h2><h2 class="lang-om">EME waliin barachuu itti fufi</h2><p class="lang-en">This starter pack is free. Tell us which advanced topic, worked problem set or practical lesson would help you next. We welcome learner feedback and training enquiries.</p><p class="lang-om">Qophiin jalqabaa kun bilisa. Mata duree gadi fagoo, gaaffilee shallaggii ykn barnoota hojii qabatamaa itti aanu keessatti si gargaaru nuuf himi.</p><a href="work-with-eme.html">Send a learning enquiry / Gaaffii barnootaa ergaa</a> · <a href="contact.html">Contact EME</a></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> EME | Electromechanical · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a></div></footer>
+<script>
+(function(){const btn=document.getElementById('language');let om=false;function setLang(){document.querySelectorAll('.lang-en').forEach(e=>e.style.display=om?'none':'');document.querySelectorAll('.lang-om').forEach(e=>e.style.display=om?'':'none');document.documentElement.lang=om?'om':'en';btn.textContent=om?'English':'Afaan Oromo';}btn.addEventListener('click',()=>{om=!om;setLang()});document.getElementById('year').textContent=new Date().getFullYear();setLang();})();
+</script>
+</body>
+</html>
