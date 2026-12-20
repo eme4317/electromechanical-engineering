@@ -157,6 +157,19 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   width:100%; padding:13px; border:1px solid #b9cbd8;
   border-radius:8px; font-size:1rem;
 }
+.search-control { display:flex; align-items:stretch; gap:9px; }
+.search-control input { flex:1; min-width:0; }
+.search-clear {
+  flex:0 0 auto; min-width:76px; padding:0 16px;
+  border:1px solid var(--line); border-radius:8px;
+  background:var(--navy); color:white; font-weight:700; cursor:pointer;
+}
+.search-clear:hover { background:var(--teal); }
+.search-clear:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+@media(max-width:380px) {
+  .search-control { flex-wrap:wrap; }
+  .search-clear { min-height:44px; width:100%; }
+}
 .search-status { color:var(--muted); font-size:.9rem; }
 .grid {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
@@ -331,6 +344,8 @@ html { scroll-padding-top: 92px; }
       <a href="#topics" data-en="Topics" data-om="Mata dureewwan">Topics</a>
       <a href="#projects" data-en="Projects" data-om="Pirojektoota">Projects</a>
       <a href="#community" data-en="Community" data-om="Hawaasa">Community</a>
+      <a href="#resources" data-en="Resources" data-om="Maddaalee">Resources</a>
+      <a href="#free-study-pack" data-en="Study Pack" data-om="Qophii Barnootaa">Study Pack</a>
       <button class="language-button" id="language" type="button">Afaan Oromo</button>
     </nav>
   </div>
@@ -395,9 +410,13 @@ html { scroll-padding-top: 92px; }
 
     <div class="search-area">
       <label for="lessonSearch" data-en="Search engineering lessons" data-om="Barnoota injinariingii barbaadi">Search engineering lessons</label>
-      <input type="search" id="lessonSearch"
-             placeholder="Search motors, transformers, power..."
-             autocomplete="off">
+      <div class="search-control">
+        <input type="search" id="lessonSearch"
+               placeholder="Search motors, transformers, power..."
+               autocomplete="off" aria-controls="lessonGrid">
+        <button class="search-clear" id="clearLessonSearch" type="button"
+                data-en="Clear" data-om="Haquu" aria-label="Clear lesson search">Clear</button>
+      </div>
       <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
     </div>
 
@@ -778,35 +797,40 @@ html { scroll-padding-top: 92px; }
     });
   });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", function () {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
+  function filterLessons() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
 
-      lessonCards.forEach(function (card) {
-        const searchableText = (
-          card.textContent + " " + (card.dataset.keywords || "")
-        ).toLowerCase();
+    lessonCards.forEach(function (card) {
+      const searchableText = (
+        card.textContent + " " + (card.dataset.keywords || "")
+      ).toLowerCase();
+      const matches = searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount++;
+    });
 
-        const matches = searchableText.includes(query);
-        card.hidden = !matches;
-
-        if (matches) visibleCount++;
-      });
-
-      if (searchStatus) {
-        if (!query) {
-          searchStatus.textContent = "";
-        } else if (visibleCount === 0) {
-          searchStatus.textContent = currentLanguage === "en"
-            ? "No matching lessons found."
-            : "Barnoonni walsimu hin argamne.";
-        } else {
-          searchStatus.textContent = currentLanguage === "en"
-            ? visibleCount + " lesson(s) found."
-            : "Barnoota " + visibleCount + " argame.";
-        }
+    if (searchStatus) {
+      if (!query) {
+        searchStatus.textContent = "";
+      } else if (visibleCount === 0) {
+        searchStatus.textContent = currentLanguage === "en"
+          ? "No matching lessons found."
+          : "Barnoonni walsimu hin argamne.";
+      } else {
+        searchStatus.textContent = currentLanguage === "en"
+          ? visibleCount + " lesson(s) found."
+          : "Barnoota " + visibleCount + " argame.";
       }
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", filterLessons);
+    document.getElementById("clearLessonSearch").addEventListener("click", function () {
+      searchInput.value = "";
+      filterLessons();
+      searchInput.focus();
     });
   }
 
