@@ -53,10 +53,7 @@ form{border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:30p
 let lang="en";const btn=document.getElementById("lang");
 function setLang(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll(".en").forEach(e=>e.hidden=lang!=="en");document.querySelectorAll(".om").forEach(e=>e.hidden=lang!=="om");btn.textContent=lang==="en"?"Afaan Oromoo":"English";document.title=lang==="en"?"Work With EME | Training & Engineering Learning":"EME Waliin Hojjedhaa | Leenjii fi Barnoota Injinariingii";}
 btn.addEventListener("click",()=>setLang(lang==="en"?"om":"en"));
-document.getElementById("enquiry").addEventListener("submit",e=>{e.preventDefault();const kind=document.getElementById("kind").value;const name=document.getElementById("name").value.trim();const detail=document.getElementById("detail").value.trim();if(!detail)return;const msg=(lang==="en"?"EME enquiry":"Gaaffii EME")+"
-Type: "+kind+"
-Name: "+(name||"Not provided")+"
-Details: "+detail;window.location.href="https://wa.me/251972931033?text="+encodeURIComponent(msg);});
+document.getElementById("enquiry").addEventListener("submit",e=>{e.preventDefault();const kind=document.getElementById("kind").value;const name=document.getElementById("name").value.trim();const detail=document.getElementById("detail").value.trim();if(!detail)return;const msg=(lang==="en"?"EME enquiry":"Gaaffii EME")+"\nType: "+kind+"\nName: "+(name||"Not provided")+"\nDetails: "+detail;window.location.href="https://wa.me/251972931033?text="+encodeURIComponent(msg);});
 document.getElementById("year").textContent=new Date().getFullYear();setLang("en");
 })();
 </script>
