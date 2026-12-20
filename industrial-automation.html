@@ -71,6 +71,19 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <h3 id="plc"><span class="en">2. PLC — Programmable Logic Controller</span><span class="om" hidden>2. PLC — Programmable Logic Controller</span></h3>
 <p class="en">A PLC is an industrial controller that reads input signals, executes a user program and updates outputs. Typical PLC hardware includes a CPU, power supply, input modules, output modules and communication interfaces. Digital inputs read ON/OFF states; analog inputs read varying signals such as 0–10 V or 4–20 mA. PLCs are used for sequencing, interlocking, alarms, motor control and process automation.</p>
 <p class="om" hidden>PLC meeshaa to'annoo warshaa mallattoolee galtee dubbisu, sagantaa fayyadamaa raawwatu, achiis ba'aa haaromsuudha. PLCn CPU, power supply, input module, output module fi communication interface qabaachuu danda'a. Digital input haala ON/OFF dubbisa; analog input mallattoo jijjiiramu kan akka 0–10 V ykn 4–20 mA dubbisa. PLC sequence, interlock, alarm, to'annoo mootoraa fi automation adeemsaaf fayyada.</p>
+<div class="note" id="analog-scaling">
+<h3><span class="en">Practical PLC example: scaling a 4–20 mA signal</span><span class="om" hidden>Fakkeenya PLC: 4–20 mA mallattoo safaruu</span></h3>
+<p class="en">A pressure transmitter is configured for 0–10 bar and sends a linear 4–20 mA signal. If the measured loop current is 12 mA, the corresponding pressure is:</p>
+<p class="om" hidden>Pressure transmitter'n 0–10 bar irratti qindaa'ee mallattoo linear 4–20 mA erga. Current loop safarame 12 mA yoo ta'e, pressure isaa:</p>
+<div style="overflow-x:auto"><table><tbody>
+<tr><th><span class="en">Signal</span><span class="om" hidden>Mallattoo</span></th><th><span class="en">Engineering value</span><span class="om" hidden>Gatii safartuu</span></th></tr>
+<tr><td>4 mA</td><td>0 bar</td></tr><tr><td>12 mA</td><td>5 bar</td></tr><tr><td>20 mA</td><td>10 bar</td></tr>
+</tbody></table></div>
+<div class="note"><strong>PV = (I − 4 mA) ÷ 16 mA × 10 bar</strong><br><strong>PV = (12 − 4) ÷ 16 × 10 = 5 bar</strong></div>
+<p class="en">PV is the process value and I is the measured current. This assumes a correctly configured linear transmitter and analog input. In a real PLC, use the module's raw-count range and configured scaling, and verify wiring, loop supply, polarity, calibration and sensor fault diagnostics. Do not assume every current below 4 mA has the same fault meaning; follow the transmitter and input-module specifications.</p>
+<p class="om" hidden>PV jechuun gatii adeemsa safarame; I current safarame dha. Kun transmitter linear sirriitti qindaa'e fi analog input irratti hundaa'a. PLC dhugaa keessatti raw-count range module fi scaling qindaa'e fayyadami; wiring, loop supply, polarity, calibration fi sensor fault diagnostics mirkaneessi. Current 4 mA gadi jiru hundi hiika dogoggoraa tokko qaba jettee hin fudhatin; qajeelfama transmitter fi input module hordofi.</p>
+</div>
+
 <h3><span class="en">3. HMI and SCADA</span><span class="om" hidden>3. HMI fi SCADA</span></h3>
 <p class="en">An HMI (Human–Machine Interface) lets an operator view status, acknowledge alarms and enter permitted commands. SCADA (Supervisory Control and Data Acquisition) supervises processes across machines or sites, collecting data, showing trends and alarms, and allowing authorized supervisory commands. Use role-based access, sensible alarm priorities and secure network design.</p>
 <p class="om" hidden>HMI (Human–Machine Interface) hojjetaan haala maashinii akka argu, alarm akka mirkaneessu fi ajaja hayyamame akka galchu gargaara. SCADA (Supervisory Control and Data Acquisition) adeemsa maashinii ykn iddoowwan adda addaa irraa to'ata; daataa walitti qaba, trend fi alarm agarsiisa, ajaja to'annoo hayyamame ni kenna. Hayyama hojii irratti hundaa'e, sadarkaa alarm sirrii fi dizaayinii network nageenya qabu fayyadami.</p>
