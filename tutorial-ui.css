@@ -40,3 +40,7 @@ a:hover{text-decoration-thickness:2px}
 @media(max-width:650px){.eme-tools-inner{align-items:flex-start;flex-direction:column}.eme-toc-links{grid-template-columns:1fr}.eme-action{min-height:44px}.eme-toc{margin-top:12px}.eme-back-top{right:12px;bottom:12px}}
 @media print{.eme-reading-progress,.eme-tools,.eme-toc,.eme-back-top,header nav,nav,button,.actions,footer{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important;padding:0!important}main section,.content,.card{break-inside:avoid;box-shadow:none!important;border:0!important;padding:8px 0!important;margin:8px 0!important}a{color:#000!important;text-decoration:underline}a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eme-back-top,.eme-action{transition:none}}
+
+/* Consistent enlarged EME identity across tutorial and learning pages */
+header img[src*="eme-logo.svg"], .brand img[src*="eme-logo.svg"]{width:64px!important;height:64px!important;max-width:64px;object-fit:contain;flex:0 0 64px}
+@media(max-width:650px){header img[src*="eme-logo.svg"],.brand img[src*="eme-logo.svg"]{width:56px!important;height:56px!important;max-width:56px;flex-basis:56px}}
