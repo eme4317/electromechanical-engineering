@@ -42,5 +42,11 @@ a:hover{text-decoration-thickness:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eme-back-top,.eme-action{transition:none}}
 
 /* Consistent enlarged EME identity across tutorial and learning pages */
-header img[src*="eme-logo.svg"], .brand img[src*="eme-logo.svg"]{width:78px!important;height:78px!important;max-width:78px;object-fit:contain;flex:0 0 78px}
-@media(max-width:650px){header img[src*="eme-logo.svg"],.brand img[src*="eme-logo.svg"]{width:68px!important;height:68px!important;max-width:68px;flex-basis:68px}}
+header img[src*="eme-logo.svg"], .brand img[src*="eme-logo.svg"]{width:96px!important;height:96px!important;max-width:96px;object-fit:contain;flex:0 0 96px}
+@media(max-width:650px){header img[src*="eme-logo.svg"],.brand img[src*="eme-logo.svg"]{width:82px!important;height:82px!important;max-width:82px;flex-basis:82px}}
+
+/* Larger EME header identity */
+header .brand, .brand{font-size:1.4rem!important;font-weight:800;line-height:1.15}
+.brand strong{font-size:1.65rem!important}
+.brand small{font-size:.9rem!important;letter-spacing:1.2px}
+@media(max-width:650px){header .brand,.brand{font-size:1.15rem!important}.brand strong{font-size:1.4rem!important}.brand small{font-size:.78rem!important}}
