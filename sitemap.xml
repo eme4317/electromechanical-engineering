@@ -10,6 +10,16 @@
   </url>
 
   <url>
+    <loc>https://electromechanical-engineering.pages.dev/learning-store.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/store-terms.html</loc>
+  </url>
+
+  <url>
     <loc>https://electromechanical-engineering.pages.dev/contact.html</loc>
   </url>
 
