@@ -227,6 +227,47 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   .section { padding:45px 0; }
   .footer-inner { align-items:flex-start; flex-direction:column; }
 }
+
+/* EASY-TO-USE HOMEPAGE IMPROVEMENTS */
+html { scroll-padding-top: 92px; }
+.site-header { box-shadow: 0 5px 20px rgba(11,31,58,.08); }
+.navigation a { padding: 9px 10px; border-radius: 8px; }
+.navigation a:hover { background: #edf5fa; }
+.btn { min-height: 48px; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+.btn:active { transform: translateY(1px); }
+.lesson-card, .topic-card { cursor: pointer; position: relative; }
+.lesson-card { min-height: 230px; padding-bottom: 58px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.lesson-card:hover, .lesson-card:focus-visible,
+.topic-card:hover, .topic-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--teal);
+  box-shadow: 0 14px 28px rgba(11,31,58,.12);
+}
+.lesson-card::after {
+  content: "↗";
+  position: absolute; right: 22px; bottom: 18px;
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--pale); color: var(--blue);
+  font-size: 1.2rem; font-weight: 800;
+}
+.lesson-card .text-link { position: relative; z-index: 1; }
+.topic-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.topic-card::after {
+  content: "Explore →"; display: inline-block; margin-top: 15px;
+  color: var(--blue); font-weight: 800; font-size: .9rem;
+}
+.search-area { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(11,31,58,.05); }
+.search-area input { min-height: 50px; }
+#topics, #projects, #community, #tutorials { scroll-margin-top: 90px; }
+@media (max-width: 900px) {
+  .navigation { max-height: min(70vh, 520px); overflow-y: auto; }
+  .navigation a { padding: 13px 10px; }
+}
+@media (max-width: 560px) {
+  .lesson-card { min-height: 0; padding-bottom: 62px; }
+  .hero-actions .btn { min-width: 100%; text-align: center; }
+}
+
 </style>
 
 <meta name="twitter:card" content="summary">
@@ -741,6 +782,28 @@ a:focus-visible,button:focus-visible,input:focus-visible {
       }
     });
   }
+
+
+  // Make each lesson and learning-area card an easy, large click target.
+  document.querySelectorAll(".lesson-card, .topic-card").forEach(function (card) {
+    const firstLink = card.querySelector("a[href]");
+    const destination = card.getAttribute("data-href") || (firstLink && firstLink.getAttribute("href"));
+    if (!destination) return;
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", (card.querySelector("h3")?.textContent || "Open learning page").trim());
+    card.addEventListener("click", function (event) {
+      if (event.target.closest("a, button")) return;
+      window.location.href = destination;
+    });
+    card.addEventListener("keydown", function (event) {
+      if (event.target !== card) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        window.location.href = destination;
+      }
+    });
+  });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
