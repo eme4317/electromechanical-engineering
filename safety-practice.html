@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Safety and Practical Skills | EME</title>
+<meta name="description" content="Learn workshop and electrical safety, risk assessment, PPE, isolation, tools, measurement, practical skills and safe engineering procedures in English and Afaan Oromoo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/safety-practice.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Engineering Safety and Practical Skills | EME">
+<meta property="og:description" content="A bilingual guide to safe engineering practice, workshop skills, tools, measurement and practical procedures.">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/safety-practice.html">
+<meta property="og:site_name" content="EME | Electromechanical">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Engineering Safety and Practical Skills | EME">
+<meta name="twitter:description" content="Learn engineering safety and practical skills in English and Afaan Oromoo.">
+<style>
+:root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--pale:#f0f6fa;--line:#dce6ee}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.75 Arial,Helvetica,sans-serif}
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:white;color:var(--navy);border:2px solid var(--blue);border-radius:8px;font-weight:700}.skip-link:focus{top:1rem}
+header{background:linear-gradient(120deg,var(--navy),#164c72);color:white;padding:25px 18px}
+.header-inner,main,footer .inner{width:min(1050px,92%);margin:auto}.brand{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;margin:10px 0}header p{max-width:820px;color:#e4edf5;margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button,.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+button{background:white;color:var(--navy)}.btn{background:var(--mint);color:var(--navy)}button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;background:white;border-bottom:1px solid var(--line)}.nav-inner{width:min(1050px,92%);margin:auto;display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 0}
+nav a{color:var(--blue);font-weight:700;text-decoration:none}main{padding:20px 0 50px}
+.intro,.content{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin:16px 0;box-shadow:0 4px 16px #0b1f3a08}
+h2{color:var(--navy);font-size:1.5rem;line-height:1.3;margin:0 0 12px}h3{color:var(--teal);margin:18px 0 7px}
+p{margin:9px 0}ul,ol{padding-left:24px}li{margin:6px 0}.kicker{color:var(--teal);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.note{background:#eaf6f7;border-left:4px solid var(--teal);padding:13px 16px;border-radius:7px;margin:14px 0}
+.warning{background:#fff4e5;border-left:4px solid #b66a00;padding:13px 16px;border-radius:7px;margin:14px 0}
+.table-wrap{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:580px}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--navy);color:white}tr:nth-child(even){background:#f7fafc}
+footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mint)}
+@media(max-width:600px){header{padding:22px 0}.intro,.content{padding:17px}main{padding-top:12px}.nav-inner{gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
+<header><div class="header-inner">
+<div class="brand">EME | Electromechanical Engineering</div>
+<h1><span class="en">Safety &amp; Practical Engineering Skills</span><span class="om" hidden>Nageenyaa fi Dandeettii Shaakala Injinariingii</span></h1>
+<p class="en">Build safe habits and practical skills for electrical, mechanical and industrial work. Learn how to assess hazards, use tools, take measurements and follow controlled work procedures.</p>
+<p class="om" hidden>Hojii elektirikii, makaanikaa fi industirii keessatti amala nageenyaa fi dandeettii shaakala ijaari. Balaa madaaluu, meeshaalee fayyadamuu, safartuu fudhachuu fi adeemsa hojii to'atame hordofuu baradhu.</p>
+<div class="actions"><button id="languageBtn" type="button" aria-label="Switch tutorial language">Afaan Oromoo</button><a class="btn" href="index.html#tutorials"><span class="en">All tutorials</span><span class="om" hidden>Barnoota hunda</span></a></div>
+</div></header>
+<nav aria-label="Tutorial sections"><div class="nav-inner">
+<a href="#principles"><span class="en">Principles</span><span class="om" hidden>Seerota</span></a>
+<a href="#risk"><span class="en">Risk assessment</span><span class="om" hidden>Madaallii balaa</span></a>
+<a href="#ppe"><span class="en">PPE</span><span class="om" hidden>Uffata eegumsaa</span></a>
+<a href="#isolation"><span class="en">Isolation</span><span class="om" hidden>Addaan baasuu</span></a>
+<a href="#electrical"><span class="en">Electrical safety</span><span class="om" hidden>Nageenya elektirikii</span></a>
+<a href="#workshop"><span class="en">Workshop</span><span class="om" hidden>Workshop</span></a>
+<a href="#tools"><span class="en">Tools &amp; measurement</span><span class="om" hidden>Meeshaalee fi safartuu</span></a>
+<a href="#practice"><span class="en">Practical method</span><span class="om" hidden>Mala shaakalaa</span></a>
+<a href="#emergency"><span class="en">Emergency</span><span class="om" hidden>Yeroo balaa</span></a>
+</div></nav>
+<main id="main">
+<section class="intro" id="principles"><div class="kicker">01 · <span class="en">Safety culture</span><span class="om" hidden>Aadaa nageenyaa</span></div>
+<h2><span class="en">Safety is part of every engineering task</span><span class="om" hidden>Nageenyi hojii injinariingii hunda keessatti qaama hojii ti</span></h2>
+<p class="en">Engineering practice combines knowledge, skill, judgement and safe behaviour. Before starting a task, understand the equipment, work instructions, hazards, limits of your competence and who is supervising the work.</p>
+<p class="om" hidden>Shaakalli injinariingii beekumsa, dandeettii, murtii fi amala nageenyaa walitti fida. Hojii jalqabuu dura meeshaa, qajeelfama hojii, balaa, daangaa dandeettii kee fi eenyu akka hojii to'atu hubadhu.</p>
+<div class="note"><strong class="en">Stop-work principle:</strong><strong class="om" hidden>Seera hojii dhaabuu:</strong> <span class="en">If conditions are unsafe, equipment is damaged, instructions are unclear or you are not competent or authorized, stop and ask a qualified supervisor.</span><span class="om" hidden>Haalli nageenya hin qabne yoo ta'e, meeshaan miidhame, qajeelfamni hin ifne ykn dandeettii fi hayyama yoo hin qabaanne, hojii dhaabiitii to'ataa ogeessaa gaafadhu.</span></div></section>
+<section class="content" id="risk"><div class="kicker">02 · <span class="en">Hazard management</span><span class="om" hidden>Bulchiinsa balaa</span></div>
+<h2><span class="en">Hazard identification and risk assessment</span><span class="om" hidden>Balaa adda baasuu fi madaaluu</span></h2>
+<p class="en">A hazard is something with the potential to cause harm. Risk considers the likelihood and consequence of that harm. Inspect the work area and consider electrical shock, arc flash, moving machinery, stored energy, pressure, heat, chemicals, falls, noise, dust and manual handling.</p>
+<p class="om" hidden>Balaan wanta miidhaa geessisuu danda'uudha. Risk immoo carraa miidhaan sun uumamuu fi hamma miidhaa isaa ilaala. Bakka hojii sakatta'i; electric shock, arc flash, maashinii socho'u, anniisaa kuufame, dhiibbaa, ho'a, keemikaala, kufaatii, sagalee, awwaara fi fe'umsa harkaa yaadi.</p>
+<h3><span class="en">Hierarchy of controls</span><span class="om" hiddenSadarkaa too'annoo balaa</span></h3>
+<ol><li><span class="en">Eliminate the hazard.</span><span class="om" hiddenBalaa guutumaan guutuutti balleessi.</span></li><li><span class="en">Substitute with a safer process or material.</span><span class="om" hiddenAdeemsa ykn meeshaa nageenya qabuun bakka buusi.</span></li><li><span class="en">Use engineering controls such as guards, barriers and interlocks.</span><span class="om" hiddenEegduu, dallaa ittisaa fi interlock akka too'annoo injinariingii fayyadami.</span></li><li><span class="en">Use administrative controls: procedures, permits, training and signs.</span><span class="om" hiddenAdeemsa hojii, hayyama, leenjii fi mallattoo fayyadami.</span></li><li><span class="en">Use suitable PPE for remaining risks.</span><span class="om" hiddenBalaa hafeef PPE mijataa fayyadami.</span></li></ol>
+<p class="en">PPE is the last line of defence, not a replacement for removing hazards or controlling them at source.</p><p class="om" hidden>PPE ittisa dhumaa ti; balaa balleessuu ykn madda irratti to'achuu bakka hin bu'u.</p></section>
+<section class="content" id="ppe"><div class="kicker">03 · <span class="en">Personal protection</span><span class="om" hidden>Eegumsa dhuunfaa</span></div>
+<h2><span class="en">Personal protective equipment (PPE)</span><span class="om" hidden>Meeshaalee eegumsa dhuunfaa (PPE)</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Equipment</th><th>Typical protection / selection note</th></tr></thead><tbody>
+<tr><td>Safety glasses or goggles</td><td>Eye protection against particles or splashes; choose the correct rating.</td></tr>
+<tr><td>Face shield</td><td>Additional face protection for specified hazards; does not normally replace safety glasses.</td></tr>
+<tr><td>Safety footwear</td><td>Protection against impact, compression or puncture as rated.</td></tr>
+<tr><td>Hearing protection</td><td>Earplugs or earmuffs selected for noise exposure.</td></tr>
+<tr><td>Gloves</td><td>Task-specific protection; gloves can create entanglement hazards near rotating machinery.</td></tr>
+<tr><td>Protective clothing</td><td>Suitable for heat, chemicals, arc-flash or other identified risks.</td></tr>
+<tr><td>Respiratory protection</td><td>Correct type, fit testing and training are essential where required.</td></tr></tbody></table></div>
+<p class="om" hidden>Safety glasses: ija particle irraa eegu. Face shield: fuula dabalataan eegu; yeroo baay'ee glasses bakka hin bu'u. Safety footwear: miidhaa miila irraa eegu. Hearing protection: sagalee ol'aanaa irraa gurra eegu. Gloves: hojii irratti hundaa'ee filatamu; maashinii naanna'u bira balaa qabamuu uumu danda'a. Uffata eegumsaa: ho'a, keemikaala ykn balaa adda baafame irraa eegu. Respiratory protection: gosa sirrii, fit test fi leenjii barbaada.</p>
+<div class="warning"><strong class="en">Never assume ordinary gloves or clothing make live electrical work safe.</strong><span class="en">Electrical PPE and energized-work procedures require specialist risk assessment, correct ratings and authorization.</span><strong class="om" hidden>Gloves ykn uffanni idilee hojii elektirikii humni keessa jiru nageenya qaba jechuu miti.</strong><span class="om" hidden>PPE elektirikii fi adeemsi hojii humna qabuu madaallii balaa ogeessaa, rating sirrii fi hayyama barbaada.</span></div></section>
+<section class="content" id="isolation"><div class="kicker">04 · <span class="en">Control of hazardous energy</span><span class="om" hidden>To'annoo anniisaa balaa qabu</span></div>
+<h2><span class="en">Isolation and lockout/tagout (LOTO)</span><span class="om" hidden>Addaan baasuu fi lockout/tagout (LOTO)</span></h2>
+<p class="en">Before maintenance or intrusive work, identify all energy sources and follow the site's approved isolation procedure. Sources may include electrical, mechanical, hydraulic, pneumatic, thermal, chemical, gravity and stored energy.</p>
+<p class="om" hidden>Kunuunsa ykn hojii keessa seenuu dura madda anniisaa hunda adda baasi; adeemsa addaan baasuu bakka hojii keessatti hayyamame hordofi. Madda anniisaa elektirikii, makaanikaa, hydraulic, pneumatic, ho'aa, keemikaalaa, gravity fi anniisaa kuufame dabalata.</p>
+<ol><li><span class="en">Prepare and notify affected people.</span><span class="om" hidden>Qophaa'i; namoota hojii irratti dhiibbaa qabu beeksisi.</span></li><li><span class="en">Shut down equipment using the approved method.</span><span class="om" hidden>Mala hayyamameen meeshaa dhaabi.</span></li><li><span class="en">Isolate every energy source.</span><span class="om" hidden>Madda anniisaa hunda addaan baasi.</span></li><li><span class="en">Apply personal locks and tags according to site rules.</span><span class="om" hidden>Seera bakka hojii hordofuun lock fi tag dhuunfaa kaa'i.</span></li><li><span class="en">Release or restrain stored energy safely.</span><span class="om" hidden>Anniisaa kuufame nageenyaan gadi lakkisi ykn to'adhu.</span></li><li><span class="en">Verify isolation and zero-energy state using an approved test method.</span><span class="om" hidden>Mala qorannoo hayyamameen addaan baasuu fi anniisaa zeeroo ta'uu mirkaneessi.</span></li><li><span class="en">Complete work, inspect, clear people and tools, then restore energy only through the authorized procedure.</span><span class="om" hidden>Hojii xumuri, sakatta'i, namoota fi meeshaalee hojii keessaa baasii, adeemsa hayyamameen qofa anniisaa deebisi.</span></li></ol>
+<div class="warning"><strong class="en">Critical:</strong> <span class="en">Never rely on a stop button, selector switch, software command or indicator lamp as the sole means of electrical isolation. Only authorized, trained persons may perform isolation and testing.</span><strong class="om" hidden>Baay'ee barbaachisaa:</strong> <span class="om" hidden>Stop button, selector switch, ajaja software ykn ibsaa agarsiisaa qofa akka madda humna elektirikii addaan baasuutti hin amanin. Namoonni leenjii fi hayyama qaban qofa addaan baasuu fi qorannoo haa raawwatan.</span></div></section>
+<section class="content" id="electrical"><div class="kicker">05 · <span class="en">Electrical work</span><span class="om" hidden>Hojii elektirikii</span></div>
+<h2><span class="en">Electrical safety essentials</span><span class="om" hidden>Bu'uura nageenya elektirikii</span></h2>
+<ul><li><span class="en">Treat conductors as energized until isolation and absence of voltage are verified by a competent person using an approved tester.</span><span class="om" hidden>Hanga addaan baasuun mirkanaa'ee fi voltage dhabamuun ogeessa dandeettii qabuun tester hayyamameen qoramutti conductor humna qabu fakkaadhu.</span></li>
+<li><span class="en">Use correctly rated, inspected test instruments and leads.</span><span class="om" hidden>Meeshaa safartuu fi lead rating sirrii qabu, sakatta'ame fayyadami.</span></li>
+<li><span class="en">Keep water, conductive dust and unsuitable tools away from electrical equipment.</span><span class="om" hidden>Bishaan, awwaara conductive fi meeshaalee hin mijanne meeshaa elektirikii irraa fageessi.</span></li>
+<li><span class="en">Maintain covers, enclosures, earthing, protective devices and barriers.</span><span class="om" hidden>Cover, enclosure, earthing, meeshaalee eegumsaa fi dallaa ittisaa eegi.</span></li>
+<li><span class="en">Do not work live unless a formal, legally compliant energized-work process specifically permits it.</span><span class="om" hidden>Adeemsi hojii humna qabuu seeraan hayyamame fi sirna qabeessa yoo hin jirre, humna qabuu irratti hin hojjetin.</span></li></ul>
+<div class="note"><strong class="en">Measurement reminder:</strong><span class="en">A multimeter must be set to the correct function, range and input terminals. Incorrect connections can cause shock, arc flash or instrument damage. Practical electrical testing belongs under competent supervision.</span><strong class="om" hidden>Yaadannoo safartuu:</strong><span class="om" hidden>Multimeter function, range fi terminal galtee sirrii irratti qindaa'uu qaba. Walqabsiisni dogoggoraa shock, arc flash ykn miidhaa meeshaa fiduu danda'a. Qorannoon elektirikii shaakala ogeessaa jalatti raawwatamuu qaba.</span></div></section>
+<section class="content" id="workshop"><div class="kicker">06 · <span class="en">Workshop practice</span><span class="om" hidden>Shaakala workshop</span></div>
+<h2><span class="en">Workshop and machine safety</span><span class="om" hidden>Nageenya workshop fi maashinii</span></h2>
+<ul><li><span class="en">Keep floors, walkways and workbenches clean, dry and free of trip hazards.</span><span class="om" hidden>Lafa, daandii fi minjaala hojii qulqulluu, gogaa fi gufuu irraa bilisa godhi.</span></li>
+<li><span class="en">Use machine guards and never remove or bypass them during operation.</span><span class="om" hidden>Eegduu maashinii fayyadami; yeroo hojii irraa hin kaasin ykn hin darbinaa.</span></li>
+<li><span class="en">Secure workpieces before drilling, cutting, grinding or machining.</span><span class="om" hidden>Drilling, cutting, grinding ykn machining dura workpiece sirriitti qabsiisi.</span></li>
+<li><span class="en">Tie back long hair and secure loose clothing and jewellery near rotating equipment.</span><span class="om" hiddenRifeensa dheeraa duubatti hidhi; uffata laafaa fi faaya maashinii naanna'u irraa eegi.</span></li>
+<li><span class="en">Use lifting aids and correct manual-handling techniques for heavy loads.</span><span class="om" hiddenFe'umsa ulfaataaf meeshaa ol-kaasuu fi mala harkaan fe'uu sirrii fayyadami.</span></li>
+<li><span class="en">Know the locations of emergency stops, first-aid supplies and fire equipment.</span><span class="om" hiddenBakka emergency stop, meeshaa gargaarsa jalqabaa fi meeshaa ibidda dhaamsuu beeki.</span></li></ul></section>
+<section class="content" id="tools"><div class="kicker">07 · <span class="en">Tools and measurement</span><span class="om" hiddenMeeshaalee fi safartuu</span></div>
+<h2><span class="en">Selecting, inspecting and using tools</span><span class="om" hiddenMeeshaalee filachuu, sakatta'uu fi fayyadamuu</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool / instrument</th><th>Typical use</th><th>Good practice</th></tr></thead><tbody>
+<tr><td>Spanners and sockets</td><td>Fasteners</td><td>Use the correct size; avoid damaged tools.</td></tr>
+<tr><td>Torque wrench</td><td>Controlled tightening</td><td>Use specified torque and calibration status.</td></tr>
+<tr><td>Vernier caliper</td><td>External, internal and depth dimensions</td><td>Clean measuring faces and read correctly.</td></tr>
+<tr><td>Micrometer</td><td>Precision dimensions</td><td>Use suitable range and gentle measuring force.</td></tr>
+<tr><td>Multimeter</td><td>Electrical measurements</td><td>Correct CAT rating, leads, function and procedure.</td></tr>
+<tr><td>Clamp meter</td><td>Current measurement</td><td>Use correct conductor arrangement and instrument rating.</td></tr>
+<tr><td>Dial indicator</td><td>Runout and alignment checks</td><td>Mount rigidly and set a reference.</td></tr></tbody></table></div>
+<p class="om" hidden>Spanner/socket: bolt fi nut hiiku. Torque wrench: torque murtaa'een cufuu. Vernier caliper: safara alaa, keessaa fi gadi-fageenyaa. Micrometer: safara sirrii. Multimeter: safartuu elektirikii. Clamp meter: current safaruu. Dial indicator: runout fi alignment qorachuu. Meeshaa hundaa hojii dura sakatta'i; range, rating fi calibration isaa mirkaneessi.</p>
+<h3><span class="en">Measurement good practice</span><span class="om" hidden>Hojii gaarii safartuu</span></h3>
+<ul><li><span class="en">Check instrument condition, zero and calibration status.</span><span class="om" hidden>Haala meeshaa, zero fi calibration isaa sakatta'i.</span></li><li><span class="en">Select an appropriate range and correct units.</span><span class="om" hidden>Range fi unit sirrii filadhu.</span></li><li><span class="en">Avoid parallax and excessive measuring force.</span><span class="om" hidden>Parallax fi humna safartuu garmalee irraa of eegi.</span></li><li><span class="en">Record the result, instrument ID and relevant conditions.</span><span class="om" hidden>Bu'aa, ID meeshaa fi haala barbaachisaa galmeessi.</span></li></ul></section>
+<section class="content" id="practice"><div class="kicker">08 · <span class="en">Practical learning</span><span class="om" hiddenBarnoota qabatamaa</span></div>
+<h2><span class="en">A safe method for practical engineering tasks</span><span class="om" hiddenMala nageenya qabu hojii shaakala injinariingii</span></h2>
+<ol><li><span class="en">Read the task sheet, drawing and equipment manual.</span><span class="om" hiddenWaraqaa hojii, fakkii fi manual meeshaa dubbisi.</span></li><li><span class="en">Discuss objectives, hazards and controls with the instructor or supervisor.</span><span class="om" hiddenKaayyoo, balaa fi too'annoo barsiisaa ykn to'ataa waliin mari'adhu.</span></li><li><span class="en">Inspect the work area, equipment, tools and PPE.</span><span class="om" hiddenBakka hojii, meeshaa, tool fi PPE sakatta'i.</span></li><li><span class="en">Obtain required permission and isolate equipment where necessary.</span><span class="om" hiddenHayyama barbaachisu fudhadhu; yoo barbaachise meeshaa addaan baasi.</span></li><li><span class="en">Perform only the steps you are trained and authorized to do.</span><span class="om" hiddenTarkaanfii leenjii fi hayyama qabdu qofa raawwadhu.</span></li><li><span class="en">Check the result, clean the area and return tools safely.</span><span class="om" hiddenBu'aa sakatta'i, bakka hojii qulqulleessi, meeshaalee nageenyaan deebisi.</span></li><li><span class="en">Record observations, readings, problems and lessons learned.</span><span class="om" hiddenHubannoo, safartuu, rakkoo fi barumsa argame galmeessi.</span></li></ol>
+<h3><span class="en">Examples of supervised practice</span><span class="om" hiddenFakkeenya shaakala to'atame</span></h3>
+<ul><li><span class="en">Identify workshop hazards and complete a simple risk assessment.</span><span class="om" hiddenBalaa workshop adda baasi; risk assessment salphaa guuti.</span></li><li><span class="en">Measure a de-energized training component using a vernier caliper.</span><span class="om" hiddenQaama leenjii humna irraa cite vernier caliper fayyadamuun safari.</span></li><li><span class="en">Inspect a motor nameplate and identify its rated data without opening energized equipment.</span><span class="om" hiddenNameplate motor sakatta'i; data isaa adda baasi osoo meeshaa humna qabu hin banin.</span></li><li><span class="en">Practise reading a circuit diagram and identifying protective components on a training board.</span><span class="om" hiddenFakkii marsaa dubbisi; qaamolee eegumsaa board leenjii irratti adda baasi.</span></li><li><span class="en">Complete a maintenance inspection checklist on isolated training equipment.</span><span class="om" hiddenMeeshaa leenjii addaan baafame irratti checklist kunuunsaa guuti.</span></li></ul>
+<div class="note"><strong class="en">Practice must be supervised:</strong><span class="en">These are learning examples, not instructions to work on live electrical systems or hazardous machinery independently.</span><strong class="om" hiddenShaakalli to'annoo barbaada:</strong><span class="om" hidden>Fakkeenyonni kun barachuuf qofa; sirna elektirikii humna qabuu ykn maashinii balaa qabu kophaa kee irratti hojjechuuf qajeelfama miti.</span></div></section>
+<section class="content" id="emergency"><div class="kicker">09 · <span class="en">Emergency response</span><span class="om" hiddenDeebii yeroo balaa</span></div>
+<h2><span class="en">What to do when an incident occurs</span><span class="om" hiddenYeroo balaa maal gochuu qabna?</span></h2>
+<ul><li><span class="en">Stop work, raise the alarm and alert the responsible supervisor or emergency team.</span><span class="om" hiddenHojii dhaabi, akeekkachiisa kenni; to'ataa ykn garee balaa beeksisi.</span></li><li><span class="en">Do not touch a person who may still be in contact with electricity until the supply is made safe by authorized responders.</span><span class="om" hiddenNamni tokko elektirikii waliin walqabatee jiraachuu yoo danda'e, gareen hayyama qabu humna nageenyaan addaan baasuu dura isa hin tuqin.</span></li><li><span class="en">Use emergency equipment only if trained and it is safe to do so.</span><span class="om" hiddenMeeshaa yeroo balaa leenjii qabdu fi nageenya yoo jiraate qofa fayyadami.</span></li><li><span class="en">Get professional medical help promptly and follow the site emergency plan.</span><span class="om" hiddenGargaarsa yaalaa ogeessaa hatattamaan waami; karoora balaa bakka hojii hordofi.</span></li><li><span class="en">Report and document near misses and incidents so hazards can be controlled.</span><span class="om" hiddenBalaa dhihoo fi taatee galmeessi; balaa gara fuulduraatti to'achuuf.</span></li></ul>
+<div class="warning"><strong class="en">Emergency reminder:</strong><span class="en">Never put yourself at risk while attempting a rescue. Follow local emergency procedures and trained responder instructions.</span><strong class="om" hiddenYaadannoo yeroo balaa:</strong><span class="om" hiddenYeroo nama baraaruuf ofii kee balaa keessa hin galchin. Adeemsa balaa naannoo fi qajeelfama garee leenjii qabu hordofi.</span></div></section>
+</main>
+<footer><div class="inner"><p>EME | Electromechanical Engineering</p><p><a href="index.html">Home</a> · <a href="mechanical-parts.html">Mechanical Parts</a> · <a href="industrial-automation.html">Industrial Automation</a> · <a href="maintenance-reliability.html">Maintenance &amp; Reliability</a> · <a href="design-simulation.html">Design &amp; Simulation</a></p></div></footer>
+<script>
+(function(){
+ var button=document.getElementById("languageBtn"),language="en";
+ function setLanguage(next){
+  language=next;
+  document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
+  document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
+  document.documentElement.lang=language==="en"?"en":"om";
+  button.textContent=language==="en"?"Afaan Oromoo":"English";
+ }
+ button.addEventListener("click",function(){setLanguage(language==="en"?"om":"en");});
+ setLanguage("en");
+})();
+</script>
+</body>
+</html>
