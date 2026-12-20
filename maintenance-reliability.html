@@ -129,6 +129,15 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <p class="en"><strong>Interpretation:</strong> Under these assumptions, the machine is repair-ready about 98.36% of the defined time. This simplified result does not automatically include planned maintenance, waiting for spare parts, production delays or other downtime.</p>
 <p class="om" hidden><strong>Hiika:</strong> Haala kana keessatti maashiniin yeroo safartuu murtaa'e keessaa gara 98.36% hojii raawwachuuf qophaa'aa ta'a. Bu'aan salphaan kun kunuunsa karooraa, meeshaa bakka-bu'aa eeggachuu, harkifannaa oomishaa ykn yeroo dhaabbii biroo ofumaan hin dabalatu.</p>
 </div>
+<div class="note">
+<h3 class="en">Worked example: calculate MTBF and MTTR from records</h3>
+<h3 class="om" hidden>Fakkeenya: galmee irraa MTBF fi MTTR shallaguu</h3>
+<p class="en">During a reporting period, a repairable machine records 1,500 operating hours and 3 failures. The total active repair time for those failures is 12 hours. Assume the figures use consistent boundaries and exclude waiting time from active repair time.</p>
+<p class="om" hidden>Yeroo gabaasa tokko keessatti maashiniin suphamuu danda'u sa'aatii hojii 1,500 fi kufaatii 3 galmeesse. Yeroon suphaa hojiiwwan kanaaf waliigalaan sa'aatii 12 dha. Lakkoofsota kana daangaa safartuu wal-fakkaataa irratti hundaa'an; yeroo eeggannoo yeroo suphaa hojii irraa adda baasi.</p>
+<div class="formula">MTBF = operating time ÷ number of failures<br>MTBF = 1,500 ÷ 3 = 500 h<br><br>MTTR = total active repair time ÷ number of repairs<br>MTTR = 12 ÷ 3 = 4 h<br><br>A ≈ MTBF ÷ (MTBF + MTTR)<br>A ≈ 500 ÷ 504 = 0.9921<br><strong>Inherent availability ≈ 99.21%</strong></div>
+<p class="en"><strong>Interpretation:</strong> The recorded average operating interval between failures is 500 hours, and the average active repair duration is 4 hours. This simplified availability estimate excludes logistics, waiting for parts, planned shutdowns and other downtime. State clearly how failures, operating exposure and repair time are defined before comparing assets or reporting trends.</p>
+<p class="om" hidden><strong>Hiika:</strong> Yeroon hojii giddu-galeessaa kufaatii gidduu galmaa'e sa'aatii 500 dha; yeroo suphaa hojii giddu-galeessaan sa'aatii 4 dha. Tilmaamni availability salphaan kun geejjiba, meeshaa bakka-bu'aa eeggachuu, dhaabbii karooraa fi yeroo dhaabbii biroo hin dabalatu. Meeshaalee wal bira qabuun ykn jijjiirama gabaasuun dura kufaatii, yeroo hojii fi yeroo suphaa akkamitti akka hiikaman ifatti ibsi.</p>
+</div>
 <p class="en">Use failure history, root-cause analysis, criticality ranking and continuous improvement to reduce repeat failures. Do not judge maintenance performance using one metric alone.</p>
 <p class="om" hidden>Seenaa kufaatii, qorannoo sababa bu'uuraa, sadarkaa barbaachisummaa fi fooyya'iinsa itti fufiinsa qabuun kufaatii irra-deebii hir'isi. Raawwii kunuunsaa safartuu tokko qofaan hin madaalin.</p></section>
 <section class="content" id="safety"><div class="kicker">08 · <span class="en">Safe work</span><span class="om" hidden>Hojii nageenya qabu</span></div>
