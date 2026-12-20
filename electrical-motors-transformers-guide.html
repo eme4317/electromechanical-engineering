@@ -17,6 +17,7 @@ main{padding:28px 0 55px}.notice{background:#fff8e7;border-left:4px solid #b7791
 @media(max-width:620px){.grid{grid-template-columns:1fr}table{font-size:.9rem}.top{align-items:flex-start}}
 @media print{header,.hero button,.actions,footer,.no-print{display:none!important}.hero{background:#fff;color:#000;padding:10px 0}.hero p{color:#222}.wrap{width:100%}body{font-size:11pt}.panel,.card{break-inside:avoid}a{color:#000;text-decoration:none}}
 </style>
+  <link rel="stylesheet" href="tutorial-ui.css">
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="index.html">EME | Electromechanical</a><nav><a href="index.html">Home</a> · <a href="work-with-eme.html">Work with EME</a></nav><button id="language" type="button">Afaan Oromo</button></div></header>
@@ -87,5 +88,6 @@ main{padding:28px 0 55px}.notice{background:#fff8e7;border-left:4px solid #b7791
 <script>
 (function(){const btn=document.getElementById('language');let om=false;function setLang(){document.querySelectorAll('.lang-en').forEach(e=>e.style.display=om?'none':'');document.querySelectorAll('.lang-om').forEach(e=>e.style.display=om?'':'none');document.documentElement.lang=om?'om':'en';btn.textContent=om?'English':'Afaan Oromo';}btn.addEventListener('click',()=>{om=!om;setLang()});document.getElementById('year').textContent=new Date().getFullYear();setLang();})();
 </script>
+  <script src="tutorial-ui.js" defer></script>
 </body>
 </html>
