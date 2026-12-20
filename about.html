@@ -135,9 +135,17 @@
   }
 }
 </script>
+
+<style>
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+#main{scroll-margin-top:1rem}
+</style>
 </head>
 
 <body>
+<a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
+
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -170,7 +178,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="about-hero">
   <div class="wrap">
