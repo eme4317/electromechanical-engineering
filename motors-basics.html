@@ -382,9 +382,17 @@ input:focus-visible {
   }
 }
 </style>
+
+<style>
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+#main{scroll-margin-top:1rem}
+</style>
 </head>
 
 <body>
+<a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="om" hidden>Gara qabiyyee ijoo darbi</span></a>
+
 
 <header>
   <div class="wrap">
@@ -444,7 +452,7 @@ input:focus-visible {
   </div>
 </nav>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
 <section class="card" id="objectives">
   <div class="kicker">Lesson 01 • Fundamentals</div>
