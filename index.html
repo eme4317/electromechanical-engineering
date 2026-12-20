@@ -786,6 +786,14 @@ html { scroll-padding-top: 92px; }
       language === "en" ? "Switch to Afaan Oromo" : "Switch to English"
     );
 
+    const clearSearchButton = document.getElementById("clearLessonSearch");
+    if (clearSearchButton) {
+      clearSearchButton.setAttribute(
+        "aria-label",
+        language === "en" ? "Clear lesson search" : "Barbaacha barnootaa haqi"
+      );
+    }
+
     if (searchInput) {
       searchInput.placeholder = language === "en"
         ? "Search motors, transformers, power..."
@@ -808,6 +816,15 @@ html { scroll-padding-top: 92px; }
   menuButton.addEventListener("click", function () {
     const isOpen = navigation.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Let keyboard and screen-reader users close the mobile menu with Escape.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && navigation.classList.contains("open")) {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.focus();
+    }
   });
 
   navigation.querySelectorAll("a").forEach(function (link) {
