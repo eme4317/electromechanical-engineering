@@ -447,6 +447,48 @@ For sinusoidal AC: Power Factor = cos φ
 </div>
 </section>
 
+<section class="soft" id="power-factor-correction-example">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker en">Practical power-factor correction</p>
+<p class="kicker om" hidden>Fakkeenya fooyya'iinsa power factor</p>
+<h2 class="en">Estimate capacitor-bank reactive power</h2>
+<h2 class="om" hidden>Reactive power capacitor bank tilmaami</h2>
+<p class="en">A balanced industrial load uses 30 kW of active power at 0.75 lagging power factor. The target is 0.95 lagging. Estimate the capacitor-bank rating using the standard preliminary calculation.</p>
+<p class="om" hidden>Load industirii madaalawaan active power 30 kW fi power factor 0.75 lagging qaba. Kaayyoon 0.95 lagging dha. Shallaggii jalqabaa beekamaa fayyadamuun rating capacitor bank tilmaami.</p>
+</div>
+<div class="card">
+<h3 class="en">Step 1 — Calculate the initial and target angles</h3>
+<h3 class="om" hidden>Tarkaanfii 1 — Kofa jalqabaa fi kaayyoo shallagi</h3>
+<p>φ₁ = cos⁻¹(0.75) ≈ 41.41°</p>
+<p>φ₂ = cos⁻¹(0.95) ≈ 18.19°</p>
+<h3 class="en">Step 2 — Calculate the required capacitor reactive power</h3>
+<h3 class="om" hidden>Tarkaanfii 2 — Reactive power capacitor barbaachisu shallagi</h3>
+<div class="formula">Qc = P × (tan φ₁ − tan φ₂)<br>Qc = 30 × (tan 41.41° − tan 18.19°)<br>Qc ≈ 30 × (0.882 − 0.329)<br><strong>Qc ≈ 16.6 kvar</strong></div>
+<p class="en"><strong>Preliminary result:</strong> approximately 16.6 kvar of capacitive compensation is required under the stated operating condition. This is a calculation example, not a final equipment specification.</p>
+<p class="om" hidden><strong>Bu'aa jalqabaa:</strong> Haala hojii kenname keessatti tilmaamaan 16.6 kvar compensation capacitor barbaachisa. Kun fakkeenya shallaggiiti malee ibsa meeshaa xumuraa miti.</p>
+<h3 class="en">Engineering checks before selecting a bank</h3>
+<h3 class="om" hidden>Osoo bank hin filatin dura qorannoowwan injinariingii</h3>
+<ul class="list en">
+<li>Confirm actual load profile and power factor at different operating conditions.</li>
+<li>Check supply voltage, frequency, capacitor voltage rating and manufacturer data.</li>
+<li>Assess harmonic distortion and resonance risk; use detuned or filtered solutions when the study requires them.</li>
+<li>Choose suitable switching steps, discharge provisions and overcurrent protection.</li>
+<li>Have a qualified engineer verify the design, protection, installation and commissioning.</li>
+</ul>
+<ul class="list om" hidden>
+<li>Haala hojii garaagaraa keessatti load fi power factor dhugaa mirkaneessi.</li>
+<li>Voltage dhiyeessaa, frequency, rating voltage capacitor fi odeeffannoo oomishtaa qoradhu.</li>
+<li>Harmonics fi balaa resonance madaali; qorannoon yoo barbaade furmaata detuned ykn filter fayyadami.</li>
+<li>Sadarkaalee switching, mala discharge fi eegumsa overcurrent mijataa filadhu.</li>
+<li>Injinariin gahumsa qabu dizaayinii, eegumsa, dhaabbii fi commissioning haa mirkaneessu.</li>
+</ul>
+<p class="en"><strong>Important:</strong> Do not connect capacitors to an energized circuit or select a bank from this example alone. Capacitor banks can retain dangerous charge after disconnection. Follow isolation, discharge and verification procedures.</p>
+<p class="om" hidden><strong>Barbaachisaa:</strong> Fakkeenya kana qofa irratti hundaa'uun capacitor hin filatin ykn circuit humna qabu irratti hin hidhiin. Capacitor bank erga addaan citee booda illee chaarjii balaa qabu qabaachuu danda'a. Adeemsa isolation, discharge fi mirkaneessuu hordofi.</p>
+</div>
+</div>
+</section>
+
 <section>
 <div class="wrap">
 <div class="section-head">
