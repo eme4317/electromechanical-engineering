@@ -16,14 +16,24 @@ main{padding:38px 0}.intro{color:var(--muted)}.grid{display:grid;grid-template-c
 form{border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:30px}form h2{color:var(--navy);margin-top:0}label{display:block;font-weight:bold;margin:15px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #b9cbd8;border-radius:8px;font:inherit;background:white}textarea{min-height:120px;resize:vertical}button{margin-top:18px;padding:13px 20px;border:0;border-radius:8px;background:var(--teal);color:white;font-weight:bold;font-size:1rem;cursor:pointer}.note{background:#e9f5f4;border-left:4px solid var(--teal);padding:13px 15px;border-radius:7px;color:#25434a;margin-top:18px;font-size:.93rem}.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}.actions a{font-weight:bold}.lang{float:right;background:transparent;color:white;border:1px solid var(--mint);padding:7px 12px;border-radius:20px;cursor:pointer}footer{background:#071729;color:#dce6ee;padding:22px 0;margin-top:30px}footer a{color:var(--mint)}[hidden]{display:none!important}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:40px 0}form{padding:17px}}
 </style>
+
+<style>
+/* Shared accessibility essentials */
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #087b83;outline-offset:3px}
+#main{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
 <header><div class="wrap"><a href="index.html">EME | ELECTROMECHANICAL</a><button class="lang" id="lang" type="button">Afaan Oromoo</button></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow"><span class="en">Learn · Build · Maintain</span><span class="om" hidden>Baradhu · Ijaari · Suphi</span></div>
 <h1><span class="en">Work With EME</span><span class="om" hidden>EME Waliin Hojjedhaa</span></h1>
 <p><span class="en">Tell us what engineering learning support or educational collaboration you are looking for. We will review your enquiry and discuss whether we can help.</span><span class="om" hidden>Gargaarsa barnoota injinariingii ykn tumsa barnootaa akkamii akka barbaaddan nutti himaa. Gaaffii keessan ilaallee akkamitti gargaaruu akka dandeenyu irratti mari'anna.</span></p>
 </div></section>
-<main class="wrap">
+<main id="main" class="wrap">
 <p class="intro"><span class="en">EME is developing accessible engineering learning resources in English and Afaan Oromoo. These are enquiry options, not a promise that every service is currently available.</span><span class="om" hidden>EME qabeenya barnoota injinariingii Afaan Ingilizii fi Afaan Oromoo keessatti salphaatti argamu qopheessaa jira. Kun filannoowwan gaaffii dhiyeessuu ti; tajaajilli hundi amma ni jira jechu miti.</span></p>
 <div class="grid">
 <article class="card"><h2><span class="en">Engineering tutoring</span><span class="om" hidden>Gorsa barnoota injinariingii</span></h2><p><span class="en">Ask about help understanding subjects, solving practice problems and preparing for exams.</span><span class="om" hidden>Barnoota hubachuu, gaaffilee shaakalaa furuu fi qormaataaf qophaa'uu irratti gargaarsa gaafadhaa.</span></p></article>
