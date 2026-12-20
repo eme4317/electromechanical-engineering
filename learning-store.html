@@ -18,11 +18,21 @@ main{padding:38px 0 60px}.notice{border:1px solid #b8d9d8;background:#edf8f7;bor
 .om{display:none}[hidden]{display:none!important}
 @media(max-width:650px){.grid,.steps{grid-template-columns:1fr}.hero{padding:40px 0}.card{padding:19px}.nav{padding:8px 0}}
 </style>
+
+<style>
+/* Shared accessibility essentials */
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#0b1f3a;border:2px solid #1264a3;border-radius:8px;font-weight:700}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid #087b83;outline-offset:3px}
+#main{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img src="images/eme-logo.svg" alt="EME logo"><span>EME | Electromechanical</span></a><div><a href="index.html">Home</a> &nbsp; <button class="lang" id="lang" type="button">Afaan Oromoo</button></div></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow en">Learn · Build · Maintain</div><div class="eyebrow om">Baradhu · Ijaari · Suphi</div><h1 class="en">EME Premium Learning</h1><h1 class="om">Barnoota Addaa EME</h1><p class="en">Go further with carefully prepared engineering study packs, worked examples, practical project guides and a learning membership. Our free tutorials remain free.</p><p class="om">Qophii barnootaa, fakkeenyota furmaata qaban, qajeelfamoota pirojektii qabatamaa fi miseensummaa barnootaa fayyadamuun beekumsa keessan guddisaa. Barnoonni bilisaa keenya bilisaan itti fufa.</p></div></section>
-<main class="wrap">
+<main id="main" class="wrap">
 <div class="notice"><strong class="en">Pilot launch — payments are not active yet.</strong><strong class="om">Jalqaba yaalii — kaffaltiin amma hin banamne.</strong><p class="en">We are preparing Chapa checkout and membership access. These offers are being developed; contacting EME now is an enquiry only. Do not send money until an official checkout or confirmed invoice is provided.</p><p class="om">Kaffaltii Chapa fi seensa miseensummaa qopheessaa jirra. Tajaajiloonni kun qophaa'aa jiru; amma EME qunnamuun gaaffii qofa. Kaffaltii karaa checkout mootummaa ykn invoice mirkanaa'een alatti hin ergin.</p></div>
 <div class="grid">
 <article class="card"><span class="tag en">ONE-TIME PURCHASE</span><span class="tag om">BITA YEROO TOKKO</span><h2 class="en">Premium Study Packs</h2><h2 class="om">Qophii Barnootaa Addaa</h2><p class="muted en">Focused digital resources for learners who want more than the free tutorials.</p><p class="muted om">Qabeenya dijitaalaa barattoota barnoota bilisaa caalaa barbaadaniif qophaa'u.</p><ul class="en"><li>Detailed engineering notes and formula sheets</li><li>Step-by-step worked calculations</li><li>Practical project and troubleshooting guides</li><li>English and Afaan Oromoo editions where available</li></ul><ul class="om"><li>Yaadannoo injinariingii fi foormulaa</li><li>Herrega furmaata tartiibaan</li><li>Qajeelfama pirojektii fi rakkoo furuuf</li><li>Afaan Ingilizii fi Afaan Oromoo yeroo argamu</li></ul><div class="price en">Price announced before launch</div><div class="price om">Gatiin yeroo banamu beeksifama</div><a class="btn" href="https://wa.me/251972931033?text=Hello%20EME%2C%20I%20am%20interested%20in%20premium%20engineering%20study%20packs.">Ask about study packs</a></article>
