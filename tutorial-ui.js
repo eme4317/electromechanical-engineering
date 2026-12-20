@@ -16,7 +16,8 @@
   if(headings.length){
     const details=document.createElement("details");details.className="eme-toc";details.open=window.matchMedia("(min-width: 850px)").matches;
     summary=document.createElement("summary");details.appendChild(summary);
-    const list=document.createElement("div");list.className="eme-toc-links";
+    const list=document.createElement("div");list.className="eme-toc-links";list.id="eme-toc-links";
+    summary.setAttribute("aria-controls",list.id);
     function headingLabel(h){
       const language=document.documentElement.lang==="om"?"om":"en";
       const preferred=h.querySelector("."+language);
@@ -28,6 +29,18 @@
       a.addEventListener("click",()=>{if(window.innerWidth<850)details.open=false;});list.appendChild(a);
     });
     details.appendChild(list);main.insertAdjacentElement("beforebegin",details);
+    if("IntersectionObserver" in window){
+      const observer=new IntersectionObserver(entries=>{
+        const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+        if(!visible.length)return;
+        const currentId=visible[0].target.id;
+        headingLinks.forEach(item=>{
+          if(item.heading.id===currentId)item.link.setAttribute("aria-current","location");
+          else item.link.removeAttribute("aria-current");
+        });
+      },{rootMargin:"-18% 0px -72% 0px",threshold:0});
+      headings.forEach(h=>observer.observe(h));
+    }
   }
   const note=document.createElement("aside");note.className="eme-reference-note";main.appendChild(note);
   const hasReferenceSection=Array.from(main.querySelectorAll("h2,h3")).some(h=>/reference|further learning|maddoota|sources/i.test(h.textContent));
