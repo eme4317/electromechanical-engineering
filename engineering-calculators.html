@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<title>Free Electrical Engineering Calculators | EME</title>
+<meta name="description" content="Free three-phase power and motor current calculators with formulas and explanations in English and Afaan Oromo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/engineering-calculators.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<style>
+:root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;background:#fff}a{color:var(--blue)}.wrap{width:min(1040px,92%);margin:auto}.top{background:var(--navy);color:#fff;padding:12px 0}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}.lang{border:1px solid #b7d4e7;background:transparent;color:#fff;padding:9px 13px;border-radius:7px;font-weight:700;cursor:pointer}.hero{background:linear-gradient(125deg,var(--navy),#164c72);color:#fff;padding:48px 0}.eyebrow{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:12px 0}.hero p{max-width:720px;color:#e4edf5}.crumb{font-size:.9rem;margin:18px 0}.crumb a{color:#d8f7f4}.section{padding:32px 0}.intro{max-width:780px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}.tool{border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(11,31,58,.06)}.tool h2{font-size:1.35rem;color:var(--navy);margin:0 0 8px}.tool p{color:var(--muted);margin-top:0}.field{margin:14px 0}.field label{display:block;font-weight:700;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #b9c9d6;border-radius:8px;font-size:1rem}.field small{display:block;color:var(--muted);margin-top:4px}.calc{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;width:100%;margin-top:8px}.calc:hover{background:var(--teal)}.result{margin-top:16px;padding:14px;border-radius:9px;background:var(--pale);border-left:4px solid var(--teal);min-height:58px}.result strong{display:block;color:var(--navy);font-size:1.3rem}.formula{font-family:monospace;background:#f7f9fb;padding:10px;border-radius:7px;overflow-wrap:anywhere}.note{background:#fff8e8;border:1px solid #f0dfb6;border-radius:10px;padding:16px;margin-top:22px}.back{display:inline-block;margin:8px 0 24px;font-weight:700}.footer{background:var(--navy);color:#e6eef5;padding:22px 0;margin-top:20px}.footer a{color:var(--mint)}@media(max-width:720px){.tools{grid-template-columns:1fr}.hero{padding:36px 0}.tool{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="index.html">EME | Electromechanical</a><button class="lang" id="language" type="button">Afaan Oromo</button></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="crumb"><a href="index.html" data-en="Home" data-om="Fuula jalqabaa">Home</a> / <span data-en="Free engineering tools" data-om="Meeshaalee injinariingii bilisaa">Free engineering tools</span></div><span class="eyebrow" data-en="Learn · Calculate · Verify" data-om="Baradhu · Shallagi · Mirkaneessi">Learn · Calculate · Verify</span><h1 data-en="Electrical Engineering Calculators" data-om="Shallaggii Injinariingii Elektirikii">Electrical Engineering Calculators</h1><p data-en="Use these free learning tools to estimate balanced three-phase power and motor full-load current. Enter values, calculate instantly and review the formula." data-om="Meeshaalee barnootaa bilisaa kanaan humna faazii sadii madaalawaa fi kaarentii motoraa tilmaami. Gatii galchi, battalumatti shallagi, foormulaa ilaali.">Use these free learning tools to estimate balanced three-phase power and motor full-load current. Enter values, calculate instantly and review the formula.</p></div></section>
+<section class="section"><div class="wrap"><div class="intro"><h2 data-en="Free tools for students and technicians" data-om="Meeshaalee bilisaa barattootaa fi teeknishaanotaaf">Free tools for students and technicians</h2><p data-en="These calculators are for study and preliminary estimates. Always check equipment nameplates, applicable standards and site conditions before selecting or operating equipment." data-om="Shallaggiileen kun barnootaa fi tilmaama jalqabaatiif qofa. Meeshaa filachuu ykn hojjechiisuu dura gabatee maqaa, istaandaardii fi haala bakka hojii mirkaneessi.">These calculators are for study and preliminary estimates. Always check equipment nameplates, applicable standards and site conditions before selecting or operating equipment.</p></div>
+<div class="tools">
+<article class="tool"><h2 data-en="1. Three-phase real power" data-om="1. Humna dhugaa faazii sadii">1. Three-phase real power</h2><p data-en="Calculate real power from line voltage, line current and power factor for a balanced three-phase system." data-om="Sirna faazii sadii madaalawaa keessatti voolteejii sararaa, kaarentii sararaa fi power factor irraa humna dhugaa shallagi.">Calculate real power from line voltage, line current and power factor for a balanced three-phase system.</p>
+<div class="field"><label for="voltage" data-en="Line voltage (V)" data-om="Voolteejii sararaa (V)">Line voltage (V)</label><input id="voltage" type="number" min="0.1" step="any" value="400" inputmode="decimal"></div>
+<div class="field"><label for="current" data-en="Line current (A)" data-om="Kaarentii sararaa (A)">Line current (A)</label><input id="current" type="number" min="0.1" step="any" value="10" inputmode="decimal"></div>
+<div class="field"><label for="pf" data-en="Power factor (0–1)" data-om="Power factor (0–1)">Power factor (0–1)</label><input id="pf" type="number" min="0.01" max="1" step="0.01" value="0.85" inputmode="decimal"><small data-en="Example: 0.85" data-om="Fakkeenya: 0.85">Example: 0.85</small></div>
+<button class="calc" id="powerButton" type="button" data-en="Calculate real power" data-om="Humna dhugaa shallagi">Calculate real power</button><div class="result" id="powerResult" role="status" aria-live="polite" data-en="Your result will appear here." data-om="Bu'aan kee asitti mul'ata.">Your result will appear here.</div><p class="formula">P = √3 × V<sub>L</sub> × I<sub>L</sub> × PF</p></article>
+<article class="tool"><h2 data-en="2. Motor full-load current estimate" data-om="2. Tilmaama kaarentii guutuu motoraa">2. Motor full-load current estimate</h2><p data-en="Estimate three-phase motor input current from rated output power, voltage, efficiency and power factor." data-om="Humna oomishaa, voolteejii, gahumsa fi power factor irraa kaarentii galtee motoraa faazii sadii tilmaami.">Estimate three-phase motor input current from rated output power, voltage, efficiency and power factor.</p>
+<div class="field"><label for="motorPower" data-en="Motor output power (kW)" data-om="Humna oomishaa motoraa (kW)">Motor output power (kW)</label><input id="motorPower" type="number" min="0.01" step="any" value="5.5" inputmode="decimal"></div>
+<div class="field"><label for="motorVoltage" data-en="Line voltage (V)" data-om="Voolteejii sararaa (V)">Line voltage (V)</label><input id="motorVoltage" type="number" min="0.1" step="any" value="400" inputmode="decimal"></div>
+<div class="field"><label for="efficiency" data-en="Efficiency (0–1)" data-om="Gahumsa (0–1)">Efficiency (0–1)</label><input id="efficiency" type="number" min="0.01" max="1" step="0.01" value="0.90" inputmode="decimal"><small data-en="Example: 0.90 means 90%" data-om="Fakkeenya: 0.90 jechuun 90%">Example: 0.90 means 90%</small></div>
+<div class="field"><label for="motorPf" data-en="Power factor (0–1)" data-om="Power factor (0–1)">Power factor (0–1)</label><input id="motorPf" type="number" min="0.01" max="1" step="0.01" value="0.82" inputmode="decimal"></div>
+<button class="calc" id="motorButton" type="button" data-en="Estimate motor current" data-om="Kaarentii motoraa tilmaami">Estimate motor current</button><div class="result" id="motorResult" role="status" aria-live="polite" data-en="Your result will appear here." data-om="Bu'aan kee asitti mul'ata.">Your result will appear here.</div><p class="formula">I = (P<sub>out</sub> × 1000) ÷ (√3 × V × η × PF)</p></article>
+</div>
+<div class="note"><strong data-en="Important engineering note" data-om="Yaadannoo injinariingii barbaachisaa">Important engineering note</strong><p data-en="Calculated current is an estimate, not a protection-setting or cable-sizing instruction. Motor starting current, service factor, installation method, ambient temperature, voltage variation and local electrical rules must also be considered by a qualified person." data-om="Kaarentiin shallagame tilmaama qofa; qindaa'ina eegumsaa ykn filannoo keebilii miti. Kaarentii jalqabaa, service factor, mala dhaabbii, ho'a naannoo, jijjiirama voolteejii fi seera elektirikii ogeessa gahumsa qabuun ilaalamuu qabu.">Calculated current is an estimate, not a protection-setting or cable-sizing instruction. Motor starting current, service factor, installation method, ambient temperature, voltage variation and local electrical rules must also be considered by a qualified person.</p></div>
+<a class="back" href="index.html" data-en="← Back to EME homepage" data-om="← Gara fuula jalqabaa EME deebi'i">← Back to EME homepage</a>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">EME | Electromechanical · <a href="contact.html" data-en="Contact" data-om="Nu qunnamaa">Contact</a> · <a href="privacy.html" data-en="Privacy" data-om="Iccitii">Privacy</a></div></footer>
+<script>
+(function(){
+"use strict";
+var lang="en", language=document.getElementById("language");
+function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-en][data-om]").forEach(function(el){el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});language.textContent=next==="en"?"Afaan Oromo":"English";}
+language.addEventListener("click",function(){setLanguage(lang==="en"?"om":"en");});
+function number(id){return Number(document.getElementById(id).value);}
+function valid(values,limits){return values.every(function(v,i){return Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1];});}
+document.getElementById("powerButton").addEventListener("click",function(){
+var v=number("voltage"),i=number("current"),pf=number("pf"),out=document.getElementById("powerResult");
+if(!valid([v,i,pf],[[0.1,100000],[0.1,100000],[0.01,1]])){out.textContent=lang==="om"?"Gatii sirrii galchi. PF 0.01 hanga 1 ta'uu qaba.":"Enter valid positive values. Power factor must be between 0.01 and 1.";return;}
+var kw=Math.sqrt(3)*v*i*pf/1000;out.innerHTML=(lang==="om"?"Humni dhugaa tilmaamame":"Estimated real power")+'<strong>'+kw.toFixed(3)+' kW</strong><span>'+ (kw*1000).toFixed(1)+' W</span>';
+});
+document.getElementById("motorButton").addEventListener("click",function(){
+var p=number("motorPower"),v=number("motorVoltage"),eta=number("efficiency"),pf=number("motorPf"),out=document.getElementById("motorResult");
+if(!valid([p,v,eta,pf],[[0.01,100000],[0.1,100000],[0.01,1],[0.01,1]])){out.textContent=lang==="om"?"Gatii sirrii galchi. Gahumsi fi PF 0.01 hanga 1 ta'uu qabu.":"Enter valid positive values. Efficiency and power factor must be between 0.01 and 1.";return;}
+var amps=p*1000/(Math.sqrt(3)*v*eta*pf);out.innerHTML=(lang==="om"?"Kaarentii guutuu tilmaamame":"Estimated full-load current")+'<strong>'+amps.toFixed(2)+' A</strong><span>'+ (lang==="om"?"Kun tilmaama qofa.":"This is an estimate only.")+'</span>';
+});
+})();
+</script>
+</body>
+</html>
