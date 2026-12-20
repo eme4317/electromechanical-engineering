@@ -1,0 +1,42 @@
+/* EME shared tutorial reading experience */
+:root{--eme-navy:#0b1f3a;--eme-blue:#1264a3;--eme-teal:#087b83;--eme-mint:#85e5de;--eme-ink:#172536;--eme-muted:#56677a;--eme-line:#dce6ee;--eme-paper:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{color:var(--eme-ink);line-height:1.78}
+main{max-width:1120px!important}
+main p,main li{line-height:1.78}
+main h2{font-size:clamp(1.35rem,2.8vw,1.8rem);letter-spacing:-.018em}
+main h3{font-size:1.12rem}
+main section,main .content,main .card{scroll-margin-top:112px}
+main section.content,main section.card,main .content{box-shadow:0 7px 24px rgba(11,31,58,.055);transition:box-shadow .2s,border-color .2s}
+main section.content:hover,main .content:hover{border-color:#c4d8e6}
+figure{max-width:100%}
+figure img,main img{height:auto;max-width:100%}
+figcaption{line-height:1.55}
+table{font-variant-numeric:tabular-nums}
+th{position:sticky;top:0}
+a{ text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.eme-reading-progress{height:4px;background:#dce6ee;position:fixed;inset:0 0 auto;z-index:1001}
+.eme-reading-progress span{display:block;height:100%;width:0;background:var(--eme-teal);transition:width .08s linear}
+.eme-tools{background:#fff;border-bottom:1px solid var(--eme-line);box-shadow:0 3px 12px rgba(11,31,58,.035)}
+.eme-tools-inner{width:min(1050px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.eme-breadcrumb{font-size:.86rem;color:var(--eme-muted)}
+.eme-breadcrumb a{font-weight:750;color:var(--eme-blue);text-decoration:none}
+.eme-actions{display:flex;gap:8px;flex-wrap:wrap}
+.eme-action{min-height:40px;padding:8px 12px;border:1px solid var(--eme-line);border-radius:9px;background:#f7fafc;color:var(--eme-navy);font:700 .86rem system-ui,Arial,sans-serif;cursor:pointer}
+.eme-action:hover{background:#eaf3f8;border-color:#a9c6d9}
+.eme-toc{width:min(1050px,92%);margin:16px auto 22px;border:1px solid var(--eme-line);border-radius:13px;background:#fff;box-shadow:0 4px 18px rgba(11,31,58,.04)}
+.eme-toc summary{cursor:pointer;list-style:none;padding:13px 17px;color:var(--eme-navy);font-weight:800}
+.eme-toc summary::-webkit-details-marker{display:none}
+.eme-toc summary:after{content:"＋";float:right;color:var(--eme-teal)}
+.eme-toc[open] summary:after{content:"−"}
+.eme-toc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;padding:0 18px 17px}
+.eme-toc-links a{padding:7px 9px;border-radius:7px;color:var(--eme-blue);font-size:.9rem;text-decoration:none}
+.eme-toc-links a:hover,.eme-toc-links a[aria-current="location"]{background:#edf6f7;color:var(--eme-navy)}
+.eme-back-top{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border:0;border-radius:50%;background:var(--eme-navy);color:white;font-size:1.2rem;box-shadow:0 5px 18px rgba(11,31,58,.25);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.eme-back-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.eme-reference-note{padding:15px 17px;margin:18px 0;border:1px solid #cbdde8;border-left:4px solid var(--eme-teal);border-radius:9px;background:#f5fafb;color:var(--eme-ink)}
+.eme-reference-note strong{color:var(--eme-navy)}
+@media(max-width:650px){.eme-tools-inner{align-items:flex-start;flex-direction:column}.eme-toc-links{grid-template-columns:1fr}.eme-action{min-height:44px}.eme-toc{margin-top:12px}.eme-back-top{right:12px;bottom:12px}}
+@media print{.eme-reading-progress,.eme-tools,.eme-toc,.eme-back-top,header nav,nav,button,.actions,footer{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important;padding:0!important}main section,.content,.card{break-inside:avoid;box-shadow:none!important;border:0!important;padding:8px 0!important;margin:8px 0!important}a{color:#000!important;text-decoration:underline}a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eme-back-top,.eme-action{transition:none}}
