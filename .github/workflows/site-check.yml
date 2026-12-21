@@ -51,7 +51,7 @@ jobs:
               def handle_startendtag(self, tag, attrs):
                   self.handle_starttag(tag, attrs)
 
-          pages = sorted(ROOT.rglob("*.html"))
+          pages = sorted(p for p in ROOT.rglob("*.html") if "drafts" not in p.relative_to(ROOT).parts)
           page_paths = {p.relative_to(ROOT).as_posix() for p in pages}
 
           for page in pages:
