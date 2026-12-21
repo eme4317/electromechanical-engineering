@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<title>EME Learning Library | Tutorials, Notes & Practice</title>
+<meta name="description" content="Browse EME's free bilingual electromechanical engineering tutorials, learning paths, study guides, revision practice, projects and engineering calculators in English and Afaan Oromoo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/learning-library.html">
+<meta property="og:type" content="website"><meta property="og:title" content="EME Learning Library">
+<meta property="og:description" content="A central library of free engineering tutorials, notes, projects and practice resources in English and Afaan Oromoo.">
+<meta property="og:url" content="https://electromechanical-engineering.pages.dev/learning-library.html">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<style>
+:root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.wrap{width:min(1100px,92%);margin:auto}
+header{background:var(--navy);color:#fff;padding:16px 0}header .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header a{color:var(--mint);font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(125deg,var(--navy),#164c72);color:white;padding:48px 0}.eyebrow{color:var(--mint);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:10px 0}.hero p{max-width:780px;color:#e4edf5}
+main{padding:28px 0 60px}.intro{background:var(--pale);border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px;margin-bottom:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:220px;padding:12px;border:1px solid #b9cbd8;border-radius:8px;font:inherit}.tools button,.lang{padding:11px 14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+h2{color:var(--navy);margin:30px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;min-height:190px}.card .tag{font-size:.76rem;font-weight:800;letter-spacing:.05em;color:var(--teal);text-transform:uppercase}.card h3{color:var(--navy);margin:8px 0}.card p{color:var(--muted);margin:0 0 14px;flex:1}.card a{font-weight:700;text-decoration:none}.card a:hover{text-decoration:underline}.group-note{color:var(--muted);margin-top:-6px}.empty{padding:18px;background:var(--pale);border-radius:8px;color:var(--muted)}
+footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:36px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><strong>EME | Electromechanical Engineering</strong><nav><a href="index.html">Home / Mana</a> &nbsp; <a href="learning-store.html">Learning Store</a></nav></div></header>
+<section class="hero"><div class="wrap"><span class="eyebrow">Learn · Build · Maintain</span><h1>EME Learning Library</h1><p>Find the right lesson, study path, worked example or practical project. Resources are designed for self-study in English and Afaan Oromoo.</p><p lang="om">Barnoota, karaa barnootaa, fakkeenya furmaata qabu ykn pirojektii qabatamaa barbaadi. Maddaaleen kun ofiin barachuuf Afaan Ingilizii fi Afaan Oromoo keessatti qophaa'aniiru.</p></div></section>
+<main class="wrap">
+<div class="intro"><strong>How to use this library / Akkaataa itti fayyadama</strong><p>Start with a learning path if you are new to a subject. Open a tutorial for detailed explanations, use revision practice to test your understanding, and explore projects to connect theory with practical work. Use the search box to filter resources.</p><p lang="om">Mata duree tokkoof haaraa yoo taate karaa barnootaa irraa jalqabi. Ibsa bal'aa argachuuf barnoota bani; hubannoo kee madaaluuf shaakala fayyadami; yaada barnootaa hojii qabatamaa waliin walqabsiisuuf pirojektoota qoradhu.</p></div>
+<div class="tools"><label for="resourceSearch" class="sr-only">Search all learning resources</label><input id="resourceSearch" type="search" placeholder="Search: motors, bearings, PLC, pumps, revision…" autocomplete="off"><button id="clearSearch" type="button">Clear</button></div><p id="resultCount" role="status" aria-live="polite"></p>
+<section><h2>Learning paths / Karaa barnootaa</h2><p class="group-note">Follow a suggested order from fundamentals to applied topics.</p><div class="grid">
+<article class="card" data-search="electrical learning path circuits machines power transformers protection safety"><span class="tag">Roadmap · Electrical</span><h3>Electrical Engineering Learning Path</h3><p>Structured progression through electrical fundamentals, machines, transformers, power, control and safety.</p><a href="electrical-engineering-learning-path.html">Open electrical learning path →</a></article>
+<article class="card" data-search="mechanical learning path mechanics machine elements thermodynamics fluid systems manufacturing maintenance"><span class="tag">Roadmap · Mechanical</span><h3>Mechanical Engineering Learning Path</h3><p>Move from mechanics and machine elements to thermal systems, fluid machinery, manufacturing and maintenance.</p><a href="mechanical-engineering-learning-path.html">Open mechanical learning path →</a></article>
+</div></section>
+<section><h2>Engineering tutorials / Barnoota injinariingii</h2><div class="grid">
+<article class="card" data-search="electric motor basics ac dc induction stator rotor electrical"><span class="tag">Electrical</span><h3>Electric Motor Basics</h3><p>Motor types, components, operating principles and applications.</p><a href="motors-basics.html">Read tutorial →</a></article>
+<article class="card" data-search="electrical power energy active reactive apparent power power factor"><span class="tag">Electrical</span><h3>Electrical Power & Energy</h3><p>Power relationships, AC circuits, power factor and energy calculations.</p><a href="electrical-power-energy.html">Read tutorial →</a></article>
+<article class="card" data-search="three phase transformers transformer connections windings"><span class="tag">Electrical</span><h3>Three-Phase Transformers</h3><p>Construction, operating principles, connections and applications.</p><a href="three-phase-transformers.html">Read tutorial →</a></article>
+<article class="card" data-search="star delta motor starter contactor control three phase"><span class="tag">Electrical</span><h3>Star-Delta Motor Starter</h3><p>Starting principle, sequence, control circuit and protection concepts.</p><a href="star-delta-motor-starter.html">Read tutorial →</a></article>
+<article class="card" data-search="motors transformers study guide formulas worked examples safety"><span class="tag">Study guide</span><h3>Electrical Motors & Transformers Study Pack</h3><p>A bilingual guide with principles, formulas, worked examples and safety notes.</p><a href="electrical-motors-transformers-guide.html">Open study pack →</a></article>
+<article class="card" data-search="mechanical parts machine elements bearings shafts gears belts pulleys chains couplings"><span class="tag">Mechanical</span><h3>Mechanical Parts & Machine Elements</h3><p>Understand components, functions, selection, maintenance and workshop safety.</p><a href="mechanical-parts.html">Read tutorial →</a></article>
+<article class="card" data-search="bearings rolling element plain bearing lubrication failure selection"><span class="tag">Mechanical</span><h3>Bearings Guide</h3><p>Bearing types, selection considerations, lubrication and common failure signs.</p><a href="bearings-guide.html">Read guide →</a></article>
+<article class="card" data-search="pumps compressors fluid systems centrifugal pump hydraulic pneumatic"><span class="tag">Mechanical</span><h3>Pumps, Compressors & Fluid Systems</h3><p>Fluid machinery, operating principles, calculations, maintenance and safety.</p><a href="pumps-compressors-fluid-systems.html">Read tutorial →</a></article>
+<article class="card" data-search="industrial automation plc sensors hmi scada actuators drives networks"><span class="tag">Automation</span><h3>Industrial Automation</h3><p>Sensors, PLCs, HMI, SCADA, drives, actuators and industrial safety.</p><a href="industrial-automation.html">Read tutorial →</a></article>
+<article class="card" data-search="maintenance reliability preventive predictive corrective inspection"><span class="tag">Practice</span><h3>Maintenance & Reliability</h3><p>Inspection, preventive and predictive maintenance, troubleshooting and reliability.</p><a href="maintenance-reliability.html">Read tutorial →</a></article>
+<article class="card" data-search="design simulation technical drawing engineering analysis CAD"><span class="tag">Design</span><h3>Design & Simulation</h3><p>Engineering design methods, technical drawings, simulation and analysis.</p><a href="design-simulation.html">Read tutorial →</a></article>
+<article class="card" data-search="safety practice electrical workshop machine safety risk assessment"><span class="tag">Safety</span><h3>Safety & Practice</h3><p>Safe work principles, practical skills and engineering risk awareness.</p><a href="safety-practice.html">Read tutorial →</a></article>
+</div></section>
+<section><h2>Revision and self-assessment / Shaakala irra-deebii</h2><div class="grid">
+<article class="card" data-search="electrical revision practice worked problems ohms law power motors transformers"><span class="tag">Free practice</span><h3>Electrical Revision Problems</h3><p>Worked exercises on circuits, power, three-phase systems, motors and transformers.</p><a href="electrical-revision-practice.html">Practise electrical questions →</a></article>
+<article class="card" data-search="mechanical revision practice worked problems torque gears fluids pumps heat efficiency"><span class="tag">Free practice</span><h3>Mechanical Revision Problems</h3><p>Worked exercises on torque, gears, fluids, pumps, heat and efficiency.</p><a href="mechanical-revision-practice.html">Practise mechanical questions →</a></article>
+<article class="card" data-search="engineering calculators three phase power motor full load current"><span class="tag">Free tools</span><h3>Engineering Calculators</h3><p>Calculate three-phase power and estimate motor full-load current using clear formulas.</p><a href="engineering-calculators.html">Open calculators →</a></article>
+</div></section>
+<section><h2>Practical projects / Pirojektoota qabatamaa</h2><div class="grid">
+<article class="card" data-search="arduino automatic transfer switch ATS utility generator control"><span class="tag">Arduino · Control</span><h3>Automatic Transfer Switch (ATS)</h3><p>Study the project concept, control logic, simulation and important safety limitations.</p><a href="arduino-ats-project.html">Open ATS project →</a></article>
+<article class="card" data-search="DOL direct on line motor starter contactor overload start stop"><span class="tag">Motor control</span><h3>DOL Motor Starter Project</h3><p>Learn START/STOP, contactor holding and overload-protection concepts.</p><a href="dol-motor-starter-project.html">Open DOL project →</a></article>
+<article class="card" data-search="PLC conveyor automation sensors actuators sequence"><span class="tag">PLC · Automation</span><h3>PLC Conveyor Project</h3><p>Explore sensor inputs, PLC sequence logic, actuator outputs and testing.</p><a href="plc-conveyor-project.html">Open PLC project →</a></article>
+</div></section>
+<section><h2>Additional study resources / Maddaalee dabalataa</h2><div class="grid">
+<article class="card" data-search="curriculum syllabus programme PDF"><span class="tag">Document</span><h3>Engineering Curriculum</h3><p>View the available curriculum document in your browser.</p><a href="curriculum.pdf" target="_blank" rel="noopener">View curriculum PDF →</a></article>
+<article class="card" data-search="contact tutorial request suggest topic"><span class="tag">Get support</span><h3>Ask for a Tutorial</h3><p>Send a question, suggest a new lesson or request an Afaan Oromoo explanation.</p><a href="contact.html">Contact EME →</a></article>
+</div></section>
+<p><a href="index.html">← Return to EME homepage</a></p>
+</main><footer><div class="wrap">EME | Electromechanical Engineering · Learn · Build · Maintain</div></footer>
+<script>
+(()=>{const input=document.getElementById('resourceSearch'),clear=document.getElementById('clearSearch'),cards=[...document.querySelectorAll('.card[data-search]')],count=document.getElementById('resultCount');function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!show;if(show)n++});count.textContent=q?n+' resources found / Maddaalee argaman: '+n:'Showing all '+n+' resources / Maddaalee hunda agarsiisa: '+n}input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus()});filter()})();
+</script>
+</body></html>
