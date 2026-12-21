@@ -1,0 +1,110 @@
+name: EME website checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate local links, page IDs and sitemap
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import sys
+          import xml.etree.ElementTree as ET
+
+          ROOT = Path(".").resolve()
+          errors = []
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = set()
+                  self.refs = []
+                  self.duplicates = set()
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  element_id = attrs.get("id")
+                  if element_id:
+                      if element_id in self.ids:
+                          self.duplicates.add(element_id)
+                      self.ids.add(element_id)
+                  for attr in ("href", "src"):
+                      value = attrs.get(attr)
+                      if value:
+                          self.refs.append(value)
+
+              def handle_startendtag(self, tag, attrs):
+                  self.handle_starttag(tag, attrs)
+
+          pages = sorted(ROOT.rglob("*.html"))
+          page_paths = {p.relative_to(ROOT).as_posix() for p in pages}
+
+          for page in pages:
+              parser = PageParser()
+              try:
+                  parser.feed(page.read_text(encoding="utf-8"))
+                  parser.close()
+              except Exception as exc:
+                  errors.append(f"{page}: HTML parsing failed: {exc}")
+                  continue
+
+              for duplicate in sorted(parser.duplicates):
+                  errors.append(f"{page}: duplicate id '{duplicate}'")
+
+              for ref in parser.refs:
+                  parsed = urlsplit(ref.strip())
+                  if not parsed.path or parsed.scheme or parsed.netloc:
+                      continue
+                  if parsed.path.startswith("//"):
+                      continue
+                  local = unquote(parsed.path)
+                  target = (ROOT / local.lstrip("/")) if local.startswith("/") else (page.parent / local)
+                  target = target.resolve()
+                  if not target.exists():
+                      errors.append(f"{page}: missing local target '{ref}'")
+
+          sitemap = ROOT / "sitemap.xml"
+          try:
+              tree = ET.parse(sitemap)
+              namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              locations = [node.text.strip() for node in tree.findall(".//sm:loc", namespace) if node.text]
+              if len(locations) != len(set(locations)):
+                  errors.append("sitemap.xml: duplicate URL entries")
+              listed = set()
+              for location in locations:
+                  parsed = urlsplit(location)
+                  if parsed.netloc and parsed.netloc != "electromechanical-engineering.pages.dev":
+                      continue
+                  path = unquote(parsed.path).lstrip("/") or "index.html"
+                  listed.add(path)
+                  if not (ROOT / path).exists():
+                      errors.append(f"sitemap.xml: URL target does not exist: {location}")
+              missing = sorted(page_paths - listed - {"index.html"})
+              if missing:
+                  errors.append("sitemap.xml: HTML pages missing from sitemap: " + ", ".join(missing))
+          except Exception as exc:
+              errors.append(f"sitemap.xml: invalid or unreadable XML: {exc}")
+
+          if errors:
+              print("EME website checks failed:")
+              for error in errors:
+                  print(" - " + error)
+              sys.exit(1)
+
+          print(f"EME website checks passed: {len(pages)} HTML pages, local links, unique IDs and sitemap.")
+          PY
