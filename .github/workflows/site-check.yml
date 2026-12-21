@@ -94,7 +94,7 @@ jobs:
                   listed.add(path)
                   if not (ROOT / path).exists():
                       errors.append(f"sitemap.xml: URL target does not exist: {location}")
-              missing = sorted(page_paths - listed - {"index.html"})
+              missing = sorted(page_paths - listed - {"index.html", "google43b089bf03086202.html"})
               if missing:
                   errors.append("sitemap.xml: HTML pages missing from sitemap: " + ", ".join(missing))
           except Exception as exc:
