@@ -32,7 +32,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0;margin-top:28px}
 </div></header>
 <div class="wrap"><main id="main">
 <div class="notice"><strong>Editorial development copy — not a released subscription product.</strong><br>This file is being prepared for technical review. It is not a paid offer, proof of accreditation, installation instruction or substitute for manufacturer documentation, applicable standards and qualified supervision. Do not make payment based on this draft. EME must review the calculations, translations, illustrations and delivery/access arrangements before release.</div>
-<div class="no-print"><button onclick="window.print()">Print / Save as PDF</button> <button id="lang" type="button">Afaan Oromoo</button></div>
+<div class="no-print"><button onclick="window.print()">Print / Save as PDF</button><p class="small">Current editorial draft: English technical text with an Afaan Oromoo glossary. A complete Afaan Oromoo edition is a separate review task.</p></div>
 <nav class="no-print"><a href="#outcomes">Outcomes</a><a href="#motors">Motors</a><a href="#transformers">Transformers</a><a href="#star-delta">Star-delta</a><a href="#maintenance">Maintenance</a><a href="#assessment">Assessment</a></nav>
 <div class="en">
 <h2>How to study this pack</h2><p>Study one module at a time. Write down every given value with its unit, select the relevant equation, substitute values, calculate, and then check whether the answer is physically reasonable. Complete the questions before opening the answer key. Use the practical checklists as planning aids only; real electrical work requires isolation, verification of absence of voltage, suitable PPE, approved procedures and competent supervision.</p>
@@ -89,7 +89,5 @@ footer{background:#071729;color:#dce6ee;padding:22px 0;margin-top:28px}
 <section><h2>Scope, sources and technical review checklist</h2><p>This is an educational learning resource written for EME. Before release, a qualified electrical engineering reviewer should check equations, examples, terminology, local standards references, safety language, diagram accuracy, Afaan Oromoo technical translation and accessibility. Add dated references to applicable IEC/IEEE standards and manufacturer manuals only after verifying the exact editions and relevance. No accreditation, professional authorization or guaranteed examination outcome is claimed.</p><p class="small">EME | Electromechanical Engineering · Learn · Build · Maintain · Draft for editorial review.</p></section>
 </main></div>
 <footer><div class="wrap">EME | Electromechanical Engineering · <a href="../index.html">Home</a> · <a href="../contact.html">Contact</a></div></footer>
-<script>
-(()=>{let lang='en';const btn=document.getElementById('lang');function set(v){lang=v;document.documentElement.lang=v;document.querySelectorAll('.en').forEach(e=>e.hidden=v!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=v!=='om');btn.textContent=v==='en'?'Afaan Oromoo':'English'}btn.addEventListener('click',()=>set(lang==='en'?'om':'en'));set('en')})();
-</script>
+
 </body></html>
