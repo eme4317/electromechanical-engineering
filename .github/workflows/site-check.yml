@@ -77,6 +77,19 @@ jobs:
                   target = target.resolve()
                   if not target.exists():
                       errors.append(f"{page}: missing local target '{ref}'")
+                      continue
+
+                  # Validate local HTML fragment links as well as file paths.
+                  if parsed.fragment and target.suffix.lower() == ".html":
+                      target_parser = PageParser()
+                      try:
+                          target_parser.feed(target.read_text(encoding="utf-8"))
+                          target_parser.close()
+                          fragment = unquote(parsed.fragment)
+                          if fragment not in target_parser.ids:
+                              errors.append(f"{page}: missing fragment '#{fragment}' in '{ref}'")
+                      except Exception as exc:
+                          errors.append(f"{page}: could not inspect fragment target '{ref}': {exc}")
 
           sitemap = ROOT / "sitemap.xml"
           try:
