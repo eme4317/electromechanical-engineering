@@ -190,6 +190,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   color:var(--teal); font-size:1.4rem; font-weight:800;
 }
 .project-card { border-top:4px solid var(--teal); }
+.project-image { display:block; width:100%; height:148px; object-fit:contain; background:linear-gradient(135deg,#f0f6fa,#e5f0f6); border-radius:8px; margin:0 0 15px; }
 .project-card .btn { margin-top:10px; }
 .resource-list {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -421,6 +422,7 @@ html { scroll-padding-top: 92px; }
                 data-en="Clear" data-om="Haquu" aria-label="Clear lesson search">Clear</button>
       </div>
       <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
+      <p id="searchNoResults" class="search-status" hidden><a href="work-with-eme.html" data-en="Request this tutorial from EME →" data-om="Barnoota kana EME irraa gaafadhu →">Request this tutorial from EME →</a></p>
     </div>
 
     <div class="grid" id="lessonGrid">
@@ -599,6 +601,7 @@ html { scroll-padding-top: 92px; }
 
     <div class="grid">
       <article class="card project-card">
+        <img class="project-image" src="images/ats-transfer-schematic.svg" alt="Conceptual automatic transfer switch showing utility and generator sources feeding a load through interlocked switching." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Arduino · Proteus · Control Systems" data-om="Arduino · Proteus · Sirna To'annoo">Arduino · Proteus · Control Systems</span>
         <h3 data-en="Automatic Transfer Switch (ATS)" data-om="Automatic Transfer Switch (ATS)">Automatic Transfer Switch (ATS)</h3>
         <p data-en="Study an Arduino-based automatic transfer switch project, its control logic, simulation and safety considerations."
@@ -609,12 +612,14 @@ html { scroll-padding-top: 92px; }
            data-en="Open ATS Project" data-om="Pirojektii ATS Bani">Open ATS Project</a>
       </article>
       <article class="card project-card">
+        <img class="project-image" src="images/dol-control-concept.svg" alt="Conceptual direct-on-line motor starter control path with stop, overload, start and contactor holding logic." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Motor control · Protection · Simulation" data-om="To'annoo motoraa · Eegumsa · Simuleeshinii">Motor control · Protection · Simulation</span>
         <h3 data-en="DOL Motor Starter Learning Project" data-om="Pirojektii Barnootaa DOL Motor Starter">DOL Motor Starter Learning Project</h3>
         <p data-en="Learn the START/STOP, overload and contactor holding logic through a conceptual diagram and simulation checklist." data-om="Loojikii START/STOP, overload fi contactor holding karaa diyaagiraamii yaadaa fi tarree qorannoo simuleeshiniitiin baradhu.">Learn the START/STOP, overload and contactor holding logic through a conceptual diagram and simulation checklist.</p>
         <a class="btn btn-primary" href="dol-motor-starter-project.html" data-en="Open DOL Project" data-om="Pirojektii DOL Bani">Open DOL Project</a>
       </article>
       <article class="card project-card">
+        <img class="project-image" src="images/industrial-automation-schematic.svg" alt="Industrial automation block diagram connecting sensors, PLC control logic and machine actuators." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="PLC · Sensors · Industrial Control" data-om="PLC · Sensor · To'annoo Warshaa">PLC · Sensors · Industrial Control</span>
         <h3 data-en="PLC-Controlled Automation Learning Project" data-om="Pirojektii Barnootaa Automation PLC'n To'atamu">PLC-Controlled Automation Learning Project</h3>
         <p data-en="Explore a practical automation learning path covering sensor inputs, PLC logic, actuator outputs, sequence testing and essential safety boundaries." data-om="Karaa barnoota automation qabatamaa kan sensor input, loojikii PLC, actuator output, qorannoo tartiibaa fi daangaa nageenyaa barbaachisaa hammatu qoradhu.">Explore a practical automation learning path covering sensor inputs, PLC logic, actuator outputs, sequence testing and essential safety boundaries.</p>
@@ -641,7 +646,7 @@ html { scroll-padding-top: 92px; }
         <p data-en="View the available curriculum document."
            data-om="Galmee sagantaa barnootaa jiru ilaali.">View the available curriculum document.</p>
         <a href="curriculum.pdf" target="_blank" rel="noopener"
-           data-en="View Curriculum (PDF)" data-om="Sagantaa Barnootaa Ilaali (PDF)">View Curriculum (PDF)</a>
+           data-en="View Curriculum (PDF, 484 KB)" data-om="Sagantaa Barnootaa Ilaali (PDF, 484 KB)">View Curriculum (PDF, 484 KB)</a>
       </article>
       <article class="resource-item">
         <h3 data-en="About EME" data-om="Waa'ee EME">About EME</h3>
@@ -678,7 +683,7 @@ html { scroll-padding-top: 92px; }
     <div class="section-heading">
       <span class="eyebrow" data-en="Work with EME" data-om="EME waliin hojjedhaa">Work with EME</span>
       <h2 data-en="Learning Support & Collaboration" data-om="Deeggarsa Barnootaa fi Tumsa">Learning Support &amp; Collaboration</h2>
-      <p data-en="EME welcomes learners and educational organizations. This section is for enquiries and topic suggestions only. EME is not currently accepting paid bookings, sponsorship funds or payments."
+      <p data-en="EME welcomes learners and educational organisations. This section is for enquiries and topic suggestions only. EME is not currently accepting paid bookings, sponsorship funds or payments."
          data-om="EME barattootaa fi dhaabbilee barnootaa simata. Kutaan kun gaaffii fi yaada mata duree qofaaf. EME amma galmee tajaajila kaffaltii qabu, maallaqa deeggarsaa ykn kaffaltii hin fudhatu.">
         EME welcomes learners, institutions and engineering businesses. Contact us to discuss practical training, engineering tutoring, tutorial requests or sponsorship and content partnerships.
       </p>
@@ -708,7 +713,7 @@ html { scroll-padding-top: 92px; }
       </article>
       <article class="resource-item">
         <h3 data-en="Sponsorship & Content Partnerships" data-om="Deeggarsa fi Tumsa Qabiyyee">Sponsorship &amp; Content Partnerships</h3>
-        <p data-en="Organizations may send a non-financial collaboration enquiry. EME is not currently accepting sponsorship money; any future sponsored content will be clearly disclosed."
+        <p data-en="Organisations may send a non-financial collaboration enquiry. EME is not currently accepting sponsorship money; any future sponsored content will be clearly disclosed."
            data-om="Dhaabbileen waa'ee tumsa maallaqa hin hammanne gaaffii erguu danda'u. EME amma maallaqa deeggarsaa hin fudhatu; qabiyyeen deeggarsa argate fuulduratti ifatti ni ibsama.">
           Engineering suppliers, training centres and organizations can contact EME to discuss relevant educational collaborations. Sponsored material will be clearly identified.
         </p>
@@ -718,11 +723,8 @@ html { scroll-padding-top: 92px; }
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://wa.me/251972931033?text=Hello%20EME%2C%20I%20would%20like%20to%20ask%20about%20training%2C%20tutoring%20or%20a%20partnership."
          target="_blank" rel="noopener noreferrer"
-         data-en="Send an Enquiry on WhatsApp" data-om="Gaaffii WhatsApp irratti ergaa">Send an Enquiry on WhatsApp</a>
-      <a class="btn" href="mailto:oolmaakeessan@gmail.com?subject=EME%20Training%20or%20Partnership"
-         data-en="Email EME" data-om="EME'ef email ergaa">Email EME</a>
-      <a class="btn btn-primary" href="work-with-eme.html" data-en="Send an Enquiry" data-om="Gaaffii Ergaa">Send an Enquiry</a>
-      <a class="text-link" href="contact.html" data-en="View all contact options" data-om="Karaa qunnamtii hunda ilaalaa">View all contact options</a>
+         data-en="Message EME on WhatsApp" data-om="WhatsApp irratti EME'ef ergaa">Message EME on WhatsApp</a>
+      <a class="text-link" href="contact.html" data-en="All contact options" data-om="Karaa qunnamtii hunda">All contact options</a>
     </div>
   </div>
 </section>
@@ -743,7 +745,7 @@ html { scroll-padding-top: 92px; }
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <div class="footer-brand"><img src="images/eme-logo.svg" alt="" width="58" height="58" loading="lazy"><strong style="font-size:1.35rem">EME | Electromechanical</strong></div>
+      <div class="footer-brand"><img src="images/eme-logo.svg" alt="EME Electromechanical Engineering logo" width="58" height="58" loading="lazy"><strong style="font-size:1.35rem">EME | Electromechanical</strong></div>
       <p data-en="Learn · Build · Maintain"
          data-om="Baradhu · Ijaari · Suphi">Learn · Build · Maintain</p>
       <small>&copy; <span id="year"></span> EME | Electromechanical. <span data-en="All rights reserved." data-om="Mirgi hundi eegamaadha.">All rights reserved.</span></small>
@@ -766,6 +768,7 @@ html { scroll-padding-top: 92px; }
   const navigation = document.getElementById("navigation");
   const searchInput = document.getElementById("lessonSearch");
   const searchStatus = document.getElementById("searchStatus");
+  const searchNoResults = document.getElementById("searchNoResults");
   const lessonCards = Array.from(document.querySelectorAll(".lesson-card"));
 
   let currentLanguage = "en";
@@ -806,6 +809,7 @@ html { scroll-padding-top: 92px; }
     if (searchStatus) {
       searchStatus.textContent = "";
     }
+    updateLessonLinkLabels();
 
     document.title = language === "en"
       ? "EME | Electromechanical Engineering"
@@ -842,8 +846,12 @@ html { scroll-padding-top: 92px; }
     let visibleCount = 0;
 
     lessonCards.forEach(function (card) {
+      const bilingualLabels = Array.from(card.querySelectorAll("[data-en][data-om]"))
+        .map(function (element) {
+          return element.getAttribute("data-en") + " " + element.getAttribute("data-om");
+        }).join(" ");
       const searchableText = (
-        card.textContent + " " + (card.dataset.keywords || "")
+        card.textContent + " " + bilingualLabels + " " + (card.dataset.keywords || "")
       ).toLowerCase();
       const matches = searchableText.includes(query);
       card.hidden = !matches;
@@ -853,16 +861,29 @@ html { scroll-padding-top: 92px; }
     if (searchStatus) {
       if (!query) {
         searchStatus.textContent = "";
+        if (searchNoResults) searchNoResults.hidden = true;
       } else if (visibleCount === 0) {
         searchStatus.textContent = currentLanguage === "en"
           ? "No matching lessons found."
           : "Barnoonni walsimu hin argamne.";
+        if (searchNoResults) searchNoResults.hidden = false;
       } else {
         searchStatus.textContent = currentLanguage === "en"
           ? visibleCount + " lesson(s) found."
           : "Barnoota " + visibleCount + " argame.";
+        if (searchNoResults) searchNoResults.hidden = true;
       }
     }
+  }
+
+  function updateLessonLinkLabels() {
+    lessonCards.forEach(function (card) {
+      const heading = card.querySelector("h3");
+      const link = card.querySelector("a[href]");
+      if (heading && link) {
+        link.setAttribute("aria-label", (currentLanguage === "om" ? "Barnoota " : "Read ") + heading.textContent.trim() + (currentLanguage === "om" ? " dubbisi" : " tutorial"));
+      }
+    });
   }
 
   if (searchInput) {
