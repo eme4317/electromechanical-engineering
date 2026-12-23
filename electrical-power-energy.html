@@ -523,6 +523,35 @@ For sinusoidal AC: Power Factor = cos φ
 </div>
 </section>
 
+<section class="content" id="power-illustration">
+<div class="wrap">
+<div class="section-head"><p class="kicker en">Illustrate it</p><p class="kicker om" hidden>Suuraan ibsi</p><h2 class="en">The AC power triangle</h2><h2 class="om" hidden>Saddeetii humna AC</h2><p class="en">Active power performs useful work, reactive power supports electric and magnetic fields, and apparent power is the combined VA demand. The power factor is the ratio P/S.</p><p class="om" hidden>Humni hojii hojii faayidaa qabu raawwata; humni reactive dirree elektirikii fi maagneetii deeggera; humni mul'ataa immoo VA waliigalaa agarsiisa. Power factor reeshiyoo P/S dha.</p></div>
+<div class="card">
+<svg viewBox="0 0 720 390" role="img" aria-labelledby="power-triangle-title power-triangle-desc" style="width:100%;height:auto;display:block">
+<title id="power-triangle-title">AC power triangle with active, reactive and apparent power</title><desc id="power-triangle-desc">A right triangle has active power P in kilowatts along the horizontal axis, reactive power Q in kilovars vertically, apparent power S in kilovolt-amperes as the hypotenuse, and angle phi at the origin.</desc>
+<defs><marker id="power-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#1264a3"/></marker></defs>
+<path d="M105 300 H570" stroke="#1264a3" stroke-width="4" marker-end="url(#power-arrow)"/><path d="M105 300 V55" stroke="#087b83" stroke-width="4" marker-end="url(#power-arrow)"/><path d="M105 300 L500 95" stroke="#b7791f" stroke-width="5"/>
+<path d="M185 300 A80 80 0 0 0 176 263" fill="none" stroke="#172536" stroke-width="2"/><path d="M500 95 V300" stroke="#9aaaba" stroke-width="2" stroke-dasharray="6 5"/><path d="M500 300 H105" stroke="#1264a3" stroke-width="3"/><path d="M500 95 V300" stroke="#087b83" stroke-width="3"/>
+<text x="305" y="340" text-anchor="middle" font-size="22" fill="#1264a3" font-weight="700">P — active power (kW)</text><text x="80" y="175" text-anchor="middle" font-size="20" fill="#087b83" font-weight="700" transform="rotate(-90 80 175)">Q — reactive (kVAr)</text><text x="325" y="150" text-anchor="middle" font-size="22" fill="#8a5b10" font-weight="700" transform="rotate(-27 325 150)">S — apparent (kVA)</text><text x="190" y="285" font-size="19" fill="#172536">φ</text><text x="110" y="28" font-size="15" fill="#526579">Illustrative geometry</text>
+</svg>
+<div class="formula">S² = P² + Q² &nbsp; · &nbsp; PF = P/S = cos φ</div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th scope="col" style="text-align:left;padding:9px;border-bottom:2px solid #dce6ee">Quantity</th><th scope="col" style="text-align:left;padding:9px;border-bottom:2px solid #dce6ee">Symbol</th><th scope="col" style="text-align:left;padding:9px;border-bottom:2px solid #dce6ee">Unit</th><th scope="col" style="text-align:left;padding:9px;border-bottom:2px solid #dce6ee">Meaning</th></tr></thead><tbody>
+<tr><th scope="row" style="text-align:left;padding:9px">Active power</th><td style="padding:9px">P</td><td style="padding:9px">kW</td><td style="padding:9px">Average useful power transfer</td></tr>
+<tr><th scope="row" style="text-align:left;padding:9px">Reactive power</th><td style="padding:9px">Q</td><td style="padding:9px">kVAr</td><td style="padding:9px">Energy exchange with fields</td></tr>
+<tr><th scope="row" style="text-align:left;padding:9px">Apparent power</th><td style="padding:9px">S</td><td style="padding:9px">kVA</td><td style="padding:9px">RMS voltage-current product</td></tr>
+</tbody></table></div>
+</div></div></section>
+<section class="content" id="power-simulation">
+<div class="wrap"><div class="section-head"><p class="kicker en">Simulate it</p><p class="kicker om" hidden>Simuleeshinii</p><h2 class="en">Power-factor correction estimator</h2><h2 class="om" hidden>Tilmaama fooyya'iinsa power factor</h2><p class="en">Explore how improving power factor changes apparent power and the ideal reactive compensation requirement.</p><p class="om" hidden>Power factor fooyyessuun apparent power fi hamma reactive compensation ideal akkamitti jijjiiru qoradhu.</p></div>
+<div class="card">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<label><span class="en">Active load P (kW)</span><span class="om" hidden>Fe'umsa hojii P (kW)</span><input id="pf-p" type="number" min="0.1" max="10000" step="0.1" value="30" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span class="en">Initial power factor</span><span class="om" hidden>Power factor jalqabaa</span><input id="pf-initial" type="number" min="0.1" max="1" step="0.01" value="0.75" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span class="en">Target power factor</span><span class="om" hidden>Power factor kaayyoo</span><input id="pf-target" type="number" min="0.1" max="1" step="0.01" value="0.95" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+</div>
+<div class="answer" aria-live="polite"><p id="pf-result" style="font-weight:750;margin:0">Initial apparent power: 40.00 kVA · Initial reactive power: 26.46 kVAr · Ideal compensation: 16.32 kVAr · Target apparent power: 31.58 kVA</p><p id="pf-note" class="muted" style="margin:6px 0 0">Illustrative balanced sinusoidal steady-state estimate.</p></div>
+<p class="note en">Model: S = P/PF; Q = P tan(cos⁻¹ PF); Qc = P[tan(cos⁻¹ PF₁) − tan(cos⁻¹ PF₂)]. This ideal estimate does not select capacitor ratings or switching steps and does not assess harmonics, resonance, voltage rise, transients, discharge, protection or local requirements.</p><p class="note om" hidden>Moodeela: S = P/PF; Q = P tan(cos⁻¹ PF); Qc = P[tan(cos⁻¹ PF₁) − tan(cos⁻¹ PF₂)]. Tilmaamni ideal kun rating capacitor ykn switching hin filatu; harmonics, resonance, voltage rise, transient, discharge, protection ykn ulaagaalee naannoo hin madaalu.</p>
+</div></div></section>
 <section>
 <div class="wrap">
 <div class="section-head">
@@ -699,6 +728,7 @@ function setLanguage(language) {
   });
 
   document.documentElement.lang = language;
+  if (typeof updatePowerFactorModel === "function") updatePowerFactorModel();
   document.getElementById("englishBtn").classList.toggle("active", english);
   document.getElementById("oromoBtn").classList.toggle("active", !english);
 
@@ -707,6 +737,8 @@ function setLanguage(language) {
     : "Humna Elektirikii, Anniisaa fi Power Factor | EME";
 }
 
+function updatePowerFactorModel(){var p=Number(document.getElementById("pf-p").value),a=Number(document.getElementById("pf-initial").value),b=Number(document.getElementById("pf-target").value),out=document.getElementById("pf-result"),note=document.getElementById("pf-note");if(!Number.isFinite(p)||!Number.isFinite(a)||!Number.isFinite(b)||p<=0||a<=0||a>1||b<a||b>1){out.textContent=document.documentElement.lang==="om"?"Gatii sirrii galchi; PF kaayyoo PF jalqabaa irraa xiqqaa ta'uu hin qabu.":"Enter valid values; target PF must be at least the initial PF and neither may exceed 1.";note.textContent="";return;}var s1=p/a,q1=p*Math.tan(Math.acos(a)),qc=p*(Math.tan(Math.acos(a))-Math.tan(Math.acos(b))),s2=p/b;out.textContent=(document.documentElement.lang==="om"?"Apparent jalqabaa: ":"Initial apparent power: ")+s1.toFixed(2)+" kVA · "+(document.documentElement.lang==="om"?"Reactive jalqabaa: ":"Initial reactive power: ")+q1.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Compensation ideal: ":"Ideal compensation: ")+qc.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Apparent kaayyoo: ":"Target apparent power: ")+s2.toFixed(2)+" kVA";note.textContent=document.documentElement.lang==="om"?"Tilmaama madaalawaa fi sinusoidal dha; dizaayinii capacitor bakka hin bu'u.":"Balanced sinusoidal estimate only; it does not replace capacitor-bank engineering design.";}
+["pf-p","pf-initial","pf-target"].forEach(function(id){document.getElementById(id).addEventListener("input",updatePowerFactorModel)});
 document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage("en");
 </script>
