@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EME Learning System | Connected Engineering Lessons, Projects & Pathways</title>
+<meta name="description" content="Explore one connected electromechanical engineering learning system: foundation tutorials, eight advanced curriculum levels, calculations, simulations and practical projects.">
+<meta name="author" content="EME | Electromechanical">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/learning-system.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<style>
+.system-hero{background:linear-gradient(125deg,#0b1f3a,#1264a3);color:#fff;padding:58px 0}
+.system-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:12px 0;max-width:850px}
+.system-hero p{max-width:820px;color:#e4edf5}
+.system-wrap{width:min(1120px,92%);margin:auto}
+.system-section{padding:42px 0}
+.system-section.soft{background:#f0f6fa}
+.system-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:760px;margin:22px 0}
+.system-search input{min-width:0;width:100%;padding:13px 14px;border:1px solid #b9cbd8;border-radius:9px;font:inherit}
+.system-search button,.system-filter{border:1px solid #dce6ee;border-radius:9px;padding:10px 14px;background:#fff;color:#0b1f3a;font-weight:700;cursor:pointer}
+.system-filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 24px}
+.system-filter[aria-pressed="true"]{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
+.level-grid,.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.system-card{background:#fff;border:1px solid #dce6ee;border-radius:13px;padding:19px;min-width:0}
+.system-card h3{margin:5px 0 9px;color:#0b1f3a;font-size:1.08rem}
+.system-card p{color:#56677a;margin:8px 0}
+.system-tag{display:inline-block;background:#eaf3f6;color:#1264a3;border-radius:999px;padding:4px 9px;font-size:.76rem;font-weight:800}
+.system-meta{font-size:.84rem;color:#56677a}
+.system-card a{font-weight:700}
+.system-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.system-standard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:stage}
+.system-stage{background:#fff;border:1px solid #dce6ee;border-radius:10px;padding:12px;text-align:center;font-weight:800;color:#0b1f3a}
+.system-stage:before{counter-increment:stage;content:counter(stage) ". ";color:#087b83}
+.system-empty{padding:18px;background:#fff;border:1px dashed #b9cbd8;border-radius:10px}
+@media(max-width:760px){.level-grid,.lesson-grid{grid-template-columns:1fr}.system-standard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.system-search{grid-template-columns:1fr}.system-search button{min-height:44px}}
+</style>
+<script src="learning-system.js" defer></script>
+<script src="learning-system-page.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html"><img class="brand-mark" src="images/eme-logo.svg" alt="" width="68" height="68"><span><strong>EME |</strong><br>Electromechanical</span></a>
+<nav class="navigation" style="display:flex;flex-wrap:wrap" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="learning-system.html" aria-current="page">Learning System</a><a href="learning-library.html">Library</a><a href="advanced-electromechanical-roadmap.html">Roadmap</a><a href="about.html">About</a>
+</nav></div></header>
+<section class="system-hero"><div class="system-wrap">
+<span class="eyebrow">LEARN · BUILD · MAINTAIN</span>
+<h1>One connected engineering learning system</h1>
+<p>Move from introductory tutorials to advanced engineering, then test your understanding with calculations, simulations and practical projects. Every resource has one home and clear links to the knowledge that comes before and after it.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#curriculum">Explore the eight levels</a><a class="btn btn-secondary" href="#lessons">Find a lesson</a></div>
+</div></section>
+<main id="main">
+<section class="system-section"><div class="system-wrap">
+<div class="section-heading"><span class="eyebrow">A consistent learning method</span><h2>Our six-stage lesson standard</h2><p>Each complete lesson is developed around understanding, evidence, engineering calculation, model-based exploration, practical application and assessment.</p></div>
+<div class="system-standard"><div class="system-stage">Explain it</div><div class="system-stage">Illustrate it</div><div class="system-stage">Calculate it</div><div class="system-stage">Simulate it</div><div class="system-stage">Apply it</div><div class="system-stage">Assess it</div></div>
+</div></section>
+<section class="system-section soft" id="curriculum"><div class="system-wrap">
+<div class="section-heading"><span class="eyebrow">The advanced curriculum</span><h2>Eight connected learning levels</h2><p>Use a level to understand the full scope, then follow the linked lessons below. Prerequisites and next steps connect subjects across the curriculum.</p></div>
+<div class="level-grid" id="levelGrid"><p>Loading curriculum…</p></div>
+</div></section>
+<section class="system-section" id="lessons"><div class="system-wrap">
+<div class="section-heading"><span class="eyebrow">One searchable catalogue</span><h2>Find your next engineering lesson</h2><p>Search by subject, lesson title, project, or learning pathway. Legacy tutorials remain available at their original addresses and are connected to the advanced curriculum.</p></div>
+<div class="system-search"><input id="systemSearch" type="search" placeholder="Search motors, bearings, PLC, thermodynamics…" autocomplete="off" aria-label="Search all lessons"><button id="clearSystemSearch" type="button">Clear</button></div>
+<div class="system-filters" id="levelFilters" role="group" aria-label="Filter lessons by curriculum level"><button class="system-filter" data-level="all" aria-pressed="true" type="button">All levels</button></div>
+<p id="systemResultCount" role="status" aria-live="polite"></p>
+<div class="lesson-grid" id="lessonGrid"></div>
+<p id="systemNoResults" class="system-empty" hidden>No matching lessons. Try another keyword or clear the level filter.</p>
+</div></section>
+<section class="system-section soft"><div class="system-wrap">
+<div class="section-heading"><span class="eyebrow">Learning pathways</span><h2>Follow a coherent route through engineering</h2><p>These pathways connect lessons from different levels around an engineering discipline or professional goal.</p></div>
+<div class="level-grid">
+<article class="system-card"><h3>Electrical Power & Energy</h3><p>Electrical power and energy → motor fundamentals → transformers → circuit analysis → power-system protection → generation and grid integration.</p><a href="level-2-advanced-electrical-engineering.html">Open Level 2 electrical curriculum →</a></article>
+<article class="system-card"><h3>Mechanical Systems & Machine Design</h3><p>Mechanics and materials → shaft design → bearings and machine elements → pumps and fluid systems → thermal machinery → design simulation.</p><a href="level-3-advanced-mechanical-engineering.html">Open Level 3 mechanical curriculum →</a></article>
+<article class="system-card"><h3>Industrial Automation & Control</h3><p>Electrical fundamentals → motor starters and drives → sensors → PID control → PLC projects → robotics and industrial networks.</p><a href="level-5-industrial-automation-robotics-embedded.html">Open Level 5 automation curriculum →</a></article>
+<article class="system-card"><h3>Maintenance & Reliability</h3><p>Machine elements → bearing life → condition monitoring → FMEA and root-cause analysis → maintenance planning and asset lifecycle.</p><a href="level-7-maintenance-reliability.html">Open Level 7 reliability curriculum →</a></article>
+<article class="system-card"><h3>Electromechanical Design & Digital Engineering</h3><p>Requirements → CAD and GD&T → FEA, thermal and CFD simulation → co-simulation → optimisation and digital twins.</p><a href="level-6-electromechanical-design-simulation.html">Open Level 6 design curriculum →</a></article>
+<article class="system-card"><h3>Research & Professional Practice</h3><p>Measurement and uncertainty → research methods → experimental design → innovation → integrated capstone and professional reporting.</p><a href="level-8-research-professional-practice.html">Open Level 8 research curriculum →</a></article>
+</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div class="footer-brand"><img src="images/eme-logo.svg" alt="" width="54" height="54"><strong>EME | Electromechanical</strong></div><div class="footer-links"><a href="index.html">Home</a><a href="learning-library.html">Learning Library</a><a href="advanced-electromechanical-roadmap.html">Roadmap</a><a href="contact.html">Contact</a></div><p>© 2026 EME | Electromechanical · Learn · Build · Maintain</p></div></footer>
+</body></html>
