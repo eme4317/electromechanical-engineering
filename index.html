@@ -799,9 +799,31 @@ html { scroll-padding-top: 92px; }
     }
     updateLessonLinkLabels();
 
-    document.title = language === "en"
+    const localizedTitle = language === "en"
       ? "EME | Electromechanical Engineering"
       : "EME | Injinariingii Elektromekaanikaa";
+    const localizedDescription = language === "en"
+      ? "Learn electromechanical engineering through tutorials, study notes, practical projects and learning resources in English and Afaan Oromo."
+      : "Injinariingii elektromeekaanikaa barnoota, yaadannoo, pirojektoota qabatamaa fi maddaalee barnootaa Afaan Ingilizii fi Afaan Oromoo keessatti baradhu.";
+
+    document.title = localizedTitle;
+
+    const metadata = [
+      ['meta[name="description"]', localizedDescription],
+      ['meta[property="og:title"]', localizedTitle],
+      ['meta[property="og:description"]', language === "en"
+        ? "Engineering tutorials, notes and projects in English and Afaan Oromo."
+        : "Barnoota, yaadannoo fi pirojektoota injinariingii Afaan Ingilizii fi Afaan Oromoo keessatti."],
+      ['meta[name="twitter:title"]', localizedTitle],
+      ['meta[name="twitter:description"]', language === "en"
+        ? "Engineering tutorials, notes and projects in English and Afaan Oromo."
+        : "Barnoota, yaadannoo fi pirojektoota injinariingii Afaan Ingilizii fi Afaan Oromoo keessatti."]
+    ];
+
+    metadata.forEach(function (item) {
+      const element = document.querySelector(item[0]);
+      if (element) element.setAttribute("content", item[1]);
+    });
   }
 
   languageButton.addEventListener("click", function () {
