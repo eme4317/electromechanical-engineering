@@ -350,6 +350,7 @@ A motor used with a conventional star-delta starter must have:
 The starter changes the connection of the motor windings to reduce the voltage applied to each winding during starting.
 </p>
 
+<div class="content" id="star-delta-illustration"><h3>Illustrate It — Starter sequence</h3><p>The control sequence must be break-before-make: star opens before delta closes. This conceptual diagram does not replace the approved power and control wiring drawings.</p><svg viewBox="0 0 720 190" role="img" aria-label="Three-stage star-delta starting sequence: star contactor closed, transition with both open, delta contactor closed" style="width:100%;height:auto"><defs><marker id="sdArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#1264a3"/></marker></defs><rect x="8" y="20" width="205" height="130" rx="12" fill="#e8f4f7" stroke="#087b83" stroke-width="2"/><rect x="257" y="20" width="205" height="130" rx="12" fill="#fff5df" stroke="#b7791f" stroke-width="2"/><rect x="506" y="20" width="205" height="130" rx="12" fill="#e8f4f7" stroke="#087b83" stroke-width="2"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#172536"><text x="110" y="48" font-size="17" font-weight="bold">1. STAR START</text><text x="110" y="78" font-size="14">Star: CLOSED</text><text x="110" y="102" font-size="14">Delta: OPEN</text><text x="110" y="128" font-size="12">Reduced voltage</text><text x="359" y="48" font-size="17" font-weight="bold">2. TRANSITION</text><text x="359" y="78" font-size="14">Star: OPEN</text><text x="359" y="102" font-size="14">Delta: OPEN</text><text x="359" y="128" font-size="12">Interlocked dead time</text><text x="608" y="48" font-size="17" font-weight="bold">3. DELTA RUN</text><text x="608" y="78" font-size="14">Star: OPEN</text><text x="608" y="102" font-size="14">Delta: CLOSED</text><text x="608" y="128" font-size="12">Rated running connection</text></g><path d="M218 85 H248 M467 85 H497" stroke="#1264a3" stroke-width="3" marker-end="url(#sdArrow)"/></svg></div>
 <h3>Stage 1: Starting in Star</h3>
 <ol>
 <li>The operator presses the START button.</li>
@@ -494,6 +495,7 @@ Electrical and mechanical interlocking must prevent the star and delta contactor
 <strong>Danger:</strong> If the star and delta contactors close simultaneously, a short circuit can occur. Proper interlocking and a verified transition sequence are essential.
 </div>
 <p><strong>Timer setting:</strong> There is no single correct transition time for every motor. The setting must allow the actual motor and load to accelerate sufficiently before changing to delta. Use manufacturer guidance and a qualified commissioning procedure; an excessively short or long setting can cause failed acceleration, high transition current or unnecessary heating.</p>
+<h3>Simulate It — Starting-current and torque comparison</h3><p>Adjust the direct-on-line (DOL) starting-current reference. The model compares ideal star starting with DOL for the same motor and supply. For a conventional star-delta starter, star line current and starting torque are approximately one-third of their corresponding DOL values, assuming the same supply and neglecting transient effects.</p><div class="model" style="border:1px solid #dce6ee;border-radius:12px;padding:16px;margin:16px 0"><label for="sdDolCurrent"><strong>DOL starting-current reference: <output id="sdDolValue">6</output> × rated current</strong></label><input id="sdDolCurrent" type="range" min="4" max="8" step="0.5" value="6" style="width:100%"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px"><div><small>DOL line current</small><h3 id="sdDolOut">6.0 × Irated</h3></div><div><small>Star line current</small><h3 id="sdStarOut">2.0 × Irated</h3></div><div><small>Star starting torque</small><h3 id="sdTorqueOut">33.3% of DOL</h3></div></div><div style="height:14px;background:#e8edf2;border-radius:8px;overflow:hidden"><div id="sdCurrentBar" style="height:100%;width:33.3%;background:#087b83"></div></div><p id="sdModelNote" role="status" aria-live="polite">Star starting current is approximately one-third of the selected DOL reference.</p></div><p class="note">Illustrative steady-state comparison only. Actual motor current and torque depend on motor design, supply impedance, load, switching method and transient conditions. This model is not a commissioning tool and must not be used to set protection or timer values.</p>
 <h3>Practical timer commissioning example</h3>
 <p>Assume a qualified commissioning team observes that a particular motor accelerates smoothly under its normal starting load, but the transition setting still needs verification. The team should record motor speed, line current and the load condition during controlled tests, then compare the results with the motor and starter manufacturers' limits.</p>
 <table>
@@ -582,6 +584,13 @@ Never change wiring or adjust a live starter. Three-phase electrical systems can
 <li>What motor terminal requirement is necessary for conventional star-delta starting?</li>
 </ol>
 </section>
+<section class="content" id="sd-assessment"><h2>19. Assess It — Knowledge Check</h2><form id="sdQuiz" style="display:grid;gap:12px">
+<fieldset><legend>1. In star starting, each winding receives approximately:</legend><label><input type="radio" name="sq1" value="a"> Full line voltage</label><br><label><input type="radio" name="sq1" value="b"> Line voltage divided by √3</label><br><label><input type="radio" name="sq1" value="c"> Twice line voltage</label></fieldset>
+<fieldset><legend>2. For the same motor and supply, ideal star-delta starting line current is approximately what fraction of DOL current?</legend><label><input type="radio" name="sq2" value="a"> One-third</label><br><label><input type="radio" name="sq2" value="b"> Two-thirds</label><br><label><input type="radio" name="sq2" value="c"> Equal</label></fieldset>
+<fieldset><legend>3. What must prevent star and delta contactors from closing simultaneously?</legend><label><input type="radio" name="sq3" value="a"> A larger fuse only</label><br><label><input type="radio" name="sq3" value="b"> Electrical and mechanical interlocking</label><br><label><input type="radio" name="sq3" value="c"> A warning label only</label></fieldset>
+<fieldset><legend>4. Conventional star-delta starting requires:</legend><label><input type="radio" name="sq4" value="a"> A single-phase motor</label><br><label><input type="radio" name="sq4" value="b"> A motor with only three terminals</label><br><label><input type="radio" name="sq4" value="c"> Six accessible winding terminals and delta rating matching the supply</label></fieldset>
+<fieldset><legend>5. Star-delta starting may be unsuitable when a load requires:</legend><label><input type="radio" name="sq5" value="a"> High starting torque</label><br><label><input type="radio" name="sq5" value="b"> Low starting torque</label><br><label><input type="radio" name="sq5" value="c"> No acceleration</label></fieldset>
+<button type="button" id="sdQuizCheck">Check answers</button><button type="reset">Reset</button><p id="sdQuizResult" role="status" aria-live="polite"></p></form><p class="note"><strong>Answer guide:</strong> 1-B, 2-A, 3-B, 4-C, 5-A. The one-third current and torque relationships are ideal approximations, not universal measured values.</p></section>
 
 <section class="content related">
 <h2>18. Related Tutorials</h2>
@@ -911,7 +920,13 @@ Wayirii starter voolteejiin irratti jiru hin jijjiirin; qindaa'ina isaas osoo hu
 <li>Maaliif Star-Delta Starter fe'umsa ulfaataa tokko tokkoof mijataa miti?</li>
 <li>Motoriin Star-Delta idilee fayyadamuuf ulaagaaleen tarminaalii maal fa'i?</li>
 </ol>
-</section>
+</section><section class="content" id="sd-assessment-om"><h2>19. Madaallii — Qormaata Hubannoo</h2><form id="sdQuizOm" style="display:grid;gap:12px">
+<fieldset><legend>1. Yeroo jalqaba Istaar keessatti, voolteejiin maramaa tokko fudhatu tilmaamaan:</legend><label><input type="radio" name="so1" value="a"> Voolteejii sararaa guutuu</label><br><label><input type="radio" name="so1" value="b"> Voolteejii sararaa √3'n hirame</label><br><label><input type="radio" name="so1" value="c"> Voolteejii sararaa dachaa lama</label></fieldset>
+<fieldset><legend>2. Mootora fi madda humna tokkoof, kaarentiin jalqabaa Istaar-Deeltaa kaarentii DOL keessaa tilmaamaan meeqa?</legend><label><input type="radio" name="so2" value="a"> Tokko-sadaffaa</label><br><label><input type="radio" name="so2" value="b"> Sadii-lama</label><br><label><input type="radio" name="so2" value="c"> Walqixa</label></fieldset>
+<fieldset><legend>3. Contactor Istaar fi Deeltaa yeroo tokko akka hin cufamne maaltu ittisa?</legend><label><input type="radio" name="so3" value="a"> Fuse guddaa qofa</label><br><label><input type="radio" name="so3" value="b"> Interlocking elektirikii fi makaanikaa</label><br><label><input type="radio" name="so3" value="c"> Mallattoo akeekkachiisaa qofa</label></fieldset>
+<fieldset><legend>4. Star-delta idilee fayyadamuuf motora:</legend><label><input type="radio" name="so4" value="a"> Faazii tokkoo</label><br><label><input type="radio" name="so4" value="b"> Tarminaalii sadii qofa qabu</label><br><label><input type="radio" name="so4" value="c"> Tarminaalii maramaa ja'a banaa fi rating Deeltaa madda wajjin walsimu qabu</label></fieldset>
+<fieldset><legend>5. Star-delta hin mijatu yoo fe'umsi:</legend><label><input type="radio" name="so5" value="a"> Torque jalqabaa guddaa barbaade</label><br><label><input type="radio" name="so5" value="b"> Torque jalqabaa xiqqaa barbaade</label><br><label><input type="radio" name="so5" value="c"> Saffisaan hin sochoone</label></fieldset>
+<button type="button" id="sdQuizOmCheck">Deebii mirkaneessi</button><button type="reset">Irra deebi'i</button><p id="sdQuizOmResult" role="status" aria-live="polite"></p></form><p class="note"><strong>Qajeelcha deebii:</strong> 1-B, 2-A, 3-B, 4-C, 5-A. Reeshiyoon tokko-sadaffaa tilmaama yaad-rimeeti; safartuu yeroo hunda argamu miti.</p></section>
 
 <section class="content related">
 <h2>18. Barnoota Walqabatan</h2>
@@ -970,6 +985,14 @@ function setLanguage(language) {
     ? "Jalqabsiisaa Mootora Star-Delta | EME"
     : "Star-Delta Motor Starter | EME";
 }
+
+(function(){
+ const slider=document.getElementById("sdDolCurrent");
+ if(slider){const update=()=>{const dol=Number(slider.value),star=dol/3;document.getElementById("sdDolValue").textContent=dol.toFixed(1);document.getElementById("sdDolOut").textContent=dol.toFixed(1)+" × Irated";document.getElementById("sdStarOut").textContent=star.toFixed(2)+" × Irated";document.getElementById("sdTorqueOut").textContent="33.3% of DOL";document.getElementById("sdCurrentBar").style.width=(100/3).toFixed(1)+"%";document.getElementById("sdModelNote").textContent="Ideal comparison: "+star.toFixed(2)+" × Irated in star versus "+dol.toFixed(1)+" × Irated in DOL.";};slider.addEventListener("input",update);update();}
+ const key={q1:"b",q2:"a",q3:"b",q4:"c",q5:"a"};
+ function quiz(fid,bid,rid,prefix,missing,label){const f=document.getElementById(fid),b=document.getElementById(bid),r=document.getElementById(rid);if(!f||!b||!r)return;b.addEventListener("click",()=>{let score=0,n=0;Object.keys(key).forEach((k,i)=>{const v=f.querySelector('input[name="'+prefix+(i+1)+'"]:checked');if(v){n++;if(v.value===key[k])score++;}});r.textContent=n<5?missing+" ("+n+"/5)":label+" "+score+"/5";});f.addEventListener("reset",()=>r.textContent="");}
+ quiz("sdQuiz","sdQuizCheck","sdQuizResult","sq","Answer all five questions","Your score:");quiz("sdQuizOm","sdQuizOmCheck","sdQuizOmResult","so","Gaaffii shanan hunda deebisi","Qabxii kee:");
+})();
 </script>
 
   <script src="tutorial-ui.js" defer></script>
