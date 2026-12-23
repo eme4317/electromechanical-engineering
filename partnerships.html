@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship & Partnerships | EME</title>
+<meta name="description" content="Dedicated contact information for organisations interested in educational partnerships with EME | Electromechanical.">
+<meta name="author" content="EME | Electromechanical">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/partnerships.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<style>
+.page-hero{background:linear-gradient(125deg,#0b1f3a,#164c72);color:#fff;padding:58px 0}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0 14px}
+.page-hero p{color:#e4edf5;max-width:720px}
+.page-content{max-width:820px;margin:36px auto;padding:0 4%}
+.info-card{background:#f0f6fa;border:1px solid #dce6ee;border-radius:14px;padding:24px;margin:20px 0}
+.info-card h2{color:#0b1f3a;margin-top:0}
+.action{display:inline-block;background:#85e5de;color:#0b1f3a;padding:13px 19px;border-radius:8px;font-weight:800;text-decoration:none;margin:10px 0}
+.small-note{color:#56677a;font-size:.92rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="index.html"><img class="brand-mark" src="images/eme-logo.svg" alt="" width="96" height="96"><span>EME | Electromechanical</span></a>
+  <nav class="navigation" aria-label="Main navigation">
+   <a href="index.html"><span class="en">Home</span><span class="om" hidden>Mana</span></a>
+   <a href="about.html"><span class="en">About</span><span class="om" hidden>Waa'ee</span></a>
+   <a href="contact.html"><span class="en">Contact</span><span class="om" hidden>Nu qunnamaa</span></a>
+   <button class="language-button" id="language" type="button">Afaan Oromoo</button>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+ <p class="eyebrow" style="color:#85e5de">EME | Electromechanical</p>
+ <h1 class="en">Sponsorship & Educational Partnerships</h1>
+ <h1 class="om" hidden>Deeggarsa fi Tumsa Barnootaa</h1>
+ <p class="en">A dedicated contact route for organisations, engineering businesses, training providers and institutions interested in relevant educational collaboration.</p>
+ <p class="om" hidden>Dhaabbilee, daldaltoota injinariingii, kennitoota leenjii fi dhaabbilee barnootaa tumsa barnootaa irratti fedhii qabaniif karaa qunnamtii addaa.</p>
+</div></section>
+<div class="page-content">
+ <section class="info-card">
+  <h2 class="en">What to include in an enquiry</h2><h2 class="om" hidden>Gaaffii keessan keessatti maal dabaluu qabdu?</h2>
+  <ul class="en">
+   <li>Organisation or business name and contact person.</li>
+   <li>The educational topic or audience you want to support.</li>
+   <li>The proposed collaboration, resources or expertise offered.</li>
+   <li>Any timing, disclosure or content requirements.</li>
+  </ul>
+  <ul class="om" hidden>
+   <li>Maqaa dhaabbataa ykn daldalaa fi nama qunnamtii.</li>
+   <li>Mata duree barnootaa ykn barattoota deeggaruu barbaaddan.</li>
+   <li>Tumsa, qabeenya ykn ogummaa dhiyeessitan.</li>
+   <li>Yeroo, ibsa iftoominaa ykn ulaagaalee qabiyyee.</li>
+  </ul>
+ </section>
+ <section class="info-card">
+  <h2 class="en">Current status</h2><h2 class="om" hidden>Haala yeroo ammaa</h2>
+  <p class="en">EME welcomes non-binding partnership enquiries. EME is not currently accepting sponsorship payments or selling advertising packages. No partnership is confirmed until both parties agree in writing. Any future sponsored material will be clearly identified.</p>
+  <p class="om" hidden>EME gaaffii tumsa dirqama hin qabne ni simata. Yeroo ammaa kaffaltii deeggarsaa ykn paakeejii beeksisaa hin gurgurru. Tumsi kamiyyuu hanga qaamoleen lamaan barreeffamaan walii galanitti hin mirkanaa'u. Qabiyyeen deeggarsa argatu fuulduratti ifatti ni mallatteeffama.</p>
+  <p class="small-note en">This page is for organisational enquiries, not student tutoring or tutorial-topic requests.</p>
+  <p class="small-note om" hidden>Fuulli kun gaaffii dhaabbileetiif; gorsa barattootaa ykn mata duree barnootaa gaafachuuf miti.</p>
+  <a class="action" href="mailto:oolmaakeessan@gmail.com?subject=EME%20Sponsorship%20and%20Partnership%20Enquiry&body=Organisation%3A%0AContact%20person%3A%0AProposed%20educational%20collaboration%3A%0ATarget%20learners%3A%0ATiming%20or%20other%20details%3A" >
+   <span class="en">Email a partnership enquiry</span><span class="om" hidden>Emailiin gaaffii tumsa ergaa</span>
+  </a>
+  <p class="small-note">oolmaakeessan@gmail.com</p>
+ </section>
+ <p><a href="index.html"><span class="en">← Return to EME home</span><span class="om" hidden>← Gara fuula jalqabaa EME deebi'i</span></a></p>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><strong>EME | Electromechanical</strong><span>© 2026 EME | Electromechanical</span><a href="privacy.html">Privacy</a></div></footer>
+<script>
+(function(){
+ let language="en";
+ const button=document.getElementById("language");
+ function setLanguage(next){
+  language=next;document.documentElement.lang=next;
+  document.querySelectorAll(".en").forEach(el=>el.hidden=next!=="en");
+  document.querySelectorAll(".om").forEach(el=>el.hidden=next!=="om");
+  button.textContent=next==="en"?"Afaan Oromoo":"English";
+ }
+ button.addEventListener("click",()=>setLanguage(language==="en"?"om":"en"));
+})();
+</script>
+</body></html>
