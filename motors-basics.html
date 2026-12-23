@@ -1119,6 +1119,51 @@ input:focus-visible {
   </div>
 </section>
 
+
+<section class="card" id="motor-model">
+  <div class="kicker">08 • Explain · Illustrate · Calculate · Simulate</div>
+  <h2>Induction Motor Operating Point — Interactive Model</h2>
+  <p>This simplified model links load torque, slip, rotor speed and mechanical output power. It is an educational operating-region approximation, not a manufacturer torque–speed curve or a motor-selection tool.</p>
+  <div class="diagram" style="text-align:left">
+    <h3 style="margin-top:0">Torque–speed characteristic (illustrative)</h3>
+    <svg id="motorCurve" viewBox="0 0 720 330" role="img" aria-labelledby="motorCurveTitle motorCurveDesc" style="width:100%;height:auto;display:block">
+      <title id="motorCurveTitle">Illustrative induction motor torque versus speed</title>
+      <desc id="motorCurveDesc">Torque rises as rotor speed falls slightly below synchronous speed. The highlighted point follows the selected load.</desc>
+      <rect x="70" y="20" width="610" height="250" rx="8" fill="#fff" stroke="#dce6ee"/>
+      <g stroke="#dce6ee" stroke-width="1"><path d="M70 70H680M70 120H680M70 170H680M70 220H680"/><path d="M192 20V270M314 20V270M436 20V270M558 20V270"/></g>
+      <path d="M70 20V270H680" fill="none" stroke="#263946" stroke-width="2"/>
+      <path d="M80 250 C240 248 390 225 500 165 S620 65 660 32" fill="none" stroke="#138a8a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 250H680" stroke="#8395a3" stroke-dasharray="5 5"/>
+      <g fill="#263946" font-size="14"><text x="375" y="310" text-anchor="middle">Rotor speed (rpm)</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle">Torque (N·m)</text><text x="70" y="290">0</text><text x="680" y="290" text-anchor="end">1500</text><text x="60" y="255" text-anchor="end">0</text><text x="60" y="30" text-anchor="end">25</text><text x="680" y="15" text-anchor="end">Synchronous speed = 1500 rpm</text></g>
+      <circle id="motorPoint" cx="450" cy="90" r="9" fill="#c15b24" stroke="#fff" stroke-width="3"/>
+      <path id="motorGuide" d="M450 90V270" stroke="#c15b24" stroke-width="2" stroke-dasharray="5 4"/>
+    </svg>
+    <p class="muted">The curve is schematic. The slider model uses a transparent linear slip approximation between no-load and rated-load points; it does not reproduce starting torque, breakdown torque or the full equivalent-circuit curve.</p>
+  </div>
+  <div class="two">
+    <div>
+      <label for="motorLoad"><strong>Load torque demand</strong></label>
+      <input id="motorLoad" type="range" min="0" max="100" step="1" value="70" style="width:100%;min-height:38px">
+      <p><strong><output id="motorLoadOut">70%</output></strong> of illustrative rated torque</p>
+    </div>
+    <div class="term"><strong>Model assumptions</strong><p>50 Hz, 4 poles, rated torque 20 N·m, no-load slip 0.5%, rated-load slip 4%. Values are illustrative only.</p></div>
+  </div>
+  <div class="tablewrap" style="overflow-x:auto">
+    <table><thead><tr><th>Calculated quantity</th><th>Model result</th><th>Relationship</th></tr></thead>
+    <tbody>
+      <tr><td>Synchronous speed</td><td id="motorNs">1500 rpm</td><td>nₛ = 120f/P</td></tr>
+      <tr><td>Estimated slip</td><td id="motorSlip">2.95%</td><td>s = (nₛ − nᵣ)/nₛ</td></tr>
+      <tr><td>Rotor speed</td><td id="motorNr">1455.8 rpm</td><td>nᵣ = nₛ(1 − s)</td></tr>
+      <tr><td>Torque demand</td><td id="motorTorque">14.0 N·m</td><td>T = load fraction × Tᵣ</td></tr>
+      <tr><td>Mechanical output</td><td id="motorPower">2.13 kW</td><td>Pₘ = T × 2πnᵣ/60</td></tr>
+    </tbody></table>
+  </div>
+  <p class="callout" id="motorInterpretation" aria-live="polite">As load increases, the model increases slip and reduces rotor speed slightly below synchronous speed.</p>
+  <h3>Worked calculation at rated load</h3>
+  <p>For a 50 Hz, four-pole motor: nₛ = 120 × 50 / 4 = 1500 rpm. At 4% slip, nᵣ = 1500(1 − 0.04) = 1440 rpm. With 20 N·m shaft torque, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p>
+  <p class="warning"><strong>Engineering limitation:</strong> Actual motor speed and torque depend on supply voltage/frequency, motor design, temperature, load, control method and operating point. Use the nameplate, manufacturer data and appropriate tests for real engineering decisions. Never adjust or test live motor circuits from this learning model.</p>
+</section>
+
 <section class="card warning" id="safety">
   <div class="kicker">07 • Safety First</div>
   <h2 class="en">Motor Safety and Maintenance</h2>
@@ -1439,6 +1484,38 @@ languageButton.addEventListener("click", function() {
 
 /* Automatic copyright year */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+/* Interactive induction-motor operating-region model */
+(function(){
+  const slider=document.getElementById("motorLoad");
+  if(!slider) return;
+  const put=(id,value)=>{document.getElementById(id).textContent=value;};
+  function updateMotorModel(){
+    const load=Number(slider.value)/100;
+    const ns=120*50/4;
+    const slip=0.005+load*(0.04-0.005);
+    const nr=ns*(1-slip);
+    const torque=20*load;
+    const power=torque*2*Math.PI*nr/60/1000;
+    put("motorLoadOut",Math.round(load*100)+"%");
+    put("motorNs",ns.toFixed(0)+" rpm");
+    put("motorSlip",(slip*100).toFixed(2)+"%");
+    put("motorNr",nr.toFixed(1)+" rpm");
+    put("motorTorque",torque.toFixed(1)+" N·m");
+    put("motorPower",power.toFixed(2)+" kW");
+    put("motorInterpretation",load===0
+      ?"At zero demanded shaft torque, the idealised model approaches its small no-load slip; real motors still draw current and have losses."
+      :"Increasing demanded torque increases the modelled slip. The rotor remains below synchronous speed while producing induction-motor torque.");
+    const x=80+(ns-nr)/ns*560;
+    const y=250-load*205;
+    document.getElementById("motorPoint").setAttribute("cx",x.toFixed(1));
+    document.getElementById("motorPoint").setAttribute("cy",y.toFixed(1));
+    document.getElementById("motorGuide").setAttribute("d","M"+x.toFixed(1)+" "+y.toFixed(1)+"V270");
+  }
+  slider.addEventListener("input",updateMotorModel);
+  updateMotorModel();
+})();
 
 /* Interactive bilingual quiz */
 const answers = {
