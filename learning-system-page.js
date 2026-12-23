@@ -2,15 +2,33 @@
 "use strict";
 function init(){
  const registry=window.EMELearningRegistry;
- if(!registry)return;
- const levelGrid=document.getElementById("levelGrid"),lessonGrid=document.getElementById("lessonGrid");
- const filters=document.getElementById("levelFilters"),search=document.getElementById("systemSearch");
- const count=document.getElementById("systemResultCount"),empty=document.getElementById("systemNoResults");
- if(!levelGrid||!lessonGrid||!filters||!search)return;
- levelGrid.innerHTML=registry.levels.map(level=>'<article class="system-card"><span class="system-tag">LEVEL '+String(level.id).padStart(2,"0")+'</span><h3>'+level.title+'</h3><p>'+level.focus+'</p><a href="'+level.url+'">Explore Level '+level.id+' curriculum →</a></article>').join("");
- filters.insertAdjacentHTML("beforeend",registry.levels.map(level=>'<button class="system-filter" data-level="'+level.id+'" aria-pressed="false" type="button">Level '+level.id+'</button>').join(""));
- let active="all";
+ const lessonGrid=document.getElementById("lessonGrid");
+ const filters=document.getElementById("levelFilters");
+ const search=document.getElementById("systemSearch");
+ const count=document.getElementById("systemResultCount");
+ const empty=document.getElementById("systemNoResults");
+ const languageButton=document.getElementById("systemLanguageToggle");
+ const menuButton=document.getElementById("systemMenuToggle");
+ const navigation=document.getElementById("systemNavigation");
+ if(!lessonGrid||!filters||!search)return;
+ let active="all",language="en";
+ function setLanguage(next){
+  language=next;
+  document.documentElement.lang=language;
+  document.querySelectorAll("[data-en][data-om]").forEach(function(el){
+   el.textContent=el.getAttribute(language==="om"?"data-om":"data-en");
+  });
+  if(languageButton){
+   languageButton.textContent=language==="en"?"Afaan Oromoo":"English";
+   languageButton.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
+  }
+  search.placeholder=language==="en"?"Search motors, bearings, PLC, thermodynamics…":"Mootora, bearing, PLC fi thermodynamics barbaadi…";
+  search.setAttribute("aria-label",language==="en"?"Search all lessons":"Barnoota hunda barbaadi");
+  if(count)count.textContent=language==="en"?count.dataset.enText:count.dataset.omText;
+  if(empty)empty.textContent=language==="en"?"No matching lessons. Try another keyword or clear the level filter.":"Barnoonni walsimu hin argamne. Jecha biraa yaali ykn filannoo sadarkaa haqi.";
+ }
  function render(){
+  if(!registry){return;}
   const q=search.value.trim().toLowerCase();
   const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,...item.prerequisites].join(" ").toLowerCase().includes(q)));
   lessonGrid.innerHTML=items.map(item=>{
@@ -18,13 +36,45 @@ function init(){
    const next=item.next.map(url=>'<a href="'+url+'">Next step ↗</a>').join("");
    return '<article class="system-card"><span class="system-tag">'+item.kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+item.title+'</a></h3><p>'+item.note+'</p><p class="system-meta"><strong>Topic:</strong> '+item.topic+' · <strong>Pathway:</strong> '+item.path+'</p><p class="system-meta"><strong>Prerequisites:</strong> '+item.prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">Curriculum context →</a>'+next+'</div></article>';
   }).join("");
-  count.textContent=items.length+" of "+registry.lessons.length+" learning resources shown.";
-  empty.hidden=items.length!==0;
+  const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
+  const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
+  if(count){count.dataset.enText=shown;count.dataset.omText=shownOm;count.textContent=language==="en"?shown:shownOm;}
+  // Do not show an empty-result warning until a visitor has searched or filtered.
+  if(empty)empty.hidden=!(q||active!=="all")||items.length!==0;
  }
- filters.addEventListener("click",event=>{const button=event.target.closest("button[data-level]");if(!button)return;active=button.dataset.level;filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();});
+ filters.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-level]");if(!button)return;
+  active=button.dataset.level;
+  filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  render();
+ });
  search.addEventListener("input",render);
- document.getElementById("clearSystemSearch").addEventListener("click",()=>{search.value="";active="all";filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level==="all")));render();search.focus();});
- render();
+ const clear=document.getElementById("clearSystemSearch");
+ if(clear)clear.addEventListener("click",()=>{
+  search.value="";active="all";
+  filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level==="all")));
+  render();search.focus();
+ });
+ if(languageButton)languageButton.addEventListener("click",()=>setLanguage(language==="en"?"om":"en"));
+ if(menuButton&&navigation){
+  menuButton.addEventListener("click",()=>{
+   const open=navigation.classList.toggle("open");
+   menuButton.setAttribute("aria-expanded",String(open));
+  });
+  navigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+   navigation.classList.remove("open");menuButton.setAttribute("aria-expanded","false");
+  }));
+  document.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&navigation.classList.contains("open")){
+    navigation.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.focus();
+   }
+  });
+ }
+ if(registry){
+  // Static HTML is the no-JavaScript fallback; this enhances it with search and filtering.
+  filters.querySelectorAll("button[data-level]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.level==="all")));
+  render();
+ }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
