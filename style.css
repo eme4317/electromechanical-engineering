@@ -1101,3 +1101,77 @@ footer a:hover {
     box-shadow: none !important;
   }
 }
+
+/* RESPONSIVE DEVICE FIT AND CONSISTENT READING */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+main, section, article, aside, header, footer,
+.wrap, .hero-grid, .split, .grid, .lesson-grid,
+.card, .callout, .eme-tools-inner {
+  min-width: 0;
+}
+img, video, canvas, svg, iframe {
+  max-width: 100%;
+}
+img, video {
+  height: auto;
+}
+pre, code {
+  overflow-wrap: anywhere;
+}
+table {
+  max-width: 100%;
+}
+button, input, select, textarea {
+  max-width: 100%;
+}
+button, .language, .menu-toggle, .eme-action {
+  min-height: 44px;
+}
+.navigation a {
+  line-height: 1.45;
+}
+@media (max-width: 480px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .header-inner {
+    column-gap: 10px;
+  }
+  .brand {
+    min-width: 0;
+    max-width: calc(100% - 58px);
+    overflow-wrap: anywhere;
+  }
+  .navigation {
+    align-items: stretch;
+  }
+  .navigation a,
+  .navigation button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(1.85rem, 8vw, 2.6rem);
+    overflow-wrap: anywhere;
+  }
+  .card, .callout {
+    padding: 18px;
+  }
+  #curriculum iframe {
+    height: 360px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .navigation {
+    justify-content: flex-start;
+  }
+}
+
