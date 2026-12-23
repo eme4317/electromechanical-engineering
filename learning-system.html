@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
 <style>
+.system-nav{display:flex!important;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.site-header .header-inner{flex-wrap:wrap;padding:10px 0}.system-nav{display:flex!important;width:100%;justify-content:flex-start;gap:8px 14px}.system-nav a{padding:6px 0}}
 .system-hero{background:linear-gradient(125deg,#0b1f3a,#1264a3);color:#fff;padding:58px 0}
 .system-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:12px 0;max-width:850px}
 .system-hero p{max-width:820px;color:#e4edf5}
@@ -44,7 +46,7 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="index.html"><img class="brand-mark" src="images/eme-logo.svg" alt="" width="68" height="68"><span><strong>EME |</strong><br>Electromechanical</span></a>
-<nav class="navigation" style="display:flex;flex-wrap:wrap" aria-label="Main navigation">
+<nav class="navigation system-nav" aria-label="Main navigation">
 <a href="index.html">Home</a><a href="learning-system.html" aria-current="page">Learning System</a><a href="learning-library.html">Library</a><a href="advanced-electromechanical-roadmap.html">Roadmap</a><a href="about.html">About</a>
 </nav></div></header>
 <section class="system-hero"><div class="system-wrap">
