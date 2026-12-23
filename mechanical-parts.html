@@ -133,7 +133,19 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 <h3><span class="en">Simple gear ratio</span><span class="om" hidden>Gear ratio salphaa</span></h3><div class="formula">Gear ratio = Number of teeth on driven gear ÷ Number of teeth on driver gear</div>
 <p class="en">For two external gears, neglecting losses: output speed = input speed × (driver teeth ÷ driven teeth). A larger driven gear turns more slowly and ideally provides greater torque.</p>
 <p class="om" hidden>Geerii alaa lamaaf, kasaaraa osoo hin ilaaliin: saffisni ba'umsaa = saffisa galtee × (ilkaan driver ÷ ilkaan driven). Geeriin ba'umsaa guddaan suuta naanna'a; yaad-rimee keessatti torque guddaa kenna.</p>
-<div class="note"><strong class="en">Example:</strong><strong class="om" hidden>Fakkeenya:</strong> <span class="en">A 20-tooth driver turns a 60-tooth driven gear. The ratio is 60/20 = 3:1. If input speed is 900 rpm, output speed is 300 rpm (ideal external gears).</span><span class="om" hidden>Driver ilkaan 20 qabu geerii driven ilkaan 60 qabu yoo naannesse, ratio = 60/20 = 3:1. Saffisni galtee 900 rpm yoo ta'e, saffisni ba'umsaa 300 rpm ta'a (geerii alaa haala ideal).</span></div></section>
+<div class="note"><strong class="en">Example:</strong><strong class="om" hidden>Fakkeenya:</strong> <span class="en">A 20-tooth driver turns a 60-tooth driven gear. The ratio is 60/20 = 3:1. If input speed is 900 rpm, output speed is 300 rpm (ideal external gears).</span><span class="om" hidden>Driver ilkaan 20 qabu geerii driven ilkaan 60 qabu yoo naannesse, ratio = 60/20 = 3:1. Saffisni galtee 900 rpm yoo ta'e, saffisni ba'umsaa 300 rpm ta'a (geerii alaa haala ideal).</span></div>
+<div class="note" style="background:#f7fafc;border:1px solid var(--line);padding:16px;border-radius:10px">
+<h3><span class="en">Interactive gear-ratio calculator</span><span class="om" hidden>Shallaggii gear ratio wal-qunnamtii qabu</span></h3>
+<p class="en">Enter the teeth on the driver and driven gears, input speed, input torque and estimated efficiency.</p><p class="om" hidden>Ilkaan driver fi driven, saffisa galtee, torque galtee fi gahumsa tilmaamaa galchi.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Driver teeth<input id="mp-driver" type="number" min="1" step="1" value="20" style="display:block;width:100%;padding:9px;border:1px solid #aebdca;border-radius:7px"></label>
+<label>Driven teeth<input id="mp-driven" type="number" min="1" step="1" value="60" style="display:block;width:100%;padding:9px;border:1px solid #aebdca;border-radius:7px"></label>
+<label>Input speed (rpm)<input id="mp-speed" type="number" min="0" step="1" value="900" style="display:block;width:100%;padding:9px;border:1px solid #aebdca;border-radius:7px"></label>
+<label>Input torque (N·m)<input id="mp-torque" type="number" min="0" step="0.1" value="10" style="display:block;width:100%;padding:9px;border:1px solid #aebdca;border-radius:7px"></label>
+<label>Estimated efficiency (%)<input id="mp-eff" type="number" min="1" max="100" step="1" value="95" style="display:block;width:100%;padding:9px;border:1px solid #aebdca;border-radius:7px"></label>
+</div><p id="mp-gear-result" role="status" aria-live="polite" style="background:#eaf6f7;padding:12px;border-radius:8px">Calculated gear ratio, output speed and torque will appear here.</p>
+<p class="en"><strong>Assumptions:</strong> one pair of external spur gears, steady operation and entered efficiency as a lumped loss estimate. Actual gearbox design must also check tooth strength, contact stress, lubrication, bearing loads, thermal limits, backlash, alignment and manufacturer ratings.</p><p class="om" hidden><strong>Yaada fudhatame:</strong> geerii spur alaa lama, hojii tasgabbaa'aa fi gahumsi galfame akka tilmaama kasaaraatti fudhatama. Dizaayiniin gearbox dhugaa jabina ilkaan, contact stress, zayita, fe'umsa bearing, daangaa ho'aa, backlash, alignment fi dandeettii oomishtaa sakatta'uu qaba.</p>
+</div></section>
 <section class="content" id="drives">
 <figure class="diagram"><img src="images/belt-chain-drive.svg" width="900" height="360" alt="Diagram of two pulleys connected by a belt" loading="lazy"><figcaption><span class="en">A belt connects pulleys to transmit rotary motion; chain drives use sprockets and a chain.</span><span class="om" hidden>Beeltiin poolii walitti hidhee sochii naanna'aa dabarsa; chain drive sprocket fi sansalata fayyadama.</span></figcaption></figure><div class="kicker">06 · <span class="en">Flexible drives</span><span class="om" hidden>Dabarsa sochii laafaa</span></div>
 <h2><span class="en">Belts, pulleys, chains and sprockets</span><span class="om" hidden>Beeltii, poolii, sansalata fi sprocket</span></h2>
@@ -252,6 +264,19 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 const languageBtn=document.getElementById("languageBtn");let currentLanguage="en";
 function setLanguage(language){currentLanguage=language;document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");document.documentElement.lang=language;languageBtn.textContent=language==="en"?"Afaan Oromoo":"English";document.title=language==="en"?"Mechanical Parts and Machine Elements | EME":"Qaamolee Makaanikaa fi Qaamolee Maashinii | EME";}
 languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om":"en"));setLanguage("en");
+</script>
+<script>
+(function(){
+const ids=["mp-driver","mp-driven","mp-speed","mp-torque","mp-eff"].map(id=>document.getElementById(id));
+const out=document.getElementById("mp-gear-result");
+function update(){
+ const v=ids.map(el=>Number(el.value));
+ if(ids.some(el=>el.value==="")||v.some(x=>!Number.isFinite(x))||v[0]<=0||v[1]<=0||v[2]<0||v[3]<0||v[4]<=0||v[4]>100){out.textContent="Enter positive tooth counts, non-negative speed and torque, and efficiency from 1 to 100%.";return;}
+ const ratio=v[1]/v[0],speed=v[2]/ratio,torque=v[3]*ratio*(v[4]/100);
+ out.textContent="Reduction ratio: "+ratio.toFixed(3)+":1 · Output speed: "+speed.toFixed(1)+" rpm · Estimated output torque: "+torque.toFixed(2)+" N·m · Rotation direction: opposite for one external gear pair.";
+}
+ids.forEach(el=>el.addEventListener("input",update));update();
+})();
 </script>
   <script src="tutorial-ui.js" defer></script>
 </body>
