@@ -601,27 +601,13 @@ For sinusoidal AC: Power Factor = cos φ
 
 <div class="card">
 <ol class="list">
-<li>
-<span class="en">A 12 Ω resistor carries a current of 3 A. Calculate the voltage.</span>
-<span class="om" hidden>Resistance 12 Ω qabu tokko current 3 A yoo dabarse, voltage isaa shallagi.</span>
-</li>
-<li>
-<span class="en">An appliance operates at 230 V and draws 4 A. Calculate its power.</span>
-<span class="om" hidden>Meeshaan tokko voltage 230 V irratti hojjetee current 4 A yoo harkise, humna isaa shallagi.</span>
-</li>
-<li>
-<span class="en">A 1.5 kW motor operates for 4 hours. Calculate energy in kWh.</span>
-<span class="om" hidden>Motoraan 1.5 kW qabu sa'aatii 4f yoo hojjetee, anniisaa kWh'n shallagi.</span>
-</li>
-<li>
-<span class="en">A load consumes 900 W and has apparent power of 1,200 VA. Calculate its power factor.</span>
-<span class="om" hidden>Load tokko Active Power 900 W fi Apparent Power 1,200 VA yoo qabaate, Power Factor isaa shallagi.</span>
-</li>
-<li>
-<span class="en">State two advantages of improving power factor.</span>
-<span class="om" hidden>Faayidaalee Power Factor fooyyessuu keessaa lama ibsi.</span>
-</li>
+<li><span class="en">A 12 Ω resistor carries a current of 3 A. Calculate the voltage.</span><span class="om" hidden>Resistance 12 Ω qabu tokko current 3 A yoo dabarse, voltage isaa shallagi.</span><label for="p-q1"><span class="en">Your answer (V)</span><span class="om" hidden>Deebii kee (V)</span></label><input id="p-q1" type="number" step="0.1" inputmode="decimal"></li>
+<li><span class="en">An appliance operates at 230 V and draws 4 A. Calculate its power.</span><span class="om" hidden>Meeshaan tokko voltage 230 V irratti hojjetee current 4 A yoo harkise, humna isaa shallagi.</span><label for="p-q2"><span class="en">Your answer (W)</span><span class="om" hidden>Deebii kee (W)</span></label><input id="p-q2" type="number" step="0.1" inputmode="decimal"></li>
+<li><span class="en">A 1.5 kW motor operates for 4 hours. Calculate energy in kWh.</span><span class="om" hidden>Motoraan 1.5 kW qabu sa'aatii 4f yoo hojjetee, anniisaa kWh'n shallagi.</span><label for="p-q3"><span class="en">Your answer (kWh)</span><span class="om" hidden>Deebii kee (kWh)</span></label><input id="p-q3" type="number" step="0.1" inputmode="decimal"></li>
+<li><span class="en">A load consumes 900 W and has apparent power of 1,200 VA. Calculate its power factor.</span><span class="om" hidden>Load tokko Active Power 900 W fi Apparent Power 1,200 VA yoo qabaate, Power Factor isaa shallagi.</span><label for="p-q4"><span class="en">Your answer (power factor)</span><span class="om" hidden>Deebii kee (power factor)</span></label><input id="p-q4" type="number" min="0" max="1" step="0.01" inputmode="decimal"></li>
+<li><span class="en">State two advantages of improving power factor.</span><span class="om" hidden>Faayidaalee Power Factor fooyyessuu keessaa lama ibsi.</span><details><summary><span class="en">View model answer</span><span class="om" hidden>Deebii fakkeenyaa ilaali</span></summary><p class="en">For the same active power, a higher power factor reduces line current and associated I²R losses, and can release capacity in cables, transformers and switchgear. Actual savings depend on the system and tariff.</p><p class="om" hidden>Humna hojii wal fakkaataa irratti power factor ol'aanaan current line fi kasaaraa I²R hir'isa; dandeettii kaabalii, traansfoormaraa fi switchgear bilisa gochuu danda'a. Qusannoon dhugaa sirna fi kaffaltii irratti hundaa'a.</p></details></li>
 </ol>
+<div class="actions" style="display:flex;gap:10px;flex-wrap:wrap"><button id="power-check" type="button"><span class="en">Check numerical answers</span><span class="om" hidden>Deebii lakkoofsaa mirkaneessi</span></button><button id="power-reset" type="button"><span class="en">Reset</span><span class="om" hidden>Irra deebi'i</span></button></div><p id="power-score" class="feedback" role="status" aria-live="polite"></p><div id="power-feedback" aria-live="polite"></div>
 </div>
 
 <div class="card">
@@ -739,6 +725,8 @@ function setLanguage(language) {
 
 function updatePowerFactorModel(){var p=Number(document.getElementById("pf-p").value),a=Number(document.getElementById("pf-initial").value),b=Number(document.getElementById("pf-target").value),out=document.getElementById("pf-result"),note=document.getElementById("pf-note");if(!Number.isFinite(p)||!Number.isFinite(a)||!Number.isFinite(b)||p<=0||a<=0||a>1||b<a||b>1){out.textContent=document.documentElement.lang==="om"?"Gatii sirrii galchi; PF kaayyoo PF jalqabaa irraa xiqqaa ta'uu hin qabu.":"Enter valid values; target PF must be at least the initial PF and neither may exceed 1.";note.textContent="";return;}var s1=p/a,q1=p*Math.tan(Math.acos(a)),qc=p*(Math.tan(Math.acos(a))-Math.tan(Math.acos(b))),s2=p/b;out.textContent=(document.documentElement.lang==="om"?"Apparent jalqabaa: ":"Initial apparent power: ")+s1.toFixed(2)+" kVA · "+(document.documentElement.lang==="om"?"Reactive jalqabaa: ":"Initial reactive power: ")+q1.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Compensation ideal: ":"Ideal compensation: ")+qc.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Apparent kaayyoo: ":"Target apparent power: ")+s2.toFixed(2)+" kVA";note.textContent=document.documentElement.lang==="om"?"Tilmaama madaalawaa fi sinusoidal dha; dizaayinii capacitor bakka hin bu'u.":"Balanced sinusoidal estimate only; it does not replace capacitor-bank engineering design.";}
 ["pf-p","pf-initial","pf-target"].forEach(function(id){document.getElementById(id).addEventListener("input",updatePowerFactorModel)});
+document.getElementById("power-check").addEventListener("click",function(){var expected=[36,920,6,0.75],correct=0,feedback=[];expected.forEach(function(answer,i){var field=document.getElementById("p-q"+(i+1)),value=Number(field.value),ok=field.value.trim()!==""&&Math.abs(value-answer)<=Math.max(0.02,Math.abs(answer)*0.01);if(ok)correct++;feedback.push((document.documentElement.lang==="om"?"Gaaffii ":"Question ")+(i+1)+": "+(ok?(document.documentElement.lang==="om"?"Sirrii":"Correct"):(document.documentElement.lang==="om"?"Deebii sirrii ":"Correct answer ")+answer));});document.getElementById("power-score").textContent=(document.documentElement.lang==="om"?"Bu'aa herregaa: ":"Numerical score: ")+correct+" / 4";document.getElementById("power-feedback").textContent=feedback.join(" · ");});
+document.getElementById("power-reset").addEventListener("click",function(){["p-q1","p-q2","p-q3","p-q4"].forEach(function(id){document.getElementById(id).value=""});document.getElementById("power-score").textContent="";document.getElementById("power-feedback").textContent="";});
 document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage("en");
 </script>
