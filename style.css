@@ -1263,7 +1263,7 @@ iframe, video, img, svg, canvas {
  --eme-accent:#087b83;
  --eme-focus:#b85d00;
 }
-html{scroll-behaviour:smooth;scroll-padding-top:110px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{color:var(--eme-text);font-size:16px;line-height:1.72;letter-spacing:.002em}
 p{max-width:78ch;line-height:1.75}
 h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
