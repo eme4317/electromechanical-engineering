@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Conceptual PLC ladder logic for a conveyor</title>
+<desc id="desc">Two ladder logic rungs between power rails. The first rung shows stop and start contacts with a motor output coil. The second rung shows a photoelectric sensor driving a conveyor indicator output.</desc>
+<rect width="960" height="540" rx="24" fill="#f0f6fa"/>
+<text x="48" y="58" fill="#0b1f3a" font-family="Arial,sans-serif" font-size="28" font-weight="700">PLC LADDER LOGIC · CONCEPT</text>
+<text x="48" y="91" fill="#56677a" font-family="Arial,sans-serif" font-size="17">Illustrative control logic — verify addressing and safety design for each application.</text>
+<g stroke="#1264a3" stroke-width="8" stroke-linecap="round">
+<path d="M130 130 V450 M830 130 V450"/>
+</g>
+<g stroke="#087b83" stroke-width="5" fill="none">
+<path d="M130 220 H225 M285 220 H365 M425 220 H590 M690 220 H830"/>
+<path d="M365 220 V290 H425 M590 220 V290 H690"/>
+<path d="M130 375 H260 M340 375 H520 M600 375 H830"/>
+</g>
+<g stroke="#0b1f3a" stroke-width="4" fill="none">
+<path d="M225 195 V245 M285 195 V245"/>
+<path d="M365 195 V245 M425 195 V245"/>
+<path d="M520 350 V400 M600 350 V400"/>
+</g>
+<g fill="#0b1f3a" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+<text x="255" y="180">STOP</text><text x="255" y="270" font-size="15" font-weight="400">NC</text>
+<text x="395" y="180">START</text><text x="395" y="270" font-size="15" font-weight="400">NO</text>
+<text x="640" y="180">MOTOR</text><text x="560" y="345">PHOTO SENSOR</text>
+<text x="560" y="425" font-size="15" font-weight="400">INPUT</text>
+<text x="750" y="345">CONVEYOR</text><text x="750" y="425" font-size="15" font-weight="400">OUTPUT</text>
+</g>
+<g fill="#fff" stroke="#1264a3" stroke-width="5">
+<circle cx="640" cy="220" r="35"/><circle cx="750" cy="375" r="32"/>
+</g>
+<g fill="#1264a3" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">
+<text x="640" y="227">M</text><text x="750" y="382">Q</text>
+</g>
+<path d="M425 220 V290 H590" stroke="#087b83" stroke-width="5" fill="none" stroke-dasharray="9 8"/>
+<text x="48" y="495" fill="#56677a" font-family="Arial,sans-serif" font-size="16">Training illustration only · not a wiring or commissioning drawing</text>
+</svg>
