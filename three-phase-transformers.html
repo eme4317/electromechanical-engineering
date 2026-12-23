@@ -265,6 +265,47 @@ footer a { color:var(--mint); text-decoration:none; }
 <figure style="margin:18px auto;padding:12px;max-width:900px;background:#f1f6fa;border:1px solid #dce6ee;border-radius:12px"><img src="images/three-phase-transformer-schematic.svg" width="900" height="420" alt="Three-phase transformer magnetic core and primary and secondary winding concept." loading="lazy" style="display:block;width:100%;height:auto;max-height:430px;object-fit:contain"><figcaption style="text-align:center;color:#526579;font-size:.92rem;padding:8px 4px"><span class="en">Three-phase transformer magnetic core and primary and secondary winding concept.</span><span class="om" hidden>Yaada core maagneetii fi winding primary fi secondary transformer faazii sadii.</span></figcaption></figure>
 
 
+
+<section class="content" id="transformer-model">
+  <h2><span class="en">Interactive Transformer Turns-Ratio Model</span><span class="om" hidden>Moodeela Interaktiivii Reeshiyoo Marsaa Traansfoormaraa</span></h2>
+  <p><span class="en">Change the ideal turns ratio and observe how secondary voltage and line current change for a balanced three-phase transformer.</span><span class="om" hidden>Reeshiyoo marsaa jijjiiri; voolteejii secondary fi kaarentiin sararaa akkamitti akka jijjiiraman ilaali.</span></p>
+  <div class="diagram" style="text-align:left">
+    <svg viewBox="0 0 700 190" role="img" aria-labelledby="txDiagramTitle txDiagramDesc" style="width:100%;height:auto">
+      <title id="txDiagramTitle">Three-phase transformer energy transfer diagram</title>
+      <desc id="txDiagramDesc">Primary winding, magnetic core and secondary winding connected by magnetic flux.</desc>
+      <rect x="245" y="18" width="210" height="150" rx="12" fill="#e7eef3" stroke="#1264a3" stroke-width="7"/>
+      <rect x="278" y="38" width="144" height="110" rx="5" fill="#fff" stroke="#9aafbd" stroke-width="2"/>
+      <g fill="none" stroke="#087b83" stroke-width="6"><path d="M170 45c-32 0-32 28 0 28s32 28 0 28  -32 28 0 28"/><path d="M530 45c-32 0-32 28 0 28s32 28 0 28 32 28 0 28"/></g>
+      <path d="M300 92H400" stroke="#c15b24" stroke-width="4" stroke-dasharray="8 6"/>
+      <path d="M392 84l12 8-12 8" fill="none" stroke="#c15b24" stroke-width="4"/>
+      <g fill="#172536" font-size="17" font-weight="700"><text x="170" y="25" text-anchor="middle">PRIMARY</text><text x="530" y="25" text-anchor="middle">SECONDARY</text><text x="350" y="180" text-anchor="middle">Magnetic core / flux path</text></g>
+    </svg>
+    <p class="muted"><span class="en">Conceptual diagram: energy transfers through alternating magnetic flux; primary and secondary windings are electrically isolated in a conventional transformer.</span><span class="om" hidden>Fakkii yaadaa: anniisaan karaa flux maagneetii jijjiiramaa dabra; winding primary fi secondary transformer idilee keessatti elektirikaan wal irraa adda.</span></p>
+  </div>
+  <label for="txRatio"><strong><span class="en">Turns ratio N₁/N₂</span><span class="om" hidden>Reeshiyoo marsaa N₁/N₂</span></strong></label>
+  <input id="txRatio" type="range" min="1" max="20" step="0.5" value="10" style="width:100%;min-height:40px">
+  <p><strong><output id="txRatioOut">10.0 : 1</output></strong></p>
+  <div class="diagram" style="text-align:left">
+    <strong><span class="en">Relative line-to-line voltage (same winding connection)</span><span class="om" hidden>Voolteejii sararaa walbira qabame (walitti hidhamiinsa winding wal fakkaatu)</span></strong>
+    <svg viewBox="0 0 640 135" role="img" aria-label="Primary and secondary voltage comparison" style="width:100%;height:auto;display:block">
+      <text x="8" y="32" fill="#172536" font-size="15">Primary 11 kV</text><rect x="155" y="12" width="450" height="28" rx="5" fill="#1264a3"/>
+      <text x="8" y="91" fill="#172536" font-size="15">Secondary</text><rect id="txVoltageBar" x="155" y="70" width="45" height="28" rx="5" fill="#087b83"/>
+    </svg>
+  </div>
+  <div class="tablewrap" style="overflow-x:auto">
+    <table>
+      <thead><tr><th><span class="en">Quantity</span><span class="om" hidden>Safartuu</span></th><th><span class="en">Calculated value</span><span class="om" hidden>Gatii shallagame</span></th><th><span class="en">Model relationship</span><span class="om" hidden>Hariiroo moodeelaa</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="en">Primary line voltage</span><span class="om" hidden>Voolteejii sararaa primary</span></td><td>11,000 V</td><td>Fixed input</td></tr>
+        <tr><td><span class="en">Secondary line voltage</span><span class="om" hidden>Voolteejii sararaa secondary</span></td><td id="txVs">1,100 V</td><td>V₂/V₁ = N₂/N₁</td></tr>
+        <tr><td><span class="en">Primary line current</span><span class="om" hidden>Kaarentii sararaa primary</span></td><td id="txIp">52.5 A</td><td>I₁ = S/(√3 V₁)</td></tr>
+        <tr><td><span class="en">Secondary line current</span><span class="om" hidden>Kaarentii sararaa secondary</span></td><td id="txIs">524.9 A</td><td>I₂ = S/(√3 V₂)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong><span class="en">Assumptions and limits:</span><span class="om" hidden>Tilmaama fi daangaa:</span></strong> <span class="en">Ideal balanced 1 MVA, three-phase transformer; 11 kV primary; same connection type on both sides (for example Yy); negligible losses and voltage drop. Actual vector groups, winding connections, impedance, tap position, regulation and load power factor affect real performance.</span><span class="om" hidden>Traansfoormara faazii sadii madaalawaa 1 MVA kan ideal ta'e; primary 11 kV; walitti hidhamiinsi gama lamaan wal fakkaata (fakkeenyaaf Yy); kasaaraa fi kufaatiin voolteejii hin ilaalamne. Vector group, walitti hidhamiinsi winding, impedance, tap, regulation fi power factor fe'umsaa raawwii dhugaa irratti dhiibbaa qabu.</span></p>
+</section>
+
 <!-- ENGLISH CONTENT -->
 
 <div class="en">
@@ -873,6 +914,27 @@ Traansfoormarri hojii qabatamaa kasaaraa qaba; kunis bu'a-qabeessummaa isaa hir'
 </footer>
 
 <script>
+
+/* Ideal balanced three-phase transformer ratio model */
+(function(){
+  const slider=document.getElementById("txRatio");
+  if(!slider) return;
+  function updateTransformerModel(){
+    const ratio=Number(slider.value);
+    const v1=11000, apparentPower=1000000;
+    const v2=v1/ratio;
+    const i1=apparentPower/(Math.sqrt(3)*v1);
+    const i2=apparentPower/(Math.sqrt(3)*v2);
+    document.getElementById("txRatioOut").textContent=ratio.toFixed(1)+" : 1";
+    document.getElementById("txVs").textContent=Math.round(v2).toLocaleString()+" V";
+    document.getElementById("txIp").textContent=i1.toFixed(1)+" A";
+    document.getElementById("txIs").textContent=i2.toFixed(1)+" A";
+    document.getElementById("txVoltageBar").setAttribute("width",(450/ratio).toFixed(1));
+  }
+  slider.addEventListener("input",updateTransformerModel);
+  updateTransformerModel();
+})();
+
 function setLanguage(language) {
   const isOromo = language === "om";
 
