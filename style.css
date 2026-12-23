@@ -1175,3 +1175,79 @@ button, .language, .menu-toggle, .eme-action {
   }
 }
 
+
+
+/* SITE-WIDE RESPONSIVE SAFETY — shared by homepage and curriculum pages */
+html, body {
+  max-width: 100%;
+}
+body {
+  overflow-x: clip;
+}
+header nav {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+header nav a,
+header nav button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+h1, h2, h3, p, li, td, th, a, button {
+  overflow-wrap: anywhere;
+}
+pre, .eq, .equation, .formula {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.tablewrap, .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  max-width: 100%;
+}
+iframe, video, img, svg, canvas {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  header .head,
+  header .header-inner {
+    align-items: flex-start;
+  }
+  header nav {
+    width: 100%;
+    gap: 8px;
+    align-items: stretch;
+  }
+  header nav a,
+  header nav button {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--pale, #f0f6fa);
+    line-height: 1.4;
+  }
+  header nav a:focus-visible,
+  header nav button:focus-visible {
+    outline-offset: 2px;
+  }
+  .wrap {
+    max-width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  body {
+    font-size: 15px;
+  }
+  header nav a,
+  header nav button {
+    font-size: .82rem;
+  }
+  th, td {
+    padding: 9px 10px;
+  }
+}
