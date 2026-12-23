@@ -85,8 +85,6 @@
  let start=false,stopOk=true,overloadOk=true,hold=false,coil=false;
  function render(){const command=stopOk&&overloadOk&&(start||hold);coil=command;if(coil)hold=true;else hold=false;byId("dolState").textContent="Contactor: "+(coil?"ENERGIZED":"DE-ENERGIZED");byId("dolExplanation").textContent=coil?"Control path is healthy and START or AUX HOLD maintains the coil command.":"The control path is open or no start/holding command is present; the coil is de-energized.";}
  byId("dolStart").addEventListener("click",()=>{start=true;render()});byId("dolRelease").addEventListener("click",()=>{start=false;render()});byId("dolStop").addEventListener("click",()=>{stopOk=false;start=false;render()});byId("dolStopReset").addEventListener("click",()=>{stopOk=true;render()});byId("dolTrip").addEventListener("click",()=>{overloadOk=false;start=false;render()});byId("dolReset").addEventListener("click",()=>{overloadOk=true;render()});render();
-})();
-
  const quiz=byId("dolQuiz"),check=byId("dolQuizCheck"),result=byId("dolQuizResult");
  check.addEventListener("click",()=>{const answers=["b","a","c"];let score=0,count=0;answers.forEach((answer,i)=>{const selected=quiz.querySelector('input[name="dq'+(i+1)+'"]:checked');if(selected){count++;if(selected.value===answer)score++;}});result.textContent=count<3?"Answer all three questions ("+count+"/3).":"Your score: "+score+"/3";});
  quiz.addEventListener("reset",()=>result.textContent="");
