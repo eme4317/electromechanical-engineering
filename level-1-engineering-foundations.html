@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Mathematics, Science & Computing | EME Level 1</title>
+<meta name="description" content="Advanced EME Level 1 curriculum: engineering mathematics, physics, computational methods, modelling, worked examples, practical competencies and assessments.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/level-1-engineering-foundations.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+<style>
+:root{--n:#102d45;--b:#176b87;--t:#138a8a;--p:#eaf3f6;--line:#d8e4e9;--ink:#263946}
+*{box-sizing:border-box}body{margin:0;background:#f6f9fb;color:var(--ink);font:16px/1.72 Arial,Helvetica,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}.top{background:var(--n);color:#e8f2f6;padding:8px 0;font-size:.85rem}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--n);font-weight:800}.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav a{color:var(--n);text-decoration:none;font-weight:700;font-size:.9rem}
+button{border:0;background:var(--n);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700}
+.hero{background:linear-gradient(125deg,#102d45,#176b87);color:#fff;padding:54px 0}.eyebrow{color:#a8eee7;text-transform:uppercase;letter-spacing:.12em;font-size:.77rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.13;margin:12px 0;max-width:850px}.hero p{max-width:820px;color:#e3eef3}
+.hero a{display:inline-block;margin:8px 8px 0 0;padding:10px 15px;border:1px solid #c7e2e9;border-radius:8px;color:#fff;text-decoration:none;font-weight:700}
+main section{padding:42px 0}.soft{background:#edf4f7}.intro{max-width:850px;margin-bottom:25px}.kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t);font-weight:800}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.2;color:var(--n);margin:7px 0 12px}h3{color:var(--b);line-height:1.3;margin:0 0 10px}h4{color:var(--n);margin:18px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 5px 18px #102d450a}
+.card p:first-of-type{margin-top:4px}.card ul{padding-left:21px;margin:8px 0}.card li{margin:4px 0}
+.callout{background:#eaf5f4;border-left:4px solid var(--t);padding:13px 15px;border-radius:7px;margin:15px 0}
+.warning{background:#fff6e7;border-left:4px solid #bd8625;padding:14px 16px;border-radius:7px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--n);color:#fff}tr:nth-child(even) td{background:#f7fafb}
+.eq{background:#f1f6f8;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-family:Consolas,monospace;overflow-wrap:anywhere;color:#173c52}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;padding:10px 12px 10px 48px;position:relative;border-bottom:1px solid var(--line)}.steps li:before{content:counter(step);position:absolute;left:8px;top:9px;background:var(--p);color:var(--b);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800}
+.footer{background:var(--n);color:#e4eef3;padding:25px 0}.footer a{color:#a8eee7}
+.small{font-size:.92rem;color:#60727d}.pill{display:inline-block;background:var(--p);color:var(--b);padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:800;margin:2px}
+[hidden]{display:none!important}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main section{padding:34px 0}.head{padding:10px 0}nav{gap:9px}nav a{font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="en">EME · Advanced curriculum · Level 1</span><span class="om" hidden>EME · Sagantaa barnootaa sadarkaa ol'aanaa · Sadarkaa 1</span></div></div>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="images/eme-logo.svg" alt=""><span>EME | Electromechanical</span></a><nav aria-label="Main navigation"><a href="index.html"><span class="en">Home</span><span class="om" hidden>Jalqaba</span></a><a href="advanced-electromechanical-roadmap.html"><span class="en">Master Roadmap</span><span class="om" hidden>Karaa Barnootaa</span></a><a href="learning-library.html"><span class="en">Library</span><span class="om" hidden>Kuusaa</span></a><button id="lang" type="button">Afaan Oromoo</button></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow"><span class="en">Level 01 · Engineering foundations</span><span class="om" hidden>Sadarkaa 01 · Bu'uura injinariingii</span></div>
+<h1><span class="en">Engineering Science &amp; Mathematical Foundations</span><span class="om" hidden>Saayinsii Injinariingii fi Bu'uura Herregaa</span></h1>
+<p><span class="en">Build the mathematical, physical and computational capability required to describe real systems, formulate engineering models, solve equations, interpret measurements and defend technical decisions.</span><span class="om" hidden>Dandeettii herregaa, fiiziksii fi kompiitaraa sirnoota dhugaa ibsuuf, moodeela injinariingii qopheessuuf, walqixxaattoo furuuf, safartuu hiikuuf fi murtii teeknikaa ragaan deeggaruuf barbaachisu ijaari.</span></p>
+<a href="#curriculum"><span class="en">Explore curriculum ↓</span><span class="om" hidden>Sagantaa barnootaa ilaali ↓</span></a><a href="advanced-electromechanical-roadmap.html"><span class="en">Back to roadmap</span><span class="om" hidden>Gara karaa barnootaatti deebi'i</span></a>
+</div></section>
+
+<section id="curriculum"><div class="wrap"><div class="intro"><div class="kicker">01 · Core knowledge domains</div><h2><span class="en">Curriculum structure</span><span class="om" hidden>Caasaa sagantaa barnootaa</span></h2><p><span class="en">The subject groups below follow the source roadmap. Depth increases from concept explanation to mathematical formulation, numerical solution, interpretation and engineering application.</span><span class="om" hiddenD> </span><span class="om" hidden>Gareewwan barnootaa armaan gadii karaa barnootaa bu'uuraa hordofu. Barnoonni yaada ibsuu irraa gara qindoomina herregaa, furmaata lakkoofsaa, hiika bu'aa fi hojii irra oolmaa injinariingii bal'ata.</span></p></div>
+<div class="grid">
+<article class="card"><h3>1.1 Advanced Engineering Mathematics</h3><p>Mathematics is the language used to represent physical behaviour, quantify relationships and solve design and analysis problems.</p><ul><li>Differential and integral calculus; single- and multivariable functions</li><li>Ordinary and partial differential equations</li><li>Linear algebra, matrices, eigenvalues and eigenvectors</li><li>Complex numbers, phasors and complex impedance</li><li>Numerical methods and computational mathematics</li><li>Probability, statistical analysis and uncertainty</li><li>Vector calculus: gradient, divergence, curl and line / surface integrals</li><li>Laplace and Fourier transforms</li><li>Engineering optimisation and constrained design</li></ul><div class="callout"><strong>Competency:</strong> select a suitable mathematical method, state assumptions, solve correctly, check units and interpret the physical meaning.</div></article>
+<article class="card"><h3>1.2 Engineering Physics</h3><p>Physics explains the mechanisms behind electrical, mechanical, thermal and fluid systems.</p><ul><li>Classical mechanics: force, motion, energy, momentum and equilibrium</li><li>Electricity and magnetism: fields, circuits, induction and electromagnetic effects</li><li>Thermodynamics: properties, state, energy, work and heat</li><li>Heat transfer: conduction, convection and radiation</li><li>Fluid mechanics: pressure, flow, continuity and energy</li><li>Waves, oscillations and mechanical vibrations</li><li>Engineering materials: strength, stiffness, conductivity and thermal properties</li></ul><div class="callout"><strong>Competency:</strong> connect physical laws to measurable behaviour and recognise where ideal assumptions stop being valid.</div></article>
+<article class="card"><h3>1.3 Engineering Computing</h3><p>Computing supports repeatable calculations, data analysis, simulation and technical communication.</p><ul><li>Programming fundamentals: variables, types, operators and control flow</li><li>Python programming for engineering calculations</li><li>MATLAB or GNU Octave for numerical work</li><li>Numerical computation and algorithm design</li><li>Engineering data analysis and plotting</li><li>Data validation, file handling and reproducible workflows</li><li>Technical documentation and clear presentation of results</li></ul><div class="callout"><strong>Competency:</strong> write, test and explain a small program that solves an engineering problem and reports traceable results.</div></article>
+<article class="card"><h3>1.4 Practical Competencies</h3><p>Knowledge is demonstrated by doing engineering work, not by memorising equations.</p><ul><li>Solve mathematical problems related to engineering systems</li><li>Develop mathematical models of physical systems</li><li>Write basic engineering programs</li><li>Analyse and interpret experimental data</li><li>Apply scientific principles to practical engineering problems</li><li>Estimate uncertainty and distinguish measurement from assumption</li><li>Present calculations with units, diagrams and reasoned conclusions</li></ul><div class="callout"><strong>Expected outcome:</strong> a reliable foundation in mathematics, physics and computing for advanced engineering study.</div></article>
+</div></div></section>
+
+<section class="soft"><div class="wrap"><div class="intro"><div class="kicker">02 · Mathematical toolkit</div><h2>Governing methods and engineering meaning</h2><p class="small">The equations are starting tools. Learners must also know the assumptions, boundary conditions, units and physical interpretation associated with each model.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Typical engineering use</th><th>What to interpret</th></tr></thead><tbody>
+<tr><td>Differentiation</td><td>Velocity from position; acceleration; rate of temperature or current change.</td><td>Instantaneous rate and sign / direction.</td></tr>
+<tr><td>Integration</td><td>Displacement from velocity; energy from power; total charge from current.</td><td>Accumulated quantity and integration limits.</td></tr>
+<tr><td>Differential equations</td><td>Motor transients, thermal response, vibration and fluid-system dynamics.</td><td>Initial conditions, time constant, stability and response.</td></tr>
+<tr><td>Linear algebra</td><td>Simultaneous circuit equations, coordinate transformations and state-space models.</td><td>Solution existence, rank, conditioning and physical meaning.</td></tr>
+<tr><td>Complex numbers / phasors</td><td>Sinusoidal AC steady-state circuits and impedance calculations.</td><td>Magnitude, phase and frequency assumptions.</td></tr>
+<tr><td>Laplace transform</td><td>Linear time-invariant system analysis and transfer functions.</td><td>Initial conditions, poles, zeros and stability.</td></tr>
+<tr><td>Fourier analysis</td><td>Frequency content, vibration, harmonics and signal analysis.</td><td>Frequency components, amplitude and spectral limitations.</td></tr>
+<tr><td>Numerical methods</td><td>Equations without closed-form solutions, data fitting and simulation.</td><td>Convergence, error, step size and numerical stability.</td></tr>
+<tr><td>Statistics</td><td>Experimental results, repeatability, uncertainty and reliability data.</td><td>Spread, bias, confidence and sample limitations.</td></tr>
+<tr><td>Optimisation</td><td>Design trade-offs involving cost, mass, efficiency or performance.</td><td>Objective, constraints, feasible region and sensitivity.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:25px">Essential relationships used across the discipline</h3>
+<div class="grid">
+<div class="card"><strong>Newton's second law</strong><div class="eq">ΣF = m a</div><p class="small">Net force determines translational acceleration for constant mass.</p></div>
+<div class="card"><strong>Rotational dynamics</strong><div class="eq">ΣT = J α</div><p class="small">Net torque determines angular acceleration for a rigid body about a fixed axis.</p></div>
+<div class="card"><strong>Electrical power</strong><div class="eq">p(t) = v(t) i(t)</div><p class="small">Instantaneous electrical power; sign convention matters.</p></div>
+<div class="card"><strong>First law of thermodynamics</strong><div class="eq">ΔE = Q − W</div><p class="small">For a closed system using heat into and work out of the system as positive.</p></div>
+<div class="card"><strong>Continuity (incompressible flow)</strong><div class="eq">A₁V₁ = A₂V₂</div><p class="small">Steady incompressible flow through a streamtube, with suitable one-dimensional section averages.</p></div>
+<div class="card"><strong>Fourier heat conduction</strong><div class="eq">qₓ = −k A (dT/dx)</div><p class="small">One-dimensional form; heat flows down the temperature gradient.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="intro"><div class="kicker">03 · Worked engineering examples</div><h2>Calculation method and result checks</h2><p class="small">These short examples demonstrate the expected calculation discipline. Full subject chapters will expand the derivations, boundary conditions and design implications.</p></div>
+<div class="card"><h3>Example A · First-order thermal response</h3><p>A lumped thermal system is modelled by a first-order response with time constant τ = 120 s. Its temperature difference from ambient initially is 40 °C. For a step change in surroundings, the excess temperature follows θ(t) = θ₀e<sup>−t/τ</sup>.</p><div class="eq">θ(120) = 40 e⁻¹ = 14.72 °C (approximately)</div><p><strong>Interpretation:</strong> after one time constant, about 36.8% of the initial temperature difference remains. The model assumes a uniform system temperature and constant properties; it may not represent a body with strong internal temperature gradients.</p></div>
+<div class="card" style="margin-top:15px"><h3>Example B · Resultant force</h3><p>Two perpendicular forces act at a point: Fₓ = 30 N and Fᵧ = 40 N.</p><div class="eq">R = √(Fₓ² + Fᵧ²) = √(30² + 40²) = 50 N</div><div class="eq">θ = tan⁻¹(40/30) = 53.13° above the +x axis</div><p><strong>Checks:</strong> the resultant is larger than either component and smaller than their arithmetic sum. The angle is measured from the positive x-axis.</p></div>
+<div class="card" style="margin-top:15px"><h3>Example C · Basic engineering data analysis</h3><p>Five repeated measurements are 9.8, 10.0, 10.1, 9.9 and 10.2 units.</p><div class="eq">Mean = (9.8 + 10.0 + 10.1 + 9.9 + 10.2) / 5 = 10.0</div><p><strong>Interpretation:</strong> the mean describes the central value, but it does not alone establish measurement accuracy. The instrument calibration, resolution, environmental effects and sample spread must also be assessed.</p></div>
+</div></section>
+
+<section class="soft"><div class="wrap"><div class="intro"><div class="kicker">04 · Modelling and computation</div><h2>From physical system to validated model</h2></div>
+<ol class="steps"><li><strong>Define the engineering question.</strong> State the purpose, outputs, operating range and acceptable error.</li><li><strong>Choose a system boundary.</strong> Identify what is inside the model and what is treated as an external input.</li><li><strong>State assumptions.</strong> Examples include constant properties, negligible losses, rigid components or steady operation. Explain why each is acceptable.</li><li><strong>Apply governing laws.</strong> Use conservation of mass, energy, momentum, charge or constitutive relationships as appropriate.</li><li><strong>Formulate equations.</strong> Define symbols, units, parameters, initial conditions and boundary conditions.</li><li><strong>Solve analytically or numerically.</strong> Select a method suitable for the model and the required accuracy.</li><li><strong>Verify the solution.</strong> Check units, limiting cases, numerical convergence and independent estimates.</li><li><strong>Validate against evidence.</strong> Compare model predictions with measurements or a trusted reference and explain differences.</li><li><strong>Communicate limitations.</strong> State where the model should not be used without revision.</li></ol>
+<h3>Recommended free-first toolchain</h3><div class="tablewrap"><table><thead><tr><th>Tool</th><th>Learning application</th><th>Good practice</th></tr></thead><tbody>
+<tr><td>Python</td><td>Programming, data analysis, plotting and numerical methods.</td><td>Use documented code, test cases and labelled plots.</td></tr>
+<tr><td>GNU Octave</td><td>Matrix operations, numerical methods and MATLAB-style computation.</td><td>Check dimensions, solver settings and numerical tolerances.</td></tr>
+<tr><td>LibreOffice Calc</td><td>Tabulation, statistics, graphing and calculation records.</td><td>Label units and retain formulas rather than only final values.</td></tr>
+<tr><td>OpenModelica</td><td>Dynamic physical-system modelling.</td><td>Document model assumptions, parameters and solver settings.</td></tr>
+<tr><td>Scilab / Xcos</td><td>Numerical and control-system simulation.</td><td>Compare simulated behaviour with hand calculations.</td></tr>
+</tbody></table></div><p class="small">Software availability, features and licensing can change. EME should prioritise free and open-source options where practical and should not imply that every package is required.</p>
+</div></section>
+
+<section><div class="wrap"><div class="intro"><div class="kicker">05 · Practical learning</div><h2>Laboratory and applied competencies</h2><p>Practical tasks must be selected for the learner's facilities and skill level. Electrical and mechanical hazards require appropriate supervision and risk controls.</p></div>
+<div class="grid">
+<div class="card"><h3>Mathematics and computing exercises</h3><ul><li>Write a script to solve a system of simultaneous linear equations.</li><li>Compare an analytical solution of a first-order ODE with a numerical solution.</li><li>Calculate mean, standard deviation and a simple uncertainty estimate from repeated readings.</li><li>Plot a measured or supplied engineering dataset and explain its trend.</li></ul></div>
+<div class="card"><h3>Physics and measurement exercises</h3><ul><li>Measure dimensions and mass, calculate density and estimate uncertainty.</li><li>Investigate cooling behaviour using a safe temperature sensor and low-temperature setup.</li><li>Compare predicted and measured motion for a low-energy mechanics experiment.</li><li>Record units, instrument resolution, calibration status and environmental conditions.</li></ul></div>
+<div class="card"><h3>Engineering modelling exercises</h3><ul><li>Model a simple mass-spring-damper system.</li><li>Model a thermal system using an energy balance.</li><li>Compare ideal and non-ideal assumptions for a simple flow problem.</li><li>Prepare a model verification note identifying equations and limitations.</li></ul></div>
+<div class="card"><h3>Technical communication</h3><ul><li>Prepare a calculation sheet with assumptions, equations, units and checks.</li><li>Produce labelled graphs with title, axes, units and legend.</li><li>Write a concise laboratory report separating method, results and discussion.</li><li>Explain uncertainty and limitations without overstating precision.</li></ul></div>
+</div></div></section>
+
+<section class="soft"><div class="wrap"><div class="intro"><div class="kicker">06 · Assessment</div><h2>Assignments and mastery checks</h2></div>
+<div class="tablewrap"><table><thead><tr><th>Assessment area</th><th>Evidence expected</th><th>Mastery indicator</th></tr></thead><tbody>
+<tr><td>Mathematical reasoning</td><td>Correct formulation, derivation and solution.</td><td>Method is appropriate and assumptions are stated.</td></tr>
+<tr><td>Physical interpretation</td><td>Explanation of what the result means in the real system.</td><td>Result is connected to physical behaviour and limitations.</td></tr>
+<tr><td>Computational skill</td><td>Readable, tested program or spreadsheet.</td><td>Outputs are reproducible and checked independently.</td></tr>
+<tr><td>Measurement and data</td><td>Traceable records, units, plots and uncertainty discussion.</td><td>Measurement limitations are recognised.</td></tr>
+<tr><td>Engineering communication</td><td>Clear report, labelled figures and defensible conclusion.</td><td>Another learner can follow and audit the work.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:25px">Challenge assignment</h3><div class="card"><p><strong>Task:</strong> develop and compare two mathematical models for a physical process selected by the learner (for example, cooling of a small object, motion of a damped mass-spring system, or charging of a low-voltage RC circuit).</p><p><strong>Submission:</strong> problem statement, assumptions, governing equations, parameter definitions, analytical or numerical solution, graph, verification check, discussion of model limitations and a short technical report.</p><p><strong>Assessment:</strong> correctness of model, transparent calculations, computational quality, physical interpretation, evidence-based validation and clarity.</p></div>
+</div></section>
+
+<section><div class="wrap"><div class="warning"><strong>Safety, standards and academic status.</strong> This learning page is educational. Do not perform experiments involving mains electricity, high pressure, hazardous temperatures, rotating machinery or other dangerous energy sources without suitable facilities, competent supervision, risk assessment and protective measures. This roadmap is not an accredited qualification or professional licence. Consult applicable regulations, recognised standards, equipment manuals and institutional safety procedures.</div><p style="margin-top:22px"><a href="advanced-electromechanical-roadmap.html">← Return to the Advanced EME Roadmap</a></p></div></section>
+</main>
+<footer class="footer"><div class="wrap">EME | Electromechanical · Learn · Build · Maintain</div></footer>
+<script>
+(()=>{const b=document.getElementById('lang');let current='en';function setLang(v){current=v;document.querySelectorAll('.en').forEach(x=>x.hidden=v!=='en');document.querySelectorAll('.om').forEach(x=>x.hidden=v!=='om');document.documentElement.lang=v;b.textContent=v==='en'?'Afaan Oromoo':'English'}b.addEventListener('click',()=>setLang(current==='en'?'om':'en'));setLang('en')})();
+</script>
+</body></html>
