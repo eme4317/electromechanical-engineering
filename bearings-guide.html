@@ -85,6 +85,26 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 <p class="om" hidden>Bearing qaama maashinii sochii wal-irraa qaamolee lama gidduu jiru deeggaruu fi qajeelchuudha. Sirna naanna'u keessatti yeroo baay'ee shafitii deeggaruun akka naanna'u taasisa. Bearing sochii sararaas qajeelchuu danda'a. Walitti bu'iinsa guutumaan hin balleessu; daangaa dizaayinii isaa keessatti walitti bu'iinsa, fe'umsa, ho'a fi sochii to'ata.</p>
 <div class="note"><strong class="en">Remember:</strong><strong class="om" hidden>Yaadadhu:</strong> <span class="en">Correct bearing life depends on the bearing itself, shaft and housing accuracy, installation, lubrication, cleanliness, load and operating conditions.</span><span class="om" hidden>Umuriin bearing sirrii ta'uun bearing mataa isaa, sirrii ta'uu shafitii fi housing, ijaarsa, zayita dibuu, qulqullina, fe'umsa fi haala hojii irratti hundaa'a.</span></div><figure class="diagram"><img src="images/bearing-cutaway.svg" width="1000" height="520" alt="Cutaway illustration of a deep-groove ball bearing showing outer ring, inner ring, balls and cage"><figcaption><span class="en">Deep-groove ball bearing: outer ring, inner ring, rolling balls and cage. Schematic illustration, not to scale.</span><span class="om" hidden>Bearing kubbaa deep-groove: outer ring, inner ring, kubbaa maraman fi cage. Fakkii yaadaa qofa; safartuu dhugaa miti.</span></figcaption></figure></section>
 <section class="content" id="types"><div class="kicker">02 · Types</div><h2><span class="en">Main bearing families</span><span class="om" hidden>Maatii bearing ijoo</span></h2>
+<figure class="diagram" style="margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px" aria-labelledby="bearing-cutaway-caption">
+<svg viewBox="0 0 820 330" role="img" aria-labelledby="bearing-cutaway-title bearing-cutaway-desc" style="width:100%;height:auto">
+<title id="bearing-cutaway-title">Simplified radial ball bearing cutaway</title>
+<desc id="bearing-cutaway-desc">A cross-sectional schematic labels the inner ring, outer ring, rolling balls, cage and radial load direction.</desc>
+<circle cx="275" cy="160" r="126" fill="#e8eef4" stroke="#1264a3" stroke-width="20"/>
+<circle cx="275" cy="160" r="82" fill="#f8fbfd" stroke="#087b83" stroke-width="18"/>
+<circle cx="275" cy="34" r="14" fill="#85e5de" stroke="#0b1f3a" stroke-width="3"/>
+<circle cx="401" cy="160" r="14" fill="#85e5de" stroke="#0b1f3a" stroke-width="3"/>
+<circle cx="275" cy="286" r="14" fill="#85e5de" stroke="#0b1f3a" stroke-width="3"/>
+<circle cx="149" cy="160" r="14" fill="#85e5de" stroke="#0b1f3a" stroke-width="3"/>
+<path d="M275 12V-2M275 308V324" stroke="#526579" stroke-width="2"/>
+<path d="M450 160H560" stroke="#b7791f" stroke-width="4"/><path d="M560 160L546 151V169Z" fill="#b7791f"/>
+<text x="570" y="155" font-size="17" fill="#8a5a12" font-weight="700">Radial load</text>
+<path d="M350 70L490 35H610" fill="none" stroke="#1264a3" stroke-width="2"/><text x="620" y="40" font-size="17" fill="#1264a3">Outer ring</text>
+<path d="M320 110L490 95H610" fill="none" stroke="#087b83" stroke-width="2"/><text x="620" y="100" font-size="17" fill="#087b83">Inner ring</text>
+<path d="M275 34L480 215H610" fill="none" stroke="#0b1f3a" stroke-width="2"/><text x="620" y="220" font-size="17" fill="#0b1f3a">Rolling element</text>
+<path d="M275 70L455 270H610" fill="none" stroke="#526579" stroke-width="2"/><text x="620" y="275" font-size="17" fill="#526579">Cage (schematic)</text>
+<text x="275" y="165" text-anchor="middle" font-size="17" fill="#0b1f3a">Shaft</text>
+</svg>
+<figcaption id="bearing-cutaway-caption"><span class="en">Simplified radial ball-bearing cross-section. Real bearing geometry, seals, cage design and load distribution vary by type and manufacturer.</span><span class="om" hidden>Fakkii kutaa keessaa bearing kubbaa radial salphaa. Boca, seal, cage fi qoodinsi fe'umsa bearing dhugaa gosaa fi oomishtaa irratti hundaa'a.</span></figcaption></figure>
 <h3><span class="en">Rolling-element bearings</span><span class="om" hidden>Bearing qaamolee maraman qabu</span></h3>
 <p class="en">Rolling bearings place balls or rollers between inner and outer raceways. Rolling contact usually produces lower starting friction than plain sliding contact. The cage spaces and guides the rolling elements; it is not normally intended to carry the main load.</p>
 <p class="om" hidden>Rolling bearing kubbaa ykn roolarii raceway keessaa fi alaa gidduutti kaa'a. Wal-qunnamtiin maramuu yeroo jalqabaatti walitti bu'iinsa sliding irraa xiqqaa qabaachuu danda'a. Cage qaamolee maraman addaan qooda fi qajeelcha; yeroo baay'ee fe'umsa ijoo baachuuf hin qophoofne.</p>
@@ -126,6 +146,18 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 <p class="en">A ball bearing has a catalogue dynamic load rating C = 25 kN and an application equivalent dynamic load P = 5 kN. Assume a constant speed of 1,500 rpm. Estimate its basic L10 rating life.</p>
 <p class="om" hidden>Bearing kubbaa tokko dynamic load rating C = 25 kN fi equivalent dynamic load P = 5 kN qaba. Saffisni isaa 1,500 rpm dha. Umurii rating bu'uuraa L10 tilmaami.</p>
 <div class="formula">L10 = (C / P)³ = (25 / 5)³ = 125 million revolutions<br>L10h = (125,000,000 × 1) / (60 × 1,500) ≈ 1,389 hours</div>
+<div class="note" style="padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff">
+<h3><span class="en">Interactive L10 bearing-life estimator</span><span class="om" hidden>Tilmaama umurii bearing L10 wal-qunnamtii qabu</span></h3>
+<p class="en">Use catalogue dynamic load rating C, equivalent dynamic load P and constant rotational speed. Choose the exponent for the bearing type.</p><p class="om" hidden>Dynamic load rating C, equivalent dynamic load P fi saffisa naannawaa dhaabbataa galchi. Exponent gosa bearing filadhu.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<label>C — dynamic rating (kN)<input id="bg-c" type="number" min="0.001" step="0.1" value="25" style="display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+<label>P — equivalent load (kN)<input id="bg-p" type="number" min="0.001" step="0.1" value="5" style="display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+<label>Speed (rpm)<input id="bg-n" type="number" min="0.1" step="1" value="1500" style="display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+<label>Life exponent p<select id="bg-exp" style="display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"><option value="3">Ball bearing (p = 3)</option><option value="3.3333333333">Roller bearing (p = 10/3)</option></select></label>
+</div>
+<p id="bg-life-result" role="status" aria-live="polite" style="padding:12px;background:#eaf6f7;border-radius:8px">Estimated L10 life will appear here.</p>
+<p class="en"><strong>Limitations:</strong> this is the basic ISO-style rating-life relationship for a suitable application, not a guaranteed service life. It assumes the correct equivalent load and catalogue rating. Reliability, lubrication, contamination, misalignment, temperature, shock loads, static capacity and manufacturer corrections may govern selection. Do not use this estimator alone to approve a machine.</p><p class="om" hidden><strong>Daangaa:</strong> kun hariiroo umurii rating bu'uuraa hojii mijataa keessatti fayyadamu dha; umurii tajaajilaa mirkanaa'e miti. Fe'umsa wal-qixa fi rating kataloogii sirrii barbaada. Amanamummaa, dibata, xurii, wal-simuu dhabuu, ho'a, shock load, static capacity fi sirreeffamni oomishtaa filannoo irratti dhiibbaa qabu. Meeshaa kana qofa fayyadamuun maashinii hin raggaasisin.</p>
+</div>
 <p class="en">Estimated basic rating life: approximately <strong>1,389 operating hours</strong> under the stated assumptions. This is a statistical basic rating, not a guaranteed replacement interval or a prediction of an individual bearing's actual life.</p>
 <p class="om" hidden>Umuriin rating bu'uuraa tilmaamaan <strong>sa'aatii hojii 1,389</strong> dha; kun haala kenname irratti hundaa'a. Inni tilmaama istaatistikii dha; yeroo bakka buusaa mirkanaa'e ykn umurii bearing dhuunfaa dhugaa miti.</p>
 <div class="note"><strong class="en">Important:</strong><strong class="om" hidden>Barbaachisaa:</strong> <span class="en">Do not calculate a real bearing life from this formula without the correct equivalent load, catalogue rating, application factors and relevant standard method.</span><span class="om" hidden>Fe'umsa wal-qixa, rating kataloogii, application factor fi mala istaandardii sirrii malee foormulaa kanaan umurii bearing dhugaa hin shallagin.</span></div></section>
@@ -188,5 +220,20 @@ figure.diagram{margin:18px auto 4px;padding:12px;background:#f7fafc;border:1px s
 const languageBtn=document.getElementById("languageBtn");let currentLanguage="en";
 function setLanguage(language){currentLanguage=language;document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");document.documentElement.lang=language;languageBtn.textContent=language==="en"?"Afaan Oromoo":"English";document.title=language==="en"?"Bearings: Types, Selection, Installation and Maintenance | EME":"Bearing: Gosoota, Filannoo, Ijaarsa fi Kunuunsa | EME";}
 languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om":"en"));setLanguage("en");
-</script>  <script src="tutorial-ui.js" defer></script>
+</script><script>
+(function(){
+const ids=["bg-c","bg-p","bg-n","bg-exp"].map(id=>document.getElementById(id));
+const out=document.getElementById("bg-life-result");
+function update(){
+ const C=Number(ids[0].value),P=Number(ids[1].value),n=Number(ids[2].value),p=Number(ids[3].value);
+ if(ids.slice(0,3).some(el=>el.value==="")||![C,P,n,p].every(Number.isFinite)||C<=0||P<=0||n<=0){out.textContent="Enter positive values for C, P and speed.";return;}
+ if(P>C){out.textContent="Warning: equivalent dynamic load exceeds catalogue dynamic rating. Recheck the selection; the mathematical estimate is not an approval.";return;}
+ const millions=Math.pow(C/P,p),hours=millions*1e6/(60*n);
+ const rev=millions>=1e6?millions.toExponential(3):millions.toLocaleString(undefined,{maximumFractionDigits:2});
+ out.textContent="Basic L10 life: "+rev+" million revolutions · "+hours.toLocaleString(undefined,{maximumFractionDigits:1})+" operating hours. Statistical rating only; actual life may be lower or higher.";
+}
+ids.forEach(el=>el.addEventListener("input",update));ids[3].addEventListener("change",update);update();
+})();
+</script>
+  <script src="tutorial-ui.js" defer></script>
 </body></html>
