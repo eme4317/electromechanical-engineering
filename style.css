@@ -1368,3 +1368,9 @@ footer a{display:inline-block;padding:5px 0}
  .quick-start-card{transition:none}
  .quick-start-card:hover{transform:none}
 }
+
+/* Ensure the homepage's accessible hamburger button reveals its navigation. */
+@media(max-width:1050px){
+ .js .navigation.open{display:flex!important}
+ .js .navigation:not(.open){display:none!important}
+}
