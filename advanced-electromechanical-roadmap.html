@@ -93,7 +93,7 @@ tr:nth-child(even) td{background:#f7fafb}
 <a href="learning-library.html"><span class="en">Learning Library</span><span class="om" hidden>Kuusaa Barnootaa</span></a>
 <a href="about.html"><span class="en">About</span><span class="om" hidden>Waa'ee keenya</span></a>
 <a href="contact.html"><span class="en">Contact</span><span class="om" hidden>Nu qunnamaa</span></a>
-<button class="lang-btn" id="languageToggle" type="button">Afaan Oromoo</button>
+<button class="lang-btn" id="languageToggle" type="button" aria-label="Switch language to Afaan Oromoo" aria-pressed="false">Afaan Oromoo</button>
 </nav></div></header>
 <main>
 <section class="road-hero"><div class="road-wrap">
@@ -240,6 +240,6 @@ tr:nth-child(even) td{background:#f7fafb}
 </main>
 <footer class="road-footer"><div class="road-wrap">EME | Electromechanical · Learn · Build · Maintain · <a href="index.html">Home</a></div></footer>
 <script>
-(()=>{const btn=document.getElementById('languageToggle');let lang='en';function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(el=>el.hidden=next!=='en');document.querySelectorAll('.om').forEach(el=>el.hidden=next!=='om');document.documentElement.lang=next;btn.textContent=next==='en'?'Afaan Oromoo':'English';}btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));setLanguage('en');})();
+(()=>{const btn=document.getElementById('languageToggle');let lang='en';function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(el=>el.hidden=next!=='en');document.querySelectorAll('.om').forEach(el=>el.hidden=next!=='om');document.documentElement.lang=next;btn.textContent=next==='en'?'Afaan Oromoo':'English';btn.setAttribute('aria-label',next==='en'?'Switch language to Afaan Oromoo':'Switch language to English');btn.setAttribute('aria-pressed',String(next==='om'));}btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));setLanguage('en');})();
 </script>
 </body></html>
