@@ -41,7 +41,41 @@
     if(brand)brand.setAttribute("aria-label",language==="om"?"Gara fuula jalqabaa EME":"EME homepage");
   }
   updateFooterLanguage();
-  new MutationObserver(updateFooterLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  function syncBilingualContent(){
+    var language=document.documentElement.lang==="om"?"om":"en";
+    document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
+    document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
+    document.querySelectorAll("[data-en][data-om]").forEach(function(el){
+      if(el.children.length===0)el.textContent=el.getAttribute("data-"+language);
+    });
+    updateFooterLanguage();
+  }
+  new MutationObserver(syncBilingualContent).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  syncBilingualContent();
+  var header=document.querySelector("header");
+  var headerNav=header&&header.querySelector("nav");
+  var bilingualContent=document.querySelector(".en,.om,[data-en][data-om]");
+  var existingLanguageButton=header&&Array.from(header.querySelectorAll("button")).some(function(btn){
+    return /afaan\\s*oromoo|switch language|english/i.test(btn.textContent+" "+btn.id+" "+btn.className);
+  });
+  if(headerNav&&bilingualContent&&!existingLanguageButton){
+    var languageButton=document.createElement("button");
+    languageButton.type="button";
+    languageButton.className="eme-auto-language-toggle";
+    languageButton.textContent="Afaan Oromoo";
+    languageButton.setAttribute("aria-label","Switch to Afaan Oromoo");
+    languageButton.setAttribute("aria-pressed","false");
+    languageButton.style.cssText="min-height:42px;padding:9px 12px;border:0;border-radius:8px;background:#087b83;color:#fff;font-weight:750;cursor:pointer";
+    headerNav.appendChild(languageButton);
+    languageButton.addEventListener("click",function(){
+      var next=document.documentElement.lang==="om"?"en":"om";
+      document.documentElement.lang=next;
+      languageButton.textContent=next==="en"?"Afaan Oromoo":"English";
+      languageButton.setAttribute("aria-label",next==="en"?"Switch to Afaan Oromoo":"Switch to English");
+      languageButton.setAttribute("aria-pressed",next==="om"?"true":"false");
+      syncBilingualContent();
+    });
+  }
   if(!document.getElementById("eme-global-footer-styles")){
     var style=document.createElement("style");style.id="eme-global-footer-styles";
     style.textContent=
