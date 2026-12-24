@@ -4,6 +4,10 @@
     var input=widget.querySelector('[data-input="'+name+'"]');
     return input?Number(input.value):NaN;
   }
+  function checked(widget,name){
+    var input=widget.querySelector('[data-input="'+name+'"]');
+    return !!(input&&input.checked);
+  }
   function text(widget,message){
     var output=widget.querySelector("[data-tool-result]");
     if(output)output.textContent=message;
@@ -36,6 +40,15 @@
       }
       var error=Math.abs(sim-ref)/ref*100;
       text(widget,"Relative difference from reference = "+error.toFixed(2)+"%");
+    }else if(type==="plc-permissive"){
+      var start=checked(widget,"start"),estop=checked(widget,"estop"),guard=checked(widget,"guard"),fault=checked(widget,"fault"),end=checked(widget,"end");
+      var state=!estop?(lang==="om"?"DHAABBII: emergency-stop hojiirra jira":"STOP: emergency stop active"):
+        !guard?(lang==="om"?"DHAABBII: guard banaadha":"STOP: guard is open"):
+        fault?(lang==="om"?"DHAABBII: fault jira":"STOP: fault is active"):
+        end?(lang==="om"?"DHAABBII: sensor dhuma ga'e":"STOP: end sensor reached"):
+        start?(lang==="om"?"HOJII: hayyamni hundi guutame":"RUN: all permissives satisfied"):
+        (lang==="om"?"DHAABBII: ajajni start hin kennamne":"STOP: no start request");
+      text(widget,state);
     }else if(type==="risk-matrix"){
       var severity=value(widget,"severity"),likelihood=value(widget,"likelihood");
       if(!Number.isInteger(severity)||!Number.isInteger(likelihood)||severity<1||severity>5||likelihood<1||likelihood>5){
