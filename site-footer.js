@@ -21,7 +21,7 @@
         '<a href="index.html#resources" data-footer-en="Study Resources" data-footer-om="Maddoota barnootaa">Study Resources</a>'+
         '<a href="learning-system.html" data-footer-en="Learning System" data-footer-om="Sirna barnootaa">Learning System</a>'+
         '<a href="learning-library.html" data-footer-en="Learning Library" data-footer-om="Kuusaa barnootaa">Learning Library</a>'+
-        '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+
+        '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+\n        '<a href="subject-learning-standard.html" data-footer-en="Learning Standard" data-footer-om="Istaandardii barnootaa">Learning Standard</a>'+
         '<a href="about.html" data-footer-en="About" data-footer-om="Waa’ee EME">About</a>'+
         '<a href="contact.html" data-footer-en="Contact" data-footer-om="Nu qunnamaa">Contact</a>'+
         '<a href="privacy.html" data-footer-en="Privacy" data-footer-om="Iccitii dhuunfaa">Privacy</a>'+
