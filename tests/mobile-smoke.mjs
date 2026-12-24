@@ -29,7 +29,7 @@ const failures = [];
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage();
-  page.on("pageerror", error => failures.push("Browser JavaScript error: " + error.message));
+  page.on("pageerror", error => failures.push("Browser JavaScript error on " + page.url() + ": " + error.message));
 
   for (const path of paths) {
     for (const width of [360, 390, 768, 1280]) {
@@ -179,7 +179,7 @@ try {
   if (!recalculatedAvailability || !recalculatedAvailability.includes("95.24%")) failures.push("Availability calculator did not recalculate to 95.24%");
 
   const availability = await page.locator("#availabilityResult").textContent();
-  if (!availability || !availability.includes("98.36%")) failures.push("Maintenance availability calculator returned unexpected result: " + availability);
+  if (!availability || !availability.includes("95.24%")) failures.push("Maintenance availability calculator returned unexpected result after input change: " + availability);
 
   const sitemapResponse = await page.request.get(base + "/sitemap.xml");
   const sitemapText = await sitemapResponse.text();
