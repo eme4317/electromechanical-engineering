@@ -125,8 +125,9 @@ try {
   for (const file of bilingualSummaryPages) {
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
     const toggle = page.locator("[data-curriculum-language-toggle]");
-    if (!(await toggle.count())) {
-      failures.push(file + " is missing its Afaan Oromoo summary switcher");
+    const toggleCount = await toggle.count();
+    if (toggleCount !== 1) {
+      failures.push(file + " should have exactly one Afaan Oromoo summary switcher; found " + toggleCount);
       continue;
     }
     await toggle.click();
