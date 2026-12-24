@@ -57,5 +57,6 @@
 <script>
 (function(){"use strict";var lang="en",btn=document.getElementById("language");function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-en][data-om]").forEach(function(el){el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});btn.textContent=next==="en"?"Afaan Oromo":"English";}btn.addEventListener("click",function(){setLanguage(lang==="en"?"om":"en");});})();
 </script>
+  <script src="site-footer.js" defer></script>
 </body>
 </html>
