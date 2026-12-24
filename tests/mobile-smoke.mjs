@@ -1,0 +1,99 @@
+import { chromium } from "playwright";
+
+const base = "http://127.0.0.1:4173";
+const paths = [
+  "/",
+  "/learning-system.html",
+  "/learning-library.html",
+  "/level-1-engineering-foundations.html",
+  "/level-8-research-professional-practice.html",
+  "/electrical-engineering-learning-path.html",
+  "/mechanical-engineering-learning-path.html",
+  "/industrial-automation.html",
+  "/maintenance-reliability.html",
+  "/design-simulation.html",
+  "/safety-practice.html",
+  "/contact.html"
+];
+const failures = [];
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", error => failures.push("Browser JavaScript error: " + error.message));
+
+  for (const path of paths) {
+    for (const width of [360, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
+      if (!response || !response.ok()) {
+        failures.push(path + " did not load at viewport " + width);
+        continue;
+      }
+      await page.waitForTimeout(100);
+      const layout = await page.evaluate(() => ({
+        width: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth
+      }));
+      if (layout.documentWidth > layout.width + 2 || layout.bodyWidth > layout.width + 2) {
+        failures.push(path + " horizontal overflow at " + width + "px: " + JSON.stringify(layout));
+      }
+    }
+  }
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  const menu = page.locator("#menuToggle");
+  if (await menu.count()) {
+    await menu.click();
+    if (await menu.getAttribute("aria-expanded") !== "true") failures.push("Homepage mobile menu did not open accessibly");
+    await page.keyboard.press("Escape");
+    if (await menu.getAttribute("aria-expanded") !== "false") failures.push("Homepage mobile menu did not close on Escape");
+  }
+
+  await page.goto(base + "/level-1-engineering-foundations.html", { waitUntil: "domcontentloaded" });
+  const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
+  if (await curriculumToggle.count()) {
+    await curriculumToggle.click();
+    const state = await page.evaluate(() => ({
+      lang: document.documentElement.lang,
+      oromoVisible: !document.querySelector(".curriculum-om").hidden,
+      englishHidden: document.querySelector(".curriculum-english").hidden
+    }));
+    if (state.lang !== "om" || !state.oromoVisible || !state.englishHidden) failures.push("Curriculum Afaan Oromoo toggle failed");
+  } else failures.push("Curriculum language switcher missing");
+
+  await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
+  const siteToggle = page.locator("[data-site-language-toggle]");
+  if (await siteToggle.count()) {
+    await siteToggle.click();
+    if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
+  } else failures.push("Electrical learning-path language button missing");
+
+  const checks = [
+    ["/electrical-engineering-learning-path.html", "[data-tool='three-phase-power'] [data-tool-result]", "5.54 kW"],
+    ["/mechanical-engineering-learning-path.html", "[data-tool='shaft-power'] [data-tool-result]", "1.571 kW"],
+    ["/design-simulation.html", "[data-tool='mesh-check'] [data-tool-result]", "2.40%"],
+    ["/safety-practice.html", "[data-tool='risk-matrix'] [data-tool-result]", "9/25"],
+    ["/industrial-automation.html", "[data-tool='plc-permissive'] [data-tool-result]", "RUN"]
+  ];
+  for (const [path, selector, expected] of checks) {
+    await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    const output = await page.locator(selector).textContent();
+    if (!output || !output.includes(expected)) failures.push(path + " interactive tool expected " + expected + " but returned " + output);
+  }
+
+  await page.goto(base + "/maintenance-reliability.html", { waitUntil: "domcontentloaded" });
+  const availability = await page.locator("#availabilityResult").textContent();
+  if (!availability || !availability.includes("98.36%")) failures.push("Maintenance availability calculator returned unexpected result: " + availability);
+
+  if (failures.length) {
+    console.error("EME browser checks failed:");
+    failures.forEach(item => console.error(" - " + item));
+    process.exitCode = 1;
+  } else {
+    console.log("EME browser checks passed: 12 pages, four viewport widths, mobile navigation, bilingual curriculum and interactive models.");
+  }
+} finally {
+  await browser.close();
+}
