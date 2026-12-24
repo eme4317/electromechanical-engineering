@@ -10,6 +10,100 @@ function init(){
  const languageButton=document.getElementById("systemLanguageToggle");
  const menuButton=document.getElementById("systemMenuToggle");
  const navigation=document.getElementById("systemNavigation");
+ const omTitles={
+  "Electric Motor Basics":"Bu'uura Mootara Elektirikii",
+  "Electrical Power & Energy":"Humna Elektirikii fi Anniisaa",
+  "Three-Phase Transformers":"Tiraansfoormaroota Faazii Sadii",
+  "Star-Delta Motor Starter":"Starter Mootaraa Star-Delta",
+  "Electrical Motors & Transformers Study Pack":"Qophii Barnootaa Mootorootaa fi Tiraansfoormarootaa",
+  "Arduino Automatic Transfer Switch Project":"Pirojektii Arduino Automatic Transfer Switch",
+  "DOL Motor Starter Project":"Pirojektii Starter Mootaraa DOL",
+  "Engineering Calculus for Electromechanical Systems":"Herrega Calculus Sirnoota Electromechanical",
+  "Linear Algebra and Complex Numbers":"Linear Algebra fi Lakkoofsota Complex",
+  "Numerical Methods and Engineering Computation":"Mala Lakkoofsaa fi Shallaggii Kompiitaraa",
+  "Engineering Statistics, Measurement and Uncertainty":"Istaatistiksii Injinariingii, Safartuu fi Hin-Mirkanoomina",
+  "Engineering Mechanics & Materials Foundations":"Bu'uura Makaaniksii fi Meeshaalee",
+  "Thermodynamics & Heat Transfer Foundations":"Bu'uura Thermodynamics fi Daddarbinsa Ho'aa",
+  "Advanced Electrical Circuit Analysis":"Xiinxala Sarkiyuutii Elektirikii Sadarkaa Olaanaa",
+  "Electrical Power Systems Protection":"Sirna Humna Elektirikii fi Eegumsa",
+  "Variable-Frequency Drives & Motor Control":"Drive Saffisa Jijjiiramaa fi To'annoo Mootaraa",
+  "Mechanical Shaft Design: Bending, Torsion & Fatigue":"Dizaayinii Shaft: Bending, Torsion fi Fatigue",
+  "Bearings: Selection, Life & Failure":"Bearings: Filannoo, Umurii fi Kufaatii",
+  "Pumps, Compressors & Fluid Systems":"Pumps, Compressors fi Sirna Dhangala'oo",
+  "Hydraulic & Pneumatic Power Transmission":"Dabarsa Humna Hydraulic fi Pneumatic",
+  "Refrigeration & Air Conditioning":"Refrigeration fi Air Conditioning",
+  "Steam & Gas Turbines: Energy Conversion":"Steam fi Gas Turbines: Jijjiirama Anniisaa",
+  "Industrial Instrumentation & Sensors":"Instrumentation Industirii fi Sensara",
+  "Control Systems Modelling & PID":"Moodeela Sirna To'annoo fi PID",
+  "PLC Conveyor Automation Design":"Dizaayinii Automation Conveyor PLC",
+  "Industrial Robotics & Kinematics":"Roobootiksii Industirii fi Kinematics",
+  "CAD Engineering Drawings & GD&T":"CAD, Fakkii Injinariingii fi GD&T",
+  "Finite Element Analysis: Structural Simulation":"Finite Element Analysis fi Simuleeshinii Caasaa",
+  "Digital Twins & Model-Based Systems Engineering":"Digital Twin fi MBSE",
+  "Reliability Engineering, FMEA & Root Cause Analysis":"Injinariingii Amanamummaa, FMEA fi RCA",
+  "Engineering Research Methodology & Experimental Design":"Mala Qorannoo Injinariingii fi Dizaayinii Qorannoo",
+  "Mechanical Parts and Machine Elements":"Qaamolee Makaanikaa fi Qaamolee Maashinii",
+  "Electrical Machines Practice":"Shaakala Maashinoota Elektirikii",
+  "Electrical Engineering Revision Practice":"Shaakala Irra-deebii Injinariingii Elektirikii",
+  "Mechanical Engineering Revision Practice":"Shaakala Irra-deebii Injinariingii Makaanikaa",
+  "PLC Conveyor Project":"Pirojektii Conveyor PLC",
+  "Engineering Mechanics: Dynamics & Vibration":"Dynamics fi Vibration Injinariingii"
+ };
+ const omNotes={
+  "Electric Motor Basics":"Mootara elektirikii ijaaramuu, seera hojii fi shallaggii bu'uuraa irraa jalqabi.",
+  "Electrical Power & Energy":"Yaad-rimeewwan humnaa fi anniisaa maashinoota fi sirnoota industirii keessatti barbaachisan ijaari.",
+  "Three-Phase Transformers":"Barnoota transformer bu'uuraa gara xiinxala sirna humnaa sadarkaa olaanaatti walqabsiisa.",
+  "Star-Delta Motor Starter":"Logic contactor, interlock fi eegumsa mootaraa hojii qabatamaatti oolchi.",
+  "Electrical Motors & Transformers Study Pack":"Madda walitti qabame; barnoota bal'aaf tutorial addaa fayyadami.",
+  "Arduino Automatic Transfer Switch Project":"Eegumsa elektirikii, sensing, logic fi automation pirojektii tokko keessatti walitti fida.",
+  "DOL Motor Starter Project":"Bu'uura to'annoo mootaraa dizaayinii starter qabatamaa keessatti hojii irra oolchi.",
+  "Engineering Calculus for Electromechanical Systems":"Meeshaalee herregaa barnoota injinariingii sadarkaa olaanaa hunda keessatti fayyadaman.",
+  "Linear Algebra and Complex Numbers":"Xiinxala AC, modelling fi shallaggii jijjiiramtoota hedduu deeggaru.",
+  "Numerical Methods and Engineering Computation":"Furmaata numerical qorachuu fi simuleeshinii injinariingii itti gaafatamummaan fayyadamuu barsiisa.",
+  "Engineering Statistics, Measurement and Uncertainty":"Qulqullina safartuu, qorannoo fi amanamummaa irratti xiyyeeffata.",
+  "Engineering Mechanics & Materials Foundations":"Bu'uura dizaayinii machine element fi amanamummaa makaanikaa.",
+  "Thermodynamics & Heat Transfer Foundations":"Energy balance fi seerota daddarbinsa ho'aa sirnoota thermal keessatti fayyadaman kenna.",
+  "Advanced Electrical Circuit Analysis":"Yaad-rimee elektirikii bu'uuraa gara xiinxala sarkiyuutii sirna qabeessaatti fida.",
+  "Electrical Power Systems Protection":"Xiinxala sirna humnaa eegumsa fi hojii nageenya qabu waliin walqabsiisa.",
+  "Variable-Frequency Drives & Motor Control":"Jalqabsiisa mootaraa irraa gara drive saffisa jijjiiramaa fi closed-loop controltti ce'a.",
+  "Mechanical Shaft Design: Bending, Torsion & Fatigue":"Makaaniksii fi jabina meeshaalee qaama maashinii dhugaa irratti hojii irra oolcha.",
+  "Bearings: Selection, Life & Failure":"Filannoo qaama, tilmaama umurii fi murtii suphaa walqabsiisa.",
+  "Pumps, Compressors & Fluid Systems":"Fluid mechanics irraa gara raawwii maashinii fi amala sirnaatti ce'a.",
+  "Hydraulic & Pneumatic Power Transmission":"Dabarsa humna makaanikaa sensing fi automated control waliin walqabsiisa.",
+  "Refrigeration & Air Conditioning":"Thermodynamics gara xiinxala marsaa refrigeration fi sizingtti hojii irra oolcha.",
+  "Steam & Gas Turbines: Energy Conversion":"Marsaa thermodynamic, power shaft fi oomisha elektirikii walqabsiisa.",
+  "Industrial Instrumentation & Sensors":"Sirna safartuu amanamaa to'annoo ofumaan hojjetuuf barbaachisu ijaara.",
+  "Control Systems Modelling & PID":"Jijjiiramtoota safaraman irraa gara moodeela dynamic fi feedback controltti ce'a.",
+  "PLC Conveyor Automation Design":"Pirojektii dizaayinii automation I/O, state, interlock fi test case qaba.",
+  "Industrial Robotics & Kinematics":"Mathematical modelling, motion planning fi automation industirii walqabsiisa.",
+  "CAD Engineering Drawings & GD&T":"Yaada dizaayinii gara galmee injinariingii to'atamee sakatta'amuu danda'utti jijjiira.",
+  "Finite Element Analysis: Structural Simulation":"Boundary condition, qulqullina mesh fi verification irratti hubannoo simuleeshinii ijaara.",
+  "Digital Twins & Model-Based Systems Engineering":"Moodeela injinariingii fi daataa hojii asset umurii isaa guutuu walqabsiisa.",
+  "Reliability Engineering, FMEA & Root Cause Analysis":"Gosa kufaatii adda baasuu irraa gara dursa balaa fi hir'isuutti ce'a.",
+  "Engineering Research Methodology & Experimental Design":"Gaaffii injinariingii qorachuu fi mirkaneessuuf mala ragaa irratti hundaa'e kenna.",
+  "Mechanical Parts and Machine Elements":"Madda bu'uuraa qaamolee maashinii, dizaayinii sadarkaa olaanaa fi reliability waliin walqabatu.",
+  "Electrical Machines Practice":"Gaaffilee shaakalaa fayyadamuun hubannoo maashinoota elektirikii mirkaneessi.",
+  "Electrical Engineering Revision Practice":"Beekumsa elektirikii bu'uuraa xiinxala sadarkaa olaanaa dura jabeessi.",
+  "Mechanical Engineering Revision Practice":"Hubannoo mechanics fi machine element dizaayinii sadarkaa olaanaa dura madaali.",
+  "PLC Conveyor Project":"Madda pirojektii qabatamaa kan barnoota dizaayinii PLC bal'aa deeggaru.",
+  "Engineering Mechanics: Dynamics & Vibration":"Xiinxala sirna dynamic fi vibration maashinootaaf barbaachisu guddisa."
+ };
+ const topicOm={
+  "Electrical machines":"Maashinoota elektirikii","Power engineering":"Injinariingii humnaa","Motor control":"To'annoo mootaraa","Automation and control":"Automation fi to'annoo",
+  "Engineering mathematics":"Herrega injinariingii","Engineering computing":"Shallaggii kompiitaraa","Measurement science":"Saayinsii safartuu","Mechanics and materials":"Makaaniksii fi meeshaalee",
+  "Thermal engineering":"Injinariingii ho'aa","Electrical analysis":"Xiinxala elektirikii","Power systems":"Sirna humnaa","Motor drives":"Drive mootaraa","Machine design":"Dizaayinii maashinii",
+  "Machine elements":"Qaamolee maashinii","Fluid systems":"Sirna dhangala'oo","Fluid power":"Humna dhangala'oo","Thermal systems":"Sirna ho'aa",
+  "Instrumentation":"Meeshaalee safartuu","Control engineering":"Injinariingii to'annoo","Industrial automation":"Automation industirii","Robotics":"Roobootiksii",
+  "Engineering design":"Dizaayinii injinariingii","Simulation":"Simuleeshinii","Digital engineering":"Injinariingii dijitaalaa","Reliability":"Amanamummaa","Research":"Qorannoo",
+  "Electrical engineering":"Injinariingii elektirikii","Mechanical engineering":"Injinariingii makaanikaa","Dynamics and vibration":"Dynamics fi vibration"
+ };
+ const pathOm={
+  "Electrical Power & Energy":"Humna Elektirikii fi Anniisaa","Industrial Automation & Control":"Automation fi To'annoo Industirii",
+  "Engineering Foundations":"Bu'uura Injinariingii","Mechanical Systems & Machine Design":"Sirnoota Makaanikaa fi Dizaayinii Maashinii",
+  "Maintenance & Reliability":"Suphaa fi Amanamummaa","Electromechanical Design & Digital Engineering":"Dizaayinii Electromechanical fi Injinariingii Dijitaalaa",
+  "Research & Professional Practice":"Qorannoo fi Hojii Ogummaa"
+ };
+ const kindOm={"Foundation tutorial":"Barnoota bu'uuraa","Advanced lesson":"Barnoota sadarkaa olaanaa","Practical project":"Pirojektii qabatamaa","Study resource":"Madda barnootaa","Revision practice":"Shaakala irra-deebii"};
  if(!lessonGrid||!filters||!search)return;
  let active="all",language="en";
  function setLanguage(next){
@@ -35,11 +129,21 @@ function init(){
  function render(){
   if(!registry){return;}
   const q=search.value.trim().toLowerCase();
-  const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,...item.prerequisites].join(" ").toLowerCase().includes(q)));
+  const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...item.prerequisites].filter(Boolean).join(" ").toLowerCase().includes(q)));
   lessonGrid.innerHTML=items.map(item=>{
    const level=registry.levels.find(x=>x.id===item.level);
    const next=item.next.map(url=>'<a href="'+url+'">Next step ↗</a>').join("");
-   return '<article class="system-card"><span class="system-tag">'+item.kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+item.title+'</a></h3><p>'+item.note+'</p><p class="system-meta"><strong>Topic:</strong> '+item.topic+' · <strong>Pathway:</strong> '+item.path+'</p><p class="system-meta"><strong>Prerequisites:</strong> '+item.prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">Curriculum context →</a>'+next+'</div></article>';
+   const title=language==="om"?(omTitles[item.title]||item.title):item.title;
+   const note=language==="om"?(omNotes[item.title]||item.note):item.note;
+   const kind=language==="om"?(kindOm[item.kind]||item.kind):item.kind;
+   const topic=language==="om"?(topicOm[item.topic]||item.topic):item.topic;
+   const pathway=language==="om"?(pathOm[item.path]||item.path):item.path;
+   const topicLabel=language==="om"?"Mata-duree:":"Topic:";
+   const pathLabel=language==="om"?"Daandii:":"Pathway:";
+   const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
+   const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
+   const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
+   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+item.prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
   }).join("");
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
