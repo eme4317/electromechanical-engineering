@@ -109,6 +109,32 @@ try {
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
 
+  const bilingualSummaryPages = [
+    "level-1-engineering-foundations.html","level-2-advanced-electrical-engineering.html","level-3-advanced-mechanical-engineering.html","level-4-electronics-instrumentation-control.html","level-5-industrial-automation-robotics-embedded.html","level-6-electromechanical-design-simulation.html","level-7-maintenance-reliability.html","level-8-research-professional-practice.html",
+    "engineering-calculus-electromechanical.html","linear-algebra-complex-numbers-engineering.html","numerical-methods-engineering-computation.html","engineering-statistics-measurement-uncertainty.html",
+    "engineering-mechanics-materials-foundations.html","thermodynamics-heat-transfer-foundations.html","advanced-electrical-circuit-analysis.html","electrical-power-systems-protection.html",
+    "refrigeration-air-conditioning-vapour-compression.html","steam-gas-turbines-energy-conversion.html","industrial-instrumentation-sensors.html","control-systems-modelling-pid.html",
+    "plc-conveyor-automation-design.html","industrial-robotics-kinematics.html","embedded-systems-microcontrollers.html","industrial-communication-networks.html",
+    "cad-engineering-drawings-gdt.html","finite-element-analysis-structural-simulation.html","digital-twins-model-based-systems-engineering.html","reliability-engineering-fmea-root-cause-analysis.html",
+    "engineering-research-methodology-experimental-design.html","industrial-condition-monitoring-predictive-maintenance.html","industrial-asset-management-lifecycle-engineering.html","engineering-design-methodology-requirements.html",
+    "industrial-maintenance-engineering-work-management.html","professional-engineering-practice-ethics-standards.html","advanced-electromechanical-research-capstone.html","engineering-innovation-product-development.html",
+    "electromechanical-system-modelling-cosimulation.html","thermal-engineering-simulation-heat-transfer.html","computational-fluid-dynamics-electromechanical.html","electromagnetic-field-simulation-machines.html",
+    "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
+    "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html"
+  ];
+  for (const file of bilingualSummaryPages) {
+    await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
+    const toggle = page.locator("[data-curriculum-language-toggle]");
+    if (!(await toggle.count())) {
+      failures.push(file + " is missing its Afaan Oromoo summary switcher");
+      continue;
+    }
+    await toggle.click();
+    const visible = await page.evaluate(() => document.documentElement.lang === "om" && !!document.querySelector(".curriculum-om") && !document.querySelector(".curriculum-om").hidden);
+    if (!visible) failures.push(file + " did not reveal the Afaan Oromoo summary");
+    await toggle.click();
+  }
+
   const checks = [
     ["/electrical-engineering-learning-path.html", "[data-tool='three-phase-power'] [data-tool-result]", "5.54 kW"],
     ["/mechanical-engineering-learning-path.html", "[data-tool='shaft-power'] [data-tool-result]", "1.571 kW"],
