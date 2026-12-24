@@ -186,6 +186,22 @@ try {
   const adsText = await adsResponse.text();
   if (!adsResponse.ok() || !adsText.includes("pub-1876528464618819")) failures.push("ads.txt publisher declaration is unavailable");
 
+  const allSitemapResponse = await page.request.get(base + "/sitemap.xml");
+  const allSitemapXml = await allSitemapResponse.text();
+  const allPublicPages = [...allSitemapXml.matchAll(/<loc>https:\/\/electromechanical-engineering\\.pages\\.dev\/([^<]+)<\/loc>/g)].map(match => "/" + match[1]);
+  const alreadyChecked = new Set(paths);
+  for (const path of allPublicPages) {
+    if (alreadyChecked.has(path)) continue;
+    await page.setViewportSize({ width: 360, height: 900 });
+    const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    if (!response || !response.ok()) {
+      failures.push(path + " failed to load in the all-page mobile audit");
+      continue;
+    }
+    const layout = await page.evaluate(() => ({ width: window.innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth }));
+    if (layout.documentWidth > 362 || layout.bodyWidth > 362) failures.push(path + " overflows at 360px: " + JSON.stringify(layout));
+  }
+
   const pdfResponse = await page.request.get(base + "/curriculum.pdf");
   const pdfBytes = await pdfResponse.body();
   if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" || !(pdfResponse.headers()["content-type"] || "").includes("application/pdf")) {
