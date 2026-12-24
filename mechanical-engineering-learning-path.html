@@ -117,6 +117,20 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 </ul></div>
 <div class="safety"><strong data-en="Workshop and machinery safety" data-om="Nageenya workshop fi maashinii">Workshop and machinery safety</strong><p data-en="This roadmap is educational, not a work permit. Before operating machinery, follow site risk assessments, guarding requirements, lockout/tagout or equivalent isolation procedures, manufacturer instructions and qualified supervision. Never bypass guards or interlocks." data-om="Karaan barnootaa kun barnootaaf malee hayyama hojii miti. Maashinii hojjechiisuu dura madaallii balaa bakka hojii, eegumsa maashinii, lockout/tagout ykn tartiiba humna irraa adda baasuu walqixa, qajeelfama oomishtaa fi to'annoo ogeessaa hordofi. Eegumsa ykn interlock gonkumaa hin darbinaa.">This roadmap is educational, not a work permit. Before operating machinery, follow site risk assessments, guarding requirements, lockout/tagout or equivalent isolation procedures, manufacturer instructions and qualified supervision. Never bypass guards or interlocks.</p></div>
 <a class="back" href="index.html" data-en="← Return to EME homepage" data-om="← Gara fuula jalqabaa EME deebi'i">← Return to EME homepage</a>
+<section class="unit" id="interactive-shaft-tool">
+<span class="tag">11 · <span data-en="Interactive calculation" data-om="Shallaggii wal-qunnamtii">Interactive calculation</span></span>
+<h2 data-en="Shaft power and drive-loss calculator" data-om="Shallaggii power shaft fi kasaaraa drive">Shaft power and drive-loss calculator</h2>
+<p data-en="Estimate shaft output power from torque and rotational speed, then estimate input power and losses from an assumed overall drive efficiency." data-om="Torque fi saffisa naanna'aa irraa power shaft ba'u tilmaami; sana booda efficiency waliigalaa drive tilmaamame irraa power seenuu fi kasaaraa shallagi.">Estimate shaft output power from torque and rotational speed, then estimate input power and losses from an assumed overall drive efficiency.</p>
+<div data-tool="shaft-power" style="background:#eef5f7;border:1px solid #d8e4e9;border-radius:12px;padding:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<label><span data-en="Torque (N·m)" data-om="Torque (N·m)">Torque (N·m)</span><input data-input="torque" type="number" min="0" step="any" value="10" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span data-en="Speed (rpm)" data-om="Saffisa (rpm)">Speed (rpm)</span><input data-input="speed" type="number" min="0" step="any" value="1500" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span data-en="Drive efficiency (%)" data-om="Efficiency drive (%)">Drive efficiency (%)</span><input data-input="efficiency" type="number" min="0.1" max="100" step="0.1" value="92" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+</div>
+<p data-tool-result aria-live="polite" style="font-weight:800;color:#102d45;margin:14px 0 4px"></p>
+</div>
+<p class="note" data-en="The calculation assumes constant torque, speed and stated efficiency at the operating point. It is a learning estimate, not a machine-selection or safe-operating approval." data-om="Shallaggiin kun torque, saffisa fi efficiency kenname operating point irratti dhaabbataa ta'uu tilmaama. Tilmaama barnootaa qofa; filannoo maashinii ykn hayyama hojii nageenyaa miti.">The calculation assumes constant torque, speed and stated efficiency at the operating point. It is a learning estimate, not a machine-selection or safe-operating approval.</p>
+</section>
 </main>
 <footer><div class="wrap">EME | Learn · Build · Maintain · <a href="contact.html" data-en="Contact" data-om="Nu qunnamaa">Contact</a></div></footer>
 <script>
@@ -124,6 +138,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 </script>
   <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
+  <script src="discipline-tools.js" defer></script>
   <script src="site-language.js" defer></script>
 </body>
 </html>
