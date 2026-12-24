@@ -176,6 +176,13 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   gap:18px;
 }
 .topic-filters { display:flex; flex-wrap:wrap; gap:9px; margin:20px 0 24px; }
+.lesson-collections{display:grid;gap:34px}
+.lesson-collection{min-width:0}
+.lesson-collection h3{margin:0 0 5px;color:var(--navy);font-size:1.35rem}
+.lesson-collection>p{margin:0 0 16px;color:var(--muted)}
+.lesson-collection .grid{align-items:stretch}
+.lesson-collection[hidden]{display:none!important}
+
 .topic-filter { border:1px solid var(--line); border-radius:999px; padding:9px 15px; background:#fff; color:var(--navy); font-weight:700; cursor:pointer; }
 .topic-filter.active, .topic-filter:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
 .topic-filter:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
@@ -570,7 +577,7 @@ html { scroll-padding-top: 92px; }
       <button class="topic-filter" type="button" data-filter="safety" aria-pressed="false" data-en="Safety" data-om="Nageenya">Safety</button>
     </div>
 
-    <div class="grid" id="lessonGrid">
+    <div class="lesson-collections" id="lessonGrid">
 <article class="card lesson-card" data-category="electrical" data-keywords="motor electric motor basics types working principle applications induction dc ac">
         <img class="lesson-image" src="images/electric-motor-schematic.svg" alt="Simplified electric motor cross-section showing stator, rotor and shaft." width="640" height="360" loading="lazy" decoding="async">
         <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
@@ -889,6 +896,36 @@ html { scroll-padding-top: 92px; }
   const topicFilters = Array.from(document.querySelectorAll(".topic-filter"));
   let activeTopic = "all";
 
+  const lessonGroups = {
+    electrical: ["Electrical Engineering", "Injinariingii Elektirikii", "Circuits, machines, transformers, power systems and protection.", "Marsaa, maashinoota, tiraansfoormaroota, sirna humnaa fi eegumsa."],
+    mechanical: ["Mechanical Engineering", "Injinariingii Makaanikaa", "Mechanics, machine elements, pumps, fluid systems and thermal engineering.", "Makaaniksii, qaamolee maashinii, pampii, sirna dhangala'aa fi injinariingii ho'aa."],
+    automation: ["Industrial Automation", "Of-umaan Hojii Industirii", "PLCs, sensors, instrumentation, drives and industrial control.", "PLC, sensara, meeshaalee safartuu, drive fi to'annoo industirii."],
+    maintenance: ["Maintenance & Reliability", "Suphaa fi Amanamummaa", "Inspection, maintenance strategy, diagnostics and asset reliability.", "Sakatta'iinsa, tarsiimoo suphaa, qorannoo rakkoo fi amanamummaa meeshaalee."],
+    design: ["Design & Simulation", "Dizaayinii fi Simuleeshinii", "Engineering design, modelling, CAD and simulation.", "Dizaayinii injinariingii, moodeelii, CAD fi simuleeshinii."],
+    safety: ["Safety & Engineering Practice", "Nageenyaa fi Shaakala Injinariingii", "Risk assessment, safe work and practical engineering skills.", "Madaallii balaa, hojii nageenya qabu fi dandeettii hojii injinariingii."]
+  };
+  Object.keys(lessonGroups).forEach(function(key) {
+    const section = document.createElement("section");
+    section.className = "lesson-collection";
+    section.dataset.lessonCollection = key;
+    const heading = document.createElement("h3");
+    heading.dataset.en = lessonGroups[key][0];
+    heading.dataset.om = lessonGroups[key][1];
+    heading.textContent = lessonGroups[key][0];
+    const description = document.createElement("p");
+    description.dataset.en = lessonGroups[key][2];
+    description.dataset.om = lessonGroups[key][3];
+    description.textContent = lessonGroups[key][2];
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    section.append(heading, description, grid);
+    lessonGrid.append(section);
+  });
+  lessonCards.forEach(function(card) {
+    const group = lessonGrid.querySelector('[data-lesson-collection="' + card.dataset.category + '"] .grid');
+    if (group) group.append(card);
+  });
+
   let currentLanguage = "en";
 
   function setLanguage(language) {
@@ -997,6 +1034,11 @@ html { scroll-padding-top: 92px; }
       const matches = searchableText.includes(query) && topicMatches;
       card.hidden = !matches;
       if (matches) visibleCount++;
+    });
+
+    document.querySelectorAll("[data-lesson-collection]").forEach(function(section) {
+      const cards = Array.from(section.querySelectorAll(".lesson-card"));
+      section.hidden = cards.length === 0 || cards.every(function(card) { return card.hidden; });
     });
 
     if (searchStatus) {
