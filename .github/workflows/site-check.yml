@@ -23,6 +23,19 @@ jobs:
             node --check "$file"
           done
 
+      - name: Install Chromium for browser checks
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run responsive browser and interaction checks
+        run: |
+          python3 -m http.server 4173 >/tmp/eme-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          sleep 2
+          node tests/mobile-smoke.mjs
+
       - name: Validate local links, page IDs and sitemap
         run: |
           python - <<'PY'
