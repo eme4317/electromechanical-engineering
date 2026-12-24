@@ -126,6 +126,8 @@ try {
   ];
   for (const file of bilingualSummaryPages) {
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
+    const translatedLayout = await page.evaluate(() => ({ width: window.innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (translatedLayout.documentWidth > translatedLayout.width + 2) failures.push(file + " Oromo view has horizontal overflow at mobile width");
     const toggle = page.locator("[data-curriculum-language-toggle]");
     const visibleLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|Afaan Oromo|English/i }).count();
     if (visibleLanguageButtons > 1) failures.push(file + " has duplicate header language controls");
