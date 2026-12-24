@@ -62,7 +62,7 @@ jobs:
 
           for page in pages:
               source = page.read_text(encoding="utf-8")
-              if not __import__("re").search(r"<title[^>]*>\\s*.+?\\s*</title>", source, __import__("re").I | __import__("re").S):
+              if not __import__("re").search(r"<title[^>]*>\s*.+?\s*</title>", source, __import__("re").I | __import__("re").S):
                   errors.append(f"{page}: missing or empty title")
               if not __import__("re").search(r"<meta[^>]+name=[\"']viewport[\"']", source, __import__("re").I):
                   errors.append(f"{page}: missing mobile viewport metadata")
