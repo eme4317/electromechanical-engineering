@@ -174,6 +174,20 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <h2><span class="en">What to do when an incident occurs</span><span class="om" hidden>Yeroo balaa maal gochuu qabna?</span></h2>
 <ul><li><span class="en">Stop work, raise the alarm and alert the responsible supervisor or emergency team.</span><span class="om" hidden>Hojii dhaabi, akeekkachiisa kenni; to'ataa ykn garee balaa beeksisi.</span></li><li><span class="en">Do not touch a person who may still be in contact with electricity until the supply is made safe by authorized responders.</span><span class="om" hidden>Namni tokko elektirikii waliin walqabatee jiraachuu yoo danda'e, gareen hayyama qabu humna nageenyaan addaan baasuu dura isa hin tuqin.</span></li><li><span class="en">Use emergency equipment only if trained and it is safe to do so.</span><span class="om" hidden>Meeshaa yeroo balaa leenjii qabdu fi nageenya yoo jiraate qofa fayyadami.</span></li><li><span class="en">Get professional medical help promptly and follow the site emergency plan.</span><span class="om" hidden>Gargaarsa yaalaa ogeessaa hatattamaan waami; karoora balaa bakka hojii hordofi.</span></li><li><span class="en">Report and document near misses and incidents so hazards can be controlled.</span><span class="om" hidden>Balaa dhihoo fi taatee galmeessi; balaa gara fuulduraatti to'achuuf.</span></li></ul>
 <div class="warning"><strong class="en">Emergency reminder:</strong><span class="en">Never put yourself at risk while attempting a rescue. Follow local emergency procedures and trained responder instructions.</span><strong class="om" hidden>Yaadannoo yeroo balaa:</strong><span class="om" hidden>Yeroo nama baraaruuf ofii kee balaa keessa hin galchin. Adeemsa balaa naannoo fi qajeelfama garee leenjii qabu hordofi.</span></div></section>
+<section class="content" id="interactive-risk-tool">
+<div class="kicker">10 · <span class="en">Interactive learning tool</span><span class="om" hidden>Meeshaa barnootaa wal-qunnamtii qabu</span></div>
+<h2><span class="en">Illustrative 5 × 5 risk-scoring exercise</span><span class="om" hidden>Shaakala madaallii balaa 5 × 5 fakkeenyaa</span></h2>
+<p class="en">Select a severity and likelihood rating to calculate an illustrative score. The bands below are for learning only; use the organisation's approved risk matrix and competent risk assessment for real work.</p>
+<p class="om" hidden>Sadarkaa ulfaatinaa fi carraa balaa filachuun score fakkeenyaa shallagi. Sadarkaaleen kun barnootaaf qofa; hojii dhugaaf matrix balaa dhaabbataatiin raggaasifame fi madaallii ogeessaa fayyadami.</p>
+<div data-tool="risk-matrix" style="background:#eef5f7;border:1px solid #d8e4e9;border-radius:12px;padding:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<label><span class="en">Severity (1–5)</span><span class="om" hidden>Ulfaatina balaa (1–5)</span><select data-input="severity" style="display:block;width:100%;padding:10px;margin-top:5px"><option value="1">1 · Minimal</option><option value="2">2 · Minor</option><option value="3" selected>3 · Moderate</option><option value="4">4 · Major</option><option value="5">5 · Critical</option></select></label>
+<label><span class="en">Likelihood (1–5)</span><span class="om" hidden>Carraa uumamuu (1–5)</span><select data-input="likelihood" style="display:block;width:100%;padding:10px;margin-top:5px"><option value="1">1 · Rare</option><option value="2">2 · Unlikely</option><option value="3" selected>3 · Possible</option><option value="4">4 · Likely</option><option value="5">5 · Almost certain</option></select></label>
+</div>
+<p data-tool-result aria-live="polite" style="font-weight:800;color:#102d45;margin:14px 0 4px"></p>
+</div>
+<div class="note" style="margin-top:14px"><strong class="en">Important:</strong><strong class="om" hidden>Barbaachisaa:</strong> <span class="en">A numerical score never replaces hazard identification, the hierarchy of controls, safe isolation, permits, competent supervision or emergency planning. Stop and seek qualified advice if risk is unclear or uncontrolled.</span><span class="om" hidden>Score lakkoofsaa adda baasuu balaa, hierarchy of controls, addaan baasuu nageenyaa, hayyama hojii, to'annoo ogeessaa ykn karoora balaa bakka hin bu'u. Balaa yoo hin hubatamne ykn hin to'atamne hojii dhaabi; gorsa ogeessaa barbaadi.</span></div>
+</section>
 </main>
 <footer><div class="inner"><p>EME | Electromechanical Engineering</p><p><a href="index.html">Home</a> · <a href="mechanical-parts.html">Mechanical Parts</a> · <a href="industrial-automation.html">Industrial Automation</a> · <a href="maintenance-reliability.html">Maintenance &amp; Reliability</a> · <a href="design-simulation.html">Design &amp; Simulation</a></p></div></footer>
 <script>
@@ -192,5 +206,6 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 </script>
   <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
+  <script src="discipline-tools.js" defer></script>
 </body>
 </html>
