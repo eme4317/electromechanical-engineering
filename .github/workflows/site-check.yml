@@ -68,6 +68,10 @@ jobs:
                   errors.append(f"{page}: missing mobile viewport metadata")
               if page.name != "google43b089bf03086202.html" and not __import__("re").search(r"<html[^>]+lang=[\"'][a-z-]+[\"']", source, __import__("re").I):
                   errors.append(f"{page}: missing document language")
+                  if 'name="description"' not in source.lower() and "name=\'description\'" not in source.lower():
+                      errors.append(f"{page}: missing meta description")
+                  if 'rel="canonical"' not in source.lower() and "rel=\'canonical\'" not in source.lower():
+                      errors.append(f"{page}: missing canonical URL")
               if page.name != "google43b089bf03086202.html" and "site-footer.js" not in source:
                   errors.append(f"{page}: shared site footer script is not loaded")
               parser = PageParser()
