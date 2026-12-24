@@ -4,6 +4,7 @@
   if(!button)return;
   function setLanguage(language){
     document.querySelectorAll("[data-en][data-om]").forEach(function(el){
+      if(el.children.length>0)return;
       var value=el.getAttribute("data-"+language);
       if(value!==null)el.textContent=value;
     });
