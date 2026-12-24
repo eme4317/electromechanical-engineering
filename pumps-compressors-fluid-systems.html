@@ -203,4 +203,5 @@ ids.forEach(el=>el.addEventListener("input",update));update();
 <script>
 (function(){let language="en";const btn=document.getElementById("languageBtn");function setLanguage(next){language=next;document.querySelectorAll(".en").forEach(el=>el.hidden=next!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=next!=="om");btn.textContent=next==="en"?"Afaan Oromoo":"English";document.documentElement.lang=next==="en"?"en":"om";}btn.addEventListener("click",()=>setLanguage(language==="en"?"om":"en"));setLanguage("en");})();
 </script>  <script src="tutorial-ui.js" defer></script>
+  <script src="site-footer.js" defer></script>
 </body></html>
