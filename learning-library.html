@@ -24,6 +24,8 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 [hidden]{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.discipline-tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}.discipline-filter{border:1px solid #cbd9e3;border-radius:999px;padding:9px 13px;background:#fff;color:#0b1f3a;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}.discipline-filter[aria-pressed="true"]{background:#0b1f3a;color:#fff;border-color:#0b1f3a}.discipline-filter:focus-visible{outline:3px solid #087b83;outline-offset:3px}.card[hidden],section.library-group[hidden]{display:none!important}.discipline-label{display:inline-block;margin:5px 5px 0 0;padding:3px 8px;border-radius:999px;background:#eaf3f6;color:#1264a3;font-size:.72rem;font-weight:800}
 </style>
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="EME Learning Library"><meta name="twitter:description" content="Free engineering tutorials, study paths, revision practice and projects in English and Afaan Oromoo.">
 <script type="application/ld+json">
@@ -58,7 +60,16 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 <section class="hero"><div class="wrap"><span class="eyebrow"><span class="en">Learn · Build · Maintain</span><span class="om" hidden>Baradhu · Ijaari · Suphi</span></span><h1><span class="en">EME Learning Library</span><span class="om" hidden>Kuusaa Barnootaa EME</span></h1><p><span class="en">Find lessons, study paths, worked examples and practical projects. Resources support self-study in English and Afaan Oromoo.</span><span class="om" hidden>Barnoota, karaa barnootaa, fakkeenya furmaata qabu fi pirojektoota qabatamaa argadhu. Maddaaleen kun ofiin Afaan Ingilizii fi Afaan Oromoo barachuuf gargaaru.</span></p></div></section>
 <main class="wrap" id="main">
 <div class="intro"><strong><span class="en">How to use this library</span><span class="om" hidden>Akkaataa kuusaa kana itti fayyadaman</span></strong><p><span class="en">Start with a learning path if you are new to a subject. Open a tutorial for detailed explanations, use revision practice to test your understanding, and explore projects to connect theory with practical work. Use the search box to filter resources.</span><span class="om" hidden>Mata duree tokkoof haaraa yoo taate karaa barnootaa irraa jalqabi. Ibsa bal'aa argachuuf barnoota bani; hubannoo kee madaaluuf shaakala fayyadami; barumsa hojii qabatamaa waliin walqabsiisuuf pirojektoota qoradhu. Sanduuqa barbaacha fayyadamuun maddaalee calali.</span></p></div>
-<div class="tools"><label for="resourceSearch" class="sr-only">Search all learning resources / Maddaalee hunda barbaadi</label><input id="resourceSearch" type="search" placeholder="Search: motors, bearings, PLC, pumps…" autocomplete="off"><button id="clearSearch" type="button"><span class="en">Clear</span><span class="om" hidden>Haqi</span></button></div><p id="resultCount" role="status" aria-live="polite"></p>
+<div class="tools"><label for="resourceSearch" class="sr-only">Search all learning resources / Maddaalee hunda barbaadi</label><input id="resourceSearch" type="search" placeholder="Search: motors, bearings, PLC, pumps…" autocomplete="off"><button id="clearSearch" type="button"><span class="en">Clear</span><span class="om" hidden>Haqi</span></button></div><p id="resultCount" role="status" aria-live="polite"></p><div class="discipline-tools" role="group" aria-label="Filter resources by engineering discipline">
+<button class="discipline-filter" type="button" data-discipline-filter="all" aria-pressed="true"><span class="en">All disciplines</span><span class="om" hidden>Damee hunda</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="electrical" aria-pressed="false"><span class="en">Electrical</span><span class="om" hidden>Elektirikii</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="mechanical" aria-pressed="false"><span class="en">Mechanical</span><span class="om" hidden>Makaanikaa</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="automation" aria-pressed="false"><span class="en">Industrial Automation</span><span class="om" hidden>Of-umaan hojii industirii</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="maintenance" aria-pressed="false"><span class="en">Maintenance &amp; Reliability</span><span class="om" hidden>Suphaa fi Amanamummaa</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="design" aria-pressed="false"><span class="en">Design &amp; Simulation</span><span class="om" hidden>Dizaayinii fi Simuleeshinii</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="safety" aria-pressed="false"><span class="en">Safety &amp; Practice</span><span class="om" hidden>Nageenyaa fi Shaakala</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="foundations" aria-pressed="false"><span class="en">Shared Foundations</span><span class="om" hidden>Bu'uura waliinii</span></button>
+</div>
 <section><h2><span class="en">Learning paths</span><span class="om" hidden>Karaa barnootaa</span></h2><p class="group-note"><span class="en">Follow a suggested order from fundamentals to applied topics.</span><span class="om" hidden>Bu'uura irraa ka'uun gara mata dureewwan hojii irra oolaniitti tartiiba kenname hordofi.</span></p><div class="grid">
 <article class="card" data-search="electrical learning path circuits machines power transformers protection safety"><span class="tag"><span class="en">Roadmap · Electrical</span><span class="om" hidden>Karaa · Elektirikii</span></span><h3><span class="en">Electrical Engineering Learning Path</span><span class="om" hidden>Karaa Barnootaa Injinariingii Elektirikii</span></h3><p><span class="en">Structured progression through electrical fundamentals, machines, transformers, power, control and safety.</span><span class="om" hidden>Tartiiba barnootaa bu'uura elektirikii, maashinoota, tiraansfoormaroota, humna, to'annoo fi nageenya hammatu.</span></p><a href="electrical-engineering-learning-path.html"><span class="en">Open electrical learning path →</span><span class="om" hidden>Karaa barnootaa elektirikii bani →</span></a></article>
 <article class="card" data-search="mechanical learning path mechanics machine elements thermodynamics fluid systems manufacturing maintenance"><span class="tag"><span class="en">Roadmap · Mechanical</span><span class="om" hidden>Karaa · Makaanikaa</span></span><h3><span class="en">Mechanical Engineering Learning Path</span><span class="om" hidden>Karaa Barnootaa Injinariingii Makaanikaa</span></h3><p><span class="en">Move from mechanics and machine elements to thermal systems, fluid machinery, manufacturing and maintenance.</span><span class="om" hidden>Makaaniksii fi qaamolee maashinaa irraa gara sirna ho'aa, maashinoota dhangala'aa, oomishaa fi suphaa ce'i.</span></p><a href="mechanical-engineering-learning-path.html"><span class="en">Open mechanical learning path →</span><span class="om" hidden>Karaa barnootaa makaanikaa bani →</span></a></article>
@@ -118,7 +129,50 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 <p><a href="index.html">← Return to EME homepage</a></p>
 </main><footer><div class="wrap"><span class="en">EME | Electromechanical Engineering · Learn · Build · Maintain</span><span class="om" hidden>EME | Injinariingii Elektromekaanikaa · Baradhu · Ijaari · Suphi</span></div></footer>
 <script>
-(()=>{const input=document.getElementById('resourceSearch'),clear=document.getElementById('clearSearch'),cards=[...document.querySelectorAll('.card[data-search]')],count=document.getElementById('resultCount'),toggle=document.getElementById('languageToggle');let lang='en';function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!show;if(show)n++});count.textContent=lang==='en'?(q?n+' resources found':'Showing all '+n+' resources'):(q?'Maddaalee argaman: '+n:'Maddaalee hunda: '+n)}input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus()});toggle.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));setLanguage('en')})();
+(()=> {
+ const input=document.getElementById('resourceSearch'), clear=document.getElementById('clearSearch'),
+ cards=[...document.querySelectorAll('.card[data-search]')], count=document.getElementById('resultCount'),
+ toggle=document.getElementById('languageToggle'), filters=[...document.querySelectorAll('[data-discipline-filter]')];
+ let lang='en', active='all';
+ const rules=[
+  ['electrical',/electrical|motor|transformer|star-delta|power-energy|power-systems|circuit-analysis|electrical-machines|ats-project|dol-motor|electrical-revision|electrical-motors|electrical-engineering-learning-path/i],
+  ['mechanical',/mechanical|bearing|pump|compressor|fluid|thermodynamics|engineering-mechanics|shaft|gear/i],
+  ['automation',/automation|robot|embedded|microcontroller|communication-network|plc-|control-systems|instrumentation|sensor|pid/i],
+  ['maintenance',/maintenance|reliability|fmea|root-cause|condition-monitoring|predictive|asset-management|industrial-safety/i],
+  ['design',/design|simulation|cad-|finite-element|\bfea\b|computational-fluid|cfd|modelling|modeling|optimisation|optimization|electromagnetic|digital-twin|research|innovation|capstone/i],
+  ['safety',/safety|risk-assessment|permit-to-work|practice|workshop/i],
+  ['foundations',/calculus|linear-algebra|numerical-methods|statistics|uncertainty|formula-reference|curriculum|mechanics-materials|thermodynamics/i]
+ ];
+ function category(card){
+  const href=card.querySelector('a[href]')?.getAttribute('href')||'';
+  const title=card.innerText+' '+(card.dataset.search||'');
+  if(/engineering-calculus|linear-algebra|numerical-methods|engineering-statistics|engineering-formula-reference|engineering-mechanics-materials|thermodynamics-heat-transfer/.test(href)) return 'foundations';
+  for(const [name,re] of rules){if(re.test(href)) return name;}
+  if(/electrical|motor|transformer|power factor|circuit/.test(title.toLowerCase())) return 'electrical';
+  if(/mechanical|bearing|pump|fluid|gear/.test(title.toLowerCase())) return 'mechanical';
+  return 'foundations';
+ }
+ cards.forEach(card=>{card.dataset.discipline=category(card)});
+ function filter(){
+  const q=input.value.trim().toLowerCase(); let n=0;
+  cards.forEach(card=>{
+   const matchDiscipline=active==='all'||card.dataset.discipline===active;
+   const matchText=!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);
+   const show=matchDiscipline&&matchText;card.hidden=!show;if(show)n++;
+  });
+  document.querySelectorAll('main section').forEach(section=>{
+   const sectionCards=[...section.querySelectorAll('.card[data-search]')];
+   if(sectionCards.length)section.hidden=sectionCards.every(card=>card.hidden);
+  });
+  count.textContent=lang==='en'?(q||active!=='all'?n+' matching resources':'Showing all '+n+' resources'):(q||active!=='all'?'Maddaalee walsiman: '+n:'Maddaalee hunda: '+n);
+ }
+ function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
+ filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.disciplineFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filter()}));
+ input.addEventListener('input',filter);
+ clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
+ toggle.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));
+ setLanguage('en');
+})();
 </script>
 <script>document.documentElement.lang="en";</script>
   <script src="site-footer.js" defer></script>
