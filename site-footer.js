@@ -8,38 +8,55 @@
     '<div class="eme-footer-wrap">'+
       '<div class="eme-footer-brand-block">'+
         '<a class="eme-footer-brand" href="index.html" aria-label="EME homepage">'+
-          '<img src="images/eme-logo.svg" alt="EME symbol" width="68" height="68" loading="lazy">'+
+          '<img src="images/eme-logo.svg" alt="EME symbol" width="52" height="52" loading="lazy">'+
           '<span><strong>EME | Electromechanical</strong><small>Learn · Build · Maintain</small></span>'+
         '</a>'+
-        '<p>Engineering learning resources in English and Afaan Oromoo.</p>'+
-        '<small class="eme-footer-copy">© '+new Date().getFullYear()+' EME | Electromechanical. All rights reserved.</small>'+
+        '<p data-footer-en="Engineering learning resources in English and Afaan Oromoo." data-footer-om="Maddoota barnoota injinariingii Afaan Ingilizii fi Afaan Oromoo.">Engineering learning resources in English and Afaan Oromoo.</p>'+
+        '<small class="eme-footer-copy" data-footer-en="© '+new Date().getFullYear()+' EME | Electromechanical. All rights reserved." data-footer-om="© '+new Date().getFullYear()+' EME | Electromechanical. Mirgi hundi eegama.">© '+new Date().getFullYear()+' EME | Electromechanical. All rights reserved.</small>'+
       '</div>'+
       '<nav class="eme-footer-links" aria-label="Footer navigation">'+
-        '<a href="index.html">Home</a><a href="index.html#subjects">Subjects</a>'+
-        '<a href="index.html#projects">Projects</a><a href="index.html#resources">Study Resources</a>'+
-        '<a href="learning-system.html">Learning System</a><a href="learning-library.html">Learning Library</a>'+
-        '<a href="advanced-electromechanical-roadmap.html">Roadmap</a><a href="about.html">About</a>'+
-        '<a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>'+
+        '<a href="index.html" data-footer-en="Home" data-footer-om="Mana">Home</a>'+
+        '<a href="index.html#subjects" data-footer-en="Subjects" data-footer-om="Damee barnootaa">Subjects</a>'+
+        '<a href="index.html#projects" data-footer-en="Projects" data-footer-om="Pirojektoota">Projects</a>'+
+        '<a href="index.html#resources" data-footer-en="Study Resources" data-footer-om="Maddoota barnootaa">Study Resources</a>'+
+        '<a href="learning-system.html" data-footer-en="Learning System" data-footer-om="Sirna barnootaa">Learning System</a>'+
+        '<a href="learning-library.html" data-footer-en="Learning Library" data-footer-om="Kuusaa barnootaa">Learning Library</a>'+
+        '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+
+        '<a href="about.html" data-footer-en="About" data-footer-om="Waa’ee EME">About</a>'+
+        '<a href="contact.html" data-footer-en="Contact" data-footer-om="Nu qunnamaa">Contact</a>'+
+        '<a href="privacy.html" data-footer-en="Privacy" data-footer-om="Iccitii dhuunfaa">Privacy</a>'+
       '</nav>'+
     '</div>';
+  function updateFooterLanguage(){
+    var language=document.documentElement.lang==="om"?"om":"en";
+    footer.querySelectorAll("[data-footer-en][data-footer-om]").forEach(function(el){
+      el.textContent=el.getAttribute("data-footer-"+language);
+    });
+    var nav=footer.querySelector(".eme-footer-links");
+    if(nav)nav.setAttribute("aria-label",language==="om"?"Geessituu miilaa":"Footer navigation");
+    var brand=footer.querySelector(".eme-footer-brand");
+    if(brand)brand.setAttribute("aria-label",language==="om"?"Gara fuula jalqabaa EME":"EME homepage");
+  }
+  updateFooterLanguage();
+  new MutationObserver(updateFooterLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   if(!document.getElementById("eme-global-footer-styles")){
     var style=document.createElement("style");style.id="eme-global-footer-styles";
     style.textContent=
-      '.eme-global-footer{display:block!important;margin:0!important;padding:34px 0 26px!important;background:linear-gradient(120deg,#071729,#0b2945)!important;color:#e3edf4!important;border:0!important;font-family:Arial,Helvetica,sans-serif!important}'+
+      '.eme-global-footer{display:block!important;margin:0!important;padding:30px 0 24px!important;background:linear-gradient(120deg,#071729,#0b2945)!important;color:#e3edf4!important;border:0!important;font-family:Arial,Helvetica,sans-serif!important}'+
       '.eme-footer-wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:32px}'+
-      '.eme-footer-brand{display:flex;align-items:center;gap:13px;color:#fff!important;text-decoration:none!important}'+
-      '.eme-footer-brand img{width:68px;height:68px;object-fit:contain;flex:0 0 auto}'+
+      '.eme-footer-brand{display:flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none!important}'+
+      '.eme-footer-brand img{width:52px;height:52px;object-fit:contain;flex:0 0 auto}'+
       '.eme-footer-brand span{display:flex;flex-direction:column;gap:4px}'+
-      '.eme-footer-brand strong{font-size:1.22rem;line-height:1.2;color:#fff}'+
+      '.eme-footer-brand strong{font-size:1.15rem;line-height:1.2;color:#fff}'+
       '.eme-footer-brand small,.eme-footer-brand-block p,.eme-footer-copy{color:#c8d8e5!important}'+
-      '.eme-footer-brand-block p{margin:12px 0 5px;font-size:.92rem}'+
+      '.eme-footer-brand-block p{margin:10px 0 5px;font-size:.92rem}'+
       '.eme-footer-copy{font-size:.78rem}'+
       '.eme-footer-links{display:grid;grid-template-columns:repeat(2,minmax(115px,1fr));gap:8px 20px;min-width:280px}'+
       '.eme-footer-links a{display:inline-block;padding:5px 0;color:#fff!important;text-decoration:none!important;font-size:.9rem;font-weight:650}'+
       '.eme-footer-links a:hover{color:#85e5de!important;text-decoration:underline!important}'+
       '.eme-global-footer a:focus-visible{outline:3px solid #85e5de!important;outline-offset:3px!important}'+
-      '@media(max-width:700px){.eme-footer-wrap{width:calc(100% - 32px);align-items:flex-start;flex-direction:column;gap:24px}.eme-footer-links{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.eme-footer-brand strong{font-size:1.08rem}}'+
-      '@media(max-width:360px){.eme-footer-brand img{width:58px;height:58px}.eme-footer-brand strong{font-size:1rem}}';
+      '@media(max-width:700px){.eme-footer-wrap{width:calc(100% - 32px);align-items:flex-start;flex-direction:column;gap:22px}.eme-footer-links{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.eme-footer-brand strong{font-size:1.05rem}}'+
+      '@media(max-width:360px){.eme-footer-brand img{width:44px;height:44px}.eme-footer-brand strong{font-size:.98rem}}';
     document.head.appendChild(style);
   }
 })();
