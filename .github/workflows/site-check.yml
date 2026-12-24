@@ -27,6 +27,9 @@ jobs:
             node --check "$file"
           done
 
+      - name: Check inline scripts in all HTML pages
+        run: node tests/inline-script-check.mjs
+
       - name: Install Chromium for browser checks
         run: |
           npm install --no-save playwright
