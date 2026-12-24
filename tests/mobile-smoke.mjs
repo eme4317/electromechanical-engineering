@@ -84,6 +84,15 @@ try {
   await page.locator("#systemSearch").fill("motor");
   if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system search did not find motor resources");
 
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
+  const systemMenuMobile = page.locator("#systemMenuToggle");
+  if (await systemMenuMobile.count()) {
+    await systemMenuMobile.click();
+    if (await systemMenuMobile.getAttribute("aria-expanded") !== "true") failures.push("Learning-system mobile navigation did not open");
+    if (!(await page.locator("#systemNavigation").isVisible())) failures.push("Learning-system mobile navigation remains hidden after opening");
+  } else failures.push("Learning-system mobile menu button missing");
+
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/level-1-engineering-foundations.html", { waitUntil: "domcontentloaded" });
   const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
