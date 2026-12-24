@@ -160,6 +160,16 @@ try {
   const availability = await page.locator("#availabilityResult").textContent();
   if (!availability || !availability.includes("98.36%")) failures.push("Maintenance availability calculator returned unexpected result: " + availability);
 
+  const sitemapResponse = await page.request.get(base + "/sitemap.xml");
+  const sitemapText = await sitemapResponse.text();
+  if (!sitemapResponse.ok() || (sitemapText.match(/<loc>/g) || []).length !== 86) failures.push("Sitemap is unavailable or does not contain the expected 86 public URLs");
+  const robotsResponse = await page.request.get(base + "/robots.txt");
+  const robotsText = await robotsResponse.text();
+  if (!robotsResponse.ok() || !robotsText.includes("sitemap.xml")) failures.push("robots.txt does not expose the sitemap");
+  const adsResponse = await page.request.get(base + "/ads.txt");
+  const adsText = await adsResponse.text();
+  if (!adsResponse.ok() || !adsText.includes("pub-1876528464618819")) failures.push("ads.txt publisher declaration is unavailable");
+
   const pdfResponse = await page.request.get(base + "/curriculum.pdf");
   const pdfBytes = await pdfResponse.body();
   if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-") {
