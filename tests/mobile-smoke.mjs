@@ -13,7 +13,17 @@ const paths = [
   "/maintenance-reliability.html",
   "/design-simulation.html",
   "/safety-practice.html",
-  "/contact.html"
+  "/contact.html",
+  "/hydraulic-pneumatic-power-transmission.html",
+  "/manufacturing-processes-workshop-engineering.html",
+  "/refrigeration-air-conditioning-vapour-compression.html",
+  "/steam-gas-turbines-energy-conversion.html",
+  "/engineering-calculus-electromechanical.html",
+  "/electrical-power-systems-protection.html",
+  "/advanced-electrical-circuit-analysis.html",
+  "/finite-element-analysis-structural-simulation.html",
+  "/engineering-design-optimisation-sensitivity.html",
+  "/industrial-safety-risk-assessment-permit-to-work.html"
 ];
 const failures = [];
 const browser = await chromium.launch({ headless: true });
@@ -80,6 +90,13 @@ try {
     }));
     if (state.lang !== "om" || !state.oromoVisible || !state.englishHidden) failures.push("Curriculum Afaan Oromoo toggle failed");
   } else failures.push("Curriculum language switcher missing");
+
+  await page.goto(base + "/hydraulic-pneumatic-power-transmission.html", { waitUntil: "domcontentloaded" });
+  const hydraulicLanguage = page.locator("[data-curriculum-language-toggle]");
+  if (await hydraulicLanguage.count()) {
+    await hydraulicLanguage.click();
+    if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Hydraulic lesson Afaan Oromoo summary toggle failed");
+  } else failures.push("Hydraulic lesson language control missing");
 
   await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
   const siteToggle = page.locator("[data-site-language-toggle], #language");
