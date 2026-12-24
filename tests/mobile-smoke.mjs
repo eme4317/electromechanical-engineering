@@ -68,7 +68,7 @@ try {
 
   await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
-  const lessonCount = await page.locator("#lessonGrid .lesson-entry").count();
+  const lessonCount = await page.locator("#lessonGrid .system-card").count();
   if (lessonCount < 30) failures.push("Learning system did not render its lesson registry; found " + lessonCount + " cards");
   const systemLanguage = page.locator("#systemLanguageToggle");
   if (await systemLanguage.count()) {
@@ -79,7 +79,7 @@ try {
     await systemLanguage.click();
   } else failures.push("Learning-system language control missing");
   await page.locator("#systemSearch").fill("motor");
-  if (await page.locator("#lessonGrid .lesson-entry").count() === 0) failures.push("Learning-system search did not find motor resources");
+  if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system search did not find motor resources");
 
   await page.goto(base + "/level-1-engineering-foundations.html", { waitUntil: "domcontentloaded" });
   const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
