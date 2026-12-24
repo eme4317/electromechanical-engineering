@@ -25,6 +25,8 @@
         '<a href="subject-learning-standard.html" data-footer-en="Learning Standard" data-footer-om="Istaandardii barnootaa">Learning Standard</a>'+
         '<a href="about.html" data-footer-en="About" data-footer-om="Waa’ee EME">About</a>'+
         '<a href="contact.html" data-footer-en="Contact" data-footer-om="Nu qunnamaa">Contact</a>'+
+        '<a href="partnerships.html" data-footer-en="Sponsorship & Partnerships" data-footer-om="Deeggarsa fi Tumsa">Sponsorship & Partnerships</a>'+
+        '<a href="learning-store.html" data-footer-en="Learning Store" data-footer-om="Kuusaa Barnootaa">Learning Store</a>'+
         '<a href="privacy.html" data-footer-en="Privacy" data-footer-om="Iccitii dhuunfaa">Privacy</a>'+
       '</nav>'+
     '</div>';
