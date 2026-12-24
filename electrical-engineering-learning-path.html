@@ -111,6 +111,20 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 </ul></div>
 <div class="safety"><strong data-en="Electrical safety reminder" data-om="Yaadachiisa nageenya elektirikii">Electrical safety reminder</strong><p data-en="Never use this page as a substitute for training, risk assessment, approved procedures or qualified supervision. Isolate equipment, prevent unexpected re-energization and verify the absence of voltage using appropriate procedures and equipment before work. Never practise on live circuits." data-om="Fuula kana bakka leenjii, madaallii balaa, tartiiba hojii hayyamame ykn to'annoo ogeessa gahumsa qabu buusuuf hin fayyadamin. Hojii dura meeshaa humna irraa adda baasi, humni tasaan akka hin deebine ittisi, tartiiba fi meeshaa sirrii fayyadamuun voolteejiin akka hin jirre mirkaneessi. Marsaa humna qabuu irratti gonkumaa hin shaakalin.">Never use this page as a substitute for training, risk assessment, approved procedures or qualified supervision. Isolate equipment, prevent unexpected re-energization and verify the absence of voltage using appropriate procedures and equipment before work. Never practise on live circuits.</p></div>
 <a class="back" href="index.html" data-en="← Return to EME homepage" data-om="← Gara fuula jalqabaa EME deebi'i">← Return to EME homepage</a>
+<section class="unit" id="interactive-three-phase-tool">
+<span class="tag">10 · <span data-en="Interactive calculation" data-om="Shallaggii wal-qunnamtii">Interactive calculation</span></span>
+<h2 data-en="Three-phase power calculator" data-om="Shallaggii humna faazii sadii">Three-phase power calculator</h2>
+<p data-en="For a balanced three-phase load under sinusoidal conditions, calculate active, apparent and reactive power from line voltage, line current and power factor." data-om="Fe'umsa faazii sadii madaalawaa keessatti haala sinusoidal irratti hundaa'uun voltage line, current line fi power factor irraa active, apparent fi reactive power shallagi.">For a balanced three-phase load under sinusoidal conditions, calculate active, apparent and reactive power from line voltage, line current and power factor.</p>
+<div data-tool="three-phase-power" style="background:#eef5f7;border:1px solid #d8e4e9;border-radius:12px;padding:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<label><span data-en="Line voltage (V)" data-om="Voltage line (V)">Line voltage (V)</span><input data-input="voltage" type="number" min="1" step="any" value="400" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span data-en="Line current (A)" data-om="Current line (A)">Line current (A)</span><input data-input="current" type="number" min="0" step="any" value="10" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span data-en="Power factor (0–1)" data-om="Power factor (0–1)">Power factor (0–1)</span><input data-input="pf" type="number" min="0" max="1" step="0.01" value="0.8" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+</div>
+<p data-tool-result aria-live="polite" style="font-weight:800;color:#102d45;margin:14px 0 4px"></p>
+</div>
+<p class="note" data-en="Model assumptions: balanced three-phase load, sinusoidal supply and a single displacement power factor. This estimates electrical input power, not motor shaft output. Use nameplate and measured data for real equipment." data-om="Tilmaama moodeela: fe'umsa faazii sadii madaalawaa, madda sinusoidal fi power factor tokko. Kun power elektirikii seenu shallaga; power shaft mootoraa miti. Meeshaa dhugaaf nameplate fi daataa safarame fayyadami.">Model assumptions: balanced three-phase load, sinusoidal supply and a single displacement power factor. This estimates electrical input power, not motor shaft output. Use nameplate and measured data for real equipment.</p>
+</section>
 </main>
 <footer><div class="wrap">EME | Learn · Build · Maintain · <a href="contact.html" data-en="Contact" data-om="Nu qunnamaa">Contact</a></div></footer>
 <script>
@@ -127,6 +141,7 @@ button.addEventListener('click',function(){
 </script>
   <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
+  <script src="discipline-tools.js" defer></script>
   <script src="site-language.js" defer></script>
 </body>
 </html>
