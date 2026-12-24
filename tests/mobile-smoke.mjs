@@ -76,6 +76,8 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Learning-system language toggle failed");
     const firstOromoTitle = await page.locator("#lessonGrid .system-card h3").first().textContent();
     if (!firstOromoTitle || !firstOromoTitle.includes("Bu'uura")) failures.push("Learning-system lesson cards did not translate into Afaan Oromoo");
+    await page.locator("#systemSearch").fill("mootara");
+    if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system Oromo search did not find translated motor resources");
     await systemLanguage.click();
   } else failures.push("Learning-system language control missing");
   await page.locator("#systemSearch").fill("motor");
