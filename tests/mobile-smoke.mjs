@@ -172,7 +172,7 @@ try {
 
   const pdfResponse = await page.request.get(base + "/curriculum.pdf");
   const pdfBytes = await pdfResponse.body();
-  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-") {
+  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" || !(pdfResponse.headers()["content-type"] || "").includes("application/pdf")) {
     failures.push("Curriculum PDF is missing, inaccessible or has an invalid PDF signature");
   }
 
