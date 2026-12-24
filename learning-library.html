@@ -154,6 +154,28 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  }
  const names={electrical:['Electrical Engineering','Injinariingii Elektirikii'],mechanical:['Mechanical Engineering','Injinariingii Makaanikaa'],automation:['Industrial Automation','Of-umaan Hojii Industirii'],maintenance:['Maintenance & Reliability','Suphaa fi Amanamummaa'],design:['Design & Simulation','Dizaayinii fi Simuleeshinii'],safety:['Safety & Practice','Nageenyaa fi Shaakala'],foundations:['Shared Foundations','Bu’uura Waliinii']};
  cards.forEach(card=>{card.dataset.discipline=category(card);const label=document.createElement('span');label.className='discipline-label';label.dataset.disciplineLabel='';label.textContent=names[card.dataset.discipline][0];const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',label);});
+ const descriptions={
+ electrical:['Circuits, machines, transformers, power, protection and electrical installations.','Marsaa, maashinoota, tiraansfoormaroota, humna, eegumsa fi dhaabbata elektirikii.'],
+ mechanical:['Mechanics, materials, thermal systems, fluid machinery and machine elements.','Makaaniksii, meeshaalee, sirna ho’aa, maashinoota dhangala’aa fi qaamolee maashinaa.'],
+ automation:['PLCs, sensors, instrumentation, control, robotics and industrial communication.','PLC, sensaroota, safartuu, to’annoo, roobootiksii fi qunnamtii industirii.'],
+ maintenance:['Inspection, maintenance planning, reliability, diagnostics and asset management.','Sakatta’iinsa, karoora suphaa, amanamummaa, qorannoo rakkoo fi bulchiinsa meeshaalee.'],
+ design:['Engineering design, CAD, modelling, simulation, analysis and research.','Dizaayinii, CAD, moodeelii, simuleeshinii, xiinxala fi qorannoo injinariingii.'],
+ safety:['Risk assessment, safe work, isolation, standards and professional practice.','Madaallii balaa, hojii nageenya qabu, addaan baasuu, ulaagaalee fi hojii ogummaa.'],
+ foundations:['Mathematics, computing, measurement and shared engineering science.','Herrega, kompiitara, safartuu fi saayinsii injinariingii waliinii.']
+ };
+ const library=document.createElement('div');library.id='disciplineCollections';
+ const order=['electrical','mechanical','automation','maintenance','design','safety','foundations'];
+ order.forEach(key=>{
+  const section=document.createElement('section');section.className='discipline-collection';section.dataset.collection=key;
+  const h=document.createElement('h2');const en=document.createElement('span');en.className='en';en.textContent=names[key][0];const om=document.createElement('span');om.className='om';om.hidden=true;om.textContent=names[key][1];h.append(en,om);
+  const p=document.createElement('p');const pen=document.createElement('span');pen.className='en';pen.textContent=descriptions[key][0];const pom=document.createElement('span');pom.className='om';pom.hidden=true;pom.textContent=descriptions[key][1];p.append(pen,pom);
+  const grid=document.createElement('div');grid.className='grid';section.append(h,p,grid);library.append(section);
+ });
+ const sourceSections=new Set(cards.map(card=>card.closest('main section')).filter(Boolean));
+ cards.forEach(card=>{const target=library.querySelector('[data-collection="'+card.dataset.discipline+'"] .grid');target.append(card)});
+ sourceSections.forEach(section=>{section.hidden=true});
+ const toolbar=document.querySelector('.discipline-tools');if(toolbar)toolbar.insertAdjacentElement('afterend',library);
+
  function filter(){
   const q=input.value.trim().toLowerCase(); let n=0;
   cards.forEach(card=>{
