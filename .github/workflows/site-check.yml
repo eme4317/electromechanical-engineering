@@ -17,6 +17,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate JavaScript syntax
+        run: |
+          for file in *.js; do
+            node --check "$file"
+          done
+
       - name: Validate local links, page IDs and sitemap
         run: |
           python - <<'PY'
@@ -55,6 +61,15 @@ jobs:
           page_paths = {p.relative_to(ROOT).as_posix() for p in pages}
 
           for page in pages:
+              source = page.read_text(encoding="utf-8")
+              if not __import__("re").search(r"<title[^>]*>\\s*.+?\\s*</title>", source, __import__("re").I | __import__("re").S):
+                  errors.append(f"{page}: missing or empty title")
+              if not __import__("re").search(r"<meta[^>]+name=[\"']viewport[\"']", source, __import__("re").I):
+                  errors.append(f"{page}: missing mobile viewport metadata")
+              if not __import__("re").search(r"<html[^>]+lang=[\"'][a-z-]+[\"']", source, __import__("re").I):
+                  errors.append(f"{page}: missing document language")
+              if page.name != "google43b089bf03086202.html" and "site-footer.js" not in source:
+                  errors.append(f"{page}: shared site footer script is not loaded")
               parser = PageParser()
               try:
                   parser.feed(page.read_text(encoding="utf-8"))
