@@ -125,6 +125,8 @@ try {
   for (const file of bilingualSummaryPages) {
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
     const toggle = page.locator("[data-curriculum-language-toggle]");
+    const visibleLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|Afaan Oromo|English/i }).count();
+    if (visibleLanguageButtons > 1) failures.push(file + " has duplicate header language controls");
     const toggleCount = await toggle.count();
     if (toggleCount !== 1) {
       failures.push(file + " should have exactly one Afaan Oromoo summary switcher; found " + toggleCount);
