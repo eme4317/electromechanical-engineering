@@ -20,4 +20,5 @@
  button.addEventListener("click",()=>{let score=0,n=0;answers.forEach((a,i)=>{const v=form.querySelector('input[name="cq'+(i+1)+'"]:checked');if(v){n++;if(v.value===a)score++;}});result.textContent=n<4?"Answer all four questions ("+n+"/4).":"Your score: "+score+"/4";});form.addEventListener("reset",()=>result.textContent="");
 })();
 </script>
+  <script src="site-footer.js" defer></script>
 </body></html>
