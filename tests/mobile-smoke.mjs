@@ -87,6 +87,12 @@ try {
   const availability = await page.locator("#availabilityResult").textContent();
   if (!availability || !availability.includes("98.36%")) failures.push("Maintenance availability calculator returned unexpected result: " + availability);
 
+  const pdfResponse = await page.request.get(base + "/curriculum.pdf");
+  const pdfBytes = await pdfResponse.body();
+  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-") {
+    failures.push("Curriculum PDF is missing, inaccessible or has an invalid PDF signature");
+  }
+
   if (failures.length) {
     console.error("EME browser checks failed:");
     failures.forEach(item => console.error(" - " + item));
