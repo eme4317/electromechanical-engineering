@@ -8,6 +8,10 @@
     var output=widget.querySelector("[data-tool-result]");
     if(output)output.textContent=message;
   }
+  function updateLanguage(widget){
+    var language=document.documentElement.lang==="om"?"om":"en";
+    widget.querySelectorAll("[data-en][data-om]").forEach(function(el){el.textContent=el.getAttribute("data-"+language);});
+  }
   function calculate(widget){
     var type=widget.getAttribute("data-tool");
     var lang=document.documentElement.lang==="om"?"om":"en";
@@ -43,10 +47,11 @@
     }
   }
   document.querySelectorAll("[data-tool]").forEach(function(widget){
+    updateLanguage(widget);
     widget.querySelectorAll("input,select").forEach(function(input){input.addEventListener("input",function(){calculate(widget);});input.addEventListener("change",function(){calculate(widget);});});
     calculate(widget);
   });
   new MutationObserver(function(){
-    document.querySelectorAll("[data-tool]").forEach(calculate);
+    document.querySelectorAll("[data-tool]").forEach(function(widget){updateLanguage(widget);calculate(widget);});
   }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
