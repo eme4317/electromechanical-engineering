@@ -56,7 +56,7 @@
   var headerNav=header&&header.querySelector("nav");
   var bilingualContent=document.querySelector(".en,.om,[data-en][data-om]");
   var existingLanguageButton=header&&Array.from(header.querySelectorAll("button")).some(function(btn){
-    return /afaan\\s*oromoo|switch language|english/i.test(btn.textContent+" "+btn.id+" "+btn.className);
+    return /afaan\s*oromoo|switch language|english|language/i.test(btn.textContent+" "+btn.id+" "+btn.className);
   });
   if(headerNav&&bilingualContent&&!existingLanguageButton){
     var languageButton=document.createElement("button");
