@@ -202,6 +202,24 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <details><summary><span class="en">3. Why must a PLC input be checked before replacing an output device?</span><span class="om" hidden>3. Maaliif meeshaa output jijjiiruu dura input PLC qorachuun barbaachisa?</span></summary><p class="en">A fault may originate in the sensor, field wiring, input module, program logic, interlock, drive or output device. Diagnose systematically from evidence rather than replacing parts by guesswork.</p><p class="om" hidden>Rakkoon sensor, wiring dirree, input module, logic sagantaa, interlock, drive ykn meeshaa output irraa madduu danda'a. Qaamolee tilmaamaan jijjiiruu mannaa ragaa irratti hundaa'uun sirnaan qoradhu.</p></details>
 <details><summary><span class="en">4. Can an ordinary PLC STOP command replace a safety-rated emergency-stop function?</span><span class="om" hidden>4. Ajajni STOP PLC idilee hojii emergency-stop sadarkaa nageenyaa qabu bakka bu'uu danda'aa?</span></summary><p class="en">No. Emergency-stop and guard functions require a risk-assessed, appropriately designed and validated safety system. Never bypass a safety device.</p><p class="om" hidden>Lakki. Emergency-stop fi hojii guard sirna nageenyaa madaallii balaa irratti hundaa'e, sirnaan dizaayinii fi mirkanaa'e barbaadu. Meeshaa nageenyaa matumaa hin darbinaa.</p></details>
 </section>
+<section class="content" id="plc-state-simulation">
+<div class="kicker">13 · <span class="en">Interactive control simulation</span><span class="om" hidden>Simuleeshinii to'annoo wal-qunnamtii qabu</span></div>
+<h2><span class="en">Conveyor permissive-logic simulator</span><span class="om" hidden>Simuleetara logic hayyama conveyor</span></h2>
+<p class="en">Change the simulated inputs to see how a simple conveyor permissive model responds. This is a teaching example of non-latched logic, not a safety-rated control system or a real PLC program.</p>
+<p class="om" hidden>Galtee simuleeshinii jijjiiruun moodeelli hayyama conveyor salphaan akkamitti akka deebisu ilaali. Kun fakkeenya barnootaa logic hin-latched dha; sirna to'annoo safety-rated ykn sagantaa PLC dhugaa miti.</p>
+<div data-tool="plc-permissive" style="background:#eef5f7;border:1px solid #d8e4e9;border-radius:12px;padding:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+<label style="display:flex;align-items:center;gap:9px"><input data-input="start" type="checkbox" checked><span class="en">Start request</span><span class="om" hidden>Ajaja start</span></label>
+<label style="display:flex;align-items:center;gap:9px"><input data-input="estop" type="checkbox" checked><span class="en">Emergency-stop circuit healthy</span><span class="om" hidden>Marsaan emergency-stop fayyaa qaba</span></label>
+<label style="display:flex;align-items:center;gap:9px"><input data-input="guard" type="checkbox" checked><span class="en">Guard closed</span><span class="om" hidden>Guard cufameera</span></label>
+<label style="display:flex;align-items:center;gap:9px"><input data-input="fault" type="checkbox"><span class="en">Fault active</span><span class="om" hidden>Fault hojiirra jira</span></label>
+<label style="display:flex;align-items:center;gap:9px"><input data-input="end" type="checkbox"><span class="en">End sensor reached</span><span class="om" hidden>Sensor dhumaa ga'eera</span></label>
+</div>
+<p data-tool-result aria-live="polite" style="font-weight:850;color:#102d45;margin:16px 0 4px"></p>
+</div>
+<p class="note en">Logic shown: run only when start is requested, the emergency-stop circuit is healthy, the guard is closed, no fault is active and the end sensor is not reached. Real machinery needs a risk-assessed, validated safety architecture; never bypass safety devices.</p>
+<p class="note om" hidden>Logic agarsiifame: yeroo start ajajame, emergency-stop fayyaa qabu, guard cufame, fault hin jirre fi sensor dhumaa hin geenye qofa hojii jalqaba. Maashinii dhugaa keessatti caasaan nageenyaa madaallii balaa irratti hundaa'e fi mirkanaa'e barbaachisa; meeshaa nageenyaa matumaa hin darbinaa.</p>
+</section>
 <section class="content" id="references">
 <div class="kicker"><span class="en">Further reference</span><span class="om" hidden>Madda dabalataa</span></div>
 <h2><span class="en">PLC manufacturer documentation</span><span class="om" hidden>Galmee oomishtaa PLC</span></h2>
@@ -233,5 +251,6 @@ languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om"
 </script>
   <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
+  <script src="discipline-tools.js" defer></script>
 </body>
 </html>
