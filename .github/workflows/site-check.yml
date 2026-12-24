@@ -82,8 +82,8 @@ jobs:
           for page in pages:
               source = page.read_text(encoding="utf-8")
               if page.name != "google43b089bf03086202.html":
-                  has_om = bool(__import__("re").search(r'class=["\'][^"\']*(?:\\bom\\b|curriculum-om)', source, __import__("re").I) or "data-om=" in source)
-                  has_en = bool(__import__("re").search(r'class=["\'][^"\']*\\ben\\b', source, __import__("re").I) or "data-en=" in source or "curriculum-om" in source)
+                  has_om = bool(__import__("re").search(r'class=["\'][^"\']*(?:\bom\b|curriculum-om)', source, __import__("re").I) or "data-om=" in source)
+                  has_en = bool(__import__("re").search(r'class=["\'][^"\']*\ben\b', source, __import__("re").I) or "data-en=" in source or "curriculum-om" in source)
                   if has_en and has_om:
                       bilingual_pages.append(page.name)
                   else:
