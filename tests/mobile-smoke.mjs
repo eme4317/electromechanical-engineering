@@ -14,6 +14,7 @@ const paths = [
   "/design-simulation.html",
   "/safety-practice.html",
   "/contact.html",
+  "/dol-motor-starter-project.html",
   "/hydraulic-pneumatic-power-transmission.html",
   "/manufacturing-processes-workshop-engineering.html",
   "/refrigeration-air-conditioning-vapour-compression.html",
