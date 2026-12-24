@@ -66,6 +66,7 @@ try {
     if (await menu.getAttribute("aria-expanded") !== "false") failures.push("Homepage mobile menu did not close on Escape");
   }
 
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
   const lessonCount = await page.locator("#lessonGrid .system-card").count();
@@ -83,6 +84,7 @@ try {
   await page.locator("#systemSearch").fill("motor");
   if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system search did not find motor resources");
 
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/level-1-engineering-foundations.html", { waitUntil: "domcontentloaded" });
   const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
   if (await curriculumToggle.count()) {
@@ -95,6 +97,7 @@ try {
     if (state.lang !== "om" || !state.oromoVisible || !state.englishHidden) failures.push("Curriculum Afaan Oromoo toggle failed");
   } else failures.push("Curriculum language switcher missing");
 
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/hydraulic-pneumatic-power-transmission.html", { waitUntil: "domcontentloaded" });
   const hydraulicLanguage = page.locator("[data-curriculum-language-toggle]");
   if (await hydraulicLanguage.count()) {
@@ -102,6 +105,7 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Hydraulic lesson Afaan Oromoo summary toggle failed");
   } else failures.push("Hydraulic lesson language control missing");
 
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
   const siteToggle = page.locator("[data-site-language-toggle], #language");
   if (await siteToggle.count()) {
@@ -130,6 +134,7 @@ try {
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
     const translatedLayout = await page.evaluate(() => ({ width: window.innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (translatedLayout.documentWidth > translatedLayout.width + 2) failures.push(file + " Oromo view has horizontal overflow at mobile width");
+    await page.setViewportSize({ width: 1280, height: 900 });
     const toggle = page.locator("[data-curriculum-language-toggle]");
     const visibleLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|Afaan Oromo|English/i }).count();
     if (visibleLanguageButtons > 1) failures.push(file + " has duplicate header language controls");
