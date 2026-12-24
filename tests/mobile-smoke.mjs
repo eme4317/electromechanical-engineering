@@ -142,7 +142,7 @@ try {
     "industrial-maintenance-engineering-work-management.html","professional-engineering-practice-ethics-standards.html","advanced-electromechanical-research-capstone.html","engineering-innovation-product-development.html",
     "electromechanical-system-modelling-cosimulation.html","thermal-engineering-simulation-heat-transfer.html","computational-fluid-dynamics-electromechanical.html","electromagnetic-field-simulation-machines.html",
     "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
-    "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html"
+    "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
   for (const file of bilingualSummaryPages) {
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
