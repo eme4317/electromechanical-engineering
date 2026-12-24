@@ -43,8 +43,8 @@
   updateFooterLanguage();
   function syncBilingualContent(){
     var language=document.documentElement.lang==="om"?"om":"en";
-    document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
-    document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
+    document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";el.classList.toggle("active",language==="en");});
+    document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";el.classList.toggle("active",language==="om");});
     document.querySelectorAll("[data-en][data-om]").forEach(function(el){
       if(el.children.length===0)el.textContent=el.getAttribute("data-"+language);
     });
