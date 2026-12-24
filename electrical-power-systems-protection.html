@@ -63,4 +63,5 @@
  check.addEventListener("click",()=>{let score=0,count=0;answers.forEach((a,i)=>{const v=quiz.querySelector('input[name="pq'+(i+1)+'"]:checked');if(v){count++;if(v.value===a)score++;}});result.textContent=count<5?"Answer all five questions ("+count+"/5).":"Your score: "+score+"/5";});quiz.addEventListener("reset",()=>result.textContent="");
 })();
 </script>
+  <script src="site-footer.js" defer></script>
 </body></html>
