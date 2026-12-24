@@ -64,7 +64,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content / Gara qabiyyee ijoo darbi</a>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="images/eme-logo.svg" alt="EME logo"><span>EME | Electromechanical</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#projects">Projects</a></nav></div></header>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="images/eme-logo.svg" alt="EME logo"><span>EME | Electromechanical</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#tutorials">Tutorials</a><a href="index.html#projects">Projects</a><button type="button" data-curriculum-language-toggle aria-pressed="false" style="padding:9px 12px;border-radius:8px;background:#087b83;color:white;font-weight:700">Afaan Oromoo</button></nav></div></header>
 <main id="main" class="wrap tutorial-page">
 <aside class="eme-curriculum-bridge" style="margin:22px 0;padding:18px;background:#eef6f8;border-left:4px solid #087b83;border-radius:9px"><strong>Continue through the EME curriculum</strong><p>Compare DOL starting with star-delta and soft-starter methods, then move into advanced motor control.</p><p><a href="star-delta-motor-starter.html">Star-delta starter →</a> · <a href="soft-starters-three-phase-motors.html">Soft starters →</a> · <a href="level-2-advanced-electrical-engineering.html">Level 2 curriculum →</a></p><p lang="om"><strong>Karaa sagantaa barnootaa EME itti fufi:</strong> DOL jalqabsiisa star-delta fi soft starter waliin walbira qabi; achii gara to'annoo mootoraa sadarkaa ol'aanaatti ce'i.</p><a href="learning-system.html">Explore the connected learning system →</a></aside>
   <p class="eyebrow">Practical project · Motor control</p>
@@ -84,6 +84,28 @@
   <section id="dol-assessment"><h2>Assess It — Knowledge check</h2><form id="dolQuiz" style="display:grid;gap:12px"><fieldset><legend>1. Which contacts normally remain in series with the DOL contactor coil?</legend><label><input type="radio" name="dq1" value="a"> START and auxiliary only</label><br><label><input type="radio" name="dq1" value="b"> STOP (NC) and overload (NC)</label><br><label><input type="radio" name="dq1" value="c"> Auxiliary contact only</label></fieldset><fieldset><legend>2. What keeps the coil energized after START is released?</legend><label><input type="radio" name="dq2" value="a"> Auxiliary NO holding contact</label><br><label><input type="radio" name="dq2" value="b"> Overload trip contact</label><br><label><input type="radio" name="dq2" value="c"> Motor power winding</label></fieldset><fieldset><legend>3. What should happen after overload trip?</legend><label><input type="radio" name="dq3" value="a"> Coil remains energized</label><br><label><input type="radio" name="dq3" value="b"> Motor automatically restarts</label><br><label><input type="radio" name="dq3" value="c"> Coil de-energizes and reset follows the approved procedure</label></fieldset><button type="button" id="dolQuizCheck">Check answers</button><button type="reset">Reset</button><p id="dolQuizResult" role="status" aria-live="polite"></p></form><p><strong>Answer guide:</strong> 1-B, 2-A, 3-C.</p></section>
   <aside class="safety-note"><h2>Safety boundary</h2><p>This page is for conceptual study and simulation, not a construction or live-wiring guide. Mains and motor circuits can cause fatal electric shock, fire and mechanical injury. A qualified person must design, isolate, verify and commission any real installation using applicable standards, correctly rated protection and an appropriate risk assessment. Never bypass overload or emergency-stop protection.</p><p><strong>Afaan Oromoo:</strong> Kun barnootaa fi simuleeshinii qofaaf. Sirna humna guddaa irratti hojii dhugaa ogeessa gahumsa qabuun, istaandaardii fi eegumsa sirrii hordofuun raawwatamuu qaba. Eegumsa overload ykn emergency-stop hin hambisin.</p></aside>
   <p><a class="btn btn-primary" href="star-delta-motor-starter.html">Study the Star-Delta Starter</a> <a href="index.html#projects">Back to projects</a></p>
+<section class="curriculum-om" lang="om" hidden>
+<h1>Pirojektii Dizaayinii fi To'annoo Starter Mootaraa DOL</h1>
+<p>Starter Direct-On-Line (DOL) mootara faazii sadii kallattiin humna dhiyeessituutti karaa contactor fi meeshaalee eegumsaa walqabsiisa. Sirni kun salphaa fi gatii madaalawaa ta'us, kaarentii jalqabsiisaa guddaa waan harkisuuf dandeettii network, fe'umsaa fi nageenya qorachuun barbaachisaa dha.</p>
+<h2>Kaayyoo fi qabiyyee ijoo</h2>
+<ul>
+<li>Data nameplate mootaraa: power, voltage, current, frequency, power factor fi efficiency dubbisuu.</li>
+<li>Kaarentii fe'umsaa guutuu tilmaamu: <strong>I = P ÷ (√3 × V × PF × η)</strong>; yuunitii fi tilmaama sirrii fayyadamuu.</li>
+<li>Contactor, overload relay fi short-circuit protection hojii isaanii irratti hundaa'uun filachuu.</li>
+<li>Marsaa control keessatti STOP (NC), overload contact (NC), START (NO) fi auxiliary holding contact walitti hidhuu.</li>
+<li>Diagram, phase sequence, earthing, insulation, testing fi troubleshooting mirkaneessuu.</li>
+</ul>
+<h2>Bu'aalee barnootaa</h2>
+<ul>
+<li>Power circuit fi control circuit garaagarummaa isaanii ibsuu.</li>
+<li>Sababa overload relay fi auxiliary holding contact barbaachisan ibsuu.</li>
+<li>Kaarentii mootaraa shallaguu fi rating meeshaalee eegumsaa madaaluu.</li>
+<li>Qorannoo, commissioning fi suphaa adeemsa nageenyaa irratti hundaa'uun raawwachuu.</li>
+</ul>
+<div class="om-note"><strong>Hubachiisa nageenyaa:</strong> DOL starting current guddaa uuma. Filannoo meeshaalee dhumaa, coordination fi wiring irratti istaandardii hojii irra jiru, qajeelfama oomishtaa fi ogeessa gahumsa qabu hordofi. Meeshaa nageenyaa hin darbinaa; suphaa dura anniisaa hunda addaan kuti, lockout/tagout fi zero-energy verification raawwadhu.</div>
+<div class="om-note"><strong>Moodeela shallaggii:</strong> Calculator fuula Ingiliffaa keessatti power, voltage, PF fi efficiency galchuun full-load current tilmaami. Bu'aan kun barnootaaf qofa; filannoo final mootaraa ykn protection bakka hin bu'u.</div>
+<p><strong>Mala barnootaa EME:</strong> Ibsi → Fakkii agarsiisi → Shallagi → Simuleeshinii godhi → Hojii irra oolchi → Madaali. Fakkiin control, calculator fi shaakalli guutuun gara qabiyyee Ingiliffaatti deebi'uun argama.</p>
+</section>
 </main>
 <script>
 (function(){
@@ -101,4 +123,5 @@
 </script>
 <script src="tutorial-ui.js"></script>
   <script src="site-footer.js" defer></script>
+<script src="curriculum-language.js" defer></script>
 </body></html>
