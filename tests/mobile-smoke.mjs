@@ -70,6 +70,7 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
   } else failures.push("Electrical learning-path language button missing");
 
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
 
