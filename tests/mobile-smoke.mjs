@@ -47,7 +47,11 @@ try {
         bodyWidth: document.body.scrollWidth
       }));
       if (layout.documentWidth > layout.width + 2 || layout.bodyWidth > layout.width + 2) {
-        failures.push(path + " horizontal overflow at " + width + "px: " + JSON.stringify(layout));
+        const offenders = await page.evaluate(() => Array.from(document.querySelectorAll("body *")).map(el => {
+          const rect = el.getBoundingClientRect();
+          return { tag: el.tagName, id: el.id, className: typeof el.className === "string" ? el.className : "", left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+        }).filter(item => item.right > window.innerWidth + 1 || item.left < -1).sort((a,b) => b.right - a.right).slice(0,12));
+        failures.push(path + " horizontal overflow at " + width + "px: " + JSON.stringify(layout) + " offenders=" + JSON.stringify(offenders));
       }
       if (path === "/") {
         const logoWidth = await page.locator("header .brand-mark").evaluate(el => el.getBoundingClientRect().width);
