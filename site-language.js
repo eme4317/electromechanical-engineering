@@ -1,0 +1,19 @@
+(function(){
+  "use strict";
+  var button=document.querySelector("[data-site-language-toggle]");
+  if(!button)return;
+  function setLanguage(language){
+    document.querySelectorAll("[data-en][data-om]").forEach(function(el){
+      var value=el.getAttribute("data-"+language);
+      if(value!==null)el.textContent=value;
+    });
+    document.documentElement.lang=language;
+    button.textContent=language==="en"?"Afaan Oromoo":"English";
+    button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
+    button.setAttribute("aria-pressed",language==="om"?"true":"false");
+  }
+  button.addEventListener("click",function(){
+    setLanguage(document.documentElement.lang==="om"?"en":"om");
+  });
+  setLanguage("en");
+})();
