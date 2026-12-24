@@ -74,6 +74,8 @@ try {
   if (await systemLanguage.count()) {
     await systemLanguage.click();
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Learning-system language toggle failed");
+    const firstOromoTitle = await page.locator("#lessonGrid .system-card h3").first().textContent();
+    if (!firstOromoTitle || !firstOromoTitle.includes("Bu'uura")) failures.push("Learning-system lesson cards did not translate into Afaan Oromoo");
     await systemLanguage.click();
   } else failures.push("Learning-system language control missing");
   await page.locator("#systemSearch").fill("motor");
