@@ -139,12 +139,14 @@ function init(){
    const kind=language==="om"?(kindOm[item.kind]||item.kind):item.kind;
    const topic=language==="om"?(topicOm[item.topic]||item.topic):item.topic;
    const pathway=language==="om"?(pathOm[item.path]||item.path):item.path;
+   const prerequisites=language==="om"?item.prerequisites.map(function(value){return omTitles[value]||value;}):item.prerequisites;
+   const levelLabel=language==="om"?"Sadarkaa ":"Level ";
    const topicLabel=language==="om"?"Mata-duree:":"Topic:";
    const pathLabel=language==="om"?"Daandii:":"Pathway:";
    const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
    const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
    const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+item.prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
+   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
   }).join("");
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
