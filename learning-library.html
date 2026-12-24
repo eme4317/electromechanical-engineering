@@ -138,7 +138,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   ['electrical',/electrical|motor|transformer|star-delta|power-energy|power-systems|circuit-analysis|electrical-machines|ats-project|dol-motor|electrical-revision|electrical-motors|electrical-engineering-learning-path/i],
   ['mechanical',/mechanical|bearing|pump|compressor|fluid|thermodynamics|engineering-mechanics|shaft|gear/i],
   ['automation',/automation|robot|embedded|microcontroller|communication-network|plc-|control-systems|instrumentation|sensor|pid/i],
-  ['maintenance',/maintenance|reliability|fmea|root-cause|condition-monitoring|predictive|asset-management|industrial-safety/i],
+  ['maintenance',/maintenance|reliability|fmea|root-cause|condition-monitoring|predictive|asset-management/i],
   ['design',/design|simulation|cad-|finite-element|\bfea\b|computational-fluid|cfd|modelling|modeling|optimisation|optimization|electromagnetic|digital-twin|research|innovation|capstone/i],
   ['safety',/safety|risk-assessment|permit-to-work|practice|workshop/i],
   ['foundations',/calculus|linear-algebra|numerical-methods|statistics|uncertainty|formula-reference|curriculum|mechanics-materials|thermodynamics/i]
@@ -152,7 +152,8 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   if(/mechanical|bearing|pump|fluid|gear/.test(title.toLowerCase())) return 'mechanical';
   return 'foundations';
  }
- cards.forEach(card=>{card.dataset.discipline=category(card)});
+ const names={electrical:['Electrical Engineering','Injinariingii Elektirikii'],mechanical:['Mechanical Engineering','Injinariingii Makaanikaa'],automation:['Industrial Automation','Of-umaan Hojii Industirii'],maintenance:['Maintenance & Reliability','Suphaa fi Amanamummaa'],design:['Design & Simulation','Dizaayinii fi Simuleeshinii'],safety:['Safety & Practice','Nageenyaa fi Shaakala'],foundations:['Shared Foundations','Bu’uura Waliinii']};
+ cards.forEach(card=>{card.dataset.discipline=category(card);const label=document.createElement('span');label.className='discipline-label';label.dataset.disciplineLabel='';label.textContent=names[card.dataset.discipline][0];const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',label);});
  function filter(){
   const q=input.value.trim().toLowerCase(); let n=0;
   cards.forEach(card=>{
@@ -166,7 +167,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   });
   count.textContent=lang==='en'?(q||active!=='all'?n+' matching resources':'Showing all '+n+' resources'):(q||active!=='all'?'Maddaalee walsiman: '+n:'Maddaalee hunda: '+n);
  }
- function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
+ function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.querySelectorAll('[data-discipline-label]').forEach(label=>{const pair=names[label.parentElement.dataset.discipline];label.textContent=pair[next==='en'?0:1]});document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
  filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.disciplineFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filter()}));
  input.addEventListener('input',filter);
  clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
