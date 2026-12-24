@@ -56,9 +56,9 @@
   var headerNav=header&&header.querySelector("nav");
   var languageContainer=headerNav||(header&&(header.querySelector(".top")||header));
   var bilingualContent=(document.querySelector(".en")&&document.querySelector(".om"))||document.querySelector("[data-en][data-om]");
-  var existingLanguageButton=header&&Array.from(header.querySelectorAll("button")).some(function(btn){
+  var existingLanguageButton=!!document.querySelector("[data-curriculum-language-toggle],[data-site-language-toggle],#language,#languageBtn,#systemLanguageToggle")||(header&&Array.from(header.querySelectorAll("button")).some(function(btn){
     return /afaan\s*oromoo|switch language|english|language/i.test(btn.textContent+" "+btn.id+" "+btn.className);
-  });
+  }));
   if(languageContainer&&bilingualContent&&!existingLanguageButton){
     var languageButton=document.createElement("button");
     languageButton.type="button";
