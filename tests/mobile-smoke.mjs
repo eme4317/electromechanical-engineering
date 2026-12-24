@@ -158,7 +158,17 @@ try {
   const plcStopped = await page.locator("[data-tool='plc-permissive'] [data-tool-result]").textContent();
   if (!plcStopped || !plcStopped.includes("guard is open")) failures.push("PLC permissive simulation did not stop when guard opened");
 
+  await page.goto(base + "/industrial-automation.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#loopCurrent").fill("20");
+  const scaledPressure = await page.locator("#scaledPressure").textContent();
+  if (!scaledPressure || !scaledPressure.includes("10.00 bar")) failures.push("4–20 mA scaling model did not recalculate to 10 bar at 20 mA");
+
   await page.goto(base + "/maintenance-reliability.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#mtbfInput").fill("200");
+  await page.locator("#mttrInput").fill("10");
+  const recalculatedAvailability = await page.locator("#availabilityResult").textContent();
+  if (!recalculatedAvailability || !recalculatedAvailability.includes("95.24%")) failures.push("Availability calculator did not recalculate to 95.24%");
+
   const availability = await page.locator("#availabilityResult").textContent();
   if (!availability || !availability.includes("98.36%")) failures.push("Maintenance availability calculator returned unexpected result: " + availability);
 
