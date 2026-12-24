@@ -191,6 +191,31 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <li><span class="en">Use correct PPE, tools, guards, permits and approved procedures.</span><span class="om" hidden>PPE, meeshaalee hojii, eegduu, hayyama hojii fi adeemsa hayyamame sirrii fayyadami.</span></li>
 <li><span class="en">Never work under unsupported loads or restart equipment before people and tools are clear.</span><span class="om" hidden>Fe'umsa hin deeggaramne jala hin hojjetin; namoonni fi meeshaaleen hojii irraa fagaachuu isaanii dura meeshaa hin jalqabin.</span></li></ul>
 <div class="note"><strong class="en">Safety first:</strong><strong class="om" hidden>Nageenyi dursa:</strong> <span class="en">This tutorial is for learning. Always follow site rules, equipment manuals, local regulations and qualified supervision.</span><span class="om" hidden>Barnootni kun barachuuf qofa. Yeroo hunda seera bakka hojii, kitaaba qajeelfama meeshaa, dambii biyya keessaa fi to'annoo ogeessaa hordofi.</span></div></section>
+<section class="content" id="practice-check">
+<div class="kicker">09 · <span class="en">Interactive model and assessment</span><span class="om" hidden>Moodeela wal-qunnamtii fi madaallii</span></div>
+<h2><span class="en">Explore availability and check your understanding</span><span class="om" hidden>Availability qoradhu; hubannoo kees madaali</span></h2>
+<div class="note" style="padding:18px">
+<h3><span class="en">Interactive availability model</span><span class="om" hidden>Moodeela availability wal-qunnamtii qabu</span></h3>
+<p class="en">Change the average operating time between failures (MTBF) and active repair time (MTTR). The model recalculates simplified inherent availability. It does not include logistics delays, planned shutdowns or production losses.</p>
+<p class="om" hidden>Yeroo hojii giddu-galeessaa kufaatii gidduu (MTBF) fi yeroo suphaa hojii (MTTR) jijjiiri. Moodeelli kun availability inherent salphaa irra deebi'ee shallaga. Turtii geejjibaa, dhaabbii karooraa ykn kasaaraa oomishaa hin dabalatu.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0">
+<label><span class="en">MTBF (operating hours)</span><span class="om" hidden>MTBF (sa'aatii hojii)</span><input id="mtbfInput" type="number" min="0.01" step="any" value="480" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span class="en">MTTR (repair hours)</span><span class="om" hidden>MTTR (sa'aatii suphaa)</span><input id="mttrInput" type="number" min="0" step="any" value="8" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+</div>
+<p id="availabilityResult" aria-live="polite"><strong>Availability ≈ 98.36%</strong></p>
+<p id="availabilityExplanation" class="en">For MTBF = 480 h and MTTR = 8 h: A = 480 ÷ (480 + 8) = 98.36%.</p>
+<p id="availabilityExplanationOm" class="om" hidden>MTBF = 480 h fi MTTR = 8 h yoo ta'e: A = 480 ÷ (480 + 8) = 98.36%.</p>
+<p class="note en">Learning model only. Use consistent definitions and validated operating records when reporting real equipment performance.</p>
+<p class="note om" hidden>Moodeela barnootaa qofa. Raawwii meeshaa dhugaa gabaasuun dura hiika safartuu wal-fakkaataa fi galmee hojii mirkanaa'e fayyadami.</p>
+</div>
+<h3 style="margin-top:22px"><span class="en">Self-assessment</span><span class="om" hidden>Madaallii ofii</span></h3>
+<p class="en">Try each question before opening its answer.</p><p class="om" hidden>Deebii isaa banuu dura gaaffii hunda yaali.</p>
+<details><summary><span class="en">1. What does MTBF measure?</span><span class="om" hidden>1. MTBF maal safara?</span></summary><p class="en">The average operating time between failures for a repairable item, using a clearly defined failure and exposure basis.</p><p class="om" hidden>Meeshaa suphamuu danda'u keessatti yeroo hojii kufaatii lama gidduu jiru giddu-galeessaan safara; hiikni kufaatii fi yeroo hojii ifa ta'uu qaba.</p></details>
+<details><summary><span class="en">2. If MTBF is 200 h and MTTR is 10 h, what is simplified inherent availability?</span><span class="om" hidden>2. MTBF = 200 h fi MTTR = 10 h yoo ta'e, availability inherent salphaan meeqa?</span></summary><p class="en">A = 200 ÷ (200 + 10) = 0.9524, or approximately 95.24%.</p><p class="om" hidden>A = 200 ÷ (200 + 10) = 0.9524; jechuun gara 95.24%.</p></details>
+<details><summary><span class="en">3. Why is a vibration trend more useful than one isolated reading?</span><span class="om" hidden>3. Maaliif jijjiiramni vibration yeroo dheeraa safartuu tokko qofa caala?</span></summary><p class="en">A trend can reveal gradual change and help distinguish a developing fault from normal variation. Compare like-for-like operating conditions.</p><p class="om" hidden>Jijjiiramni yeroo dheeraa suuta guddina rakkoo agarsiisuu fi jijjiirama idilee irraa adda baasuuf gargaara. Haala hojii wal-fakkaatu walbira qabi.</p></details>
+<details><summary><span class="en">4. What must happen before maintenance on electrically or mechanically stored-energy equipment?</span><span class="om" hidden>4. Meeshaa anniisaa elektirikii ykn makaanikaa kuufame qabu irratti suphaa dura maal gochuu qabna?</span></summary><p class="en">Identify and isolate all energy sources, apply the approved lockout/tagout procedure, release or restrain stored energy, and verify the safe zero-energy state according to site rules.</p><p class="om" hidden>Maddoota anniisaa hunda adda baasi fi addaan kuti; adeemsa lockout/tagout hayyamame hojiirra oolchi; anniisaa kuufame gadi lakkisi ykn to'adhu; seera bakka hojii hordofuun haala anniisaa zeeroo nageenya qabu mirkaneessi.</p></details>
+<details><summary><span class="en">5. Why should a maintenance team investigate root causes instead of repeatedly replacing a failed part?</span><span class="om" hidden>5. Maaliif gareen suphaa qaama bade irra deddeebi'ee jijjiiruu mannaa sababaa bu'uuraa qorachuu qaba?</span></summary><p class="en">The same failure may return if the underlying cause—such as misalignment, contamination, overload, poor lubrication or incorrect operation—is not corrected.</p><p class="om" hidden>Sababni bu'uuraa kan akka wal-simannaa dhabuu, xuraa'ina, fe'umsa garmalee, zayita sirrii hin taane ykn hojii dogoggoraa yoo hin sirreeffamne, kufaatiin sun deebi'uu danda'a.</p></details>
+</section>
 <section class="content" id="references"><div class="kicker">Further reference</div><h2><span class="en">Standards and reliability references</span><span class="om" hidden>Istaandardii fi maddoota amanamummaa</span></h2><ul><li><a href="https://www.iso.org/standard/83053.html" target="_blank" rel="noopener">ISO 55000:2024 — Asset management: Vocabulary, overview and principles</a>. A foundation for understanding asset-management terminology and principles.</li><li><a href="https://www.iso.org/standard/64076.html" target="_blank" rel="noopener">ISO 14224:2016 — Collection and exchange of reliability and maintenance data</a>. Its scope focuses on petroleum, petrochemical and natural-gas industries; its data concepts may inform structured reliability records in appropriate contexts.</li><li>Use equipment-specific operation and maintenance manuals, service bulletins, inspection requirements and applicable local regulations.</li></ul><p class="note"><strong class="en">Application note:</strong><strong class="om" hidden>Yaadannoo hojii irra oolmaa:</strong> <span class="en">Standards have defined scopes. Confirm that a standard applies to the industry, asset and jurisdiction before using it as a compliance requirement.</span><span class="om" hidden>Istaandardii tokko daangaa hojii murtaa'e qaba. Akka ulaagaatti fayyadamuu dura indaastirii, meeshaa fi seera naannoo waliin akka walsimu mirkaneessi.</span></p></section>
 </main>
 <footer><div class="inner"><p>EME | Electromechanical Engineering</p><p><a href="index.html">Home</a> · <a href="mechanical-parts.html">Mechanical Parts</a> · <a href="industrial-automation.html">Industrial Automation</a></p></div></footer>
@@ -207,6 +232,24 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
   }
   button.addEventListener("click",function(){setLanguage(language==="en"?"om":"en");});
   setLanguage("en");
+})();
+</script>
+<script>
+(function(){
+ var mtbf=document.getElementById("mtbfInput"),mttr=document.getElementById("mttrInput");
+ var result=document.getElementById("availabilityResult"),exEn=document.getElementById("availabilityExplanation"),exOm=document.getElementById("availabilityExplanationOm");
+ function calculate(){
+  var b=Number(mtbf.value),r=Number(mttr.value);
+  if(!Number.isFinite(b)||!Number.isFinite(r)||b<=0||r<0){
+   result.textContent=document.documentElement.lang==="om"?"Galtee sirrii galchi: MTBF 0 caaluu qaba; MTTR zeeroo ykn isaa ol ta'uu danda'a.":"Enter valid values: MTBF must be greater than zero and MTTR cannot be negative.";
+   exEn.textContent="";exOm.textContent="";return;
+  }
+  var a=b/(b+r),pct=(a*100).toFixed(2);
+  result.innerHTML="<strong>Availability ≈ "+pct+"%</strong>";
+  exEn.textContent="A = "+b+" ÷ ("+b+" + "+r+") = "+pct+"%.";
+  exOm.textContent="A = "+b+" ÷ ("+b+" + "+r+") = "+pct+"%.";
+ }
+ mtbf.addEventListener("input",calculate);mttr.addEventListener("input",calculate);calculate();
 })();
 </script>
   <script src="tutorial-ui.js" defer></script>
