@@ -1374,3 +1374,8 @@ footer a{display:inline-block;padding:5px 0}
  .js .navigation.open{display:flex!important}
  .js .navigation:not(.open){display:none!important}
 }
+
+/* Standard compact EME header: consistent logo scale across screens. */
+@media(min-width:701px){.header-inner{min-height:68px!important;gap:14px!important}.brand-mark{width:48px!important;height:48px!important}.brand{gap:9px!important;font-size:.96rem!important}}
+@media(max-width:700px){.header-inner{min-height:60px!important;padding-block:6px!important}.brand-mark{width:44px!important;height:44px!important}.brand{gap:8px!important;font-size:.92rem!important}}
+@media(max-width:380px){.brand-mark{width:40px!important;height:40px!important}.brand{font-size:.88rem!important}}
