@@ -33,4 +33,5 @@
  el('run').addEventListener('click',estimate);['flow','drop','etaT','etaM','etaG'].forEach(id=>el(id).addEventListener('input',estimate));
  el('quiz').addEventListener('submit',e=>{e.preventDefault();const key={q1:'b',q2:'a',q3:'c',q4:'b'};let score=0,answered=0;for(const q in key){const v=el('quiz').querySelector('input[name="'+q+'"]:checked');if(v){answered++;if(v.value===key[q])score++;}}el('quizResult').textContent=answered<4?'Please answer all four questions ('+answered+'/4 answered).':'Score: '+score+'/4. '+(score===4?'Excellent.':score>=3?'Good work; review the missed topic.':'Review the diagrams, energy equations and safety limits, then retry.');});
 })();
-</script></body></html>
+</script>  <script src="site-footer.js" defer></script>
+</body></html>
