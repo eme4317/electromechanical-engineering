@@ -64,7 +64,7 @@ try {
   } else failures.push("Curriculum language switcher missing");
 
   await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
-  const siteToggle = page.locator("[data-site-language-toggle]");
+  const siteToggle = page.locator("[data-site-language-toggle], #language");
   if (await siteToggle.count()) {
     await siteToggle.click();
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
