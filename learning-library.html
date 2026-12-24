@@ -143,13 +143,53 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   ['safety',/safety|risk-assessment|permit-to-work|practice|workshop/i],
   ['foundations',/calculus|linear-algebra|numerical-methods|statistics|uncertainty|formula-reference|curriculum|mechanics-materials|thermodynamics/i]
  ];
+ const categoryByPage={
+  'electrical-engineering-learning-path.html':'electrical',
+  'mechanical-engineering-learning-path.html':'mechanical',
+  'engineering-calculus-electromechanical.html':'foundations',
+  'linear-algebra-complex-numbers-engineering.html':'foundations',
+  'numerical-methods-engineering-computation.html':'foundations',
+  'engineering-statistics-measurement-uncertainty.html':'foundations',
+  'motors-basics.html':'electrical','electrical-power-energy.html':'electrical',
+  'three-phase-transformers.html':'electrical','star-delta-motor-starter.html':'electrical',
+  'electrical-motors-transformers-guide.html':'electrical','electrical-machines-practice.html':'electrical',
+  'electrical-revision-practice.html':'electrical','arduino-ats-project.html':'electrical',
+  'dol-motor-starter-project.html':'electrical','advanced-electrical-circuit-analysis.html':'electrical',
+  'electrical-power-systems-protection.html':'electrical','electromagnetic-field-simulation-machines.html':'electrical',
+  'mechanical-parts.html':'mechanical','bearings-guide.html':'mechanical',
+  'pumps-compressors-fluid-systems.html':'mechanical','mechanical-revision-practice.html':'mechanical',
+  'engineering-mechanics-materials-foundations.html':'mechanical',
+  'thermodynamics-heat-transfer-foundations.html':'mechanical',
+  'computational-fluid-dynamics-electromechanical.html':'mechanical',
+  'thermal-engineering-simulation-heat-transfer.html':'mechanical',
+  'industrial-automation.html':'automation','industrial-robotics-kinematics.html':'automation',
+  'embedded-systems-microcontrollers.html':'automation','industrial-communication-networks.html':'automation',
+  'plc-conveyor-automation-design.html':'automation','control-systems-modelling-pid.html':'automation',
+  'industrial-instrumentation-sensors.html':'automation',
+  'maintenance-reliability.html':'maintenance',
+  'industrial-maintenance-engineering-work-management.html':'maintenance',
+  'reliability-engineering-fmea-root-cause-analysis.html':'maintenance',
+  'industrial-condition-monitoring-predictive-maintenance.html':'maintenance',
+  'industrial-asset-management-lifecycle-engineering.html':'maintenance',
+  'design-simulation.html':'design','engineering-design-methodology-requirements.html':'design',
+  'cad-engineering-drawings-gdt.html':'design','finite-element-analysis-structural-simulation.html':'design',
+  'electromechanical-system-modelling-cosimulation.html':'design',
+  'engineering-design-optimisation-sensitivity.html':'design',
+  'digital-twins-model-based-systems-engineering.html':'design',
+  'engineering-research-methodology-experimental-design.html':'foundations',
+  'engineering-innovation-product-development.html':'design',
+  'advanced-electromechanical-research-capstone.html':'design',
+  'safety-practice.html':'safety','industrial-safety-risk-assessment-permit-to-work.html':'safety',
+  'professional-engineering-practice-ethics-standards.html':'safety',
+  'engineering-formula-reference.html':'foundations','engineering-calculators.html':'foundations',
+  'curriculum.pdf':'foundations'
+ };
  function category(card){
   const href=card.querySelector('a[href]')?.getAttribute('href')||'';
-  const title=card.innerText+' '+(card.dataset.search||'');
-  if(/engineering-calculus|linear-algebra|numerical-methods|engineering-statistics|engineering-formula-reference|engineering-mechanics-materials|thermodynamics-heat-transfer/.test(href)) return 'foundations';
-  for(const [name,re] of rules){if(re.test(href)) return name;}
-  if(/electrical|motor|transformer|power factor|circuit/.test(title.toLowerCase())) return 'electrical';
-  if(/mechanical|bearing|pump|fluid|gear/.test(title.toLowerCase())) return 'mechanical';
+  if(categoryByPage[href]) return categoryByPage[href];
+  const title=(card.innerText+' '+(card.dataset.search||'')).toLowerCase();
+  if(/electrical|motor|transformer|power factor|circuit/.test(title)) return 'electrical';
+  if(/mechanical|bearing|pump|fluid|gear/.test(title)) return 'mechanical';
   return 'foundations';
  }
  const names={electrical:['Electrical Engineering','Injinariingii Elektirikii'],mechanical:['Mechanical Engineering','Injinariingii Makaanikaa'],automation:['Industrial Automation','Of-umaan Hojii Industirii'],maintenance:['Maintenance & Reliability','Suphaa fi Amanamummaa'],design:['Design & Simulation','Dizaayinii fi Simuleeshinii'],safety:['Safety & Practice','Nageenyaa fi Shaakala'],foundations:['Shared Foundations','Bu’uura Waliinii']};
@@ -171,10 +211,16 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   const p=document.createElement('p');const pen=document.createElement('span');pen.className='en';pen.textContent=descriptions[key][0];const pom=document.createElement('span');pom.className='om';pom.hidden=true;pom.textContent=descriptions[key][1];p.append(pen,pom);
   const grid=document.createElement('div');grid.className='grid';section.append(h,p,grid);library.append(section);
  });
- const sourceSections=new Set(cards.map(card=>card.closest('main section')).filter(Boolean));
- cards.forEach(card=>{const target=library.querySelector('[data-collection="'+card.dataset.discipline+'"] .grid');target.append(card)});
+ const groupedCards=cards.filter(card=>{
+  const href=card.querySelector('a[href]')?.getAttribute('href')||'';
+  return !/^(electrical|mechanical)-engineering-learning-path\.html$/.test(href) && href!=='contact.html';
+ });
+ const sourceSections=new Set(groupedCards.map(card=>card.closest('main section')).filter(Boolean));
+ groupedCards.forEach(card=>{const target=library.querySelector('[data-collection="'+card.dataset.discipline+'"] .grid');if(target)target.append(card)});
  sourceSections.forEach(section=>{section.hidden=true});
  const toolbar=document.querySelector('.discipline-tools');if(toolbar)toolbar.insertAdjacentElement('afterend',library);
+ const help=document.createElement('p');help.className='group-note';help.innerHTML='<strong>Need a topic?</strong> <a href="contact.html">Ask EME to add a learning resource / Barnoota haaraa gaafadhu</a>.';
+ library.insertAdjacentElement('afterend',help);
 
  function filter(){
   const q=input.value.trim().toLowerCase(); let n=0;
