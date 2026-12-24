@@ -181,6 +181,21 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <li><span class="en">Do not use simulation as a substitute for protective devices, inspection or required certification.</span><span class="om" hidden>Simuleeshinii bakka meeshaalee eegumsaa, sakatta'iinsaa ykn ragaa hayyamaa barbaachisu hin buusin.</span></li>
 <li><span class="en">Test prototypes using approved procedures, appropriate isolation and competent supervision.</span><span class="om" hidden>Prototype adeemsa hayyamame, addaan baasuu sirrii fi to'annoo ogeessaa jalatti qoradhu.</span></li></ul>
 <div class="note"><strong class="en">Learning note:</strong><strong class="om" hidden>Yaadannoo barnootaa:</strong> <span class="en">This tutorial introduces engineering concepts. It does not replace professional design approval, applicable standards or supervised practical training.</span><span class="om" hidden>Barnootni kun yaad-rimee injinariingii beeksisa. Hayyama dizaayinii ogeessaa, istaandaardii hojii irra jiru ykn leenjii qabatamaa to'annoo qabu bakka hin bu'u.</span></div></section>
+<section class="content" id="interactive-model-check">
+<div class="kicker">10 · <span class="en">Interactive model check</span><span class="om" hidden>Qorannoo moodeela wal-qunnamtii qabu</span></div>
+<h2><span class="en">Simulation result comparison</span><span class="om" hidden>Madaallii bu'aa simuleeshinii</span></h2>
+<p class="en">Compare a simulated result with an independent reference value, such as a hand calculation or trusted measurement. This calculates relative difference; it does not prove the model is valid.</p>
+<p class="om" hidden>Bu'aa simuleeshinii gatii wabii walaba, fakkeenyaaf shallaggii harkaa ykn safartuu amanamaa waliin madaali. Kun garaagarummaa reelaatiivii shallaga; moodeelli sirrii ta'uu isaa qoftaan hin mirkaneessu.</p>
+<div data-tool="mesh-check" style="background:#eef5f7;border:1px solid #d8e4e9;border-radius:12px;padding:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<label><span class="en">Reference value (mm)</span><span class="om" hidden>Gatii wabii (mm)</span><input data-input="reference" type="number" min="0.0001" step="any" value="12.5" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+<label><span class="en">Simulation value (mm)</span><span class="om" hidden>Gatii simuleeshinii (mm)</span><input data-input="simulation" type="number" min="0" step="any" value="12.2" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+</div>
+<p data-tool-result aria-live="polite" style="font-weight:800;color:#102d45;margin:14px 0 4px"></p>
+</div>
+<p class="note en">Use consistent units and a reference appropriate to the engineering question. Review boundary conditions, material data, mesh/time-step sensitivity and physical validation before accepting a result.</p>
+<p class="note om" hidden>Yuunitii wal-fakkaataa fi gatii wabii gaaffii injinariingii sanaaf mijatu fayyadami. Bu'aa fudhachuu dura boundary condition, daataa meeshaa, sensitivity mesh/time-step fi validation qabatamaa gamaaggami.</p>
+</section>
 <section class="content" id="references">
 <div class="kicker"><span class="en">Further reference</span><span class="om" hidden>Madda dabalataa</span></div>
 <h2><span class="en">Design safety and risk-assessment reference</span><span class="om" hidden>Madda nageenya dizaayinii fi madaallii balaa</span></h2>
@@ -209,5 +224,6 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 </script>
   <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
+  <script src="discipline-tools.js" defer></script>
 </body>
 </html>
