@@ -60,9 +60,12 @@ jobs:
                   self.ids = set()
                   self.refs = []
                   self.duplicates = set()
+                  self.missing_alt = []
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
+                  if tag == "img" and "alt" not in attrs:
+                      self.missing_alt.append(attrs.get("src", "unknown image"))
                   element_id = attrs.get("id")
                   if element_id:
                       if element_id in self.ids:
@@ -110,6 +113,9 @@ jobs:
 
               for duplicate in sorted(parser.duplicates):
                   errors.append(f"{page}: duplicate id '{duplicate}'")
+
+              for missing_alt in parser.missing_alt:
+                  errors.append(f"{page}: image missing alt text: {missing_alt}")
 
               for ref in parser.refs:
                   parsed = urlsplit(ref.strip())
