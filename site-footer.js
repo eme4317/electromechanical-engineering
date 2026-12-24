@@ -54,11 +54,12 @@
   syncBilingualContent();
   var header=document.querySelector("header");
   var headerNav=header&&header.querySelector("nav");
-  var bilingualContent=document.querySelector(".en,.om,[data-en][data-om]");
+  var languageContainer=headerNav||(header&&(header.querySelector(".top")||header));
+  var bilingualContent=(document.querySelector(".en")&&document.querySelector(".om"))||document.querySelector("[data-en][data-om]");
   var existingLanguageButton=header&&Array.from(header.querySelectorAll("button")).some(function(btn){
     return /afaan\s*oromoo|switch language|english|language/i.test(btn.textContent+" "+btn.id+" "+btn.className);
   });
-  if(headerNav&&bilingualContent&&!existingLanguageButton){
+  if(languageContainer&&bilingualContent&&!existingLanguageButton){
     var languageButton=document.createElement("button");
     languageButton.type="button";
     languageButton.className="eme-auto-language-toggle";
@@ -66,7 +67,7 @@
     languageButton.setAttribute("aria-label","Switch to Afaan Oromoo");
     languageButton.setAttribute("aria-pressed","false");
     languageButton.style.cssText="min-height:42px;padding:9px 12px;border:0;border-radius:8px;background:#087b83;color:#fff;font-weight:750;cursor:pointer";
-    headerNav.appendChild(languageButton);
+    languageContainer.appendChild(languageButton);
     languageButton.addEventListener("click",function(){
       var next=document.documentElement.lang==="om"?"en":"om";
       document.documentElement.lang=next;
