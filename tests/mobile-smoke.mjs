@@ -38,6 +38,11 @@ try {
       if (layout.documentWidth > layout.width + 2 || layout.bodyWidth > layout.width + 2) {
         failures.push(path + " horizontal overflow at " + width + "px: " + JSON.stringify(layout));
       }
+      if (path === "/") {
+        const logoWidth = await page.locator("header .brand-mark").evaluate(el => el.getBoundingClientRect().width);
+        const maxLogoWidth = width <= 380 ? 40 : (width <= 700 ? 44 : 48);
+        if (logoWidth > maxLogoWidth + 1) failures.push("Homepage logo exceeds compact standard at " + width + "px: " + logoWidth);
+      }
     }
   }
 
