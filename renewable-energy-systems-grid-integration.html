@@ -98,4 +98,5 @@ var fields=["re-n","re-w","re-g","re-t","re-gamma","re-eff"].map(function(id){re
 fields.forEach(function(x){x.addEventListener("input",updatePV)});updatePV();
 var key={rq1:"a",rq2:"a",rq3:"b",rq4:"a",rq5:"b"};document.getElementById("re-check").addEventListener("click",function(){var score=0;Object.keys(key).forEach(function(q,i){var a=document.querySelector('input[name="'+q+'"]:checked'),ok=a&&a.value===key[q],el=document.getElementById("rf"+(i+1));if(ok)score++;el.textContent=ok?(om?"Sirrii!":"Correct!"):(om?"Deebii sirrii: ":"Correct answer: ")+key[q].toUpperCase();el.style.color=ok?"#137344":"#a33b2e";});document.getElementById("re-score").textContent=(om?"Bu'aa: ":"Score: ")+score+" / 5";});document.getElementById("re-reset").addEventListener("click",function(){document.querySelectorAll('#assess input[type="radio"]').forEach(function(x){x.checked=false});document.querySelectorAll("#assess p[aria-live]").forEach(function(x){x.textContent=""});document.getElementById("re-score").textContent="";});
 })();
-</script></body></html>
+</script>  <script src="site-footer.js" defer></script>
+</body></html>
