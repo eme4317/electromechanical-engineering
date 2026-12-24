@@ -1,0 +1,45 @@
+(function(){
+  "use strict";
+  var footer=document.querySelector("footer");
+  if(!footer){footer=document.createElement("footer");document.body.appendChild(footer);}
+  footer.className="site-footer eme-global-footer";
+  footer.setAttribute("role","contentinfo");
+  footer.innerHTML=
+    '<div class="eme-footer-wrap">'+
+      '<div class="eme-footer-brand-block">'+
+        '<a class="eme-footer-brand" href="index.html" aria-label="EME homepage">'+
+          '<img src="images/eme-logo.svg" alt="EME symbol" width="68" height="68" loading="lazy">'+
+          '<span><strong>EME | Electromechanical</strong><small>Learn · Build · Maintain</small></span>'+
+        '</a>'+
+        '<p>Engineering learning resources in English and Afaan Oromoo.</p>'+
+        '<small class="eme-footer-copy">© '+new Date().getFullYear()+' EME | Electromechanical. All rights reserved.</small>'+
+      '</div>'+
+      '<nav class="eme-footer-links" aria-label="Footer navigation">'+
+        '<a href="index.html">Home</a><a href="index.html#subjects">Subjects</a>'+
+        '<a href="index.html#projects">Projects</a><a href="index.html#resources">Study Resources</a>'+
+        '<a href="learning-system.html">Learning System</a><a href="learning-library.html">Learning Library</a>'+
+        '<a href="advanced-electromechanical-roadmap.html">Roadmap</a><a href="about.html">About</a>'+
+        '<a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>'+
+      '</nav>'+
+    '</div>';
+  if(!document.getElementById("eme-global-footer-styles")){
+    var style=document.createElement("style");style.id="eme-global-footer-styles";
+    style.textContent=
+      '.eme-global-footer{display:block!important;margin:0!important;padding:34px 0 26px!important;background:linear-gradient(120deg,#071729,#0b2945)!important;color:#e3edf4!important;border:0!important;font-family:Arial,Helvetica,sans-serif!important}'+
+      '.eme-footer-wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:32px}'+
+      '.eme-footer-brand{display:flex;align-items:center;gap:13px;color:#fff!important;text-decoration:none!important}'+
+      '.eme-footer-brand img{width:68px;height:68px;object-fit:contain;flex:0 0 auto}'+
+      '.eme-footer-brand span{display:flex;flex-direction:column;gap:4px}'+
+      '.eme-footer-brand strong{font-size:1.22rem;line-height:1.2;color:#fff}'+
+      '.eme-footer-brand small,.eme-footer-brand-block p,.eme-footer-copy{color:#c8d8e5!important}'+
+      '.eme-footer-brand-block p{margin:12px 0 5px;font-size:.92rem}'+
+      '.eme-footer-copy{font-size:.78rem}'+
+      '.eme-footer-links{display:grid;grid-template-columns:repeat(2,minmax(115px,1fr));gap:8px 20px;min-width:280px}'+
+      '.eme-footer-links a{display:inline-block;padding:5px 0;color:#fff!important;text-decoration:none!important;font-size:.9rem;font-weight:650}'+
+      '.eme-footer-links a:hover{color:#85e5de!important;text-decoration:underline!important}'+
+      '.eme-global-footer a:focus-visible{outline:3px solid #85e5de!important;outline-offset:3px!important}'+
+      '@media(max-width:700px){.eme-footer-wrap{width:calc(100% - 32px);align-items:flex-start;flex-direction:column;gap:24px}.eme-footer-links{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.eme-footer-brand strong{font-size:1.08rem}}'+
+      '@media(max-width:360px){.eme-footer-brand img{width:58px;height:58px}.eme-footer-brand strong{font-size:1rem}}';
+    document.head.appendChild(style);
+  }
+})();
