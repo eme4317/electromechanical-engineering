@@ -188,7 +188,7 @@ try {
 
   const allSitemapResponse = await page.request.get(base + "/sitemap.xml");
   const allSitemapXml = await allSitemapResponse.text();
-  const allPublicPages = [...allSitemapXml.matchAll(/<loc>https:\/\/electromechanical-engineering\\.pages\\.dev\/([^<]+)<\/loc>/g)].map(match => "/" + match[1]);
+  const allPublicPages = [...allSitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
   const alreadyChecked = new Set(paths);
   for (const path of allPublicPages) {
     if (alreadyChecked.has(path)) continue;
