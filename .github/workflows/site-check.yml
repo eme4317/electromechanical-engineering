@@ -145,6 +145,15 @@ jobs:
           except Exception as exc:
               errors.append(f"sitemap.xml: invalid or unreadable XML: {exc}")
 
+          ads_file = ROOT / "ads.txt"
+          expected_ads_line = "google.com, pub-1876528464618819, DIRECT, f08c47fec0942fa0"
+          if not ads_file.exists() or expected_ads_line not in ads_file.read_text(encoding="utf-8"):
+              errors.append("ads.txt: missing or incorrect AdSense publisher declaration")
+          for restricted_page in ("contact.html", "privacy.html", "store-terms.html", "partnerships.html"):
+              restricted_path = ROOT / restricted_page
+              if restricted_path.exists() and "adsbygoogle.js" in restricted_path.read_text(encoding="utf-8").lower():
+                  errors.append(f"{restricted_page}: advertising script should not load on this utility or policy page")
+
           if errors:
               print("EME website checks failed:")
               for error in errors:
