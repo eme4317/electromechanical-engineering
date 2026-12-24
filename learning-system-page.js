@@ -120,6 +120,7 @@ function init(){
   search.setAttribute("aria-label",language==="en"?"Search all lessons":"Barnoota hunda barbaadi");
   if(count)count.textContent=language==="en"?count.dataset.enText:count.dataset.omText;
   if(empty)empty.textContent=language==="en"?"No matching lessons. Try another keyword or clear the level filter.":"Barnoonni walsimu hin argamne. Jecha biraa yaali ykn filannoo sadarkaa haqi.";
+  render();
  }
  function showRegistryFallback(){
   lessonGrid.innerHTML='<article class="system-card" role="status"><h3>Learning index temporarily unavailable</h3><p>The curriculum pages and learning library are still available. Refresh this page later to retry the searchable lesson index.</p><p><a href="advanced-electromechanical-roadmap.html">Open the advanced roadmap →</a> · <a href="learning-library.html">Browse the learning library →</a></p></article>';
