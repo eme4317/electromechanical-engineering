@@ -21,7 +21,8 @@
         '<a href="index.html#resources" data-footer-en="Study Resources" data-footer-om="Maddoota barnootaa">Study Resources</a>'+
         '<a href="learning-system.html" data-footer-en="Learning System" data-footer-om="Sirna barnootaa">Learning System</a>'+
         '<a href="learning-library.html" data-footer-en="Learning Library" data-footer-om="Kuusaa barnootaa">Learning Library</a>'+
-        '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+\n        '<a href="subject-learning-standard.html" data-footer-en="Learning Standard" data-footer-om="Istaandardii barnootaa">Learning Standard</a>'+
+        '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+
+        '<a href="subject-learning-standard.html" data-footer-en="Learning Standard" data-footer-om="Istaandardii barnootaa">Learning Standard</a>'+
         '<a href="about.html" data-footer-en="About" data-footer-om="Waa’ee EME">About</a>'+
         '<a href="contact.html" data-footer-en="Contact" data-footer-om="Nu qunnamaa">Contact</a>'+
         '<a href="privacy.html" data-footer-en="Privacy" data-footer-om="Iccitii dhuunfaa">Privacy</a>'+
@@ -55,6 +56,11 @@
       '.eme-footer-links a{display:inline-block;padding:5px 0;color:#fff!important;text-decoration:none!important;font-size:.9rem;font-weight:650}'+
       '.eme-footer-links a:hover{color:#85e5de!important;text-decoration:underline!important}'+
       '.eme-global-footer a:focus-visible{outline:3px solid #85e5de!important;outline-offset:3px!important}'+
+      'header .brand-mark,header .brand img,header .road-brand img{width:48px!important;height:48px!important;max-width:48px!important;object-fit:contain}'+
+      'header .header-inner,header .road-head-inner{min-height:68px!important;gap:12px}'+
+      'header .brand,header .road-brand{font-size:.96rem;gap:9px}'+
+      '@media(max-width:700px){header .brand-mark,header .brand img,header .road-brand img{width:44px!important;height:44px!important;max-width:44px!important}header .header-inner,header .road-head-inner{min-height:60px!important;padding-block:6px}header .brand,header .road-brand{font-size:.92rem}header .road-head-inner{flex-wrap:wrap}}'+
+      '@media(max-width:380px){header .brand-mark,header .brand img,header .road-brand img{width:40px!important;height:40px!important;max-width:40px!important}header .brand,header .road-brand{font-size:.88rem}}'+
       '@media(max-width:700px){.eme-footer-wrap{width:calc(100% - 32px);align-items:flex-start;flex-direction:column;gap:22px}.eme-footer-links{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.eme-footer-brand strong{font-size:1.05rem}}'+
       '@media(max-width:360px){.eme-footer-brand img{width:44px;height:44px}.eme-footer-brand strong{font-size:.98rem}}';
     document.head.appendChild(style);
