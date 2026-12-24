@@ -83,4 +83,5 @@ fields.forEach(x=>x.addEventListener('input',calculate));calculate();
 const quiz=document.getElementById('ms-quiz');quiz.addEventListener('submit',function(e){e.preventDefault();const key={q1:'b',q2:'c',q3:'a',q4:'b'};let n=0;for(const [q,a] of Object.entries(key)){const v=quiz.querySelector('input[name="'+q+'"]:checked');if(v&&v.value===a)n++;}document.getElementById('ms-score').textContent='Score: '+n+'/4. Review the answer guide and explain the engineering reason for each answer.';});
 })();
 </script>
+  <script src="site-footer.js" defer></script>
 </body></html>
