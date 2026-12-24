@@ -16,7 +16,7 @@ function init(){
   language=next;
   document.documentElement.lang=language;
   document.querySelectorAll("[data-en][data-om]").forEach(function(el){
-   el.textContent=el.getAttribute(language==="om"?"data-om":"data-en");
+   if(el.children.length===0)el.textContent=el.getAttribute(language==="om"?"data-om":"data-en");
   });
   if(languageButton){
    languageButton.textContent=language==="en"?"Afaan Oromoo":"English";
@@ -26,6 +26,11 @@ function init(){
   search.setAttribute("aria-label",language==="en"?"Search all lessons":"Barnoota hunda barbaadi");
   if(count)count.textContent=language==="en"?count.dataset.enText:count.dataset.omText;
   if(empty)empty.textContent=language==="en"?"No matching lessons. Try another keyword or clear the level filter.":"Barnoonni walsimu hin argamne. Jecha biraa yaali ykn filannoo sadarkaa haqi.";
+ }
+ function showRegistryFallback(){
+  lessonGrid.innerHTML='<article class="system-card" role="status"><h3>Learning index temporarily unavailable</h3><p>The curriculum pages and learning library are still available. Refresh this page later to retry the searchable lesson index.</p><p><a href="advanced-electromechanical-roadmap.html">Open the advanced roadmap →</a> · <a href="learning-library.html">Browse the learning library →</a></p></article>';
+  if(count)count.textContent="The searchable lesson index could not be loaded.";
+  if(empty)empty.hidden=true;
  }
  function render(){
   if(!registry){return;}
@@ -74,6 +79,8 @@ function init(){
   // Static HTML is the no-JavaScript fallback; this enhances it with search and filtering.
   filters.querySelectorAll("button[data-level]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.level==="all")));
   render();
+ }else{
+  showRegistryFallback();
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
