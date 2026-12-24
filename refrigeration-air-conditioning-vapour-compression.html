@@ -43,4 +43,5 @@
  byId('quiz').addEventListener('submit',function(e){e.preventDefault();const key={q1:'b',q2:'c',q3:'a',q4:'c'};let score=0,answered=0;Object.keys(key).forEach(q=>{const v=byId('quiz').querySelector('input[name="'+q+'"]:checked');if(v){answered++;if(v.value===key[q])score++;}});byId('quizResult').textContent=answered<4?'Please answer all four questions. Current: '+answered+'/4 answered.':'Score: '+score+'/4. '+(score===4?'Excellent work.':score>=3?'Good progress; review the missed concept.':'Review the cycle diagram, COP equations and safety section, then try again.');});
 })();
 </script>
+  <script src="site-footer.js" defer></script>
 </body></html>
