@@ -73,4 +73,5 @@ questions.forEach(q=>q.querySelectorAll("button").forEach(btn=>btn.addEventListe
 document.getElementById("hp-check").addEventListener("click",()=>{let score=0;questions.forEach(q=>{const ok=q.dataset.selected===q.dataset.answer;if(ok)score++;q.querySelector(".feedback").textContent=q.dataset.selected?(ok?"Correct.":"Not correct; review the explanation and try again."):"Choose an answer.";});document.getElementById("hp-score").textContent="Score: "+score+" / "+questions.length+". Review every explanation before proceeding.";});
 document.getElementById("lang-toggle").addEventListener("click",()=>{const show=!document.querySelector(".om.active");document.querySelectorAll(".om").forEach(x=>x.classList.toggle("active",show));const button=document.getElementById("lang-toggle");button.textContent=show?"Hide Afaan Oromoo":"Show Afaan Oromoo";button.setAttribute("aria-expanded",String(show));});
 })();
-</script></body></html>
+</script>  <script src="site-footer.js" defer></script>
+</body></html>
