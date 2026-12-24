@@ -70,6 +70,9 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
   } else failures.push("Electrical learning-path language button missing");
 
+  const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
+  if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
+
   const checks = [
     ["/electrical-engineering-learning-path.html", "[data-tool='three-phase-power'] [data-tool-result]", "5.54 kW"],
     ["/mechanical-engineering-learning-path.html", "[data-tool='shaft-power'] [data-tool-result]", "1.571 kW"],
@@ -82,6 +85,11 @@ try {
     const output = await page.locator(selector).textContent();
     if (!output || !output.includes(expected)) failures.push(path + " interactive tool expected " + expected + " but returned " + output);
   }
+
+  await page.goto(base + "/industrial-automation.html", { waitUntil: "domcontentloaded" });
+  await page.locator("[data-tool='plc-permissive'] [data-input='guard']").uncheck();
+  const plcStopped = await page.locator("[data-tool='plc-permissive'] [data-tool-result]").textContent();
+  if (!plcStopped || !plcStopped.includes("guard is open")) failures.push("PLC permissive simulation did not stop when guard opened");
 
   await page.goto(base + "/maintenance-reliability.html", { waitUntil: "domcontentloaded" });
   const availability = await page.locator("#availabilityResult").textContent();
