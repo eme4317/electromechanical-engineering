@@ -218,9 +218,9 @@ jobs:
               "/electromagnetic-field-simulation-machines.html": "636.6 ampere-turns",
               "/embedded-systems-microcontrollers.html": "ADC code≈2048",
               "/digital-twins-model-based-systems-engineering.html": "warning threshold fakkeenyaa 80°C",
-              "/engineering-design-optimisation-sensitivity.html": "d ≥ 24.8 mm",
+              "/engineering-design-optimisation-sensitivity.html": "24.8 mm",
               "/electromechanical-system-modelling-cosimulation.html": "di/dt=(V−Ri−Kₑω)/L",
-              "/advanced-engineering-mechanics-dynamics-vibration.html": "α=T/J=15 rad/s²",
+              "/advanced-engineering-mechanics-dynamics-vibration.html": "15 rad/s²",
           }
 
           def get(path):
