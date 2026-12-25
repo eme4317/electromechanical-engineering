@@ -1,0 +1,5 @@
+# Keep backend implementation and engineering-only project files out of public static assets.
+backend/
+migrations/
+tests/
+docs/
