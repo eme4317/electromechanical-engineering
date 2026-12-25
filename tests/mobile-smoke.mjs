@@ -184,6 +184,7 @@ try {
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   const libraryNav = page.locator("header nav[aria-label='Main navigation']");
