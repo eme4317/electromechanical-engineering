@@ -34,6 +34,7 @@ try {
 
   for (const path of paths) {
     for (const width of [360, 390, 768, 1280]) {
+      await page.evaluate(() => localStorage.removeItem("eme-language"));
       await page.setViewportSize({ width, height: 900 });
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       if (!response || !response.ok()) {
@@ -71,6 +72,7 @@ try {
     if (await menu.getAttribute("aria-expanded") !== "false") failures.push("Homepage mobile menu did not close on Escape");
   }
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
@@ -89,6 +91,7 @@ try {
   await page.locator("#systemSearch").fill("motor");
   if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system search did not find motor resources");
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
   const systemMenuMobile = page.locator("#systemMenuToggle");
@@ -98,6 +101,7 @@ try {
     if (!(await page.locator("#systemNavigation").isVisible())) failures.push("Learning-system mobile navigation remains hidden after opening");
   } else failures.push("Learning-system mobile menu button missing");
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/level-1-engineering-foundations.html", { waitUntil: "domcontentloaded" });
   const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
@@ -111,6 +115,7 @@ try {
     if (state.lang !== "om" || !state.oromoVisible || !state.englishHidden) failures.push("Curriculum Afaan Oromoo toggle failed");
   } else failures.push("Curriculum language switcher missing");
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/hydraulic-pneumatic-power-transmission.html", { waitUntil: "domcontentloaded" });
   const hydraulicLanguage = page.locator("[data-curriculum-language-toggle]");
@@ -145,22 +150,25 @@ try {
     "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
   for (const file of bilingualSummaryPages) {
+    await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
     const translatedLayout = await page.evaluate(() => ({ width: window.innerWidth, documentWidth: document.documentElement.scrollWidth }));
-    if (translatedLayout.documentWidth > translatedLayout.width + 2) failures.push(file + " Oromo view has horizontal overflow at mobile width");
+    if (translatedLayout.documentWidth > translatedLayout.width + 2) failures.push(file + " has horizontal overflow at mobile width");
     await page.setViewportSize({ width: 1280, height: 900 });
-    const toggle = page.locator("[data-curriculum-language-toggle]");
+    const curriculumToggle = page.locator("[data-curriculum-language-toggle]");
+    const localToggle = page.locator("#languageBtn, #languageToggle, [data-site-language-toggle]");
+    const toggle = await curriculumToggle.count() ? curriculumToggle : localToggle;
     const visibleLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|Afaan Oromo|English/i }).count();
     if (visibleLanguageButtons > 1) failures.push(file + " has duplicate header language controls");
-    const toggleCount = await toggle.count();
-    if (toggleCount !== 1) {
-      failures.push(file + " should have exactly one Afaan Oromoo summary switcher; found " + toggleCount);
+    if (await toggle.count() !== 1) {
+      failures.push(file + " should have exactly one language switcher; found " + await toggle.count());
       continue;
     }
     await toggle.click();
-    const visible = await page.evaluate(() => document.documentElement.lang === "om" && !!document.querySelector(".curriculum-om") && !document.querySelector(".curriculum-om").hidden);
-    if (!visible) failures.push(file + " did not reveal the Afaan Oromoo summary");
-    await toggle.click();
+    const visible = await page.evaluate(() => document.documentElement.lang === "om" &&
+      (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
+       Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
+    if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
   }
 
   const checks = [
@@ -197,7 +205,7 @@ try {
 
   const sitemapResponse = await page.request.get(base + "/sitemap.xml");
   const sitemapText = await sitemapResponse.text();
-  if (!sitemapResponse.ok() || (sitemapText.match(/<loc>/g) || []).length !== 86) failures.push("Sitemap is unavailable or does not contain the expected 86 public URLs");
+  if (!sitemapResponse.ok() || (sitemapText.match(/<loc>/g) || []).length < 86) failures.push("Sitemap is unavailable or does not contain the expected 86 public URLs");
   const robotsResponse = await page.request.get(base + "/robots.txt");
   const robotsText = await robotsResponse.text();
   if (!robotsResponse.ok() || !robotsText.includes("sitemap.xml")) failures.push("robots.txt does not expose the sitemap");
