@@ -508,13 +508,13 @@ try {
   if (await page.locator('a[href="engineering-assessment-centre.html"]').count() !== 1) failures.push("Learning Library does not expose the Engineering Assessment Centre exactly once");
   await page.goto(base + "/virtual-engineering-laboratory.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#dcCurrent").innerText() !== "2.00 A" || await page.locator("#dcPower").innerText() !== "24.0 W") failures.push("Virtual laboratory DC model defaults are incorrect");
-  await page.locator("#dcVoltage").fill("24");
+  await page.locator("#dcVoltage").evaluate(el => { el.value = "24"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if (await page.locator("#dcCurrent").innerText() !== "4.00 A" || await page.locator("#dcPower").innerText() !== "96.0 W") failures.push("Virtual laboratory did not recalculate Ohm's law after voltage change");
   if (await page.locator("#syncSpeed").innerText() !== "1500 rpm" || await page.locator("#rotorSpeed").innerText() !== "1440.0 rpm") failures.push("Virtual laboratory induction motor defaults are incorrect");
-  await page.locator("#poles").fill("6");
+  await page.locator("#poles").evaluate(el => { el.value = "6"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if (await page.locator("#syncSpeed").innerText() !== "1000 rpm") failures.push("Virtual laboratory motor pole adjustment did not update synchronous speed");
   if (await page.locator("#hydForce").innerText() !== "10.00 kN") failures.push("Virtual laboratory hydraulic force default is incorrect");
-  await page.locator("#area").fill("20");
+  await page.locator("#area").evaluate(el => { el.value = "20"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if (await page.locator("#hydForce").innerText() !== "20.00 kN") failures.push("Virtual laboratory hydraulic force did not update with piston area");
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Laboratoorii")) failures.push("Virtual laboratory Afaan Oromoo translation failed");
