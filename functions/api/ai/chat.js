@@ -1,4 +1,4 @@
-const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 const MAX_BODY_BYTES = 30000;
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 4000;
@@ -24,8 +24,25 @@ function json(data, status, origin) {
 
 function allowedOrigin(request, env) {
   const origin = request.headers.get("Origin");
-  const allowed = env.EME_ALLOWED_ORIGIN || "https://electromechanical-engineering.pages.dev";
-  return origin && origin === allowed ? origin : null;
+  if (!origin) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    return null;
+  }
+
+  // Accept the production site and HTTPS preview deployments belonging to
+  // this exact Cloudflare Pages project. Do not accept lookalike domains.
+  const projectHost = "electromechanical-engineering.pages.dev";
+  const isProjectDeployment =
+    parsed.protocol === "https:" &&
+    parsed.origin === origin &&
+    (parsed.hostname === projectHost || parsed.hostname.endsWith("." + projectHost));
+
+  const configured = env.EME_ALLOWED_ORIGIN || "https://electromechanical-engineering.pages.dev";
+  return origin === configured || isProjectDeployment ? origin : null;
 }
 
 function rateLimited(request) {
