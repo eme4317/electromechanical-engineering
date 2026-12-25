@@ -207,6 +207,11 @@ jobs:
               "/advanced-electrical-circuit-analysis.html": "Fakkeenya E — Balanced star load",
               "/electrical-power-systems-protection.html": "Fakkeenya D — Power-factor correction",
               "/engineering-mechanics-materials-foundations.html": "Fakkeenya D — Shaft torque fi power",
+              "/engineering-calculus-electromechanical.html": "Fakkeenya D — Angular acceleration",
+              "/thermodynamics-heat-transfer-foundations.html": "Fakkeenya E — Heat-engine efficiency",
+              "/engineering-design-methodology-requirements.html": "Fakkeenya pirojektii — conveyor drive",
+              "/finite-element-analysis-structural-simulation.html": "Fakkeenya hand-check — tie bar",
+              "/cad-engineering-drawings-gdt.html": "Fakkeenya integrated — shaft fi hub",
           }
 
           def get(path):
@@ -248,3 +253,4 @@ jobs:
               raise SystemExit(f"{len(failures)} of {len(paths)} sitemap URLs failed live verification.")
           print(f"Cloudflare Pages live verification passed: {len(paths)} sitemap URLs returned HTTP 200 and all latest-content markers are present.")
           PY
+          BASE_URL=https://electromechanical-engineering.pages.dev node tests/mobile-smoke.mjs

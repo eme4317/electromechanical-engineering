@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-const base = "http://127.0.0.1:4173";
+const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const paths = [
   "/",
   "/learning-system.html",
@@ -269,6 +269,9 @@ try {
 
 
   const bilingualDepthChecks = [
+    ["/engineering-design-methodology-requirements.html", "Fakkeenya pirojektii — conveyor drive"],
+    ["/finite-element-analysis-structural-simulation.html", "Fakkeenya hand-check — tie bar"],
+    ["/cad-engineering-drawings-gdt.html", "Fakkeenya integrated — shaft fi hub"],
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
     ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
     ["/advanced-electrical-circuit-analysis.html", "Fakkeenya E — Balanced star load"],
