@@ -51,7 +51,7 @@ jobs:
 
       - name: Test isolated Worker authentication and profile API
         run: |
-          npm install --prefix backend/worker --ignore-scripts --no-audit --no-fund --package-lock=false
+          npm install --prefix backend/worker --no-audit --no-fund --package-lock=false
           npm test --prefix backend/worker
           npm run test:local --prefix backend/worker
 
