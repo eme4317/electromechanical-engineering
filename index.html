@@ -927,10 +927,11 @@ html { scroll-padding-top: 92px; }
     if (group) group.append(card);
   });
 
-  let currentLanguage = "en";
+  let currentLanguage = (function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
 
   function setLanguage(language) {
     currentLanguage = language;
+    try { localStorage.setItem("eme-language", language); } catch (error) {}
 
     document.documentElement.lang = language;
 
@@ -1115,7 +1116,7 @@ html { scroll-padding-top: 92px; }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  setLanguage("en");
+  setLanguage(currentLanguage);
 })();
 </script>
 
