@@ -24,6 +24,7 @@
         '<a href="index.html" data-footer-en="Home" data-footer-om="Mana">Home</a>'+
         '<a href="index.html#subjects" data-footer-en="Subjects" data-footer-om="Damee barnootaa">Subjects</a>'+
         '<a href="index.html#projects" data-footer-en="Projects" data-footer-om="Pirojektoota">Projects</a>'+
+        '<a href="ai-tutor.html" data-footer-en="AI Tutor" data-footer-om="Gorsaa AI">AI Tutor</a>'+
         '<a href="index.html#resources" data-footer-en="Study Resources" data-footer-om="Maddoota barnootaa">Study Resources</a>'+
         '<a href="learning-system.html" data-footer-en="Learning System" data-footer-om="Sirna barnootaa">Learning System</a>'+
         '<a href="learning-library.html" data-footer-en="Learning Library" data-footer-om="Kuusaa barnootaa">Learning Library</a>'+
