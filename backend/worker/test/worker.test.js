@@ -24,6 +24,7 @@ async function makeVerifier() {
     const payload = {
       sub: "synthetic-alice",
       auth_time: now,
+      email_verified: true,
       ...overrides,
     };
     let builder = new SignJWT(payload)
@@ -81,6 +82,12 @@ test("rejects an ID token with the wrong issuer", async () => {
 test("rejects an expired ID token", async () => {
   const verifier = await makeVerifier();
   const token = await verifier.token({}, { expiration: Math.floor(Date.now() / 1000) - 10 });
+  await assert.rejects(() => verifyFirebaseIdToken(token, PROJECT, verifier.keySet));
+});
+
+test("rejects an email address that has not been verified", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token({ email_verified: false });
   await assert.rejects(() => verifyFirebaseIdToken(token, PROJECT, verifier.keySet));
 });
 
