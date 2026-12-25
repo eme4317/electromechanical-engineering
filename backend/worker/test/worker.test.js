@@ -63,8 +63,59 @@ function fakeDb() {
 test("accepts a valid Firebase-shaped ID token and returns its subject", async () => {
   const verifier = await makeVerifier();
   const token = await verifier.token();
-  const result = await verifyFirebaseIdToken(token, PROJECT, verifier.keySet);
+  const result = await verifyFirebaseIdToken(
+    token,
+    PROJECT,
+    verifier.keySet,
+    "synthetic-web-api-key",
+    async () => new Response(JSON.stringify({
+      users: [{
+        localId: "synthetic-alice",
+        emailVerified: true,
+        disabled: false,
+        validSince: String(Math.floor(Date.now() / 1000) - 10),
+      }],
+    }), { status: 200 }),
+  );
   assert.equal(result.uid, "synthetic-alice");
+});
+
+test("rejects a token revoked before its authentication time", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(() => verifyFirebaseIdToken(
+    token,
+    PROJECT,
+    verifier.keySet,
+    "synthetic-web-api-key",
+    async () => new Response(JSON.stringify({
+      users: [{
+        localId: "synthetic-alice",
+        emailVerified: true,
+        disabled: false,
+        validSince: String(Math.floor(Date.now() / 1000) + 5),
+      }],
+    }), { status: 200 }),
+  ));
+});
+
+test("rejects a disabled Firebase account", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(() => verifyFirebaseIdToken(
+    token,
+    PROJECT,
+    verifier.keySet,
+    "synthetic-web-api-key",
+    async () => new Response(JSON.stringify({
+      users: [{
+        localId: "synthetic-alice",
+        emailVerified: true,
+        disabled: true,
+        validSince: String(Math.floor(Date.now() / 1000) - 10),
+      }],
+    }), { status: 200 }),
+  ));
 });
 
 test("rejects an ID token with the wrong audience", async () => {
