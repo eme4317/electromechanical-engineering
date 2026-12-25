@@ -206,7 +206,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <footer><div class="inner"><p>EME | Electromechanical Engineering</p><p><a href="index.html">Home</a> · <a href="mechanical-parts.html">Mechanical Parts</a> · <a href="industrial-automation.html">Industrial Automation</a> · <a href="maintenance-reliability.html">Maintenance &amp; Reliability</a> · <a href="design-simulation.html">Design &amp; Simulation</a></p></div></footer>
 <script>
 (function(){
- var button=document.getElementById("languageBtn"),language="en";
+ var button=document.getElementById("languageBtn"),language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
  function setLanguage(next){
   language=next;
   document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
