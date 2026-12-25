@@ -33,7 +33,7 @@ function corsHeaders(request, env) {
   };
 }
 
-export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwks) {
+export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwks, apiKey, fetchImpl = fetch) {
   if (!projectId || typeof projectId !== "string" || projectId.length > 128) {
     throw new Error("Firebase project configuration is missing.");
   }
@@ -55,6 +55,41 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
     payload.auth_time > Math.floor(Date.now() / 1000) + 60
   ) {
     throw new Error("Firebase token claims are invalid.");
+  }
+
+  if (!apiKey || typeof apiKey !== "string" || apiKey.length > 256) {
+    throw new Error("Firebase Web API key is not configured.");
+  }
+
+  const lookupResponse = await fetchImpl(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ idToken: token }),
+    },
+  );
+
+  if (!lookupResponse.ok) {
+    if (lookupResponse.status === 400 || lookupResponse.status === 401 || lookupResponse.status === 403) {
+      throw new Error("Firebase account is invalid, disabled, or no longer authorized.");
+    }
+    throw new Error("Firebase account status could not be verified.");
+  }
+
+  const accountData = await lookupResponse.json();
+  const account = Array.isArray(accountData.users) ? accountData.users[0] : null;
+  const validSince = Number(account?.validSince);
+
+  if (
+    !account ||
+    account.localId !== payload.sub ||
+    account.disabled === true ||
+    account.emailVerified !== true ||
+    !Number.isFinite(validSince) ||
+    payload.auth_time < validSince
+  ) {
+    throw new Error("Firebase account is disabled, unverified, or token has been revoked.");
   }
 
   return { uid: payload.sub, authTime: payload.auth_time };
@@ -123,7 +158,7 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
 
   let identity;
   try {
-    identity = await authenticate(token, env.FIREBASE_PROJECT_ID);
+    identity = await authenticate(token, env.FIREBASE_PROJECT_ID, firebaseJwks, env.FIREBASE_WEB_API_KEY);
   } catch {
     return json({ error: "Invalid or expired authentication token." }, 401, headers);
   }
