@@ -60,7 +60,14 @@ function validateMessages(value) {
 export async function onRequestOptions({ request, env }) {
   const origin = allowedOrigin(request, env);
   if (!origin) return json({ error: "Origin not allowed." }, 403);
-  return json({ ok: true }, 204, origin);
+  return new Response(null, { status: 204, headers: {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "600",
+    "Cache-Control": "no-store",
+    "Vary": "Origin",
+  } });
 }
 
 export async function onRequestPost({ request, env }) {
