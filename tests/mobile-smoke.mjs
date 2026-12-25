@@ -536,7 +536,8 @@ try {
   }
   await page.locator("#submitAssessment").click();
   if (!(await page.locator("#score").innerText()).startsWith("0 / 14") ||
-      await page.locator("#questions .feedback.incorrect:not([hidden])").count() !== 14) {
+      await page.locator("#questions .feedback.incorrect:not([hidden])").count() !== 14 ||
+      !(await page.locator("#question-0 .feedback").innerText()).includes("Deebiin sirrii: 2 A")) {
     failures.push("Assessment Centre did not correctly mark incorrect answers");
   }
 
