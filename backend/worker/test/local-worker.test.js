@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawn, execFileSync } from "node:child_process";
+
+const wrangler = "node_modules/.bin/wrangler";
+const port = 8791;
+const base = `http://127.0.0.1:${port}`;
+
+test("Worker runs in workerd with local D1 binding and migration", async () => {
+  execFileSync(wrangler, ["d1", "migrations", "apply", "eme-local", "--local"], {
+    stdio: "pipe",
+    env: process.env,
+  });
+
+  const child = spawn(wrangler, [
+    "dev", "--local", "--ip", "127.0.0.1", "--port", String(port),
+    "--inspector-port", "0",
+  ], { stdio: "ignore", env: process.env });
+
+  try {
+    let ready = false;
+    for (let i = 0; i < 40; i += 1) {
+      if (child.exitCode !== null) throw new Error("Wrangler exited before becoming ready.");
+      try {
+        const response = await fetch(`${base}/health`);
+        if (response.status === 200) {
+          const body = await response.json();
+          assert.equal(body.status, "ok");
+          ready = true;
+          break;
+        }
+      } catch {}
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    assert.equal(ready, true, "Local Worker did not start in time.");
+
+    const protectedResponse = await fetch(`${base}/api/me`);
+    assert.equal(protectedResponse.status, 401);
+
+    const preflight = await fetch(`${base}/api/me`, {
+      method: "OPTIONS",
+      headers: { Origin: "https://evil.example" },
+    });
+    assert.equal(preflight.status, 403);
+  } finally {
+    child.kill("SIGTERM");
+  }
+});
