@@ -14,10 +14,10 @@ Cloudflare pricing and model availability can change. Re-check the official Work
 
 ## Cloudflare Pages activation (required before live AI answers)
 1. Open the Cloudflare dashboard and select the Pages project `electromechanical-engineering`.
-2. Open Settings → Functions → Workers AI bindings (the dashboard wording may change).
-3. Add a binding named exactly `AI` and select the account's Workers AI resource.
+2. Open Settings, select the Production environment, then open Bindings → Add → Workers AI.
+3. Set the Variable name to exactly `AI`, then save the binding.
 4. Keep the project on the Free plan. Do not add a payment method or upgrade.
-5. Set the Pages environment variable `EME_ALLOWED_ORIGIN` to `https://electromechanical-engineering.pages.dev` for Production. Use the exact preview origin only if preview testing is deliberately enabled.
+5. In the Production environment's Variables and Secrets settings, set `EME_ALLOWED_ORIGIN` to `https://electromechanical-engineering.pages.dev` for Production. Use the exact preview origin only if preview testing is deliberately enabled.
 6. Trigger a new Pages deployment after saving bindings/variables.
 7. Test the live page and API from the production origin. Confirm a successful answer, then verify that the API returns a clear temporary-unavailable response when the binding is absent or quota is exhausted.
 
