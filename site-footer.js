@@ -1,5 +1,11 @@
 (function(){
   "use strict";
+  // Keep the visitor's language choice across pages; English remains the first-visit default.
+  var savedLanguage="en";
+  try{
+    savedLanguage=window.localStorage.getItem("eme-language")==="om"?"om":"en";
+  }catch(error){}
+  document.documentElement.lang=savedLanguage;
   var footer=document.querySelector("footer");
   if(!footer){footer=document.createElement("footer");document.body.appendChild(footer);}
   footer.className="site-footer eme-global-footer";
@@ -41,6 +47,23 @@
     if(brand)brand.setAttribute("aria-label",language==="om"?"Gara fuula jalqabaa EME":"EME homepage");
   }
   updateFooterLanguage();
+  function syncLanguageButtons(){
+    var language=document.documentElement.lang==="om"?"om":"en";
+    document.querySelectorAll("button").forEach(function(button){
+      if(button.matches("#languageToggle,#systemLanguageToggle,#language,#languageBtn,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.language-button,.eme-auto-language-toggle")){
+        button.textContent=language==="en"?"Afaan Oromoo":"English";
+        button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
+        button.setAttribute("aria-pressed",language==="om"?"true":"false");
+      }
+    });
+  }
+  document.addEventListener("click",function(event){
+    var button=event.target.closest&&event.target.closest("button");
+    if(!button)return;
+    if(button.matches("#languageToggle,#systemLanguageToggle,#language,#languageBtn,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.language-button,.eme-auto-language-toggle")){
+      try{window.localStorage.setItem("eme-language",document.documentElement.lang==="om"?"om":"en");}catch(error){}
+    }
+  });
   function syncBilingualContent(){
     var language=document.documentElement.lang==="om"?"om":"en";
     document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";el.classList.toggle("active",language==="en");});
@@ -49,9 +72,11 @@
       if(el.children.length===0)el.textContent=el.getAttribute("data-"+language);
     });
     updateFooterLanguage();
+    syncLanguageButtons();
   }
   new MutationObserver(syncBilingualContent).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   syncBilingualContent();
+  syncLanguageButtons();
   var header=document.querySelector("header");
   var headerNav=header&&header.querySelector("nav");
   var languageContainer=headerNav||(header&&(header.querySelector(".top")||header));
