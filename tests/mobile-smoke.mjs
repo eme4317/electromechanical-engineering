@@ -520,6 +520,9 @@ try {
   if (!(await page.locator("#result").isVisible()) || !(await page.locator("#score").innerText()).startsWith("14 / 14")) failures.push("Assessment Centre did not calculate the full correct score");
   if (await page.locator("#questions .feedback:not([hidden])").count() !== 14) failures.push("Assessment Centre did not show explanations for every question");
   await page.locator("#languageToggle").click();
+  await page.waitForFunction(() => document.documentElement.lang === "om" &&
+    document.querySelector("#question-0 h2")?.textContent.includes("Dhiyeessiin") &&
+    document.querySelector("#question-0 .feedback")?.textContent.includes("Seerri Ohm"), { timeout: 5000 });
   if (await page.locator("html").getAttribute("lang") !== "om" ||
       !(await page.locator("#question-0 h2").innerText()).includes("Dhiyeessiin") ||
       !(await page.locator("#question-0 .feedback").innerText()).includes("Seerri Ohm") ||
