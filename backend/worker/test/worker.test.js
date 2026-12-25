@@ -53,6 +53,9 @@ function fakeDb() {
             async run() {
               return { success: true };
             },
+            async all() {
+              return { results: [] };
+            },
           };
         },
       };
@@ -231,6 +234,78 @@ test("rejects unsupported language and oversized display name", async () => {
     assert.equal(response.status, 400);
   }
   assert.equal(db.calls.length, 0);
+});
+
+test("lesson progress is written only for the verified learner", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
+    body: JSON.stringify({ resource_key: "motor-basics", status: "completed" }),
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 200);
+  assert.equal(db.calls[0].values[1], "synthetic-alice");
+  assert.match(db.calls[0].sql, /ON CONFLICT\(user_id, resource_key\)/);
+});
+
+test("invalid lesson progress is rejected before database access", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
+    body: JSON.stringify({ resource_key: "../private", status: "completed" }),
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
+test("bookmark deletion is scoped to the verified learner", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/bookmarks?resource_key=motor-basics", {
+    method: "DELETE",
+    headers: { Authorization: "Bearer test" },
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 200);
+  assert.match(db.calls[0].sql, /DELETE FROM bookmarks WHERE user_id = \?1 AND resource_key = \?2/);
+  assert.deepEqual(db.calls[0].values, ["synthetic-alice", "motor-basics"]);
+});
+
+test("assessment attempts reject impossible scores", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/assessments", {
+    method: "POST",
+    headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
+    body: JSON.stringify({ assessment_key: "electrical-foundations", score: 12, total_questions: 10 }),
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
+test("assessment attempts are saved under the verified learner ID", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/assessments", {
+    method: "POST",
+    headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
+    body: JSON.stringify({ assessment_key: "electrical-foundations", score: 8, total_questions: 10 }),
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 201);
+  assert.equal(db.calls[0].values[1], "synthetic-alice");
+});
+
+test("learner record listing is scoped to the verified learner ID", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    headers: { Authorization: "Bearer test" },
+  });
+  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  assert.equal(response.status, 200);
+  assert.match(db.calls[0].sql, /WHERE user_id = \?1/);
+  assert.equal(db.calls[0].values[0], "synthetic-alice");
 });
 
 test("health endpoint works without database or auth configuration", async () => {
