@@ -58,6 +58,14 @@ Sources:
 
 - **Leading candidate:** Firebase Authentication Spark for email/password identity and built-in verification/reset emails; Cloudflare Workers + D1 for learner application data.
 - **Not approved for production yet:** Firebase must pass a Worker-side ID-token verification prototype, cross-user isolation tests, expiry/revocation strategy, abuse controls and privacy review.
+
+### Session and revocation limitation
+
+Firebase ID tokens are short-lived (about one hour), while refresh tokens are long-lived. Firebase documents that ordinary JWT verification does not by itself detect a revoked ID token; revocation checking requires an additional request to Firebase Authentication (the Admin SDK's `checkRevoked` behavior). A Worker implementation must not claim immediate revocation unless that check is actually implemented and tested. The prototype must decide whether to use a secure revocation-status lookup or explicitly accept and document the maximum one-hour ID-token exposure window, with additional server-side account-disable controls for EME records. This is a release-gate issue, not a detail to ignore.
+
+Source:
+- https://firebase.google.com/docs/auth/admin/verify-id-tokens
+- https://firebase.google.com/docs/auth/admin/manage-sessions
 - **Fallback:** Keep public lessons account-free and defer accounts if Firebase's free quotas, terms or operational behavior are unsuitable.
 - **Not selected:** Brevo until a free owned sender domain is available.
 
