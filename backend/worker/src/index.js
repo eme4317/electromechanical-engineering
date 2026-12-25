@@ -42,7 +42,7 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
     algorithms: ["RS256"],
     audience: projectId,
     issuer: `https://securetoken.google.com/${projectId}`,
-    requiredClaims: ["sub", "iat", "exp", "auth_time"],
+    requiredClaims: ["sub", "iat", "exp", "auth_time", "email_verified"],
     maxTokenAge: "1h",
   });
 
@@ -50,6 +50,7 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
     typeof payload.sub !== "string" ||
     payload.sub.length < 1 ||
     payload.sub.length > 128 ||
+    payload.email_verified !== true ||
     !Number.isInteger(payload.auth_time) ||
     payload.auth_time > Math.floor(Date.now() / 1000) + 60
   ) {
