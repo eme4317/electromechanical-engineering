@@ -76,6 +76,16 @@ test("handles model quota or service errors without retrying", async () => {
   assert.equal(calls, 1);
 });
 
+test("applies a short per-IP request limit", async () => {
+  const env = { AI: { run: async () => ({ response: "A short engineering answer." }) } };
+  let last;
+  for (let i = 0; i < 6; i += 1) {
+    last = await onRequestPost({ request: request(validBody, { ip: "198.51.100.90" }), env });
+  }
+  assert.equal(last.status, 429);
+  assert.equal((await last.json()).code, "AI_RATE_LIMITED");
+});
+
 test("answers preflight requests only for the approved origin", async () => {
   const response = await onRequestOptions({ request: request(null, { method: "OPTIONS" }), env: {} });
   assert.equal(response.status, 204);
