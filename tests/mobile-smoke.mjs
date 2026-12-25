@@ -202,6 +202,20 @@ try {
   }
 
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  const electronicsFilter = page.locator('[data-discipline-filter="electronics"]');
+  if (await electronicsFilter.count() !== 1) {
+    failures.push("Learning Library Electronics discipline filter is missing or duplicated");
+  } else {
+    await electronicsFilter.click();
+    const electronicsPathCard = page.locator('a[href="electronics-engineering-learning-path.html"]');
+    if (!(await electronicsPathCard.isVisible())) failures.push("Learning Library Electronics filter did not show the Electronics learning path");
+    if (await page.locator('[data-discipline-filter="electronics"]').getAttribute("aria-pressed") !== "true") {
+      failures.push("Learning Library Electronics filter did not expose its selected state");
+    }
+  }
+
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
