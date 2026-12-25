@@ -506,6 +506,29 @@ try {
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="engineering-assessment-centre.html"]').count() !== 1) failures.push("Learning Library does not expose the Engineering Assessment Centre exactly once");
+  await page.goto(base + "/virtual-engineering-laboratory.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator("#dcCurrent").innerText() !== "2.00 A" || await page.locator("#dcPower").innerText() !== "24.0 W") failures.push("Virtual laboratory DC model defaults are incorrect");
+  await page.locator("#dcVoltage").fill("24");
+  if (await page.locator("#dcCurrent").innerText() !== "4.00 A" || await page.locator("#dcPower").innerText() !== "96.0 W") failures.push("Virtual laboratory did not recalculate Ohm's law after voltage change");
+  if (await page.locator("#syncSpeed").innerText() !== "1500 rpm" || await page.locator("#rotorSpeed").innerText() !== "1440.0 rpm") failures.push("Virtual laboratory induction motor defaults are incorrect");
+  await page.locator("#poles").fill("6");
+  if (await page.locator("#syncSpeed").innerText() !== "1000 rpm") failures.push("Virtual laboratory motor pole adjustment did not update synchronous speed");
+  if (await page.locator("#hydForce").innerText() !== "10.00 kN") failures.push("Virtual laboratory hydraulic force default is incorrect");
+  await page.locator("#area").fill("20");
+  if (await page.locator("#hydForce").innerText() !== "20.00 kN") failures.push("Virtual laboratory hydraulic force did not update with piston area");
+  await page.locator("#languageToggle").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Laboratoorii")) failures.push("Virtual laboratory Afaan Oromoo translation failed");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Virtual laboratory did not persist language preference");
+  await page.locator("#languageToggle").click();
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (dimensions.documentWidth > dimensions.width + 2) failures.push("Virtual laboratory has horizontal overflow at " + width + "px");
+  }
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="virtual-engineering-laboratory.html"]').count() !== 1) failures.push("Learning Library does not expose Virtual Engineering Laboratory exactly once");
+
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
   if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
