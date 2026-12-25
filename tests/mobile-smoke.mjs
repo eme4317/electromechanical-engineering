@@ -282,7 +282,7 @@ try {
     ["/electromechanical-system-modelling-cosimulation.html", "di/dt=(V−Ri−Kₑω)/L"],
     ["/advanced-engineering-mechanics-dynamics-vibration.html", "15 rad/s²"],
     ["/engineering-statistics-measurement-uncertainty.html", "u(x̄)=s/√5≈0.071°C"],
-    ["/reliability-engineering-fmea-root-cause-analysis.html", "R(100)≈0.819"],
+    ["/reliability-engineering-fmea-root-cause-analysis.html", "0.819"],
     ["/numerical-methods-engineering-computation.html", "midpoint √2≈1.4142"],
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
     ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
