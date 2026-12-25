@@ -186,22 +186,6 @@ footer{background:var(--navy);color:#eaf3f7;padding:22px 0;margin-top:20px}foote
 <footer><div class="wrap"><p>EME | Electromechanical · Learn · Build · Maintain</p><p><a href="subject-learning-standard.html">EME subject learning standard</a> · <a href="learning-library.html">Learning Library</a> · <a href="index.html">Home</a></p></div></footer>
 <script>
 (function(){
- const btn=document.getElementById('languageBtn');
- let lang=(function(){try{return localStorage.getItem('eme-language')==='om'?'om':'en'}catch(e){return 'en'}})();
- function setLanguage(next){
-  lang=next;document.documentElement.lang=lang;
-  document.querySelectorAll('.en').forEach(el=>el.hidden=lang!=='en');
-  document.querySelectorAll('.om').forEach(el=>el.hidden=lang!=='om');
-  btn.textContent=lang==='en'?'Afaan Oromoo':'English';
-  btn.setAttribute('aria-label',lang==='en'?'Switch to Afaan Oromoo':'Switch to English');
-  try{localStorage.setItem('eme-language',lang)}catch(e){}
- }
- btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));
- setLanguage(lang);
-})();
-</script>
-<script>
-(function(){
   var button=document.getElementById("languageBtn");
   function apply(language){
     document.documentElement.lang=language;
