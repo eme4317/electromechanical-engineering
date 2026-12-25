@@ -5,7 +5,7 @@
   "description": "Isolated, un-deployed EME Worker API prototype",
   "scripts": {
     "test": "node --test test/worker.test.js",
-    "test:local": "wrangler d1 migrations apply eme-local --local && node --test test/local-worker.test.js"
+    "test:local": "node --test test/local-worker.test.js"
   },
   "dependencies": {
     "jose": "6.3.1"
