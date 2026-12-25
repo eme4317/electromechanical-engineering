@@ -133,7 +133,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  const input=document.getElementById('resourceSearch'), clear=document.getElementById('clearSearch'),
  cards=[...document.querySelectorAll('.card[data-search]')], count=document.getElementById('resultCount'),
  toggle=document.getElementById('languageToggle'), filters=[...document.querySelectorAll('[data-discipline-filter]')];
- let lang='en', active='all';
+ let lang=(function(){try{return localStorage.getItem('eme-language')==='om'?'om':'en'}catch(error){return 'en'}})(), active='all';
  const rules=[
   ['electrical',/electrical|motor|transformer|star-delta|power-energy|power-systems|circuit-analysis|electrical-machines|ats-project|dol-motor|electrical-revision|electrical-motors|electrical-engineering-learning-path/i],
   ['mechanical',/(^|[-/])mechanical|bearing|pump|compressor|fluid|thermodynamics|engineering-mechanics|shaft|gear/i],
@@ -235,12 +235,12 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   });
   count.textContent=lang==='en'?(q||active!=='all'?n+' matching resources':'Showing all '+n+' resources'):(q||active!=='all'?'Maddaalee walsiman: '+n:'Maddaalee hunda: '+n);
  }
- function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.querySelectorAll('[data-discipline-label]').forEach(label=>{const pair=names[label.parentElement.dataset.discipline];label.textContent=pair[next==='en'?0:1]});document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
+ function setLanguage(next){lang=next;try{localStorage.setItem('eme-language',next)}catch(error){}document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.querySelectorAll('[data-discipline-label]').forEach(label=>{const pair=names[label.parentElement.dataset.discipline];label.textContent=pair[next==='en'?0:1]});document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
  filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.disciplineFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filter()}));
  input.addEventListener('input',filter);
  clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
  toggle.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));
- setLanguage('en');
+ setLanguage(lang);
 })();
 </script>
 <script>document.documentElement.lang="en";</script>
