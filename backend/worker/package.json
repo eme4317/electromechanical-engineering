@@ -4,9 +4,13 @@
   "type": "module",
   "description": "Isolated, un-deployed EME Worker API prototype",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:local": "wrangler d1 migrations apply eme-local --local && node --test test/local-worker.test.js"
   },
   "dependencies": {
     "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
