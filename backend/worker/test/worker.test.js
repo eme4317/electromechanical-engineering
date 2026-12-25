@@ -308,6 +308,23 @@ test("learner record listing is scoped to the verified learner ID", async () => 
   assert.equal(db.calls[0].values[0], "synthetic-alice");
 });
 
+test("allowed origin receives CORS headers on learner record responses", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    headers: {
+      Authorization: "Bearer test",
+      Origin: "https://electromechanical-engineering.pages.dev",
+    },
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGIN: "https://electromechanical-engineering.pages.dev" },
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://electromechanical-engineering.pages.dev");
+});
+
 test("health endpoint works without database or auth configuration", async () => {
   const response = await handleRequest(new Request("https://api.example.test/health"), {});
   assert.equal(response.status, 200);
