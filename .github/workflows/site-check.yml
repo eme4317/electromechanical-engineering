@@ -251,6 +251,7 @@ jobs:
               "/electrical-motors-transformers-guide.html": "s=(1500−1440)/1500=0.04; slip=4%",
               "/regenerative-braking-energy-recovery.html": "Ekin=½Jω²≈0.5×0.8×157.08²≈9.87 kJ",
               "/servo-drives-precision-motion-control.html": "Tacc=Jα≈0.012×523.6≈6.28 N·m",
+              "/engineering-assessment-centre.html": "There are 14 questions",
           }
 
           def get(path):
