@@ -43,6 +43,7 @@ jobs:
           sleep 2
           node tests/mobile-smoke.mjs
           node tests/visual-media-studio.mjs
+          python tests/visual-media-audit.py
 
       - name: Validate local links, page IDs and sitemap
         run: |
