@@ -316,6 +316,7 @@ try {
   for (const [path, selector, marker] of specialBilingualChecks) {
     await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    if (path === "/learning-system.html") await page.locator("#systemMenuToggle").click();
     await page.locator(selector).click();
     const bodyText = await page.locator("body").innerText();
     if (await page.locator("html").getAttribute("lang") !== "om" || !bodyText.includes(marker)) {
