@@ -608,7 +608,8 @@ try {
   await page.locator("#languageToggle").click();
   await page.locator("#clearData").click();
   if (await page.locator("#count").innerText() !== "0") failures.push("Portfolio clear dataset control did not clear observations");
-  await page.locator("#csvFile").setInputFiles({ name: "measurements.csv", mimeType: "text/csv", buffer: Buffer.from("x,y\\n1,2\\n2,4\\n3,6") });
+  await page.locator("#csvFile").setInputFiles({ name: "measurements.csv", mimeType: "text/csv", buffer: Buffer.from("x,y\n1,2\n2,4\n3,6") });
+  await page.waitForFunction(() => document.querySelector("#count")?.textContent === "3");
   if (await page.locator("#count").innerText() !== "3" || await page.locator("#mean").innerText() !== "4") failures.push("Portfolio CSV import did not parse numeric X-Y rows");
   await page.setViewportSize({ width: 360, height: 800 });
   await page.locator("#menuToggle").click();
