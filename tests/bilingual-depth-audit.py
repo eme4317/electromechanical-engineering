@@ -21,7 +21,7 @@ class TextAudit(HTMLParser):
             self.skip += 1
         classes = set((attrs.get("class") or "").lower().split())
         inherited = self.stack[-1][1] if self.stack else False
-        is_om = inherited or bool(classes & {"om","curriculum-om","ms-om"})
+        is_om = inherited or any(name == "om" or name.endswith("-om") for name in classes)
         if attrs.get("data-en"):
             self.en.append(attrs["data-en"])
         if attrs.get("data-om"):
@@ -53,7 +53,10 @@ def words(parts):
 
 rows = []
 no_text = []
+excluded_dirs = {"drafts", "node_modules", ".git"}
 for path in sorted(ROOT.rglob("*.html")):
+    if excluded_dirs & set(path.relative_to(ROOT).parts):
+        continue
     if path.name == "google43b089bf03086202.html":
         continue
     parser = TextAudit()

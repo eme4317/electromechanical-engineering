@@ -311,7 +311,10 @@ try {
   
   const specialBilingualChecks = [
     ["/learning-system.html", "#systemLanguageToggle", "Ibsi → Fakkii → Shallaggi → Simuleessi → Hojii irra oolchi → Madaali"],
-    ["/advanced-electromechanical-roadmap.html", "#languageToggle", "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa"]
+    ["/advanced-electromechanical-roadmap.html", "#languageToggle", "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa"],
+    ["/electrical-motors-transformers-guide.html", "#language", "s=(1500−1440)/1500=0.04; slip=4%"],
+    ["/regenerative-braking-energy-recovery.html", "#rb-lang", "Ekin=½Jω²≈9.87 kJ"],
+    ["/servo-drives-precision-motion-control.html", "#sd-lang", "Tacc=Jα≈0.012×523.6≈6.28 N·m"]
   ];
   for (const [path, selector, marker] of specialBilingualChecks) {
     await page.evaluate(() => localStorage.removeItem("eme-language"));
