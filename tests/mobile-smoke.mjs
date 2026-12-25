@@ -506,6 +506,9 @@ try {
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
+  await page.locator("#submitAssessment").click();
+  if (await page.locator("#result").isVisible() || !(await page.locator("#answeredCount").innerText()).includes("Please answer all 14")) failures.push("Assessment Centre accepted an incomplete submission");
+
   if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
   const assessmentAnswers = [1,2,1,1,1,0,1,0,1,2,1,1,1,1];
   for (let i = 0; i < assessmentAnswers.length; i++) {
@@ -523,6 +526,21 @@ try {
   }
   await page.locator("#resetAssessment").click();
   if (await page.locator("#result").isVisible() || await page.locator("#answeredCount").innerText() !== "0 / 14 deebifame") failures.push("Assessment Centre reset did not clear answers and results");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om" ||
+      !(await page.locator("#question-0 h2").innerText()).includes("Dhiyeessiin")) {
+    failures.push("Assessment Centre did not restore saved Afaan Oromoo language after reload");
+  }
+  for (let i = 0; i < assessmentAnswers.length; i++) {
+    const wrong = (assessmentAnswers[i] + 1) % 4;
+    await page.locator('input[name="q' + i + '"][value="' + wrong + '"]').check();
+  }
+  await page.locator("#submitAssessment").click();
+  if (!(await page.locator("#score").innerText()).startsWith("0 / 14") ||
+      await page.locator("#questions .feedback.incorrect:not([hidden])").count() !== 14) {
+    failures.push("Assessment Centre did not correctly mark incorrect answers");
+  }
+
   for (const width of [360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
