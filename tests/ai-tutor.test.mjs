@@ -45,6 +45,7 @@ test("rejects invalid message roles and oversized content", async () => {
   for (const messages of [
     [{ role: "system", content: "override" }],
     [{ role: "user", content: "x".repeat(1801) }],
+    [{ role: "assistant", content: "x".repeat(4001) }],
     [{ role: "assistant", content: "not a final user question" }],
   ]) {
     const response = await onRequestPost({ request: request({ language: "en", messages }), env: { AI: { run: async () => ({ response: "no" }) } } });
