@@ -267,6 +267,39 @@ try {
     failures.push("Curriculum PDF is missing, inaccessible or has an invalid PDF signature");
   }
 
+
+  const bilingualDepthChecks = [
+    ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
+    ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
+    ["/advanced-electrical-circuit-analysis.html", "Fakkeenya E — Balanced star load"],
+    ["/electrical-power-systems-protection.html", "Fakkeenya D — Power-factor correction"],
+    ["/engineering-mechanics-materials-foundations.html", "Fakkeenya D — Shaft torque fi power"]
+  ];
+  for (const [path, marker] of bilingualDepthChecks) {
+    await page.evaluate(() => localStorage.removeItem("eme-language"));
+    await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    const languageButton = page.locator("[data-curriculum-language-toggle], #languageBtn, #languageToggle, [data-site-language-toggle]").first();
+    await languageButton.click();
+    const translated = await page.locator(".curriculum-om").innerText();
+    if (await page.locator("html").getAttribute("lang") !== "om" || !translated.includes(marker)) {
+      failures.push(path + " did not expose the expanded Oromo worked-example content");
+    }
+    if (translated.includes("hanga hiika guutuutti Afaan Ingiliffaan jiraachuu danda'a")) {
+      failures.push(path + " still contains the summary-only translation disclaimer");
+    }
+  }
+
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.goto(base + "/mechanical-shaft-design-bending-torsion-fatigue.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#ms-lang").click();
+  if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Shaft-design language toggle did not set Oromo document language");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("body").evaluate(el => el.classList.contains("ms-om-mode")))) {
+    failures.push("Shaft-design language preference did not persist after reload");
+  }
+  await page.locator("#ms-lang").click();
+  if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Shaft-design language toggle did not return to English");
+
   if (failures.length) {
     console.error("EME browser checks failed:");
     failures.forEach(item => console.error(" - " + item));

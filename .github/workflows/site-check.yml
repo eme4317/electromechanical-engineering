@@ -188,6 +188,9 @@ jobs:
               print("Pages with no paired Oromo content markers: " + ", ".join(bilingual_missing))
           print(f"EME website checks passed: {len(pages)} HTML pages, local links, unique IDs and sitemap.")
           PY
+      - name: Report bilingual translation depth
+        run: python tests/bilingual-depth-audit.py
+
       - name: Verify published Cloudflare Pages deployment
         run: |
           python - <<'PY'
