@@ -45,9 +45,9 @@
 <label class="control"><span data-en="Supply frequency, f (Hz)" data-om="Saffisa dhiyeessii, f (Hz)">Supply frequency, f (Hz)</span><input id="motorFrequency" type="range" min="10" max="60" step="5" value="50"><output id="motorFrequencyOut" for="motorFrequency">50 Hz</output></label>
 <label class="control"><span data-en="Number of poles, P" data-om="Baay'ina poolii, P">Number of poles, P</span><select id="motorPoles"><option value="2">2 poles</option><option value="4" selected>4 poles</option><option value="6">6 poles</option><option value="8">8 poles</option></select></label>
 </div>
-<div class="readout"><div class="metric"><strong id="motorSpeed">1500 rpm</strong><span data-en="Synchronous speed" data-om="Saffisa synchronous">Synchronous speed</span></div><div class="metric"><strong id="motorPeriod">2.00 s</strong><span data-en="Illustrative rotation period" data-om="Yeroo naanna'aa fakkeenyaa">Illustrative rotation period</span></div></div>
+<div class="readout"><div class="metric"><strong id="motorSpeed">1500 rpm</strong><span data-en="Synchronous speed" data-om="Saffisa synchronous">Synchronous speed</span></div><div class="metric"><strong id="motorPeriod">2.00 s</strong><span data-en="Illustration cycle duration" data-om="Yeroo marsaa fakkii">Illustration cycle duration</span></div></div>
 <div class="formula"><strong data-en="Model equation" data-om="Foormulaa moodeela">Model equation</strong><br>nₛ = 120f / P rpm</div>
-<p class="note" data-en="The rotor runs below synchronous speed when producing motoring torque. Actual speed depends on load and slip; this animation is conceptual and is not a calibrated speed display." data-om="Yeroo torque oomishu rotor saffisa synchronous gadiitti naanna'a. Saffisni dhugaa load fi slip irratti hundaa'a; sochiin kun yaad-rimee agarsiisa malee safartuu sirrii miti.">The rotor runs below synchronous speed when producing motoring torque. Actual speed depends on load and slip; this animation is conceptual and is not a calibrated speed display.</p>
+<p class="note" data-en="The rotor runs below synchronous speed when producing motoring torque. Actual speed depends on load and slip. The animation is deliberately slowed for visibility; its displayed cycle duration is not the physical rotor period." data-om="Yeroo torque oomishu rotor saffisa synchronous gadiitti naanna'a. Saffisni dhugaa load fi slip irratti hundaa'a. Sochiin kun ifatti mul'achuuf suuta taasifame; yeroo marsaa agarsiifamu yeroo naanna'aa rotor dhugaa miti.">The rotor runs below synchronous speed when producing motoring torque. Actual speed depends on load and slip; this animation is conceptual and is not a calibrated speed display.</p>
 </section>
 <section class="model" id="transformer" aria-labelledby="transformerTitle">
 <h2 id="transformerTitle" data-en="2. Ideal transformer turns ratio" data-om="2. Reeshiyoo marsaa tiraansifoormara idealii">2. Ideal transformer turns ratio</h2>
@@ -117,8 +117,8 @@ function updateMotor(){
  const f=+$("motorFrequency").value,p=+$("motorPoles").value,ns=120*f/p;
  $("motorFrequencyOut").textContent=f+" Hz";
  $("motorSpeed").textContent=fmt(ns,0)+" rpm";
- $("motorPeriod").textContent=fmt(60/ns)+" s";
  const duration=Math.max(.35,Math.min(8,60/ns*4));
+ $("motorPeriod").textContent=fmt(duration)+" s";
  $("motorRotor").style.animationDuration=duration+"s";
  $("fieldRotor").style.animationDuration=(duration*.72)+"s";
 }
