@@ -31,6 +31,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage();
   page.on("pageerror", error => failures.push("Browser JavaScript error on " + page.url() + ": " + error.message));
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
 
   for (const path of paths) {
     for (const width of [360, 390, 768, 1280]) {
