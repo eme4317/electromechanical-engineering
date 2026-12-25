@@ -8,15 +8,17 @@ const { onRequestPost, onRequestOptions } = await import(moduleUrl);
 const ORIGIN = "https://electromechanical-engineering.pages.dev";
 
 function request(body, options = {}) {
-  return new Request("https://eme.test/api/ai/chat", {
-    method: options.method || "POST",
+  const method = options.method || "POST";
+  const init = {
+    method,
     headers: {
       Origin: options.origin || ORIGIN,
       "Content-Type": options.contentType || "application/json",
       "CF-Connecting-IP": options.ip || "192.0.2.10",
     },
-    body: options.rawBody ?? JSON.stringify(body),
-  });
+  };
+  if (method !== "OPTIONS") init.body = options.rawBody ?? JSON.stringify(body);
+  return new Request("https://eme.test/api/ai/chat", init);
 }
 const validBody = {
   language: "en",
