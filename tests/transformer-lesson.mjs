@@ -23,7 +23,9 @@ try {
   const oromoChartLabels = page.locator("#txVoltageDiagram tspan.om");
   if (await oromoChartLabels.count() !== 2) failures.push("Expected two Oromo voltage-chart labels");
   if (!(await oromoChartLabels.first().isVisible()) || !(await oromoChartLabels.nth(1).isVisible())) failures.push("Oromo voltage-chart labels are not visible");
-  if (await page.locator("#txVoltageDiagram tspan.en").isVisible()) failures.push("English voltage-chart labels remain visible in Oromo mode");
+  const englishChartLabels = page.locator("#txVoltageDiagram tspan.en");
+  if (await englishChartLabels.count() !== 2) failures.push("Expected two English voltage-chart labels");
+  if (await englishChartLabels.first().isVisible() || await englishChartLabels.nth(1).isVisible()) failures.push("English voltage-chart labels remain visible in Oromo mode");
 
   await page.locator("#txRatio").evaluate(el => { el.value = "5"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if (await page.locator("#txRatioOut").innerText() !== "5.0 : 1") failures.push("Turns-ratio output did not update");
