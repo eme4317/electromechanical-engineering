@@ -16,7 +16,7 @@ try {
   if ((await page.locator("#motorSpeed").innerText()).trim() !== "1500 rpm") failures.push("Incorrect initial motor synchronous speed");
   await page.locator("#motorPoles").selectOption("2");
   if ((await page.locator("#motorSpeed").innerText()).trim() !== "3000 rpm") failures.push("Motor pole-count interaction failed");
-  await page.locator("#motorFrequency").fill("60");
+  await page.locator("#motorFrequency").evaluate(el => { el.value = "60"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if ((await page.locator("#motorSpeed").innerText()).trim() !== "3600 rpm") failures.push("Motor frequency interaction failed");
 
   // Ideal transformer turns ratio: V2 = V1 N2 / N1.
@@ -33,7 +33,7 @@ try {
 
   // Pump velocity: Q / (pi D^2 / 4).
   if ((await page.locator("#pumpVelocity").innerText()).trim() !== "2.39 m/s") failures.push("Incorrect initial pump velocity");
-  await page.locator("#pumpFlow").fill("20");
+  await page.locator("#pumpFlow").evaluate(el => { el.value = "20"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if ((await page.locator("#pumpVelocity").innerText()).trim() !== "3.98 m/s") failures.push("Pump flow interaction failed");
 
   await page.locator("#languageToggle").click();
