@@ -48,6 +48,7 @@ jobs:
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
+          node tests/ai-tutor-page.mjs
           python tests/visual-media-audit.py
 
       - name: Test D1 migration schema and constraints
