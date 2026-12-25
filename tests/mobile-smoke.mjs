@@ -293,6 +293,8 @@ try {
     ["/industrial-asset-management-lifecycle-engineering.html", "TCO(A)=100,000+5×18,000=190,000"],
     ["/refrigeration-air-conditioning-vapour-compression.html", "COPR=8.0/2.0=4.0"],
     ["/steam-gas-turbines-energy-conversion.html", "Pelectric=4,920×0.98×0.96≈4,626 kW"],
+    ["/industrial-communication-networks.html", "253/10=25.3 °C"],
+    ["/level-3-advanced-mechanical-engineering.html", "τ=16T/(πd³)"],
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
     ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
     ["/advanced-electrical-circuit-analysis.html", "Fakkeenya E — Balanced star load"],
@@ -317,6 +319,9 @@ try {
   await page.goto(base + "/mechanical-shaft-design-bending-torsion-fatigue.html", { waitUntil: "domcontentloaded" });
   await page.locator("#ms-lang").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Shaft-design language toggle did not set Oromo document language");
+  const shaftOromoText = (await page.locator(".ms-om").allTextContents()).join(" ");
+  if (!shaftOromoText.includes("σvm = √(σb² + 3τt²)")) failures.push("Shaft-design Oromo engineering detail was not exposed");
+
   await page.reload({ waitUntil: "domcontentloaded" });
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("body").evaluate(el => el.classList.contains("ms-om-mode")))) {
     failures.push("Shaft-design language preference did not persist after reload");

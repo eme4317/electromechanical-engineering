@@ -233,6 +233,9 @@ jobs:
               "/industrial-asset-management-lifecycle-engineering.html": "TCO(A)=100,000+5×18,000=190,000",
               "/refrigeration-air-conditioning-vapour-compression.html": "COPR=8.0/2.0=4.0",
               "/steam-gas-turbines-energy-conversion.html": "Pelectric=4,920×0.98×0.96≈4,626 kW",
+              "/industrial-communication-networks.html": "253/10=25.3 °C",
+              "/mechanical-shaft-design-bending-torsion-fatigue.html": "σvm = √(σb² + 3τt²)",
+              "/level-3-advanced-mechanical-engineering.html": "τ=16T/(πd³)",
           }
 
           def get(path):
