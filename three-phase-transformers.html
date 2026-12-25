@@ -263,7 +263,7 @@ footer a { color:var(--mint); text-decoration:none; }
     <p>Akkaataa hojii, walitti hidhamiinsa, reeshiyoo voolteejii, shallaggii fi hojii irra oolmaa isaanii.</p>
   </div>
 </section>
-<figure style="margin:18px auto;padding:12px;max-width:900px;background:#f1f6fa;border:1px solid #dce6ee;border-radius:12px"><img src="images/three-phase-transformer-schematic.svg" width="900" height="420" alt="Three-phase transformer magnetic core and primary and secondary winding concept." loading="lazy" style="display:block;width:100%;height:auto;max-height:430px;object-fit:contain"><figcaption style="text-align:center;color:#526579;font-size:.92rem;padding:8px 4px"><span class="en">Three-phase transformer magnetic core and primary and secondary winding concept.</span><span class="om" hidden>Yaada core maagneetii fi winding primary fi secondary transformer faazii sadii.</span></figcaption></figure>
+<figure style="margin:18px auto;padding:12px;max-width:900px;background:#f1f6fa;border:1px solid #dce6ee;border-radius:12px"><img id="txSchematicImage" src="images/three-phase-transformer-schematic.svg" width="900" height="420" alt="Three-phase transformer magnetic core and primary and secondary winding concept." loading="lazy" style="display:block;width:100%;height:auto;max-height:430px;object-fit:contain"><figcaption style="text-align:center;color:#526579;font-size:.92rem;padding:8px 4px"><span class="en">Three-phase transformer magnetic core and primary and secondary winding concept.</span><span class="om" hidden>Yaada core maagneetii fi winding primary fi secondary transformer faazii sadii.</span></figcaption></figure>
 
 
 
@@ -288,16 +288,16 @@ footer a { color:var(--mint); text-decoration:none; }
   <p><strong><output id="txRatioOut">10.0 : 1</output></strong></p>
   <div class="diagram" style="text-align:left">
     <strong><span class="en">Relative line-to-line voltage (same winding connection)</span><span class="om" hidden>Voolteejii sararaa walbira qabame (walitti hidhamiinsa winding wal fakkaatu)</span></strong>
-    <svg viewBox="0 0 640 135" role="img" aria-label="Primary and secondary voltage comparison" style="width:100%;height:auto;display:block">
-      <text x="8" y="32" fill="#172536" font-size="15">Primary 11 kV</text><rect x="155" y="12" width="450" height="28" rx="5" fill="#1264a3"/>
-      <text x="8" y="91" fill="#172536" font-size="15">Secondary</text><rect id="txVoltageBar" x="155" y="70" width="45" height="28" rx="5" fill="#087b83"/>
+    <svg id="txVoltageDiagram" viewBox="0 0 640 135" role="img" aria-label="Primary and secondary voltage comparison" style="width:100%;height:auto;display:block">
+      <text x="8" y="32" fill="#172536" font-size="15"><tspan class="en">Primary 11 kV</tspan><tspan class="om" hidden>Primary 11 kV</tspan></text><rect x="155" y="12" width="450" height="28" rx="5" fill="#1264a3"/>
+      <text x="8" y="91" fill="#172536" font-size="15"><tspan class="en">Secondary</tspan><tspan class="om" hidden>Secondary</tspan></text><rect id="txVoltageBar" x="155" y="70" width="45" height="28" rx="5" fill="#087b83"/>
     </svg>
   </div>
   <div class="tablewrap" style="overflow-x:auto">
     <table>
       <thead><tr><th><span class="en">Quantity</span><span class="om" hidden>Safartuu</span></th><th><span class="en">Calculated value</span><span class="om" hidden>Gatii shallagame</span></th><th><span class="en">Model relationship</span><span class="om" hidden>Hariiroo moodeelaa</span></th></tr></thead>
       <tbody>
-        <tr><td><span class="en">Primary line voltage</span><span class="om" hidden>Voolteejii sararaa primary</span></td><td>11,000 V</td><td>Fixed input</td></tr>
+        <tr><td><span class="en">Primary line voltage</span><span class="om" hidden>Voolteejii sararaa primary</span></td><td>11,000 V</td><td><span class="en">Fixed input</span><span class="om" hidden>Galtee dhaabbataa</span></td></tr>
         <tr><td><span class="en">Secondary line voltage</span><span class="om" hidden>Voolteejii sararaa secondary</span></td><td id="txVs">1,100 V</td><td>V₂/V₁ = N₂/N₁</td></tr>
         <tr><td><span class="en">Primary line current</span><span class="om" hidden>Kaarentii sararaa primary</span></td><td id="txIp">52.5 A</td><td>I₁ = S/(√3 V₁)</td></tr>
         <tr><td><span class="en">Secondary line current</span><span class="om" hidden>Kaarentii sararaa secondary</span></td><td id="txIs">524.9 A</td><td>I₂ = S/(√3 V₂)</td></tr>
@@ -980,10 +980,14 @@ function setLanguage(language) {
   if (diagramDesc) diagramDesc.textContent = isOromo
     ? "Marama jalqabaa, korii maagneetii fi marama lammaffaa yaa'a maagneetiitiin walqabatan."
     : "Primary winding, magnetic core and secondary winding connected by magnetic flux.";
-  const voltageDiagram = document.querySelector('svg[aria-label="Primary and secondary voltage comparison"]');
+  const voltageDiagram = document.getElementById("txVoltageDiagram");
   if (voltageDiagram) voltageDiagram.setAttribute("aria-label", isOromo
     ? "Walbira qabuu voolteejii jalqabaa fi lammaffaa"
     : "Primary and secondary voltage comparison");
+  const schematicImage = document.getElementById("txSchematicImage");
+  if (schematicImage) schematicImage.alt = isOromo
+    ? "Fakkii yaadaa korii maagneetii fi marama primary fi secondary traansfoormara faazii sadii."
+    : "Three-phase transformer magnetic core and primary and secondary winding concept.";
 
   try { localStorage.setItem("eme-language", isOromo ? "om" : "en"); } catch (error) {}
 }
