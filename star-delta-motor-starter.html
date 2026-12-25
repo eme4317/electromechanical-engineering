@@ -985,7 +985,12 @@ function setLanguage(language) {
   document.title = isOromo
     ? "Jalqabsiisaa Mootora Star-Delta | EME"
     : "Star-Delta Motor Starter | EME";
+  try { localStorage.setItem("eme-language", isOromo ? "om" : "en"); } catch (error) {}
 }
+
+let savedStarterLanguage = "en";
+try { savedStarterLanguage = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch (error) {}
+setLanguage(savedStarterLanguage);
 
 (function(){
  const slider=document.getElementById("sdDolCurrent");
