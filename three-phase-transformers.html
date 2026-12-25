@@ -985,9 +985,19 @@ function setLanguage(language) {
     ? "Marama jalqabaa, korii maagneetii fi marama lammaffaa yaa'a maagneetiitiin walqabatan."
     : "Primary winding, magnetic core and secondary winding connected by magnetic flux.";
   const voltageDiagram = document.getElementById("txVoltageDiagram");
-  if (voltageDiagram) voltageDiagram.setAttribute("aria-label", isOromo
-    ? "Walbira qabuu voolteejii jalqabaa fi lammaffaa"
-    : "Primary and secondary voltage comparison");
+  if (voltageDiagram) {
+    voltageDiagram.setAttribute("aria-label", isOromo
+      ? "Walbira qabuu voolteejii jalqabaa fi lammaffaa"
+      : "Primary and secondary voltage comparison");
+    // SVG's hidden attribute is not consistently reflected by browser
+    // visibility APIs; explicitly switch the chart's SVG text labels.
+    voltageDiagram.querySelectorAll("tspan.en").forEach(element => {
+      element.style.display = isOromo ? "none" : "inline";
+    });
+    voltageDiagram.querySelectorAll("tspan.om").forEach(element => {
+      element.style.display = isOromo ? "inline" : "none";
+    });
+  }
   const schematicImage = document.getElementById("txSchematicImage");
   if (schematicImage) schematicImage.alt = isOromo
     ? "Fakkii yaadaa korii maagneetii fi marama primary fi secondary traansfoormara faazii sadii."
