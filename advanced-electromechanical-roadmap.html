@@ -248,7 +248,7 @@ tr:nth-child(even) td{background:#f7fafb}
 </main>
 <footer class="road-footer"><div class="road-wrap">EME | Electromechanical · Learn · Build · Maintain · <a href="index.html">Home</a></div></footer>
 <script>
-(()=>{const btn=document.getElementById('languageToggle');let lang='en';function setLanguage(next){lang=next;document.querySelectorAll('.en').forEach(el=>el.hidden=next!=='en');document.querySelectorAll('.om').forEach(el=>el.hidden=next!=='om');document.documentElement.lang=next;btn.textContent=next==='en'?'Afaan Oromoo':'English';btn.setAttribute('aria-label',next==='en'?'Switch language to Afaan Oromoo':'Switch language to English');btn.setAttribute('aria-pressed',String(next==='om'));}btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));setLanguage('en');})();
+(()=>{const btn=document.getElementById('languageToggle');let lang=(function(){try{return localStorage.getItem('eme-language')==='om'?'om':'en'}catch(error){return 'en'}})();function setLanguage(next){lang=next;try{localStorage.setItem('eme-language',next)}catch(error){}document.querySelectorAll('.en').forEach(el=>el.hidden=next!=='en');document.querySelectorAll('.om').forEach(el=>el.hidden=next!=='om');document.documentElement.lang=next;btn.textContent=next==='en'?'Afaan Oromoo':'English';btn.setAttribute('aria-label',next==='en'?'Switch language to Afaan Oromoo':'Switch language to English');btn.setAttribute('aria-pressed',String(next==='om'));}btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));setLanguage(lang);})();
 </script>
   <script src="site-footer.js" defer></script>
 </body></html>
