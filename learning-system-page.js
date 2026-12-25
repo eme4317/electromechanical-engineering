@@ -106,6 +106,28 @@ function init(){
  const kindOm={"Foundation tutorial":"Barnoota bu'uuraa","Advanced lesson":"Barnoota sadarkaa olaanaa","Practical project":"Pirojektii qabatamaa","Study resource":"Madda barnootaa","Revision practice":"Shaakala irra-deebii"};
  if(!lessonGrid||!filters||!search)return;
  let active="all",language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
+ const progressKey="eme-learning-progress-v1";
+ let completed=new Set();
+ try{const saved=JSON.parse(localStorage.getItem(progressKey)||"[]");if(Array.isArray(saved))completed=new Set(saved.filter(value=>typeof value==="string"));}catch(error){}
+ const progressPanel=document.createElement("section");
+ progressPanel.className="system-card";
+ progressPanel.id="learningProgress";
+ progressPanel.setAttribute("aria-label","Learning progress");
+ progressPanel.style.margin="1rem 0";
+ lessonGrid.parentNode.insertBefore(progressPanel,lessonGrid);
+ function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(Array.from(completed)));}catch(error){}}
+ function renderProgress(){
+  if(!registry)return;
+  const validIds=new Set(registry.lessons.map(item=>item.id));
+  completed=new Set(Array.from(completed).filter(id=>validIds.has(id)));
+  const total=registry.lessons.length,done=completed.size,percent=total?Math.round(done/total*100):0,isOm=language==="om";
+  progressPanel.innerHTML='<h3>'+(isOm?'Adeemsa barnootaa kee':'Your learning progress')+'</h3>'+
+   '<p>'+(isOm?done+' / '+total+' barnoota xumurame ('+percent+'%)':done+' of '+total+' resources completed ('+percent+'%)')+'</p>'+
+   '<progress max="'+total+'" value="'+done+'" aria-label="'+(isOm?'Barnoota xumurame':'Completed learning resources')+'" style="width:100%;height:1.1rem"></progress>'+
+   '<p class="system-meta">'+(isOm?'Galmeen kun meeshaa kana irratti qofa kuufama; account ykn meeshaa biraatti hin wal-simsiisu.':'Progress is saved on this device only; it is not synced to an account or other devices.')+'</p>'+
+   '<button class="system-filter" id="clearLearningProgress" type="button">'+(isOm?'Galmee xumurame haqi':'Reset progress')+'</button>';
+ }
+
  function setLanguage(next){
   language=next;
   try{localStorage.setItem("eme-language",language);}catch(error){}
@@ -151,19 +173,31 @@ function init(){
    const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
    const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
    const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">'+levelLabel+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
+   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">'+levelLabel+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div><p><button class="system-filter" type="button" data-progress-toggle="'+item.id+'" aria-pressed="'+String(completed.has(item.id))+'">'+(completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete"))+'</button></p></article>';
   }).join("");
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
   if(count){count.dataset.enText=shown;count.dataset.omText=shownOm;count.textContent=language==="en"?shown:shownOm;}
   // Do not show an empty-result warning until a visitor has searched or filtered.
   if(empty)empty.hidden=!(q||active!=="all")||items.length!==0;
+  renderProgress();
  }
  filters.addEventListener("click",event=>{
   const button=event.target.closest("button[data-level]");if(!button)return;
   active=button.dataset.level;
   filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
   render();
+ });
+
+ lessonGrid.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-progress-toggle]");
+  if(!button)return;
+  const id=button.dataset.progressToggle;
+  if(completed.has(id))completed.delete(id);else completed.add(id);
+  saveProgress();render();
+ });
+ progressPanel.addEventListener("click",event=>{
+  if(event.target.closest("#clearLearningProgress")){completed.clear();saveProgress();render();}
  });
  search.addEventListener("input",render);
  const clear=document.getElementById("clearSystemSearch");
