@@ -1,6 +1,6 @@
 name = "eme-learning-api-prototype"
 main = "src/index.js"
-compatibility_date = "2026-12-26"
+compatibility_date = "2026-12-24"
 workers_dev = false
 
 [vars]
