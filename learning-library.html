@@ -63,6 +63,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 <div class="tools"><label for="resourceSearch" class="sr-only">Search all learning resources / Maddaalee hunda barbaadi</label><input id="resourceSearch" type="search" placeholder="Search: motors, bearings, PLC, pumps…" autocomplete="off"><button id="clearSearch" type="button"><span class="en">Clear</span><span class="om" hidden>Haqi</span></button></div><p id="resultCount" role="status" aria-live="polite"></p><div class="discipline-tools" role="group" aria-label="Filter resources by engineering discipline">
 <button class="discipline-filter" type="button" data-discipline-filter="all" aria-pressed="true"><span class="en">All disciplines</span><span class="om" hidden>Damee hunda</span></button>
 <button class="discipline-filter" type="button" data-discipline-filter="electrical" aria-pressed="false"><span class="en">Electrical</span><span class="om" hidden>Elektirikii</span></button>
+<button class="discipline-filter" type="button" data-discipline-filter="electronics" aria-pressed="false"><span class="en">Electronics</span><span class="om" hidden>Elektirooniksii</span></button>
 <button class="discipline-filter" type="button" data-discipline-filter="mechanical" aria-pressed="false"><span class="en">Mechanical</span><span class="om" hidden>Makaanikaa</span></button>
 <button class="discipline-filter" type="button" data-discipline-filter="automation" aria-pressed="false"><span class="en">Industrial Automation</span><span class="om" hidden>Of-umaan hojii industirii</span></button>
 <button class="discipline-filter" type="button" data-discipline-filter="maintenance" aria-pressed="false"><span class="en">Maintenance &amp; Reliability</span><span class="om" hidden>Suphaa fi Amanamummaa</span></button>
@@ -73,6 +74,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
 <section><h2><span class="en">Learning paths</span><span class="om" hidden>Karaa barnootaa</span></h2><p class="group-note"><span class="en">Follow a suggested order from fundamentals to applied topics.</span><span class="om" hidden>Bu'uura irraa ka'uun gara mata dureewwan hojii irra oolaniitti tartiiba kenname hordofi.</span></p><div class="grid">
 <article class="card" data-search="electrical learning path circuits machines power transformers protection safety"><span class="tag"><span class="en">Roadmap · Electrical</span><span class="om" hidden>Karaa · Elektirikii</span></span><h3><span class="en">Electrical Engineering Learning Path</span><span class="om" hidden>Karaa Barnootaa Injinariingii Elektirikii</span></h3><p><span class="en">Structured progression through electrical fundamentals, machines, transformers, power, control and safety.</span><span class="om" hidden>Tartiiba barnootaa bu'uura elektirikii, maashinoota, tiraansfoormaroota, humna, to'annoo fi nageenya hammatu.</span></p><a href="electrical-engineering-learning-path.html"><span class="en">Open electrical learning path →</span><span class="om" hidden>Karaa barnootaa elektirikii bani →</span></a></article>
 <article class="card" data-search="mechanical learning path mechanics machine elements thermodynamics fluid systems manufacturing maintenance"><span class="tag"><span class="en">Roadmap · Mechanical</span><span class="om" hidden>Karaa · Makaanikaa</span></span><h3><span class="en">Mechanical Engineering Learning Path</span><span class="om" hidden>Karaa Barnootaa Injinariingii Makaanikaa</span></h3><p><span class="en">Move from mechanics and machine elements to thermal systems, fluid machinery, manufacturing and maintenance.</span><span class="om" hidden>Makaaniksii fi qaamolee maashinaa irraa gara sirna ho'aa, maashinoota dhangala'aa, oomishaa fi suphaa ce'i.</span></p><a href="mechanical-engineering-learning-path.html"><span class="en">Open mechanical learning path →</span><span class="om" hidden>Karaa barnootaa makaanikaa bani →</span></a></article>
+<article class="card" data-search="electronics engineering learning path components semiconductor analog digital circuits sensors instrumentation embedded microcontrollers power electronics"><span class="tag"><span class="en">Roadmap · Electronics</span><span class="om" hidden>Karaa · Elektirooniksii</span></span><h3><span class="en">Electronics Engineering Learning Path</span><span class="om" hidden>Karaa Barnootaa Injinariingii Elektirooniksii</span></h3><p><span class="en">Progress through electronic components, semiconductor devices, analog and digital circuits, instrumentation, embedded systems and power conversion.</span><span class="om" hidden>Qaamolee elektirooniksii, semiconductor, marsaa analogii fi dijitaalaa, instrumentation, embedded systems fi jijjiirraa humnaa keessa tarkaanfii.</span></p><a href="electronics-engineering-learning-path.html"><span class="en">Open electronics learning path →</span><span class="om" hidden>Karaa barnootaa elektirooniksii bani →</span></a></article>
 </div></section>
 <section><h2><span class="en">Engineering tutorials</span><span class="om" hidden>Barnoota injinariingii</span></h2><div class="grid">
 <article class="card" data-search="engineering calculus derivatives integrals differential equations motion energy thermal response mathematics level 1"><span class="tag">Level 1 · Mathematics</span><h3>Engineering Calculus for Electromechanical Systems</h3><p>Complete lesson on derivatives, integrals and first-order differential equations, with machine-motion, energy and thermal examples, Python practice, solved exercises and a mini-project.</p><a href="engineering-calculus-electromechanical.html">Open the complete lesson →</a></article>
@@ -146,6 +148,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  const categoryByPage={
   'electrical-engineering-learning-path.html':'electrical',
   'mechanical-engineering-learning-path.html':'mechanical',
+  'electronics-engineering-learning-path.html':'electronics',
   'engineering-calculus-electromechanical.html':'foundations',
   'linear-algebra-complex-numbers-engineering.html':'foundations',
   'numerical-methods-engineering-computation.html':'foundations',
@@ -192,10 +195,11 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   if(/mechanical|bearing|pump|fluid|gear/.test(title)) return 'mechanical';
   return 'foundations';
  }
- const names={electrical:['Electrical Engineering','Injinariingii Elektirikii'],mechanical:['Mechanical Engineering','Injinariingii Makaanikaa'],automation:['Industrial Automation','Of-umaan Hojii Industirii'],maintenance:['Maintenance & Reliability','Suphaa fi Amanamummaa'],design:['Design & Simulation','Dizaayinii fi Simuleeshinii'],safety:['Safety & Practice','Nageenyaa fi Shaakala'],foundations:['Shared Foundations','Bu’uura Waliinii']};
+ const names={electrical:['Electrical Engineering','Injinariingii Elektirikii'],electronics:['Electronics Engineering','Injinariingii Elektirooniksii'],mechanical:['Mechanical Engineering','Injinariingii Makaanikaa'],automation:['Industrial Automation','Of-umaan Hojii Industirii'],maintenance:['Maintenance & Reliability','Suphaa fi Amanamummaa'],design:['Design & Simulation','Dizaayinii fi Simuleeshinii'],safety:['Safety & Practice','Nageenyaa fi Shaakala'],foundations:['Shared Foundations','Bu’uura Waliinii']};
  cards.forEach(card=>{card.dataset.discipline=category(card);const label=document.createElement('span');label.className='discipline-label';label.dataset.disciplineLabel='';label.textContent=names[card.dataset.discipline][0];const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',label);});
  const descriptions={
  electrical:['Circuits, machines, transformers, power, protection and electrical installations.','Marsaa, maashinoota, tiraansfoormaroota, humna, eegumsa fi dhaabbata elektirikii.'],
+ electronics:['Electronic components, semiconductor devices, analog and digital circuits, instrumentation and embedded systems.','Qaamolee elektirooniksii, semiconductor, marsaa analogii fi dijitaalaa, instrumentation fi embedded systems.'],
  mechanical:['Mechanics, materials, thermal systems, fluid machinery and machine elements.','Makaaniksii, meeshaalee, sirna ho’aa, maashinoota dhangala’aa fi qaamolee maashinaa.'],
  automation:['PLCs, sensors, instrumentation, control, robotics and industrial communication.','PLC, sensaroota, safartuu, to’annoo, roobootiksii fi qunnamtii industirii.'],
  maintenance:['Inspection, maintenance planning, reliability, diagnostics and asset management.','Sakatta’iinsa, karoora suphaa, amanamummaa, qorannoo rakkoo fi bulchiinsa meeshaalee.'],
@@ -204,7 +208,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  foundations:['Mathematics, computing, measurement and shared engineering science.','Herrega, kompiitara, safartuu fi saayinsii injinariingii waliinii.']
  };
  const library=document.createElement('div');library.id='disciplineCollections';
- const order=['electrical','mechanical','automation','maintenance','design','safety','foundations'];
+ const order=['electrical','electronics','mechanical','automation','maintenance','design','safety','foundations'];
  order.forEach(key=>{
   const section=document.createElement('section');section.className='discipline-collection';section.dataset.collection=key;
   const h=document.createElement('h2');const en=document.createElement('span');en.className='en';en.textContent=names[key][0];const om=document.createElement('span');om.className='om';om.hidden=true;om.textContent=names[key][1];h.append(en,om);
@@ -213,7 +217,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  });
  const groupedCards=cards.filter(card=>{
   const href=card.querySelector('a[href]')?.getAttribute('href')||'';
-  return !/^(electrical|mechanical)-engineering-learning-path\.html$/.test(href) && href!=='contact.html';
+  return !/^(electrical|mechanical|electronics)-engineering-learning-path\.html$/.test(href) && href!=='contact.html';
  });
  const sourceSections=new Set(groupedCards.map(card=>card.closest('main section')).filter(Boolean));
  groupedCards.forEach(card=>{const target=library.querySelector('[data-collection="'+card.dataset.discipline+'"] .grid');if(target)target.append(card)});
