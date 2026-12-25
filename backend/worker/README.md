@@ -41,7 +41,7 @@ All routes below require a Firebase ID token in the `Authorization: Bearer <ID_T
 | `/api/me/bookmarks` | GET, POST, DELETE | List, add or remove a resource bookmark |
 | `/api/me/assessments` | GET, POST | List recent attempts or record a score |
 
-Resource keys are limited to 160 safe identifier characters. Assessment totals are limited to 200 questions and scores cannot exceed the total. List endpoints have server-enforced limits. Assessment records store scores and totals only, not question answers.
+Resource keys are limited to 160 safe identifier characters. Assessment totals are limited to 200 questions and scores cannot exceed the total. List endpoints have server-enforced limits. Assessment records store scores and totals only, not question answers. Scores are submitted by the client and are therefore self-reported, not independently verified; never use them for certification, prizes, ranking or other high-stakes decisions without server-side assessment validation.
 
 ## Runtime bindings required later
 
