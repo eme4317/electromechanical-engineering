@@ -125,8 +125,11 @@ function init(){
   render();
  }
  function showRegistryFallback(){
-  lessonGrid.innerHTML='<article class="system-card" role="status"><h3>Learning index temporarily unavailable</h3><p>The curriculum pages and learning library are still available. Refresh this page later to retry the searchable lesson index.</p><p><a href="advanced-electromechanical-roadmap.html">Open the advanced roadmap →</a> · <a href="learning-library.html">Browse the learning library →</a></p></article>';
-  if(count)count.textContent="The searchable lesson index could not be loaded.";
+  const isOromo=language==="om";
+  lessonGrid.innerHTML=isOromo
+   ?'<article class="system-card" role="status"><h3>Tarreen barnootaa yeroo ammaa hin argamu</h3><p>Fuulonni sagantaa barnootaa fi kuusaan barnootaa ni jiru. Fuula kana booda haaromsiitii irra deebi’ii yaali.</p><p><a href="advanced-electromechanical-roadmap.html">Karaa barnootaa sadarkaa ol’aanaa bani →</a> · <a href="learning-library.html">Kuusaa barnootaa ilaali →</a></p></article>'
+   :'<article class="system-card" role="status"><h3>Learning index temporarily unavailable</h3><p>The curriculum pages and learning library are still available. Refresh this page later to retry the searchable lesson index.</p><p><a href="advanced-electromechanical-roadmap.html">Open the advanced roadmap →</a> · <a href="learning-library.html">Browse the learning library →</a></p></article>';
+  if(count)count.textContent=isOromo?"Tarreen barnootaa barbaadamu fe’amuu hin dandeenye.":"The searchable lesson index could not be loaded.";
   if(empty)empty.hidden=true;
  }
  function render(){
