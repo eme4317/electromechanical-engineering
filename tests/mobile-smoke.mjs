@@ -148,6 +148,32 @@ try {
 
   await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.goto(base + "/mechanical-brakes-clutches-design.html", { waitUntil: "domcontentloaded" });
+  const brakesLanguage = page.locator("#language-toggle");
+  if (await brakesLanguage.count() !== 1) {
+    failures.push("Brakes-and-clutches language switcher is missing");
+  } else {
+    await brakesLanguage.click();
+    const brakesOromoState = await page.evaluate(() => ({
+      lang: document.documentElement.lang,
+      englishHidden: document.querySelector("#english-version").hidden,
+      oromoVisible: !document.querySelector("#oromo-version").hidden,
+      heroVisible: !document.querySelector("#oromo-hero").hidden
+    }));
+    if (brakesOromoState.lang !== "om" || !brakesOromoState.englishHidden || !brakesOromoState.oromoVisible || !brakesOromoState.heroVisible) {
+      failures.push("Brakes-and-clutches Afaan Oromoo switch did not expose the Oromo lesson");
+    }
+    await page.reload({ waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "om" || await page.locator("#oromo-version").isHidden()) {
+      failures.push("Brakes-and-clutches Oromo language preference did not persist after reload");
+    }
+    await page.locator("#language-toggle").click();
+    if (await page.locator("html").getAttribute("lang") !== "en" || await page.locator("#english-version").isHidden()) {
+      failures.push("Brakes-and-clutches language switch did not return to English");
+    }
+  }
+
   await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
   const siteToggle = page.locator("[data-site-language-toggle], #language");
   if (await siteToggle.count()) {
