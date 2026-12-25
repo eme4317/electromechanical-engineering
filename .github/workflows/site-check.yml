@@ -42,6 +42,7 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/visual-media-studio.mjs
 
       - name: Validate local links, page IDs and sitemap
         run: |
