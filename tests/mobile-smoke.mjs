@@ -8,6 +8,7 @@ const paths = [
   "/level-1-engineering-foundations.html",
   "/level-8-research-professional-practice.html",
   "/electrical-engineering-learning-path.html",
+  "/electronics-engineering-learning-path.html",
   "/mechanical-engineering-learning-path.html",
   "/industrial-automation.html",
   "/maintenance-reliability.html",
@@ -180,6 +181,26 @@ try {
     await siteToggle.click();
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
   } else failures.push("Electrical learning-path language button missing");
+  await page.goto(base + "/electronics-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
+  const electronicsPathToggle = page.locator("[data-site-language-toggle]");
+  if (await electronicsPathToggle.count() !== 1) {
+    failures.push("Electronics learning-path language button missing or duplicated");
+  } else {
+    if (await page.locator("html").getAttribute("lang") !== "en" ||
+        !(await page.locator("h1").innerText()).includes("Electronics Engineering Learning Path")) {
+      failures.push("Electronics learning path did not default to English");
+    }
+    await electronicsPathToggle.click();
+    if (await page.locator("html").getAttribute("lang") !== "om" ||
+        !(await page.locator("h1").innerText()).includes("Karaa Barnoota Injinariingii Elektirooniksii")) {
+      failures.push("Electronics learning path did not switch to Afaan Oromoo");
+    }
+    await page.reload({ waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electronics learning-path language preference did not persist");
+    await electronicsPathToggle.click();
+    if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Electronics learning path did not switch back to English");
+  }
+
 
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
