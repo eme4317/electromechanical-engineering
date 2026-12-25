@@ -1,18 +1,22 @@
 # EME Backend Architecture — Proposed Design
 
-**Status:** Design only. No backend project, credentials, database, student accounts, or payments have been configured.
+**Status:** Design only. No backend project, credentials, database, student accounts, or payments have been configured. Selected direction: Cloudflare Workers + D1, subject to free-tier and security validation.
 **Website:** https://electromechanical-engineering.pages.dev/
 **Principles:** free-first, secure-by-default, mobile-friendly, English-first with optional Afaan Oromoo, and preserve the existing static learning website.
 
-## 1. Recommended starting architecture
+## 1. Selected starting architecture
 
-Keep Cloudflare Pages as the public website host. Use a separate Supabase project for the first backend pilot because it provides PostgreSQL, authentication, and file storage in one service. The browser may use only the Supabase publishable/anonymous key; database Row Level Security (RLS) must enforce every user's permissions.
+Keep Cloudflare Pages as the public website host and use Cloudflare Workers for server-side application logic with Cloudflare D1 as the SQL database. This is the selected direction because EME already uses Cloudflare Pages and the Workers Free plan includes a useful prototype allowance. D1 is available on the Free plan.
 
-This is a provisional recommendation, not a claim that Supabase is already connected. Recheck current plan limits before launch. The Free plan currently includes a 500 MB database, 1 GB file storage and 50,000 monthly active users, but projects can pause after a week of inactivity and downloadable automatic backups are not included.
+Current documented Free allowances include 100,000 Workers requests per day, 10 ms CPU time per request, and D1 quotas of 5 million rows read per day and 100,000 rows written per day. D1 has a 500 MB per-database size limit and 5 GB total account storage on Free. Limits can change; verify the dashboard and official pricing before launch. When a daily D1 quota is exceeded, queries stop working until the quota resets; do not upgrade automatically.
 
-### Why not begin with Cloudflare D1 alone?
+**Authentication is not included automatically by D1.** We must implement it using a maintained authentication library compatible with Workers and D1 (evaluate Better Auth), or keep accounts out of scope. Do not write custom password/session cryptography. Configure secure secrets through Cloudflare's secret management, never in public site code or GitHub. Email verification and password recovery need a tested delivery method; do not promise public sign-up until that is solved.
 
-Cloudflare D1 and Workers fit the existing host and have useful free quotas, but D1 does not itself provide a complete student authentication and account-management system. Building secure identity, password recovery, roles, session handling and authorization from scratch would add avoidable risk. Reconsider a Cloudflare-native backend if the project later needs tighter platform consolidation and has the engineering capacity to maintain it.
+This is a design selection only. No Worker, D1 database, authentication service, email provider or student data has been configured. Do not enable a paid Workers plan. Keep usage within Free quotas and stop optional backend requests gracefully if limits are reached.
+
+### Why not select Supabase or Firebase?
+
+They offer integrated backend capabilities, but add another provider and separate free-tier rules. Supabase also has inactivity pausing and email/backup constraints described in its current plan. Firebase Spark can be useful, but some capabilities have billing requirements or separate limits. For EME's existing Cloudflare-hosted site and strict zero-ETB constraint, Cloudflare Workers + D1 is the better first architecture to prototype. This is not a claim that it is universally better or that its Free tier is unlimited.
 
 ## 2. First release scope
 
@@ -75,7 +79,7 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 
 ## 7. Implementation sequence
 
-**Phase A — account and provider readiness:** create the backend project only after the owner confirms the provider and accepts its free-plan limitations; configure email delivery; keep all secrets out of the repository.
+**Phase A — free-tier and account readiness:** verify the Cloudflare account remains on Free, document quota monitoring and fail-closed behavior, evaluate Better Auth compatibility with Workers + D1, and determine a genuinely free email-verification/recovery path. Do not create production student accounts until these are tested.
 
 **Phase B — schema and RLS:** add versioned SQL migrations and automated policy tests before connecting the public website.
 
@@ -93,4 +97,4 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 - No administrator account or role has been created.
 - No checkout, subscription, wallet or money-handling feature is authorized by this design.
 
-**Next technical milestone:** confirm that a free Supabase pilot is acceptable despite inactivity pausing and email-delivery setup, then create the database schema and RLS tests before adding any public registration interface.
+**Next technical milestone:** create versioned D1 SQL schema and authorization test plans as repository files only; then prototype locally with synthetic data. Do not connect a live database or publish registration until the owner approves the implementation and the zero-cost email/auth path is verified.
