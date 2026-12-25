@@ -406,10 +406,17 @@ try {
   } else {
     if (await page.locator("main.en").isHidden()) failures.push("Electronics Foundations English lesson should be visible by default");
     await foundationsButton.click();
+    const foundationsOromo = page.locator("main.om");
+    try {
+      await foundationsOromo.waitFor({ state: "visible", timeout: 3000 });
+    } catch (error) {
+      failures.push("Electronics Foundations Oromo lesson did not become visible after switching language");
+    }
+    const foundationsOromoText = await foundationsOromo.evaluate(el => el.textContent || "");
     if (await page.locator("html").getAttribute("lang") !== "om" ||
-        !(await page.locator("main.om").isVisible()) ||
-        !(await page.locator("main.om").innerText()).includes("Fakkeenya 1 — Resistor LED daangessu") ||
-        !(await page.locator("main.om").innerText()).includes("Nageenyaa fi murtii injinariingii")) {
+        !(await foundationsOromo.isVisible()) ||
+        !foundationsOromoText.includes("Fakkeenya 1 — Resistor LED daangessu") ||
+        !foundationsOromoText.includes("Hojii elektirooniksii nageenya qabu")) {
       failures.push("Electronics Foundations did not expose its expanded Oromo teaching content");
     }
     if (!(await page.locator("main.en").isHidden())) failures.push("Electronics Foundations English lesson remained visible in Oromo mode");
