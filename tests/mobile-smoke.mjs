@@ -584,6 +584,45 @@ try {
   await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Projects directory does not expose the practical report workspace exactly once");
 
+  // Step 11: engineering portfolio and data-analysis workspace.
+  await page.evaluate(() => { localStorage.removeItem("eme-portfolio-data-v1"); localStorage.removeItem("eme-language"); });
+  await page.goto(base + "/engineering-portfolio-data-analysis.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#loadExample").click();
+  if (await page.locator("#dataRows tr").count() !== 5 || await page.locator("#count").innerText() !== "5") failures.push("Portfolio example dataset did not load five measurements");
+  if (await page.locator("#mean").innerText() !== "0.596" || await page.locator("#sd").innerText() === "—") failures.push("Portfolio descriptive statistics are incorrect");
+  if (await page.locator("#slope").innerText() === "—" || await page.locator("#rSquared").innerText() === "—" || await page.locator("#scatterChart circle.point").count() !== 5) failures.push("Portfolio regression or scatter chart did not render");
+  await page.locator("#xValue").fill("12");
+  await page.locator("#yValue").fill("1.2");
+  await page.locator("#addPoint").click();
+  if (await page.locator("#count").innerText() !== "6") failures.push("Portfolio measurement entry did not append a row");
+  await page.locator("#entryTitle").fill("Test I-V experiment");
+  await page.locator("#entryNotes").fill("Illustrative dataset; method and limitations recorded.");
+  await page.locator("#saveEntry").click();
+  if (!(await page.locator("#portfolioList").innerText()).includes("Test I-V experiment")) failures.push("Portfolio entry did not save or render");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("#count").innerText() !== "6" || !(await page.locator("#portfolioList").innerText()).includes("Test I-V experiment")) failures.push("Portfolio dataset or entry did not persist locally after reload");
+  await page.locator("#languageToggle").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Kuusaa Hojii")) failures.push("Portfolio Afaan Oromoo language toggle failed");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Portfolio language preference did not persist");
+  await page.locator("#languageToggle").click();
+  await page.locator("#clearData").click();
+  if (await page.locator("#count").innerText() !== "0") failures.push("Portfolio clear dataset control did not clear observations");
+  await page.locator("#csvFile").setInputFiles({ name: "measurements.csv", mimeType: "text/csv", buffer: Buffer.from("x,y\\n1,2\\n2,4\\n3,6") });
+  if (await page.locator("#count").innerText() !== "3" || await page.locator("#mean").innerText() !== "4") failures.push("Portfolio CSV import did not parse numeric X-Y rows");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator("#menuToggle").click();
+  if (await page.locator("#menuToggle").getAttribute("aria-expanded") !== "true" || !(await page.locator("#mainNavigation").isVisible())) failures.push("Portfolio mobile navigation did not open");
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (dimensions.documentWidth > dimensions.width + 2) failures.push("Portfolio workspace has horizontal overflow at " + width + "px");
+  }
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="engineering-portfolio-data-analysis.html"]').count() !== 1) failures.push("Learning Library does not expose the Step 11 workspace exactly once");
+  await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="engineering-portfolio-data-analysis.html"]').count() !== 1) failures.push("Projects directory does not expose the Step 11 workspace exactly once");
+
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
   if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
