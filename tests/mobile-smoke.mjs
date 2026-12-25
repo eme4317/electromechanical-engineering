@@ -504,6 +504,8 @@ try {
 
   await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="engineering-assessment-centre.html"]').count() !== 1) failures.push("Learning Library does not expose the Engineering Assessment Centre exactly once");
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
   if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
