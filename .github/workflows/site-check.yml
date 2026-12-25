@@ -236,6 +236,9 @@ jobs:
               "/industrial-communication-networks.html": "253/10=25.3 °C",
               "/mechanical-shaft-design-bending-torsion-fatigue.html": "σvm = √(σb² + 3τt²)",
               "/level-3-advanced-mechanical-engineering.html": "τ=16T/(πd³)",
+              "/level-2-advanced-electrical-engineering.html": "P=√3×400×10×0.8=5.54 kW",
+              "/level-5-industrial-automation-robotics-embedded.html": "12 mA pressure=50 bar",
+              "/hydraulic-pneumatic-power-transmission.html": "F₁=pA₁≈19.6 kN",
           }
 
           def get(path):
