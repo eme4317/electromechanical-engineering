@@ -78,7 +78,7 @@ else:
         errors.append("One or more governing model equations are missing")
     if parser.autoplay:
         errors.append("Media must not autoplay")
-    if len(re.findall(r"https://www\\.youtube\\.com/watch\\?v=", source)) < 4:
+    if len(re.findall(r"https://www\.youtube\.com/watch\?v=", source)) < 4:
         errors.append("Expected four curated, user-initiated engineering video links")
     for target in ("motors-basics.html", "three-phase-transformers.html", "star-delta-motor-starter.html",
                    "pumps-compressors-fluid-systems.html", "virtual-engineering-laboratory.html"):
