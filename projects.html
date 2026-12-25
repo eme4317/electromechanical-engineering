@@ -32,5 +32,13 @@
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><div class="footer-identity"><a class="footer-brand" href="index.html"><img src="images/eme-logo.svg" alt=""><span><strong>EME | Electromechanical</strong><small>Learn · Build · Maintain</small></span></a><p class="footer-mission">Engineering knowledge for learning and practice.</p><p class="footer-copyright">© <span id="year"></span> EME | Electromechanical</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="learning-hub.html">Learning Hub</a><a href="index.html#topics">Subjects</a><a href="projects.html">Projects</a><a href="learning-library.html">Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></footer>
 <script src="site-footer.js" defer></script><script src="site-language.js" defer></script>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+ var langButton=document.getElementById("languageToggle");
+ if(langButton){langButton.addEventListener("click",function(){document.documentElement.lang=document.documentElement.lang==="om"?"en":"om";});}
+ var menu=document.querySelector(".menu-toggle"),nav=document.getElementById("main-navigation");
+ if(menu&&nav){menu.addEventListener("click",function(){var open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});}
+ var year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+})();
+</script>
 </body></html>
