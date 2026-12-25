@@ -76,7 +76,10 @@
 <script>
 (function(){
 const root=document.body,lang=document.getElementById('ms-lang');
-lang.addEventListener('click',function(){const om=root.classList.toggle('ms-om-mode');lang.textContent=om?'English':'Afaan Oromoo';lang.setAttribute('aria-pressed',String(om));});
+function setLanguage(om){root.classList.toggle('ms-om-mode',om);document.documentElement.lang=om?'om':'en';lang.textContent=om?'English':'Afaan Oromoo';lang.setAttribute('aria-pressed',String(om));try{localStorage.setItem('eme-language',om?'om':'en');}catch(error){}}
+let savedLanguage='en';try{savedLanguage=localStorage.getItem('eme-language')==='om'?'om':'en';}catch(error){}
+setLanguage(savedLanguage==='om');
+lang.addEventListener('click',function(){setLanguage(!root.classList.contains('ms-om-mode'));});
 const fields=['ms-m','ms-t','ms-s','ms-f'].map(id=>document.getElementById(id)),out=document.getElementById('ms-out');
 function calculate(){const [m,t,s,f]=fields.map(x=>Number(x.value));if(!fields.every(x=>x.value!==''&&Number.isFinite(Number(x.value)))||m<0||t<0||s<=0||f<1||f>5){out.textContent='Enter valid non-negative loads, allowable stress above zero and a design multiplier from 1 to 5.';return;}const M=m*1000*f,T=t*1000*f;const d=Math.cbrt(Math.sqrt(Math.pow(32*M,2)+3*Math.pow(16*T,2))/(Math.PI*s));const db=Math.cbrt(32*M/(Math.PI*s));const dt=Math.cbrt(16*T/(Math.PI*(s/Math.sqrt(3))));out.innerHTML='<strong>Preliminary theoretical minimum:</strong> '+d.toFixed(2)+' mm<br><strong>Bending-only reference:</strong> '+db.toFixed(2)+' mm · <strong>Torsion-only reference:</strong> '+dt.toFixed(2)+' mm<br><small>Combined elastic von Mises estimate with stated multiplier. Choose a trial standard size above the result, then perform full design checks.</small>';}
 fields.forEach(x=>x.addEventListener('input',calculate));calculate();
