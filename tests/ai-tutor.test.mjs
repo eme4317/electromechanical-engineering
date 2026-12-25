@@ -30,6 +30,29 @@ test("rejects requests from an unapproved origin", async () => {
   assert.equal(response.status, 403);
 });
 
+test("accepts this EME project's hashed and branch preview origins", async () => {
+  for (const origin of [
+    "https://5b699a42.electromechanical-engineering.pages.dev",
+    "https://feature-eme-ai-tutor.electromechanical-engineering.pages.dev",
+  ]) {
+    const response = await onRequestPost({
+      request: request(validBody, { origin }),
+      env: {},
+    });
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).code, "AI_NOT_CONFIGURED");
+    assert.equal(response.headers.get("Access-Control-Allow-Origin"), origin);
+  }
+});
+
+test("rejects lookalike Pages domains", async () => {
+  const response = await onRequestPost({
+    request: request(validBody, { origin: "https://evil-electromechanical-engineering.pages.dev" }),
+    env: { AI: { run: async () => ({ response: "no" }) } },
+  });
+  assert.equal(response.status, 403);
+});
+
 test("returns a clear setup response when Workers AI is not bound", async () => {
   const response = await onRequestPost({ request: request(validBody), env: {} });
   assert.equal(response.status, 503);
@@ -60,7 +83,7 @@ test("calls only the selected model with bounded output and returns its answer",
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.match(data.answer, /Real power/);
-  assert.equal(captured.model, "@cf/meta/llama-3.1-8b-instruct-fast");
+  assert.equal(captured.model, "@cf/meta/llama-3.1-8b-instruct-fp8-fast");
   assert.equal(captured.input.max_tokens, 650);
   assert.equal(captured.input.messages[0].role, "system");
 });
