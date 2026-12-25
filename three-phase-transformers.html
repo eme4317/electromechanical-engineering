@@ -971,7 +971,12 @@ function setLanguage(language) {
   document.title = isOromo
     ? "Traansfoormara Faazii Sadii | EME"
     : "Three-Phase Transformers | EME";
+  try { localStorage.setItem("eme-language", isOromo ? "om" : "en"); } catch (error) {}
 }
+
+let savedTransformerLanguage = "en";
+try { savedTransformerLanguage = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch (error) {}
+setLanguage(savedTransformerLanguage);
 
 (function(){
  const key={q1:"c",q2:"a",q3:"c",q4:"a",q5:"c"};
