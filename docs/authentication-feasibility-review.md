@@ -27,6 +27,40 @@ Sources:
 
 **Assessment:** Cloudflare Email Sending alone does not provide a 0 ETB production email path for arbitrary learner addresses on the Free plan.
 
+
+### Firebase Authentication on the no-cost Spark plan
+
+Firebase's official documentation currently lists these Spark email quotas:
+- Address verification: 1,000 emails/day.
+- Password reset: 150 emails/day.
+- Email-link sign-in: 5 emails/day (not selected).
+- Most sign-in providers: 3,000 daily active users under the current no-cost Spark limit.
+
+Firebase Authentication provides built-in account-management emails for verification and password reset. This avoids needing Brevo or another custom SMTP sender for the initial email/password flow. Firebase states Authentication (most options) is a no-cost product on Spark, and the Spark plan does not require billing information for most no-cost products.
+
+Sources:
+- https://firebase.google.com/docs/auth/limits
+- https://firebase.google.com/docs/auth/customize-auth-emails
+- https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+
+**Important limitations:** quotas are subject to change and abuse protections; phone/SMS verification is not included as a free substitute. A custom email domain is optional for branding, not required to use Firebase's default account-management email flow. Do not add a paid Blaze billing account. Confirm the project remains on Spark and set conservative usage monitoring before any public launch.
+
+### Brevo is not a suitable primary choice without a custom domain
+
+Brevo advertises a free 300-email/day plan with transactional email, but its own guidance says free email domains such as Gmail cannot be authenticated and recommends a domain the sender owns and controls. EME currently has no confirmed owned custom domain, and purchasing one would violate the 0 ETB constraint. Therefore, do not select Brevo as the primary account-email provider unless EME later obtains a free, owned domain with DNS control at no cost.
+
+Sources:
+- https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans
+- https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC
+- https://help.brevo.com/hc/en-us/articles/17286219877778-FAQs-About-domain-authentication-Brevo-code-DKIM-DMARC
+
+## Updated recommendation
+
+- **Leading candidate:** Firebase Authentication Spark for email/password identity and built-in verification/reset emails; Cloudflare Workers + D1 for learner application data.
+- **Not approved for production yet:** Firebase must pass a Worker-side ID-token verification prototype, cross-user isolation tests, expiry/revocation strategy, abuse controls and privacy review.
+- **Fallback:** Keep public lessons account-free and defer accounts if Firebase's free quotas, terms or operational behavior are unsuitable.
+- **Not selected:** Brevo until a free owned sender domain is available.
+
 ## Decision
 
 - Keep Better Auth as a candidate for a local synthetic-data prototype only.
