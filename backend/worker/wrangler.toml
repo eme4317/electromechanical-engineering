@@ -1,0 +1,14 @@
+name = "eme-learning-api-prototype"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = false
+
+[vars]
+FIREBASE_PROJECT_ID = "eme-test-project"
+ALLOWED_ORIGIN = "https://electromechanical-engineering.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eme-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../../migrations"
