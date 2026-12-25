@@ -9,6 +9,8 @@ const FIREBASE_JWKS_URL = new URL(
 const firebaseJwks = createRemoteJWKSet(FIREBASE_JWKS_URL);
 const MAX_PROFILE_BODY_BYTES = 2048;
 
+class FirebaseAccountCheckUnavailable extends Error {}
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -61,23 +63,34 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
     throw new Error("Firebase Web API key is not configured.");
   }
 
-  const lookupResponse = await fetchImpl(
-    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ idToken: token }),
-    },
-  );
-
-  if (!lookupResponse.ok) {
-    if (lookupResponse.status === 400 || lookupResponse.status === 401 || lookupResponse.status === 403) {
-      throw new Error("Firebase account is invalid, disabled, or no longer authorized.");
-    }
-    throw new Error("Firebase account status could not be verified.");
+  let lookupResponse;
+  try {
+    lookupResponse = await fetchImpl(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ idToken: token }),
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+  } catch {
+    throw new FirebaseAccountCheckUnavailable("Firebase account status service is unreachable.");
   }
 
-  const accountData = await lookupResponse.json();
+  if (!lookupResponse.ok) {
+    if ([400, 401, 403].includes(lookupResponse.status)) {
+      throw new Error("Firebase account is invalid, disabled, or no longer authorized.");
+    }
+    throw new FirebaseAccountCheckUnavailable("Firebase account status service is unavailable.");
+  }
+
+  let accountData;
+  try {
+    accountData = await lookupResponse.json();
+  } catch {
+    throw new FirebaseAccountCheckUnavailable("Firebase account status response is invalid.");
+  }
   const account = Array.isArray(accountData.users) ? accountData.users[0] : null;
   const validSince = Number(account?.validSince);
 
@@ -159,7 +172,10 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
   let identity;
   try {
     identity = await authenticate(token, env.FIREBASE_PROJECT_ID, firebaseJwks, env.FIREBASE_WEB_API_KEY);
-  } catch {
+  } catch (error) {
+    if (error instanceof FirebaseAccountCheckUnavailable) {
+      return json({ error: "Authentication status service is temporarily unavailable." }, 503, headers);
+    }
     return json({ error: "Invalid or expired authentication token." }, 401, headers);
   }
 
