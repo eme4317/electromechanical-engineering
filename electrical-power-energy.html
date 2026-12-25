@@ -722,6 +722,7 @@ function setLanguage(language) {
   document.title = english
     ? "Electrical Power, Energy and Power Factor | EME"
     : "Humna Elektirikii, Anniisaa fi Power Factor | EME";
+  try { localStorage.setItem("eme-language", english ? "en" : "om"); } catch (error) {}
 }
 
 function updatePowerFactorModel(){var p=Number(document.getElementById("pf-p").value),a=Number(document.getElementById("pf-initial").value),b=Number(document.getElementById("pf-target").value),out=document.getElementById("pf-result"),note=document.getElementById("pf-note");if(!Number.isFinite(p)||!Number.isFinite(a)||!Number.isFinite(b)||p<=0||a<=0||a>1||b<a||b>1){out.textContent=document.documentElement.lang==="om"?"Gatii sirrii galchi; PF kaayyoo PF jalqabaa irraa xiqqaa ta'uu hin qabu.":"Enter valid values; target PF must be at least the initial PF and neither may exceed 1.";note.textContent="";return;}var s1=p/a,q1=p*Math.tan(Math.acos(a)),qc=p*(Math.tan(Math.acos(a))-Math.tan(Math.acos(b))),s2=p/b;out.textContent=(document.documentElement.lang==="om"?"Apparent jalqabaa: ":"Initial apparent power: ")+s1.toFixed(2)+" kVA · "+(document.documentElement.lang==="om"?"Reactive jalqabaa: ":"Initial reactive power: ")+q1.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Compensation ideal: ":"Ideal compensation: ")+qc.toFixed(2)+" kVAr · "+(document.documentElement.lang==="om"?"Apparent kaayyoo: ":"Target apparent power: ")+s2.toFixed(2)+" kVA";note.textContent=document.documentElement.lang==="om"?"Tilmaama madaalawaa fi sinusoidal dha; dizaayinii capacitor bakka hin bu'u.":"Balanced sinusoidal estimate only; it does not replace capacitor-bank engineering design.";}
@@ -729,7 +730,9 @@ function updatePowerFactorModel(){var p=Number(document.getElementById("pf-p").v
 document.getElementById("power-check").addEventListener("click",function(){var expected=[36,920,6,0.75],correct=0,feedback=[];expected.forEach(function(answer,i){var field=document.getElementById("p-q"+(i+1)),value=Number(field.value),ok=field.value.trim()!==""&&Math.abs(value-answer)<=Math.max(0.02,Math.abs(answer)*0.01);if(ok)correct++;feedback.push((document.documentElement.lang==="om"?"Gaaffii ":"Question ")+(i+1)+": "+(ok?(document.documentElement.lang==="om"?"Sirrii":"Correct"):(document.documentElement.lang==="om"?"Deebii sirrii ":"Correct answer ")+answer));});document.getElementById("power-score").textContent=(document.documentElement.lang==="om"?"Bu'aa herregaa: ":"Numerical score: ")+correct+" / 4";document.getElementById("power-feedback").textContent=feedback.join(" · ");});
 document.getElementById("power-reset").addEventListener("click",function(){["p-q1","p-q2","p-q3","p-q4"].forEach(function(id){document.getElementById(id).value=""});document.getElementById("power-score").textContent="";document.getElementById("power-feedback").textContent="";});
 document.getElementById("year").textContent = new Date().getFullYear();
-setLanguage("en");
+let savedPowerLanguage = "en";
+try { savedPowerLanguage = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch (error) {}
+setLanguage(savedPowerLanguage);
 </script>
 
   <script src="tutorial-ui.js" defer></script>
