@@ -5,6 +5,7 @@ This directory contains an **undeployed prototype** for a separate Cloudflare Wo
 ## Current scope
 
 - Verify Firebase ID tokens using Google's published Secure Token signing keys.
+- Query Firebase account state on authenticated requests and reject disabled accounts or tokens older than the account's `validSince` revocation boundary.
 - Require the expected Firebase project audience and issuer.
 - Require a non-empty subject, valid token timestamps and `email_verified: true`.
 - Expose a health endpoint.
@@ -30,6 +31,7 @@ Tests use generated RSA keys and synthetic identities. They do not contact Fireb
 These are not configured yet:
 
 - `FIREBASE_PROJECT_ID`: the Firebase project ID used as the token audience and issuer.
+- `FIREBASE_WEB_API_KEY`: the Firebase project's Web API key used for the documented `accounts:lookup` account-status check. This is a client API key, not a service-account credential; apply Firebase API restrictions where supported.
 - `ALLOWED_ORIGIN`: exactly `https://electromechanical-engineering.pages.dev` for the current production site.
 - `DB`: a Cloudflare D1 binding pointing to the EME database.
 
@@ -39,7 +41,7 @@ Do not add project secrets or credentials to this repository. Do not create or d
 
 - No Firebase project or client-side sign-up/sign-in interface exists yet.
 - No Worker configuration, D1 binding, database instance, or deployment exists.
-- Token revocation and disabled-user checks are not implemented. A valid, unexpired ID token can remain usable until its expiry (normally about one hour).
+- Revocation and disabled-user checks use Firebase `accounts:lookup` and compare the token's `auth_time` with the account's `validSince` value. This adds a Firebase network request to every authenticated API request; network failures currently fail closed. This behavior still requires integration testing against a real synthetic Firebase project before production.
 - No rate limiting, App Check enforcement, account deletion workflow, export workflow, backup/restore, or production monitoring is implemented.
 - No account registration or email verification flow is implemented in this Worker. Firebase must perform email/password sign-in and send its built-in verification/reset emails; the Worker only accepts already-verified ID tokens.
 - CORS is not an authentication mechanism. Every private request still requires a valid bearer token.
