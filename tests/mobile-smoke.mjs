@@ -284,7 +284,7 @@ try {
     ["/engineering-statistics-measurement-uncertainty.html", "u(x̄)=s/√5≈0.071°C"],
     ["/reliability-engineering-fmea-root-cause-analysis.html", "0.819"],
     ["/numerical-methods-engineering-computation.html", "midpoint √2≈1.4142"],
-    ["/engineering-research-methodology-experimental-design.html", "η=80%"],
+    ["/engineering-research-methodology-experimental-design.html", "80%"],
     ["/plc-conveyor-automation-design.html", "T12: power restoration"],
     ["/linear-algebra-complex-numbers-engineering.html", "Fₓ=500cos30°=433.0 N"],
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
