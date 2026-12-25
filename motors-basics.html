@@ -1470,18 +1470,24 @@ const languageButton = document.getElementById("language");
 
 let oromo = false;
 
-languageButton.addEventListener("click", function() {
-  oromo = !oromo;
-
+function setMotorLanguage(language) {
+  oromo = language === "om";
   document.body.classList.toggle("show-om", oromo);
   document.documentElement.lang = oromo ? "om" : "en";
-
   languageButton.textContent = oromo ? "English" : "Afaan Oromoo";
-
   document.title = oromo
     ? "Bu'uura Mootara Elektirikaa | EME"
     : "Electric Motor Basics | EME Electromechanical";
+  try { localStorage.setItem("eme-language", oromo ? "om" : "en"); } catch (error) {}
+}
+
+languageButton.addEventListener("click", function() {
+  setMotorLanguage(oromo ? "en" : "om");
 });
+
+let savedMotorLanguage = "en";
+try { savedMotorLanguage = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch (error) {}
+setMotorLanguage(savedMotorLanguage);
 
 /* Automatic copyright year */
 document.getElementById("year").textContent = new Date().getFullYear();
