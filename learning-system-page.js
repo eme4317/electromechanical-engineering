@@ -146,7 +146,7 @@ function init(){
    const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
    const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
    const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">Level '+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
+   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">'+levelLabel+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div></article>';
   }).join("");
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
