@@ -28,7 +28,7 @@ function corsHeaders(request, env) {
   if (!origin || !allowed || origin !== allowed) return {};
   return {
     "access-control-allow-origin": allowed,
-    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
     "access-control-allow-headers": "Authorization, Content-Type",
     "access-control-max-age": "600",
     "vary": "Origin",
@@ -139,6 +139,116 @@ async function readProfileBody(request) {
   return { displayName: displayName.trim(), language };
 }
 
+async function readJsonObject(request, maxBytes = MAX_PROFILE_BODY_BYTES) {
+  const length = Number(request.headers.get("Content-Length") || 0);
+  if (length > maxBytes) return null;
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) return null;
+  try {
+    const body = JSON.parse(raw);
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+function validResourceKey(value) {
+  return typeof value === "string" &&
+    value.length >= 1 &&
+    value.length <= 160 &&
+    /^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/.test(value);
+}
+
+function boundedLimit(value, fallback = 50, maximum = 100) {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= 1 ? Math.min(parsed, maximum) : fallback;
+}
+
+async function handleLearnerRecords(request, env, uid, url, headers) {
+  const path = url.pathname;
+  const reply = (data, status = 200, extraHeaders = {}) => json(data, status, { ...headers, ...extraHeaders });
+  const now = new Date().toISOString();
+
+  if (path === "/api/me/progress") {
+    if (request.method === "GET") {
+      const limit = boundedLimit(url.searchParams.get("limit"));
+      const result = await env.DB.prepare(
+        "SELECT resource_key, status, completed_at, created_at, updated_at FROM lesson_progress WHERE user_id = ?1 ORDER BY updated_at DESC LIMIT ?2",
+      ).bind(uid, limit).all();
+      return reply({ progress: result.results || [] });
+    }
+    if (request.method !== "POST") return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
+    const body = await readJsonObject(request);
+    if (!body || Object.keys(body).some((key) => !["resource_key", "status"].includes(key)) ||
+      !validResourceKey(body.resource_key) ||
+      !["not_started", "in_progress", "completed"].includes(body.status)) {
+      return reply({ error: "Invalid lesson progress data." }, 400);
+    }
+    const completedAt = body.status === "completed" ? now : null;
+    await env.DB.prepare(
+      "INSERT INTO lesson_progress (id, user_id, resource_key, status, completed_at, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6) ON CONFLICT(user_id, resource_key) DO UPDATE SET status = excluded.status, completed_at = excluded.completed_at, updated_at = excluded.updated_at",
+    ).bind(crypto.randomUUID(), uid, body.resource_key, body.status, completedAt, now).run();
+    return reply({ saved: true }, 200);
+  }
+
+  if (path === "/api/me/bookmarks") {
+    if (request.method === "GET") {
+      const limit = boundedLimit(url.searchParams.get("limit"));
+      const result = await env.DB.prepare(
+        "SELECT resource_key, created_at FROM bookmarks WHERE user_id = ?1 ORDER BY created_at DESC LIMIT ?2",
+      ).bind(uid, limit).all();
+      return reply({ bookmarks: result.results || [] });
+    }
+    if (request.method === "POST") {
+      const body = await readJsonObject(request);
+      if (!body || Object.keys(body).some((key) => key !== "resource_key") || !validResourceKey(body.resource_key)) {
+        return reply({ error: "Invalid bookmark data." }, 400);
+      }
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO bookmarks (id, user_id, resource_key, created_at) VALUES (?1, ?2, ?3, ?4)",
+      ).bind(crypto.randomUUID(), uid, body.resource_key, now).run();
+      return reply({ saved: true }, 200);
+    }
+    if (request.method === "DELETE") {
+      const resourceKey = url.searchParams.get("resource_key");
+      if (!validResourceKey(resourceKey)) return reply({ error: "Valid resource_key is required." }, 400);
+      await env.DB.prepare(
+        "DELETE FROM bookmarks WHERE user_id = ?1 AND resource_key = ?2",
+      ).bind(uid, resourceKey).run();
+      return reply({ deleted: true }, 200);
+    }
+    return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST, DELETE" });
+  }
+
+  if (path === "/api/me/assessments") {
+    if (request.method === "GET") {
+      const limit = boundedLimit(url.searchParams.get("limit"), 20, 50);
+      const result = await env.DB.prepare(
+        "SELECT id, assessment_key, score, total_questions, submitted_at FROM assessment_attempts WHERE user_id = ?1 ORDER BY submitted_at DESC LIMIT ?2",
+      ).bind(uid, limit).all();
+      return reply({ attempts: result.results || [] });
+    }
+    if (request.method !== "POST") return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
+    const body = await readJsonObject(request);
+    if (!body || Object.keys(body).some((key) => !["assessment_key", "score", "total_questions"].includes(key)) ||
+      !validResourceKey(body.assessment_key) ||
+      !Number.isInteger(body.score) ||
+      !Number.isInteger(body.total_questions) ||
+      body.total_questions < 1 ||
+      body.total_questions > 200 ||
+      body.score < 0 ||
+      body.score > body.total_questions) {
+      return reply({ error: "Invalid assessment attempt data." }, 400);
+    }
+    await env.DB.prepare(
+      "INSERT INTO assessment_attempts (id, user_id, assessment_key, score, total_questions, submitted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+    ).bind(crypto.randomUUID(), uid, body.assessment_key, body.score, body.total_questions, now).run();
+    return reply({ saved: true }, 201);
+  }
+
+  return reply({ error: "Not found." }, 404);
+}
+
 export async function handleRequest(request, env, authenticate = verifyFirebaseIdToken) {
   const headers = corsHeaders(request, env);
 
@@ -154,12 +264,17 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
     return json({ status: "ok", service: "eme-learning-api-prototype" }, 200, headers);
   }
 
-  if (url.pathname !== "/api/me" && url.pathname !== "/api/me/profile") {
+  const learnerRecordPaths = [
+    "/api/me/progress",
+    "/api/me/bookmarks",
+    "/api/me/assessments",
+  ];
+  if (!["/api/me", "/api/me/profile", ...learnerRecordPaths].includes(url.pathname)) {
     return json({ error: "Not found." }, 404, headers);
   }
 
-  if (!["GET", "POST"].includes(request.method)) {
-    return json({ error: "Method not allowed." }, 405, { ...headers, allow: "GET, POST, OPTIONS" });
+  if (!["GET", "POST", "DELETE"].includes(request.method)) {
+    return json({ error: "Method not allowed." }, 405, { ...headers, allow: "GET, POST, DELETE, OPTIONS" });
   }
 
   if (!env.FIREBASE_PROJECT_ID || !env.DB) {
@@ -185,6 +300,15 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
   }
 
   try {
+    if (learnerRecordPaths.includes(url.pathname)) {
+      return await handleLearnerRecords(request, env, uid, url, headers);
+    }
+    if (url.pathname === "/api/me" && request.method !== "GET") {
+      return json({ error: "Method not allowed." }, 405, { ...headers, allow: "GET, OPTIONS" });
+    }
+    if (url.pathname === "/api/me/profile" && request.method !== "POST") {
+      return json({ error: "Method not allowed." }, 405, { ...headers, allow: "POST, OPTIONS" });
+    }
     if (request.method === "GET") {
       const profile = await env.DB.prepare(
         "SELECT user_id, display_name, preferred_language, created_at, updated_at FROM learner_profiles WHERE user_id = ?1",

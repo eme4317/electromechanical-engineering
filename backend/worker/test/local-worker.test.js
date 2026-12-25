@@ -15,12 +15,17 @@ test("Worker runs in workerd with local D1 binding and migration", async () => {
   const child = spawn(wrangler, [
     "dev", "--local", "--ip", "127.0.0.1", "--port", String(port),
     "--inspector-port", "0",
-  ], { stdio: "ignore", env: process.env });
+  ], { stdio: ["ignore", "pipe", "pipe"], env: process.env });
+
+  let stdout = "";
+  let stderr = "";
+  child.stdout?.on("data", (chunk) => { stdout += chunk.toString(); });
+  child.stderr?.on("data", (chunk) => { stderr += chunk.toString(); });
 
   try {
     let ready = false;
     for (let i = 0; i < 40; i += 1) {
-      if (child.exitCode !== null) throw new Error("Wrangler exited before becoming ready.");
+      if (child.exitCode !== null) throw new Error(`Wrangler exited before becoming ready (code ${child.exitCode}).\\n${stdout}\\n${stderr}`);
       try {
         const response = await fetch(`${base}/health`);
         if (response.status === 200) {
@@ -32,7 +37,7 @@ test("Worker runs in workerd with local D1 binding and migration", async () => {
       } catch {}
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    assert.equal(ready, true, "Local Worker did not start in time.");
+    assert.equal(ready, true, `Local Worker did not start in time.\\n${stdout}\\n${stderr}`);
 
     const protectedResponse = await fetch(`${base}/api/me`);
     assert.equal(protectedResponse.status, 401);
