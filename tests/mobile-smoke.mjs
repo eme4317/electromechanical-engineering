@@ -396,6 +396,70 @@ try {
   await page.locator("#ms-lang").click();
   if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Shaft-design language toggle did not return to English");
 
+  // Step 6: deeper Afaan Oromoo content and language-state regression checks.
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(base + "/electronics-engineering-foundations.html", { waitUntil: "domcontentloaded" });
+  const foundationsButton = page.locator("#languageBtn");
+  if (await foundationsButton.count() !== 1) {
+    failures.push("Electronics Foundations language switcher is missing or duplicated");
+  } else {
+    if (await page.locator("main.en").isHidden()) failures.push("Electronics Foundations English lesson should be visible by default");
+    await foundationsButton.click();
+    if (await page.locator("html").getAttribute("lang") !== "om" ||
+        !(await page.locator("main.om").isVisible()) ||
+        !(await page.locator("main.om").innerText()).includes("Fakkeenya 1 — Resistor LED daangessu") ||
+        !(await page.locator("main.om").innerText()).includes("Nageenyaa fi murtii injinariingii")) {
+      failures.push("Electronics Foundations did not expose its expanded Oromo teaching content");
+    }
+    if (!(await page.locator("main.en").isHidden())) failures.push("Electronics Foundations English lesson remained visible in Oromo mode");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("main.om").isVisible())) {
+      failures.push("Electronics Foundations Oromo preference did not persist after reload");
+    }
+    await page.locator("#languageBtn").click();
+    if (await page.locator("html").getAttribute("lang") !== "en" || await page.locator("main.en").isHidden()) {
+      failures.push("Electronics Foundations did not switch back to English");
+    }
+  }
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (dimensions.documentWidth > dimensions.width + 2) failures.push("Electronics Foundations has horizontal overflow at " + width + "px");
+  }
+
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(base + "/level-4-electronics-instrumentation-control.html", { waitUntil: "domcontentloaded" });
+  const level4Button = page.locator("[data-curriculum-language-toggle]");
+  if (await level4Button.count() !== 1) {
+    failures.push("Level 4 curriculum language switcher is missing or duplicated");
+  } else {
+    await level4Button.click();
+    const level4Oromo = await page.locator(".curriculum-om").innerText();
+    if (await page.locator("html").getAttribute("lang") !== "om" ||
+        !(await page.locator(".curriculum-om").isVisible()) ||
+        !level4Oromo.includes("Fakkeenya 4–20 mA") ||
+        !level4Oromo.includes("PID controller") ||
+        !level4Oromo.includes("Shaakala laboratory fi pirojektii")) {
+      failures.push("Level 4 did not expose expanded Oromo instrumentation and control teaching content");
+    }
+    if (!(await page.locator(".curriculum-english").isHidden())) failures.push("Level 4 English curriculum remained visible in Oromo mode");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator(".curriculum-om").isVisible())) {
+      failures.push("Level 4 Oromo preference did not persist after reload");
+    }
+    await page.locator("[data-curriculum-language-toggle]").click();
+    if (await page.locator("html").getAttribute("lang") !== "en" || await page.locator(".curriculum-english").isHidden()) {
+      failures.push("Level 4 did not switch back to English");
+    }
+  }
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (dimensions.documentWidth > dimensions.width + 2) failures.push("Level 4 curriculum has horizontal overflow at " + width + "px");
+  }
+
   if (failures.length) {
     console.error("EME browser checks failed:");
     failures.forEach(item => console.error(" - " + item));
