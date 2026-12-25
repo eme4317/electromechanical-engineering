@@ -506,10 +506,9 @@ try {
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
+  if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
   await page.locator("#submitAssessment").click();
   if (await page.locator("#result").isVisible() || !(await page.locator("#answeredCount").innerText()).includes("Please answer all 14")) failures.push("Assessment Centre accepted an incomplete submission");
-
-  if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
   const assessmentAnswers = [1,2,1,1,1,0,1,0,1,2,1,1,1,1];
   for (let i = 0; i < assessmentAnswers.length; i++) {
     await page.locator('input[name="q' + i + '"][value="' + assessmentAnswers[i] + '"]').check();
