@@ -36,9 +36,12 @@
     button.textContent=useOromo?"English":"Afaan Oromoo";
     button.setAttribute("aria-label",useOromo?"Switch to English":"Switch to Afaan Oromoo");
     button.setAttribute("aria-pressed",useOromo?"true":"false");
+    try{window.localStorage.setItem("eme-language",useOromo?"om":"en");}catch(error){}
   }
   button.addEventListener("click",function(){
     setLanguage(document.documentElement.lang==="om"?"en":"om");
   });
-  setLanguage("en");
+  var savedLanguage="en";
+  try{savedLanguage=window.localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
+  setLanguage(savedLanguage);
 })();
