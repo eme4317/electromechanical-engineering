@@ -385,8 +385,6 @@ try {
     ["/electrical-power-systems-protection.html", "Fakkeenya D — Power-factor correction"],
     ["/engineering-mechanics-materials-foundations.html", "Fakkeenya D — Shaft torque fi power"]
   ];
-  for (const [path, marker] of bilingualDepthChecks) {
-  
   const specialBilingualChecks = [
     ["/learning-system.html", "#systemLanguageToggle", "Ibsi → Fakkii → Shallaggi → Simuleessi → Hojii irra oolchi → Madaali"],
     ["/advanced-electromechanical-roadmap.html", "#languageToggle", "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa"],
@@ -405,7 +403,8 @@ try {
     }
   }
 
-  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  for (const [path, marker] of bilingualDepthChecks) {
+    await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const languageButton = page.locator("[data-curriculum-language-toggle], #languageBtn, #languageToggle, [data-site-language-toggle]").first();
     await languageButton.click();
