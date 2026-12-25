@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 :root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif;background:#fff}.wrap{width:min(1000px,92%);margin:auto}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif;background:#fff}.wrap{width:min(1000px,92%);margin:auto}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .assess-top{background:var(--navy);color:#fff;padding:13px 0}.assess-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.assess-head a{color:var(--mint);font-weight:800;text-decoration:none}.lang{border:1px solid var(--mint);border-radius:8px;background:transparent;color:#fff;padding:9px 13px;font-weight:800;min-height:42px;cursor:pointer}
 .hero{background:linear-gradient(125deg,var(--navy),#164c72);color:#fff;padding:42px 0}.eyebrow{color:var(--mint);font-weight:800;letter-spacing:.08em;font-size:.8rem}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:10px 0}.hero p{max-width:790px;color:#e4edf5}
 main{padding:28px 0 60px}.notice{background:var(--pale);border-left:4px solid var(--teal);padding:15px 18px;border-radius:8px;margin-bottom:20px}
@@ -63,7 +63,7 @@ var om={
 " A balanced three-phase load has line voltage 400 V, line current 10 A and power factor 0.8. Approximate active power?":"Fe'umsii faazii-sadii madaalawaan voltage 400 V, current 10 A fi power factor 0.8 qaba. Humni hojii meeqa?",
 " In forward bias, the anode is positive relative to the cathode and conventional current flows anode to cathode.":"Forward bias keessatti anode cathode caalaa positive dha; current anode irraa gara cathode yaa'a."
 };
-var lang="en", selected={}, graded=false, root=document.getElementById("questions");
+var lang=document.documentElement.lang==="om"?"om":"en", selected={}, graded=false, root=document.getElementById("questions");
 function text(en,or){return lang==="om"?(or||en):en}
 function render(){
  root.innerHTML="";
