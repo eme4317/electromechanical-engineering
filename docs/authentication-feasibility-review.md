@@ -54,6 +54,20 @@ Sources:
 - https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC
 - https://help.brevo.com/hc/en-us/articles/17286219877778-FAQs-About-domain-authentication-Brevo-code-DKIM-DMARC
 
+
+### Worker prototype: account revocation and disabled-account checks
+
+The isolated Worker prototype now performs two checks before accepting an authenticated learner API request:
+1. Verify the Firebase ID token signature, issuer, audience, expiry, issue time, subject and verified-email claim using Google's published Secure Token JWKs.
+2. Call the documented Firebase Identity Toolkit `accounts:lookup` endpoint using the presented ID token. Reject the request if the account is missing, disabled, email is unverified, the returned UID differs from the token subject, or the token's `auth_time` is earlier than the account's `validSince` revocation boundary.
+
+This provides a practical revocation/disabled-account check without storing a Firebase service-account private key in the Worker. It adds an external Firebase request to each authenticated API call, so availability, quotas, latency and error handling must be tested. The Web API key is not a service-account secret; restrict it where Firebase supports API restrictions. A lookup failure is fail-closed in the prototype.
+
+Source:
+- https://firebase.google.com/docs/reference/rest/auth#section-accounts-lookup
+
+The automated tests now include revoked-token and disabled-account cases using synthetic account responses. Real Firebase integration remains untested because no Firebase project has been created.
+
 ## Updated recommendation
 
 - **Leading candidate:** Firebase Authentication Spark for email/password identity and built-in verification/reset emails; Cloudflare Workers + D1 for learner application data.
