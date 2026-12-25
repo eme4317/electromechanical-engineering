@@ -286,7 +286,7 @@ try {
     ["/numerical-methods-engineering-computation.html", "midpoint √2≈1.4142"],
     ["/engineering-research-methodology-experimental-design.html", "80%"],
     ["/plc-conveyor-automation-design.html", "T12: power restoration"],
-    ["/linear-algebra-complex-numbers-engineering.html", "Fₓ=500cos30°=433.0 N"],
+    ["/linear-algebra-complex-numbers-engineering.html", "Fx=500cos30°=433.0 N"],
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
     ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
     ["/advanced-electrical-circuit-analysis.html", "Fakkeenya E — Balanced star load"],
