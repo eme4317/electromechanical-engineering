@@ -54,7 +54,7 @@ var questions=[
 {d:"Maintenance & Reliability",q:"A bearing has unusual noise and rising temperature. What is the best first response?",o:["Ignore it until it stops","Increase load to test it","Follow safe procedures, inspect and investigate the cause","Add any available lubricant immediately"],a:2,e:"Follow site procedures, assess risk and safely isolate where required before inspection. Do not assume lubrication is the only cause."},
 {d:"Design & Simulation",q:"Why should a simulation model be validated?",o:["To make its graphics attractive","To check that it represents the real system adequately for its intended use","To remove all assumptions","To guarantee every future operating condition"],a:1,e:"Validation compares model behaviour with suitable measurements, accepted theory or independent evidence for the intended application."},
 {d:"Design & Simulation",q:"In a technical drawing, what does a dimension with a tolerance communicate?",o:["Only the nominal value","The permitted variation from the specified size","The material colour","The manufacturing cost"],a:1,e:"A tolerance defines acceptable dimensional variation, supporting fit, function and manufacturing inspection."},
-{d:"Safety & Practice",q:"Before working on electrical equipment, what is the essential safe approach?",o:["Assume the switch is enough","Isolate, secure against re-energisation and verify absence of voltage using approved procedures","Work quickly while it is live","Ask a colleague to watch only"],a:1,e:"Follow the site's approved isolation/lockout procedure and prove the equipment is de-energised with an appropriately rated tester. Work requiring qualification or supervision must be handled accordingly."},
+{d:"Safety & Practice",q:"Before working on electrical equipment, what is the essential safe approach?",o:["Assume the switch is enough","Isolate, secure against re-energisation and verify absence of voltage using approved procedures","Work quickly while it is live","Ask a colleague to watch only"],a:1,e:"Follow the approved isolation/lockout procedure, control stored energy, and use a suitable tester with the site's prove-test-prove method to verify absence of voltage. Work requiring qualification or supervision must be handled accordingly."},
 {d:"Safety & Practice",q:"What should be done when a task's risk assessment identifies an uncontrolled serious hazard?",o:["Continue carefully","Stop and apply controls before proceeding","Remove the warning sign","Rely only on personal protective equipment"],a:1,e:"Stop the task and establish effective controls. PPE is the last line of defence, not a substitute for eliminating or controlling hazards."}
 ];
 var om={
@@ -75,7 +75,7 @@ function render(){
   var opts=document.createElement("div");opts.className="options";
   q.o.forEach(function(option,j){var label=document.createElement("label");label.className="option";var input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=String(j);input.checked=selected[i]===j;input.disabled=graded;input.addEventListener("change",function(){selected[i]=j;updateProgress()});var span=document.createElement("span");span.textContent=lang==="om"?(q.omo[j]||option):option;label.appendChild(input);label.appendChild(span);opts.appendChild(label)});
   card.appendChild(opts);
-  var feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=!graded; if(graded){var good=selected[i]===q.a;feedback.classList.add(good?"correct":"incorrect");feedback.textContent=(good?text("Correct. ","Sirrii. "):text("Review this one. ","Kana irra deebi'i. "))+ (lang==="om"?(q.ome||q.e):q.e);}
+  var feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=!graded; if(graded){var good=selected[i]===q.a;feedback.classList.add(good?"correct":"incorrect");feedback.textContent=(good?text("Correct. ","Sirrii. "):text("Review this one. ","Kana irra deebi'i. "))+ (lang==="om"?(q.ome||q.e):q.e)+(good?"":text(" Correct answer: "," Deebiin sirrii: ")+(lang==="om"?(q.omo[q.a]||q.o[q.a]):q.o[q.a]));}
   card.appendChild(feedback);root.appendChild(card);
  });
  updateProgress();
@@ -130,7 +130,7 @@ var oromoExplanations=[
 "Tartiiba bakka hojii hordofi; sakatta'iinsa dura balaa madaali, yoo barbaachise humna addaan kuti. Sababni isaa lubrikant qofa ta'uu hin qabu.",
 "Moodeelaaf ragaa safartuu, tiyoorii fudhatama qabu ykn qorannoo walaba waliin madaaluun bakka bu'iinsa isaa mirkaneessa.",
 "Tolerance jijjiirama safartuu hayyamame ibsa; walitti dhufeenya qaamolee, hojii fi sakatta'iinsa oomishaa deeggera.",
-"Tartiiba isolation/lockout bakka hojii hordofi; meeshaa qorannoo voltaajii madaalawaan humni dhabamuu mirkaneessi. Hojii ogummaa ykn to'annoo barbaadu namni gahumsa qabu haa raawwatu.",
+"Tartiiba isolation/lockout hordofi; humna kuufame to'adhu; meeshaa safartuu sirrii fayyadamuun mala prove-test-prove hordofii voltaajii dhabamuu mirkaneessi. Hojii gahumsa ykn to'annoo barbaadu namni gahumsa qabu haa raawwatu.",
 "Hojii dhaabi; balaa balleessi ykn to'annoo gahaa kaa'i. PPE qofti balaa balleessuu ykn to'achuu hin bakka bu'u."
 ];
 questions.forEach(function(q,i){q.omq=oromoQuestions[i];q.omo=oromoOptions[i];q.ome=oromoExplanations[i]});
