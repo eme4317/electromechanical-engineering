@@ -164,8 +164,9 @@ function boundedLimit(value, fallback = 50, maximum = 100) {
   return Number.isInteger(parsed) && parsed >= 1 ? Math.min(parsed, maximum) : fallback;
 }
 
-async function handleLearnerRecords(request, env, uid, url) {
+async function handleLearnerRecords(request, env, uid, url, headers) {
   const path = url.pathname;
+  const reply = (data, status = 200) => json(data, status, headers);
   const now = new Date().toISOString();
 
   if (path === "/api/me/progress") {
@@ -174,20 +175,20 @@ async function handleLearnerRecords(request, env, uid, url) {
       const result = await env.DB.prepare(
         "SELECT resource_key, status, completed_at, created_at, updated_at FROM lesson_progress WHERE user_id = ?1 ORDER BY updated_at DESC LIMIT ?2",
       ).bind(uid, limit).all();
-      return json({ progress: result.results || [] });
+      return reply({ progress: result.results || [] });
     }
-    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
+    if (request.method !== "POST") return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
     const body = await readJsonObject(request);
     if (!body || Object.keys(body).some((key) => !["resource_key", "status"].includes(key)) ||
       !validResourceKey(body.resource_key) ||
       !["not_started", "in_progress", "completed"].includes(body.status)) {
-      return json({ error: "Invalid lesson progress data." }, 400);
+      return reply({ error: "Invalid lesson progress data." }, 400);
     }
     const completedAt = body.status === "completed" ? now : null;
     await env.DB.prepare(
       "INSERT INTO lesson_progress (id, user_id, resource_key, status, completed_at, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6) ON CONFLICT(user_id, resource_key) DO UPDATE SET status = excluded.status, completed_at = excluded.completed_at, updated_at = excluded.updated_at",
     ).bind(crypto.randomUUID(), uid, body.resource_key, body.status, completedAt, now).run();
-    return json({ saved: true }, 200);
+    return reply({ saved: true }, 200);
   }
 
   if (path === "/api/me/bookmarks") {
@@ -196,27 +197,27 @@ async function handleLearnerRecords(request, env, uid, url) {
       const result = await env.DB.prepare(
         "SELECT resource_key, created_at FROM bookmarks WHERE user_id = ?1 ORDER BY created_at DESC LIMIT ?2",
       ).bind(uid, limit).all();
-      return json({ bookmarks: result.results || [] });
+      return reply({ bookmarks: result.results || [] });
     }
     if (request.method === "POST") {
       const body = await readJsonObject(request);
       if (!body || Object.keys(body).some((key) => key !== "resource_key") || !validResourceKey(body.resource_key)) {
-        return json({ error: "Invalid bookmark data." }, 400);
+        return reply({ error: "Invalid bookmark data." }, 400);
       }
       await env.DB.prepare(
         "INSERT OR IGNORE INTO bookmarks (id, user_id, resource_key, created_at) VALUES (?1, ?2, ?3, ?4)",
       ).bind(crypto.randomUUID(), uid, body.resource_key, now).run();
-      return json({ saved: true }, 200);
+      return reply({ saved: true }, 200);
     }
     if (request.method === "DELETE") {
       const resourceKey = url.searchParams.get("resource_key");
-      if (!validResourceKey(resourceKey)) return json({ error: "Valid resource_key is required." }, 400);
+      if (!validResourceKey(resourceKey)) return reply({ error: "Valid resource_key is required." }, 400);
       await env.DB.prepare(
         "DELETE FROM bookmarks WHERE user_id = ?1 AND resource_key = ?2",
       ).bind(uid, resourceKey).run();
-      return json({ deleted: true }, 200);
+      return reply({ deleted: true }, 200);
     }
-    return json({ error: "Method not allowed." }, 405, { allow: "GET, POST, DELETE" });
+    return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST, DELETE" });
   }
 
   if (path === "/api/me/assessments") {
@@ -225,9 +226,9 @@ async function handleLearnerRecords(request, env, uid, url) {
       const result = await env.DB.prepare(
         "SELECT id, assessment_key, score, total_questions, submitted_at FROM assessment_attempts WHERE user_id = ?1 ORDER BY submitted_at DESC LIMIT ?2",
       ).bind(uid, limit).all();
-      return json({ attempts: result.results || [] });
+      return reply({ attempts: result.results || [] });
     }
-    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
+    if (request.method !== "POST") return reply({ error: "Method not allowed." }, 405, { allow: "GET, POST" });
     const body = await readJsonObject(request);
     if (!body || Object.keys(body).some((key) => !["assessment_key", "score", "total_questions"].includes(key)) ||
       !validResourceKey(body.assessment_key) ||
@@ -237,15 +238,15 @@ async function handleLearnerRecords(request, env, uid, url) {
       body.total_questions > 200 ||
       body.score < 0 ||
       body.score > body.total_questions) {
-      return json({ error: "Invalid assessment attempt data." }, 400);
+      return reply({ error: "Invalid assessment attempt data." }, 400);
     }
     await env.DB.prepare(
       "INSERT INTO assessment_attempts (id, user_id, assessment_key, score, total_questions, submitted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
     ).bind(crypto.randomUUID(), uid, body.assessment_key, body.score, body.total_questions, now).run();
-    return json({ saved: true }, 201);
+    return reply({ saved: true }, 201);
   }
 
-  return json({ error: "Not found." }, 404);
+  return reply({ error: "Not found." }, 404);
 }
 
 export async function handleRequest(request, env, authenticate = verifyFirebaseIdToken) {
@@ -300,7 +301,7 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
 
   try {
     if (learnerRecordPaths.includes(url.pathname)) {
-      return await handleLearnerRecords(request, env, uid, url);
+      return await handleLearnerRecords(request, env, uid, url, headers);
     }
     if (url.pathname === "/api/me" && request.method !== "GET") {
       return json({ error: "Method not allowed." }, 405, { ...headers, allow: "GET, OPTIONS" });
