@@ -137,7 +137,7 @@ function init(){
   "Machine elements":"Qaamolee maashinii","Fluid systems":"Sirna dhangala'oo","Fluid power":"Humna dhangala'oo","Thermal systems":"Sirna ho'aa",
   "Instrumentation":"Meeshaalee safartuu","Control engineering":"Injinariingii to'annoo","Industrial automation":"Automation industirii","Robotics":"Roobootiksii",
   "Engineering design":"Dizaayinii injinariingii","Simulation":"Simuleeshinii","Digital engineering":"Injinariingii dijitaalaa","Reliability":"Amanamummaa","Research":"Qorannoo",
-  "Electrical engineering":"Injinariingii elektirikii","Mechanical engineering":"Injinariingii makaanikaa","Dynamics and vibration":"Dynamics fi vibration"
+  "Electrical engineering":"Injinariingii elektirikii","Mechanical engineering":"Injinariingii makaanikaa","Dynamics and vibration":"Dynamics fi vibration",
   "Electromagnetic simulation":"Simuleeshinii elektroomaagneetii",
   "Embedded systems":"Embedded systems",
   "Product development":"Guddina oomishaa",
