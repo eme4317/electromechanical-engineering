@@ -46,6 +46,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://electromechanical-engineering.pages.dev/electronics-engineering-learning-path.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://electromechanical-engineering.pages.dev/bearings-guide.html</loc>
