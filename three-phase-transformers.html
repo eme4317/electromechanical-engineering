@@ -975,7 +975,7 @@ function setLanguage(language) {
 
 (function(){
  const key={q1:"c",q2:"a",q3:"c",q4:"a",q5:"c"};
- function attach(formId,buttonId,resultId,prefix,missing,scoreLabel){const f=document.getElementById(formId),b=document.getElementById(buttonId),o=document.getElementById(resultId);if(!f||!b||!o)return;b.addEventListener("click",()=>{let score=0,n=0;Object.keys(key).forEach((k,i)=>{const v=f.querySelector('input[name="'+prefix+(i+1)+'"]:checked');if(v){n++;if(v.value===key[k])score++;}});o.textContent=n<5?missing+" ("+n+"/5)":scoreLabel+" "+score+"/5";});f.addEventListener("reset",()=>o.textContent="");}
+ function attach(formId,buttonId,resultId,prefix,missing,scoreLabel){const f=document.getElementById(formId),b=document.getElementById(buttonId),o=document.getElementById(resultId);if(!f||!b||!o)return;b.addEventListener("click",()=>{let score=0,n=0;Object.keys(key).forEach((k,i)=>{const v=f.querySelector('input[name="'+prefix+(i+1)+'"]:checked');if(v){n++;if(v.value===key[k])score++;}});const isOm=document.documentElement.lang==="om";o.textContent=n<5?(isOm?"Gaaffii shanan hunda deebisi":"Answer all five questions")+" ("+n+"/5)":(isOm?"Qabxii kee:":"Your score:")+" "+score+"/5";});f.addEventListener("reset",()=>o.textContent="");}
  attach("txQuiz","txQuizCheck","txQuizResult","q","Answer all five questions","Your score:");
  attach("txQuizOm","txQuizOmCheck","txQuizOmResult","o","Gaaffii shanan hunda deebisi","Qabxii kee:");
 })();
