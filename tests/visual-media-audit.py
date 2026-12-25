@@ -10,20 +10,6 @@ PAGE = ROOT / "engineering-visual-media-studio.html"
 errors = []
 
 class MediaParser(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.ids = set()
-        self.labels_for = set()
-        self.label_depth = 0
-        self.unlabelled = []
-        self.svg_titles = 0
-        self.svg_descs = 0
-        self.en = 0
-        self.om = 0
-        self.sections = set()
-        self.autoplay = []
-        self.has_reduced_motion = False
-
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "label":
@@ -92,6 +78,8 @@ else:
         errors.append("One or more governing model equations are missing")
     if parser.autoplay:
         errors.append("Media must not autoplay")
+    if len(re.findall(r"https://www\\.youtube\\.com/watch\\?v=", source)) < 4:
+        errors.append("Expected four curated, user-initiated engineering video links")
     for target in ("motors-basics.html", "three-phase-transformers.html", "star-delta-motor-starter.html",
                    "pumps-compressors-fluid-systems.html", "virtual-engineering-laboratory.html"):
         if target not in source:
