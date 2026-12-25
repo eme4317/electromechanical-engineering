@@ -212,9 +212,9 @@ jobs:
               "/engineering-design-methodology-requirements.html": "Fakkeenya pirojektii — conveyor drive",
               "/finite-element-analysis-structural-simulation.html": "Fakkeenya hand-check — tie bar",
               "/cad-engineering-drawings-gdt.html": "Fakkeenya integrated — shaft fi hub",
-              "/thermal-engineering-simulation-heat-transfer.html": "Fakkeenya — thermal resistance",
-              "/computational-fluid-dynamics-electromechanical.html": "Fakkeenya — pressure loss",
-              "/industrial-robotics-kinematics.html": "Fakkeenya — arm link lama",
+              "/thermal-engineering-simulation-heat-transfer.html": "Thermal resistance example",
+              "/computational-fluid-dynamics-electromechanical.html": "Pressure-loss worked example",
+              "/industrial-robotics-kinematics.html": "Forward kinematics — two-link planar arm",
           }
 
           def get(path):
