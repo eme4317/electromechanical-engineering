@@ -75,7 +75,32 @@ if(p==='hyd'){const force=a*100000*b/10000;primary=(force/1000).toFixed(2)+' kN'
 $('modelPrimary').textContent=primary;$('modelSecondary').textContent=secondary;$('modelFormula').textContent=formula;$('modelStatus').textContent=tr('sim');return {project:$('projectName').textContent,primary,secondary,formula,inputs:[tr(p==='dc'?'voltage':p==='motor'?'frequency':'pressure')+': '+a,tr(p==='dc'?'resistance':p==='motor'?'poles':'area')+': '+b,...(p==='motor'?['Slip: '+c+'%']:[])]}
 }
 function cell(text){const el=document.createElement('td');el.textContent=text;return el}
-function renderObservationTable(target,includeActions){target.replaceChildren();if(!observations.length){if(includeActions){const row=document.createElement('tr'),td=cell(tr('empty'));td.colSpan=5;row.append(td);target.append(row)}else{const p=document.createElement('p');p.className='muted';p.textContent=tr('empty');target.append(p)}return}const table=document.createElement('table'),thead=document.createElement('thead'),hr=document.createElement('tr');[tr('row'),tr('value'),tr('unit'),tr('notes')].forEach(v=>{const th=document.createElement('th');th.textContent=v;hr.append(th)});thead.append(hr);table.append(thead);const body=document.createElement('tbody');observations.forEach((o,i)=>{const row=document.createElement('tr');[o.label,o.value,o.unit,o.note].forEach(v=>row.append(cell(v)));if(includeActions){const td=cell('');const b=document.createElement('button');b.type='button';b.className='remove';b.textContent=tr('remove');b.setAttribute('aria-label',tr('remove')+' '+o.label);b.addEventListener('click',()=>{observations.splice(i,1);renderObservationTable($('observationRows'),true);renderReport()});td.append(b);row.append(td)}body.append(row)});table.append(body);target.append(table)}
+function renderObservationTable(target,includeActions){
+target.replaceChildren();
+if(!observations.length){
+if(includeActions){const row=document.createElement('tr'),td=cell(tr('empty'));td.colSpan=5;row.append(td);target.append(row)}
+else{const p=document.createElement('p');p.className='muted';p.textContent=tr('empty');target.append(p)}
+return;
+}
+if(includeActions){
+observations.forEach((o,i)=>{
+const row=document.createElement('tr');
+[o.label,o.value,o.unit,o.note].forEach(v=>row.append(cell(v)));
+const td=cell(''),button=document.createElement('button');
+button.type='button';button.className='remove';button.textContent=tr('remove');
+button.setAttribute('aria-label',tr('remove')+' '+o.label);
+button.addEventListener('click',()=>{observations.splice(i,1);renderObservationTable($('observationRows'),true);renderReport()});
+td.append(button);row.append(td);target.append(row);
+});
+return;
+}
+const table=document.createElement('table'),thead=document.createElement('thead'),headRow=document.createElement('tr');
+[tr('row'),tr('value'),tr('unit'),tr('notes')].forEach(v=>{const th=document.createElement('th');th.textContent=v;headRow.append(th)});
+thead.append(headRow);table.append(thead);
+const body=document.createElement('tbody');
+observations.forEach(o=>{const row=document.createElement('tr');[o.label,o.value,o.unit,o.note].forEach(v=>row.append(cell(v)));body.append(row)});
+table.append(body);target.append(table);
+}
 function renderReport(){const calc=calculate();$('previewProject').textContent=calc?calc.project:tr('none');$('previewCalculation').textContent=calc?calc.inputs.join(' · ')+'\n'+calc.primary+' · '+calc.secondary+'\n'+calc.formula:tr('none');$('previewAuthor').textContent=tr('author')+': '+($('studentName').value.trim()||tr('noAuthor'));$('previewDate').textContent=tr('date')+': '+($('reportDate').value||'—');$('previewObjective').textContent=$('objective').value.trim()||tr('notEntered');$('previewMethod').textContent=$('method').value.trim()||tr('notEntered');$('previewDiscussion').textContent=$('observations').value.trim()||tr('notEntered');$('previewConclusion').textContent=$('conclusion').value.trim()||tr('notEntered');renderObservationTable($('previewObservationTable'),false)}
 function addObservation(){const label=$('obsLabel').value.trim(),value=$('obsValue').value.trim();if(!label||!value){$('formStatus').textContent=tr('need');return}observations.push({label,value,unit:$('obsUnit').value.trim(),note:$('obsNote').value.trim()});['obsLabel','obsValue','obsUnit','obsNote'].forEach(id=>$(id).value='');renderObservationTable($('observationRows'),true);renderReport();$('formStatus').textContent=tr('added')}
 function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll('[data-en][data-om]').forEach(el=>el.textContent=el.getAttribute(next==='om'?'data-om':'data-en'));$('languageToggle').textContent=next==='en'?'Afaan Oromoo':'English';try{localStorage.setItem('eme-language',next)}catch(e){}configure();renderObservationTable($('observationRows'),true);renderReport()}
