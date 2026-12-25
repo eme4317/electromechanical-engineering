@@ -102,6 +102,7 @@
       syncBilingualContent();
     });
   }
+  syncLanguageButtons();
   if(!document.getElementById("eme-global-footer-styles")){
     var style=document.createElement("style");style.id="eme-global-footer-styles";
     style.textContent=
