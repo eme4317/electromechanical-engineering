@@ -201,7 +201,7 @@ ids.forEach(el=>el.addEventListener("input",update));update();
 </script>
 </main><footer><div class="inner"><p>© EME | Electromechanical Engineering · Learn · Build · Maintain</p><a href="index.html">Home / Fuula jalqabaa</a></div></footer>
 <script>
-(function(){let language="en";const btn=document.getElementById("languageBtn");function setLanguage(next){language=next;document.querySelectorAll(".en").forEach(el=>el.hidden=next!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=next!=="om");btn.textContent=next==="en"?"Afaan Oromoo":"English";document.documentElement.lang=next==="en"?"en":"om";}btn.addEventListener("click",()=>setLanguage(language==="en"?"om":"en"));setLanguage("en");})();
+(function(){let language="en";const btn=document.getElementById("languageBtn");function setLanguage(next){language=next==="om"?"om":"en";document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");btn.textContent=language==="en"?"Afaan Oromoo":"English";btn.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");btn.setAttribute("aria-pressed",language==="om"?"true":"false");document.documentElement.lang=language;try{localStorage.setItem("eme-language",language);}catch(error){}}btn.addEventListener("click",()=>setLanguage(language==="en"?"om":"en"));let savedLanguage="en";try{savedLanguage=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}setLanguage(savedLanguage);})();
 </script>  <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
 </body></html>
