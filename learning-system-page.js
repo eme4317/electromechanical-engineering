@@ -185,6 +185,45 @@ function init(){
    '<button class="system-filter" id="clearLearningProgress" type="button">'+(isOm?'Galmee xumurame haqi':'Reset progress')+'</button>';
  }
 
+
+ const checkpointQuestions=[{"en":"A 24 V supply is connected to a 6 Ω resistor. What current flows?","om":"Madda humnaa 24 V resistor 6 Ω waliin yoo walqabate, current meeqa darba?","options":[{"en":"2 A","om":"2 A"},{"en":"4 A","om":"4 A"},{"en":"6 A","om":"6 A"},{"en":"144 A","om":"144 A"}],"correct":1,"explanationEn":"Ohm's law: I = V/R = 24/6 = 4 A.","explanationOm":"Seerri Ohm: I = V/R = 24/6 = 4 A."},{"en":"A balanced three-phase load uses 400 V line voltage, 10 A line current and power factor 0.8. What is its approximate active power?","om":"Fe'umsi faazii sadii madaalawaan voltage line 400 V, current line 10 A fi power factor 0.8 qaba. Humni hojii isaa tilmaamaan meeqa?","options":[{"en":"3.20 kW","om":"3.20 kW"},{"en":"5.54 kW","om":"5.54 kW"},{"en":"6.93 kW","om":"6.93 kW"},{"en":"8.00 kW","om":"8.00 kW"}],"correct":1,"explanationEn":"P = √3 × VL × IL × pf = √3 × 400 × 10 × 0.8 ≈ 5.54 kW.","explanationOm":"P = √3 × VL × IL × pf = √3 × 400 × 10 × 0.8 ≈ 5.54 kW."},{"en":"A shaft transmits 2 kW at 1,500 rpm. What is the approximate torque?","om":"Shaft tokko humna 2 kW saffisa 1,500 rpm irratti dabarsa. Torque tilmaamaan meeqa?","options":[{"en":"6.37 N·m","om":"6.37 N·m"},{"en":"12.7 N·m","om":"12.7 N·m"},{"en":"19.1 N·m","om":"19.1 N·m"},{"en":"31.8 N·m","om":"31.8 N·m"}],"correct":1,"explanationEn":"T = 9550P/n = 9550 × 2/1500 ≈ 12.73 N·m, with P in kW and n in rpm.","explanationOm":"T = 9550P/n = 9550 × 2/1500 ≈ 12.73 N·m; P kW, n rpm dha."},{"en":"A 4–20 mA transmitter represents 0–100 bar. What pressure does 12 mA represent?","om":"Transmitter 4–20 mA range 0–100 bar agarsiisa. 12 mA dhiibbaa meeqa agarsiisa?","options":[{"en":"25 bar","om":"25 bar"},{"en":"40 bar","om":"40 bar"},{"en":"50 bar","om":"50 bar"},{"en":"75 bar","om":"75 bar"}],"correct":2,"explanationEn":"The signal is halfway: (12−4)/(20−4) = 0.5, so pressure = 50 bar.","explanationOm":"Mallattoon walakkaa range irra jira: (12−4)/(20−4) = 0.5; kanaaf dhiibbaan 50 bar dha."},{"en":"A machine guard is open. What should a correctly designed safety interlock do?","om":"Eegduun maashinii banamee jira. Interlock nageenyaa sirnaan dizaayinii godhame maal gochuu qaba?","options":[{"en":"Keep the motor running and show a warning","om":"Mootara hojii irra tursiisuu fi akeekkachiisa agarsiisuu"},{"en":"Prevent hazardous motion until the guard is closed and the required reset is completed","om":"Hanga eegduun cufamee reset barbaachisu raawwatamutti sochii balaa qabu dhorkuu"},{"en":"Ignore the guard input","om":"Input eegduu tuffachuu"},{"en":"Only record the event for later review","om":"Taatee qofa galmeessuu"}],"correct":1,"explanationEn":"The safety function must move or keep the system in its defined safe state; a warning alone is not an interlock.","explanationOm":"Hojii nageenyaa sirna gara haala nageenya qabuutti geessuu qaba; akeekkachiisni qofti interlock miti."},{"en":"How should an engineer check whether a finite-element result is mesh-independent enough for a design decision?","om":"Bu'aan finite-element mesh irratti hirkannaa gahaa hin qabne ta'uu isaa injinariin akkamitti mirkaneessa?","options":[{"en":"Use only the coarsest mesh","om":"Mesh baay'ee coarse qofa fayyadamuu"},{"en":"Refine the mesh, compare key results and also verify boundary conditions and material data","om":"Mesh fooyyessuu, bu'aawwan ijoo walbira qabuu, boundary conditions fi daataa meeshaalee mirkaneessuu"},{"en":"Accept the first solver result without review","om":"Bu'aa solver isa jalqabaa sakatta'iinsa malee fudhachuu"},{"en":"Change material properties until the result looks acceptable","om":"Amala meeshaa hanga bu'aan bareedutti jijjiiruu"}],"correct":1,"explanationEn":"A convergence study compares results across refined meshes; model assumptions, loads, restraints and material properties still require validation.","explanationOm":"Qorannoon convergence bu'aawwan mesh fooyya'an walbira qaba; assumptions, fe'umsa, restraints fi amala meeshaa illee mirkaneessuu barbaachisa."},{"en":"Which expression is commonly used for steady-state availability?","om":"Foormulaan steady-state availability yeroo baay'ee fayyadamu kam?","options":[{"en":"MTTR / MTBF","om":"MTTR / MTBF"},{"en":"MTBF / (MTBF + MTTR)","om":"MTBF / (MTBF + MTTR)"},{"en":"MTBF × MTTR","om":"MTBF × MTTR"},{"en":"MTBF + MTTR","om":"MTBF + MTTR"}],"correct":1,"explanationEn":"Availability = MTBF/(MTBF + MTTR), assuming the usual repairable-system model.","explanationOm":"Availability = MTBF/(MTBF + MTTR); kun moodeela sirna suphamuu danda'u isa idilee irratti hundaa'a."},{"en":"What should a reproducible engineering experiment report include?","om":"Gabaasni yaalii injinariingii irra deebi'amee hojjetamuu danda'u maal of keessaa qabaachuu qaba?","options":[{"en":"Only the final answer","om":"Deebii xumuraa qofa"},{"en":"Only photographs of the apparatus","om":"Suuraalee meeshaa qofa"},{"en":"Method, equipment and calibration, raw data, uncertainty and data processing","om":"Mala, meeshaa fi calibration, daataa jalqabaa, uncertainty fi adeemsa daataa"},{"en":"A conclusion without supporting measurements","om":"Xumura safartuu deeggaru malee"}],"correct":2,"explanationEn":"Traceable methods, calibrated equipment, raw data, uncertainty and transparent processing let others check and repeat the work.","explanationOm":"Malli galmaa'e, meeshaan calibration qabu, daataan jalqabaa, uncertainty fi adeemsi ifa ta'e namoota biroo hojii irra deebi'anii mirkaneessuuf gargaara."}];
+ const checkpointPanel=document.createElement("section");
+ checkpointPanel.className="system-card";checkpointPanel.id="learningCheckpoint";
+ checkpointPanel.setAttribute("aria-label","Engineering self-assessment");
+ checkpointPanel.style.margin="1.5rem 0";lessonGrid.parentNode.appendChild(checkpointPanel);
+ let checkpointAnswers={},checkpointGraded=false;
+ function gradeCheckpoint(){
+  const isOm=language==="om",result=checkpointPanel.querySelector("#learningCheckpointResult");if(!result)return;
+  if(checkpointQuestions.some((q,i)=>checkpointAnswers[i]===undefined)){result.textContent=isOm?"Gaaffilee saddeettan hunda deebisi; sana booda madaali.":"Answer all eight questions before grading.";return;}
+  const score=checkpointQuestions.reduce((sum,q,i)=>sum+(Number(checkpointAnswers[i])===q.correct?1:0),0);
+  const reviews=checkpointQuestions.map((q,i)=>{
+   const correct=q.options[q.correct][isOm?"om":"en"],explanation=q[isOm?"explanationOm":"explanationEn"],right=Number(checkpointAnswers[i])===q.correct;
+   return "<li><strong>"+(isOm?"Gaaffii ":"Question ")+(i+1)+": </strong>"+(right?(isOm?"Sirrii. ":"Correct. "):(isOm?"Deebiin sirrii: ":"Correct answer: ")+correct+". ")+explanation+"</li>";
+  }).join("");
+  result.innerHTML="<p><strong>"+(isOm?"Bu'aa: ":"Score: ")+score+" / "+checkpointQuestions.length+" ("+Math.round(score/checkpointQuestions.length*100)+"%)</strong></p><ol>"+reviews+"</ol>";
+ }
+ function renderCheckpoint(){
+  const isOm=language==="om",key=isOm?"om":"en";
+  const questionHtml=checkpointQuestions.map((q,i)=>{
+   const options=q.options.map((option,j)=>'<label style="display:block;margin:.45rem 0"><input type="radio" name="checkpoint-'+i+'" value="'+j+'" '+(checkpointAnswers[i]===String(j)?"checked":"")+'> <span>'+option[key]+'</span></label>').join("");
+   return '<fieldset style="border:1px solid #d7e2eb;border-radius:10px;padding:12px 14px;margin:12px 0"><legend><strong>'+(i+1)+'. '+q[key]+'</strong></legend>'+options+'</fieldset>';
+  }).join("");
+  checkpointPanel.innerHTML='<h3>'+(isOm?'Madaallii ofii: bu’uura injinariingii':'Self-assessment: engineering foundations')+'</h3>'+
+   '<p>'+(isOm?'Gaaffilee kun yaad-rimeewwan bu’uuraa dameewwan sagantaa saddeettan irraa qoratu. Shaakala bilisaa dha; ragaa gahumsaa ykn certification miti.':'This free diagnostic checks core concepts across the eight curriculum levels. It is practice, not a qualification or certification exam.')+'</p>'+
+   questionHtml+'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="system-filter" id="gradeLearningCheckpoint" type="button">'+(isOm?'Deebii madaali':'Grade answers')+'</button><button class="system-filter" id="resetLearningCheckpoint" type="button">'+(isOm?'Irra deebi’i':'Reset quiz')+'</button></div>'+
+   '<div id="learningCheckpointResult" role="status" aria-live="polite" style="margin-top:12px"></div>';
+  if(checkpointGraded)gradeCheckpoint();
+ }
+ checkpointPanel.addEventListener("change",event=>{
+  const input=event.target.closest('input[type="radio"][name^="checkpoint-"]');if(!input)return;
+  const index=Number(input.name.slice("checkpoint-".length));checkpointAnswers[index]=input.value;checkpointGraded=false;
+  const result=checkpointPanel.querySelector("#learningCheckpointResult");if(result)result.textContent="";
+ });
+ checkpointPanel.addEventListener("click",event=>{
+  if(event.target.closest("#gradeLearningCheckpoint")){checkpointGraded=true;gradeCheckpoint();}
+  if(event.target.closest("#resetLearningCheckpoint")){checkpointAnswers={};checkpointGraded=false;renderCheckpoint();}
+ });
+
  function setLanguage(next){
   language=next;
   try{localStorage.setItem("eme-language",language);}catch(error){}
@@ -201,7 +240,7 @@ function init(){
   filters.setAttribute("aria-label",language==="en"?"Filter lessons by curriculum level":"Barnoota sadarkaa sagantaatiin calali");
   if(count)count.textContent=language==="en"?count.dataset.enText:count.dataset.omText;
   if(empty)empty.textContent=language==="en"?"No matching lessons. Try another keyword or clear the level filter.":"Barnoonni walsimu hin argamne. Jecha biraa yaali ykn filannoo sadarkaa haqi.";
-  render();
+  render();renderCheckpoint();
  }
  function showRegistryFallback(){
   const isOromo=language==="om";

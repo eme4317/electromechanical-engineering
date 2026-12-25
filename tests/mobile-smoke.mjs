@@ -93,11 +93,19 @@ try {
     if (!/0 of 58 resources completed/.test(await page.locator("#learningProgress").innerText())) failures.push("Learning progress reset did not clear completed resources");
   } else failures.push("Learning progress controls were not rendered");
   const systemLanguage = page.locator("#systemLanguageToggle");
+  const checkpointCorrect = ["1","1","1","2","1","1","1","2"];
+  for (let i = 0; i < checkpointCorrect.length; i++) {
+    await page.locator('#learningCheckpoint input[name="checkpoint-' + i + '"][value="' + checkpointCorrect[i] + '"]').check();
+  }
+  await page.locator("#gradeLearningCheckpoint").click();
+  if (!(await page.locator("#learningCheckpointResult").innerText()).includes("8 / 8")) failures.push("Engineering self-assessment did not grade all correct answers");
   if (await systemLanguage.count()) {
     await systemLanguage.click();
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Learning-system language toggle failed");
     const firstOromoTitle = await page.locator("#lessonGrid .system-card h3").first().textContent();
     if (!firstOromoTitle || !firstOromoTitle.includes("Bu'uura")) failures.push("Learning-system lesson cards did not translate into Afaan Oromoo");
+    const oromoCheckpointTitle = await page.locator("#learningCheckpoint h3").textContent();
+    if (!oromoCheckpointTitle || !oromoCheckpointTitle.includes("Madaallii")) failures.push("Learning self-assessment heading did not translate into Afaan Oromoo");
     await page.locator("#systemSearch").fill("mootara");
     if (await page.locator("#lessonGrid .system-card").count() === 0) failures.push("Learning-system Oromo search did not find translated motor resources");
     await systemLanguage.click();
