@@ -299,6 +299,8 @@ try {
     ["/level-1-engineering-foundations.html", "F=ma"],
     ["/engineering-design-methodology-requirements.html", "Requirement ID: DR-01"],
     ["/computational-fluid-dynamics-electromechanical.html", "Re≈6667"],
+    ["/thermal-engineering-simulation-heat-transfer.html", "Biot number Bi=hLc/k"],
+
     ["/engineering-calculus-electromechanical.html", "Fakkeenya D — Angular acceleration"],
     ["/thermodynamics-heat-transfer-foundations.html", "Fakkeenya E — Heat-engine efficiency"],
     ["/advanced-electrical-circuit-analysis.html", "Fakkeenya E — Balanced star load"],
@@ -306,7 +308,22 @@ try {
     ["/engineering-mechanics-materials-foundations.html", "Fakkeenya D — Shaft torque fi power"]
   ];
   for (const [path, marker] of bilingualDepthChecks) {
+  
+  const specialBilingualChecks = [
+    ["/learning-system.html", "#systemLanguageToggle", "Ibsi → Fakkii → Shallaggi → Simuleessi → Hojii irra oolchi → Madaali"],
+    ["/advanced-electromechanical-roadmap.html", "#languageToggle", "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa"]
+  ];
+  for (const [path, selector, marker] of specialBilingualChecks) {
     await page.evaluate(() => localStorage.removeItem("eme-language"));
+    await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    await page.locator(selector).click();
+    const bodyText = await page.locator("body").innerText();
+    if (await page.locator("html").getAttribute("lang") !== "om" || !bodyText.includes(marker)) {
+      failures.push(path + " did not expose the expanded Oromo learning guide");
+    }
+  }
+
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const languageButton = page.locator("[data-curriculum-language-toggle], #languageBtn, #languageToggle, [data-site-language-toggle]").first();
     await languageButton.click();

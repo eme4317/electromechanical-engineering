@@ -240,6 +240,9 @@ jobs:
               "/level-1-engineering-foundations.html": "F=ma",
               "/engineering-design-methodology-requirements.html": "Requirement ID: DR-01",
               "/computational-fluid-dynamics-electromechanical.html": "Re≈6667",
+              "/thermal-engineering-simulation-heat-transfer.html": "Biot number Bi=hLc/k",
+              "/learning-system.html": "Ibsi → Fakkii → Shallaggi → Simuleessi → Hojii irra oolchi → Madaali",
+              "/advanced-electromechanical-roadmap.html": "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa",
           }
 
           def get(path):
