@@ -184,6 +184,21 @@ try {
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  const libraryNav = page.locator("header nav[aria-label='Main navigation']");
+  for (const href of ["index.html", "learning-hub.html", "projects.html", "index.html#resources", "about.html", "contact.html", "privacy.html"]) {
+    if (await libraryNav.locator("a[href='" + href + "']").count() !== 1) failures.push("Learning Library navigation is missing or duplicates " + href);
+  }
+  const libraryLanguage = page.locator("#languageToggle");
+  if (await libraryLanguage.count() !== 1) failures.push("Learning Library should have exactly one language switcher");
+  else {
+    await libraryLanguage.click();
+    if (await page.locator("html").getAttribute("lang") !== "om" || !(await libraryNav.locator(".om").first().isVisible())) failures.push("Learning Library navigation did not switch to Afaan Oromoo");
+    await libraryLanguage.click();
+    if (await page.locator("html").getAttribute("lang") !== "en" || !(await libraryNav.locator(".en").first().isVisible())) failures.push("Learning Library navigation did not switch back to English");
+  }
+
 
   const bilingualSummaryPages = [
     "level-1-engineering-foundations.html","level-2-advanced-electrical-engineering.html","level-3-advanced-mechanical-engineering.html","level-4-electronics-instrumentation-control.html","level-5-industrial-automation-robotics-embedded.html","level-6-electromechanical-design-simulation.html","level-7-maintenance-reliability.html","level-8-research-professional-practice.html",
