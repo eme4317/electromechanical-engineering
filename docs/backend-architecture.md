@@ -44,12 +44,11 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 
 ## 4. Mandatory security controls
 
-- Enable RLS on every exposed table; default-deny access.
-- Learners may read and change only their own profile, progress, bookmarks and assessment records.
-- Public visitors may read only explicitly public catalogue content.
-- Never trust a role, user ID, score, price or ownership claim supplied by browser code without server/database validation.
-- Never place a Supabase secret/service-role key in HTML, JavaScript, GitHub, or a public environment variable.
-- Keep privileged operations server-side; use narrowly scoped server functions only when necessary.
+- D1 does not provide Supabase-style Row Level Security (RLS). Enforce authorization in the Worker for every private operation.
+- Validate the authentication session on every private request; derive the user ID only from that validated session.
+- Scope every learner-owned SELECT, INSERT, UPDATE and DELETE to the session-derived user ID. Never trust a user ID, role, score, price or ownership claim supplied by browser code.
+- Use prepared/bound SQL parameters; never concatenate untrusted input into SQL.
+- Keep privileged operations server-side. Store secrets only in Cloudflare secret storage, never in HTML, JavaScript, GitHub, or public environment variables.
 - Validate and bound all input; add rate limits and abuse controls to authentication and write endpoints.
 - Use verified email identities for account recovery. Do not use recycled phone numbers as the sole identity proof.
 - Require MFA for administrators when available; keep admin roles separate from ordinary profile-editable fields.
@@ -58,10 +57,10 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 
 ## 5. Free-plan and operational risks
 
-- Supabase's built-in email sender is for testing: it sends only to authorized team addresses and is limited to 2 emails per hour. Public registration and password recovery require a configured custom SMTP provider or supported email hook. Do not launch public email sign-up until this is solved and tested.
-- Free projects may pause after seven days of low activity. A paused project can interrupt sign-in and progress sync until restored.
-- Free projects do not include downloadable automatic database backups. Before storing real learner records, establish and test an export/backup and restore procedure.
-- Set usage alerts where available and review limits regularly. Do not enable paid services or incur charges without explicit approval.
+- Workers and D1 Free quotas are limited, not unlimited. D1 quota exhaustion can interrupt database operations until the quota resets; fail safely and do not upgrade automatically.
+- Authentication and email verification are separate from D1. Do not launch public registration until a maintained auth library and genuinely free, reliable email delivery/recovery path have been evaluated and tested.
+- Establish and test an export/backup and restore procedure before storing real learner records.
+- Monitor usage where available. Do not enable paid services or incur charges without explicit approval.
 - Keep public lessons available even if the backend is unavailable; show a clear sign-in/sync error rather than breaking the learning site.
 
 ## 6. Acceptance tests before any public launch
@@ -81,7 +80,7 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 
 **Phase A — free-tier and account readiness:** verify the Cloudflare account remains on Free, document quota monitoring and fail-closed behavior, evaluate Better Auth compatibility with Workers + D1, and determine a genuinely free email-verification/recovery path. Do not create production student accounts until these are tested.
 
-**Phase B — schema and RLS:** add versioned SQL migrations and automated policy tests before connecting the public website.
+**Phase B — schema and authorization:** add versioned D1 SQL migrations and automated Worker authorization tests before connecting the public website. D1 has no RLS; enforce ownership checks in server-side code.
 
 **Phase C — account UI:** add accessible sign-up/sign-in/reset pages and session-aware navigation without changing the public lesson access model.
 
