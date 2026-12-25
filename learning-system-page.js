@@ -105,7 +105,7 @@ function init(){
  };
  const kindOm={"Foundation tutorial":"Barnoota bu'uuraa","Advanced lesson":"Barnoota sadarkaa olaanaa","Practical project":"Pirojektii qabatamaa","Study resource":"Madda barnootaa","Revision practice":"Shaakala irra-deebii"};
  if(!lessonGrid||!filters||!search)return;
- let active="all",language="en";
+ let active="all",language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
  function setLanguage(next){
   language=next;
   document.documentElement.lang=language;
@@ -183,6 +183,7 @@ function init(){
    }
   });
  }
+ setLanguage(language);
  if(registry){
   // Static HTML is the no-JavaScript fallback; this enhances it with search and filtering.
   filters.querySelectorAll("button[data-level]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.level==="all")));
