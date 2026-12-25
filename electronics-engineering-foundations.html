@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electronics Engineering Foundations | EME Level 4</title>
+<meta name="description" content="Learn analogue and digital electronics, semiconductor devices, op-amp circuits, power conversion, signal integrity and safe low-voltage practical work.">
+<meta name="author" content="EME | Electromechanical">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://electromechanical-engineering.pages.dev/electronics-engineering-foundations.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tutorial-ui.css">
+<style>
+:root{--navy:#102d45;--blue:#075b96;--teal:#087b83;--mint:#85e5de;--ink:#263946;--muted:#536875;--line:#d7e3e9;--paper:#f6f9fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 Arial,Helvetica,sans-serif}.wrap{width:min(1080px,92%);margin:auto}
+.top{background:var(--navy);color:#eaf3f7;padding:8px 0;font-size:.86rem}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;text-decoration:none}.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav a{color:var(--navy);font-weight:700;text-decoration:none;font-size:.9rem}.lang{border:0;border-radius:8px;background:var(--teal);color:#fff;padding:9px 13px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(125deg,#102d45,#176b87);color:#fff;padding:42px 0}.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:10px 0}.hero p{max-width:850px;color:#e5eff4}.kicker{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800}.hero .kicker{color:var(--mint)}
+main section{padding:32px 0}h2{color:var(--navy);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;margin:8px 0 12px}h3{color:#176b87;margin:0 0 8px;font-size:1.08rem}p{margin:8px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 3px 12px #102d450c}.soft{background:#edf4f7}.callout{background:#e5f2f4;border-left:4px solid var(--teal);padding:15px 18px;border-radius:8px;margin:14px 0}.small{font-size:.93rem;color:var(--muted)}.eq{font-family:Cambria,Georgia,serif;font-size:1.15rem;background:#f0f5f7;border-radius:7px;padding:10px 13px;margin:9px 0;overflow-wrap:anywhere}.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}.diagram svg{display:block;width:100%;height:auto;min-width:300px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e7f0f4;color:var(--navy)}.pill{display:inline-block;background:#e5f2f4;color:#075b68;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:700}.en[hidden],.om[hidden]{display:none!important}a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+footer{background:var(--navy);color:#eaf3f7;padding:22px 0;margin-top:20px}footer a{color:var(--mint)}
+@media(max-width:620px){.head{padding:8px 0}.head nav{width:100%;gap:10px}.head nav a{font-size:.82rem}.lang{margin-left:auto}.hero{padding:30px 0}main section{padding:25px 0}.card{padding:15px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">EME | ELECTROMECHANICAL · LEARN · BUILD · MAINTAIN</div></div>
+<header><div class="wrap head">
+<a class="brand" href="index.html"><img src="images/eme-logo.svg" alt="EME"><span>EME | Electromechanical</span></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="learning-library.html">Learning Library</a><a href="level-4-electronics-instrumentation-control.html">Level 4</a><button class="lang" id="languageBtn" type="button">Afaan Oromoo</button></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="kicker en">Level 4 · Electronics, instrumentation and control</div><div class="kicker om" hidden>Sadarkaa 4 · Elektirooniksii, safartuu fi to'annoo</div>
+<h1 class="en">Electronics Engineering Foundations</h1><h1 class="om" hidden>Bu'uura Injinariingii Elektirooniksii</h1>
+<p class="en">Understand how electronic components control voltage, current and signals. Progress from passive components and semiconductor devices to analogue circuits, digital logic, operational amplifiers and power-conversion principles.</p>
+<p class="om" hidden>Qaamoleen elektirooniksii akkamitti voolteejii, kaarentii fi mallattoolee to'atan hubadhu. Qaamolee passive irraa gara semiconductor, marsaa analogue, logic dijitaalaa, op-amp fi bu'uura jijjiirraa humnaatti ce'i.</p>
+<div class="callout"><strong>Study principle:</strong> Explain it → Illustrate it → Calculate it → Test it → Apply it safely.</div>
+</div></section>
+<main>
+<section><div class="wrap">
+<div class="kicker">01 · Learning outcomes</div><h2>What you should be able to do</h2>
+<div class="grid">
+<article class="card"><h3>Analyse circuits</h3><p>Identify component functions, reference polarities, current paths and operating regions in basic electronic circuits.</p></article>
+<article class="card"><h3>Understand devices</h3><p>Explain diode, BJT, MOSFET and thyristor behaviour using datasheet limits and simplified models.</p></article>
+<article class="card"><h3>Process signals</h3><p>Calculate divider ratios, amplifier gain, RC time constants and analogue-to-digital resolution.</p></article>
+<article class="card"><h3>Design and verify</h3><p>Choose components, draw a schematic, predict behaviour and test a low-voltage prototype against stated limits.</p></article>
+</div>
+<div class="callout"><strong>Prerequisites:</strong> DC voltage, current, resistance, Ohm’s law, series/parallel circuits and basic electrical measurement. Review <a href="advanced-electrical-circuit-analysis.html">Advanced Electrical Circuit Analysis</a> if needed.</div>
+</div></section>
+<section class="soft"><div class="wrap">
+<div class="kicker">02 · Electronic building blocks</div><h2>Passive components and semiconductor devices</h2>
+<div class="grid">
+<article class="card"><h3>Resistors</h3><p>Limit current, divide voltage, set bias conditions and convert electrical energy to heat. Check resistance, tolerance, power rating and temperature effects.</p><div class="eq">P = I²R = V²/R</div><p class="small">A resistor's calculated dissipation must remain below its rated power with suitable derating.</p></article>
+<article class="card"><h3>Capacitors</h3><p>Store energy in an electric field; support filtering, coupling, decoupling and timing. Check capacitance, voltage rating, polarity, ESR and ripple-current rating.</p><div class="eq">i = C · dv/dt &nbsp; | &nbsp; E = ½CV²</div></article>
+<article class="card"><h3>Inductors</h3><p>Store energy in a magnetic field and oppose changes in current. They are important in filters, switching converters and electromagnetic interference control.</p><div class="eq">v = L · di/dt &nbsp; | &nbsp; E = ½LI²</div></article>
+<article class="card"><h3>Diodes</h3><p>Conduct mainly in one direction when forward biased. Common uses include rectification, reverse-polarity protection, clamping and flyback paths.</p><div class="eq">Pdiode ≈ Vf · If</div><p class="small">Use the datasheet for forward current, reverse voltage, surge current and thermal limits.</p></article>
+<article class="card"><h3>BJT transistors</h3><p>A bipolar junction transistor uses a small base current to control a larger collector current. It can operate as an amplifier or as a saturated switch.</p><div class="eq">In active region: IC ≈ β · IB</div><p class="small">β varies between devices and operating conditions; do not design a reliable switch by assuming one exact β.</p></article>
+<article class="card"><h3>MOSFETs and thyristors</h3><p>A MOSFET is voltage-controlled and is widely used for efficient switching. A thyristor family device can latch on under suitable conditions and is used in controlled power conversion.</p><p class="small">Check gate-drive requirements, safe operating area, switching losses, heat sinking and protection.</p></article>
+</div>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">03 · Illustrate the signal path</div><h2>How a simple electronic input becomes a controlled output</h2>
+<div class="diagram">
+<svg viewBox="0 0 900 230" role="img" aria-labelledby="signalTitle signalDesc">
+<title id="signalTitle">Electronic signal chain</title><desc id="signalDesc">A sensor signal passes through protection and conditioning, then a processing stage, then a driver and output load.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#087b83"/></marker></defs>
+<g font-family="Arial,sans-serif" text-anchor="middle"><g fill="#e8f3f5" stroke="#176b87" stroke-width="2">
+<rect x="18" y="62" width="145" height="82" rx="10"/><rect x="200" y="62" width="155" height="82" rx="10"/><rect x="393" y="62" width="145" height="82" rx="10"/><rect x="576" y="62" width="140" height="82" rx="10"/><rect x="754" y="62" width="128" height="82" rx="10"/>
+</g><g fill="#102d45" font-size="17" font-weight="700"><text x="90" y="96">Sensor /</text><text x="90" y="119">input</text><text x="277" y="96">Protection +</text><text x="277" y="119">conditioning</text><text x="465" y="96">Processing</text><text x="646" y="96">Driver</text><text x="818" y="96">Output</text></g><g stroke="#087b83" stroke-width="3" fill="none" marker-end="url(#arr)"><path d="M164 103 H194"/><path d="M356 103 H387"/><path d="M539 103 H570"/><path d="M717 103 H748"/></g><g fill="#536875" font-size="13"><text x="90" y="174">Physical quantity</text><text x="277" y="174">Scale / filter</text><text x="465" y="174">Logic / control</text><text x="646" y="174">Switch safely</text><text x="818" y="174">Load / actuator</text></g></g>
+</svg>
+</div>
+<p class="small">The blocks describe a common architecture, not a universal circuit. Real designs may add isolation, feedback, diagnostics, redundant protection or separate power supplies.</p>
+</div></section>
+<section class="soft"><div class="wrap">
+<div class="kicker">04 · Analogue circuit calculations</div><h2>Worked examples</h2>
+<article class="card"><h3>Example 1 — LED current-limiting resistor</h3><p><strong>Given:</strong> a 5 V low-voltage supply, LED forward voltage 2.0 V and target current 10 mA.</p><div class="eq">R = (Vs − Vf) / I = (5 − 2) / 0.010 = 300 Ω</div><p>Choose the next suitable standard value, 330 Ω. The approximate current is (5 − 2)/330 = 9.1 mA. Resistor dissipation is I²R ≈ 0.027 W, so a suitably rated resistor has ample margin.</p><p class="small">The LED forward voltage varies with current and temperature. Confirm the component datasheet and supply tolerance.</p></article>
+<article class="card"><h3>Example 2 — Unloaded voltage divider</h3><p><strong>Given:</strong> Vin = 12 V, R1 = 20 kΩ and R2 = 10 kΩ, with the output taken across R2.</p><div class="eq">Vout = Vin × R2/(R1 + R2) = 12 × 10/30 = 4 V</div><p>The output is 4 V only under the unloaded approximation. A connected input resistance forms a parallel path with R2 and changes the result.</p></article>
+<article class="card"><h3>Example 3 — RC time constant</h3><p><strong>Given:</strong> R = 10 kΩ and C = 100 μF.</p><div class="eq">τ = RC = 10,000 × 0.0001 = 1 s</div><p>For an ideal first-order charging circuit, the capacitor reaches about 63.2% of its final voltage after one time constant and is practically near its final value after about five time constants.</p></article>
+<article class="card"><h3>Example 4 — Non-inverting op-amp gain</h3><p><strong>Given:</strong> Rf = 90 kΩ and Rg = 10 kΩ.</p><div class="eq">Av = 1 + Rf/Rg = 1 + 90/10 = 10</div><p>An ideal 0.2 V input would produce 2.0 V output. A real amplifier can do this only if its supply rails, input common-mode range, output swing, bandwidth and load permit it.</p></article>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">05 · Digital electronics and conversion</div><h2>Logic, ADCs and power electronics</h2>
+<div class="grid">
+<article class="card"><h3>Logic gates</h3><p>Digital logic represents information using defined voltage ranges for LOW and HIGH. AND requires both inputs HIGH; OR requires at least one HIGH; NOT inverts its input.</p>
+<div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div></article>
+<article class="card"><h3>Sequential logic</h3><p>Combinational logic depends on present inputs. Sequential logic also depends on stored state, commonly held by latches or flip-flops and updated by a clock or control event.</p><p>Check setup time, hold time, clock frequency, reset behaviour and metastability risks when connecting asynchronous signals.</p></article>
+<article class="card"><h3>ADC resolution</h3><p>A 10-bit ideal ADC has 2¹⁰ = 1024 quantisation levels. For a 0–5 V range, the nominal step is approximately:</p><div class="eq">LSB = 5 V / 1024 ≈ 4.88 mV</div><p>Actual accuracy also depends on reference quality, noise, linearity, input settling and calibration.</p></article>
+<article class="card"><h3>Power conversion</h3><p>Rectifiers convert AC to DC; DC–DC converters change DC voltage; inverters convert DC to AC. Switching devices operate rapidly, so thermal design, filtering, isolation and fault protection matter.</p><p>Study the topology and operating waveforms before attempting hardware construction.</p></article>
+</div>
+<div class="callout"><strong>Design note:</strong> a circuit diagram is not a complete design. Record supply limits, component ratings, tolerances, grounding, protection, thermal conditions and test criteria.</div>
+</div></section>
+<section class="soft"><div class="wrap">
+<div class="kicker">06 · Practical learning</div><h2>Low-voltage laboratory exercises</h2>
+<div class="grid">
+<article class="card"><h3>Exercise A — Diode polarity</h3><p>With a current-limited, isolated low-voltage DC supply, observe a suitable diode in forward and reverse bias. Record voltage and current without exceeding datasheet ratings.</p></article>
+<article class="card"><h3>Exercise B — Transistor switch</h3><p>Use a low-voltage training circuit and a suitable resistor-limited indicator load. Compare cutoff and saturation behaviour; never connect a microcontroller pin directly to an inductive load.</p></article>
+<article class="card"><h3>Exercise C — RC response</h3><p>Measure capacitor voltage at regular intervals during charging and discharging. Plot the measured response and compare it with the first-order exponential model.</p></article>
+<article class="card"><h3>Exercise D — Op-amp limits</h3><p>Simulate a non-inverting amplifier, then compare the predicted output with supply-rail and output-swing limits. Use a low-voltage bench setup only under suitable supervision.</p></article>
+</div>
+<h3 style="margin-top:20px">Minimum test record</h3>
+<div class="table-wrap"><table><thead><tr><th>Record</th><th>What to include</th></tr></thead><tbody><tr><td>Design</td><td>Schematic, component values, datasheet ratings and expected result.</td></tr><tr><td>Setup</td><td>Supply voltage/current limit, instrument ranges, polarity and safe boundary.</td></tr><tr><td>Measurements</td><td>Observed voltage/current, units, uncertainty or instrument resolution.</td></tr><tr><td>Evaluation</td><td>Difference from prediction, likely causes, limitations and corrective action.</td></tr></tbody></table></div>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">07 · Safety and engineering judgement</div><h2>Safe electronic work</h2>
+<ul>
+<li>Begin with isolated extra-low-voltage training circuits. Do not use exposed mains voltage for these exercises.</li>
+<li>Disconnect power before changing wiring; verify capacitor discharge using an appropriate method and instrument.</li>
+<li>Observe polarity and voltage ratings for electrolytic capacitors, diodes, LEDs and semiconductor devices.</li>
+<li>Use current limiting, correctly rated probes and suitable eye protection where component failure could eject fragments.</li>
+<li>Never assume a circuit is safe because its supply is switched off. Identify stored energy, external supplies and back-feed paths.</li>
+<li>Power-electronic and mains-connected equipment requires qualified supervision, suitable enclosures, isolation, protective devices and a documented risk assessment.</li>
+</ul>
+<p>For broader procedures, read <a href="safety-practice.html">Safety &amp; Practical Engineering Skills</a>. For sensor interfacing, continue to <a href="industrial-instrumentation-sensors.html">Industrial Instrumentation</a>; for feedback and dynamic response, continue to <a href="control-systems-modelling-pid.html">Control Systems Modelling &amp; PID</a>.</p>
+</div></section>
+<section class="soft"><div class="wrap">
+<div class="kicker">08 · Check your understanding</div><h2>Self-assessment</h2>
+<div class="card"><p><strong>1.</strong> What is the main purpose of a series resistor with an LED?</p><details><summary>Show answer</summary><p>It limits current to a safe design value and helps protect the LED from excessive current.</p></details><p><strong>2.</strong> Why can a loaded voltage divider produce less than its ideal calculated output?</p><details><summary>Show answer</summary><p>The load is in parallel with the lower divider resistor, reducing the effective resistance and changing the divider ratio.</p></details><p><strong>3.</strong> What does one RC time constant represent in an ideal charging circuit?</p><details><summary>Show answer</summary><p>The capacitor voltage has reached about 63.2% of its final change after one time constant.</p></details><p><strong>4.</strong> Name two practical limits of an op-amp that an ideal gain equation does not show.</p><details><summary>Show answer</summary><p>Examples include supply-rail/output-swing limits, input common-mode range, bandwidth, slew rate and output-current capability.</p></details><p><strong>5.</strong> Why should a microcontroller pin not drive a motor directly?</p><details><summary>Show answer</summary><p>The pin cannot normally supply the motor current and is vulnerable to inductive voltage transients. Use a correctly rated driver stage and protection.</p></details></div>
+<div class="callout"><strong>Mini-project — Low-voltage sensor indicator:</strong> specify a sensor input range, design a protected signal-conditioning stage, select an indicator driver, calculate component values, simulate the circuit, and prepare a test plan. Submit a schematic, calculations, datasheet justification, risk assessment and measured-versus-predicted results. Keep the prototype isolated and extra-low-voltage under supervision.</div>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">09 · Continue learning</div><h2>Related EME lessons</h2>
+<div class="grid">
+<article class="card"><h3>Advanced Electrical Circuit Analysis</h3><p>Build stronger circuit-analysis foundations.</p><a href="advanced-electrical-circuit-analysis.html">Open lesson →</a></article>
+<article class="card"><h3>Embedded Systems &amp; Microcontrollers</h3><p>Connect electronic circuits to firmware and digital interfaces.</p><a href="embedded-systems-microcontrollers.html">Open lesson →</a></article>
+<article class="card"><h3>Industrial Instrumentation &amp; Sensors</h3><p>Apply signal conditioning and measurement in industrial systems.</p><a href="industrial-instrumentation-sensors.html">Open lesson →</a></article>
+<article class="card"><h3>Level 4 curriculum</h3><p>Return to the complete electronics, instrumentation and control curriculum.</p><a href="level-4-electronics-instrumentation-control.html">Open Level 4 →</a></article>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>EME | Electromechanical · Learn · Build · Maintain</p><p><a href="subject-learning-standard.html">EME subject learning standard</a> · <a href="learning-library.html">Learning Library</a> · <a href="index.html">Home</a></p></div></footer>
+<script>
+(function(){
+ const btn=document.getElementById('languageBtn');
+ let lang=(function(){try{return localStorage.getItem('eme-language')==='om'?'om':'en'}catch(e){return 'en'}})();
+ function setLanguage(next){
+  lang=next;document.documentElement.lang=lang;
+  document.querySelectorAll('.en').forEach(el=>el.hidden=lang!=='en');
+  document.querySelectorAll('.om').forEach(el=>el.hidden=lang!=='om');
+  btn.textContent=lang==='en'?'Afaan Oromoo':'English';
+  btn.setAttribute('aria-label',lang==='en'?'Switch to Afaan Oromoo':'Switch to English');
+  try{localStorage.setItem('eme-language',lang)}catch(e){}
+ }
+ btn.addEventListener('click',()=>setLanguage(lang==='en'?'om':'en'));
+ setLanguage(lang);
+})();
+</script>
+<script src="site-footer.js" defer></script>
+</body>
+</html>
