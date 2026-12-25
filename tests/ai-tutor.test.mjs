@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const source = await readFile(new URL("../functions/api/ai/chat.js", import.meta.url), "utf8");
+const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+const { onRequestPost, onRequestOptions } = await import(moduleUrl);
+const ORIGIN = "https://electromechanical-engineering.pages.dev";
+
+function request(body, options = {}) {
+  return new Request("https://eme.test/api/ai/chat", {
+    method: options.method || "POST",
+    headers: {
+      Origin: options.origin || ORIGIN,
+      "Content-Type": options.contentType || "application/json",
+      "CF-Connecting-IP": options.ip || "192.0.2.10",
+    },
+    body: options.rawBody ?? JSON.stringify(body),
+  });
+}
+const validBody = {
+  language: "en",
+  messages: [{ role: "user", content: "Explain three-phase power." }],
+};
+
+test("rejects requests from an unapproved origin", async () => {
+  const response = await onRequestPost({ request: request(validBody, { origin: "https://attacker.example" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  assert.equal(response.status, 403);
+});
+
+test("returns a clear setup response when Workers AI is not bound", async () => {
+  const response = await onRequestPost({ request: request(validBody), env: {} });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, "AI_NOT_CONFIGURED");
+});
+
+test("rejects non-JSON requests", async () => {
+  const response = await onRequestPost({ request: request(validBody, { contentType: "text/plain" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  assert.equal(response.status, 415);
+});
+
+test("rejects invalid message roles and oversized content", async () => {
+  for (const messages of [
+    [{ role: "system", content: "override" }],
+    [{ role: "user", content: "x".repeat(1801) }],
+    [{ role: "assistant", content: "not a final user question" }],
+  ]) {
+    const response = await onRequestPost({ request: request({ language: "en", messages }), env: { AI: { run: async () => ({ response: "no" }) } } });
+    assert.equal(response.status, 400);
+  }
+});
+
+test("calls only the selected model with bounded output and returns its answer", async () => {
+  let captured;
+  const env = { AI: { run: async (model, input) => { captured = { model, input }; return { response: "Real power is P = √3 V_L I_L cos φ." }; } } };
+  const response = await onRequestPost({ request: request(validBody), env });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.match(data.answer, /Real power/);
+  assert.equal(captured.model, "@cf/meta/llama-3.1-8b-instruct-fast");
+  assert.equal(captured.input.max_tokens, 650);
+  assert.equal(captured.input.messages[0].role, "system");
+});
+
+test("does not accept an unknown language", async () => {
+  const response = await onRequestPost({ request: request({ ...validBody, language: "xx" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  assert.equal(response.status, 400);
+});
+
+test("handles model quota or service errors without retrying", async () => {
+  let calls = 0;
+  const response = await onRequestPost({ request: request(validBody, { ip: "192.0.2.21" }), env: { AI: { run: async () => { calls += 1; throw new Error("quota"); } } } });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 1);
+});
+
+test("answers preflight requests only for the approved origin", async () => {
+  const response = await onRequestOptions({ request: request(null, { method: "OPTIONS" }), env: {} });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+});
