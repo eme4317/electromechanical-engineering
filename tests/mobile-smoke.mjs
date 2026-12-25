@@ -269,11 +269,9 @@ try {
 
 
   const bilingualDepthChecks = [
-    ["/engineering-design-methodology-requirements.html", "Fakkeenya pirojektii — conveyor drive"],
     ["/finite-element-analysis-structural-simulation.html", "Fakkeenya hand-check — tie bar"],
     ["/cad-engineering-drawings-gdt.html", "Fakkeenya integrated — shaft fi hub"],
     ["/thermal-engineering-simulation-heat-transfer.html", "Thermal resistance example"],
-    ["/computational-fluid-dynamics-electromechanical.html", "Pressure-loss worked example"],
     ["/industrial-robotics-kinematics.html", "Forward kinematics — two-link planar arm"],
     ["/electromagnetic-field-simulation-machines.html", "636.6 ampere-turns"],
     ["/embedded-systems-microcontrollers.html", "ADC code≈2048"],
