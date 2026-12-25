@@ -1,7 +1,7 @@
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
-const MAX_BODY_BYTES = 12000;
+const MAX_BODY_BYTES = 30000;
 const MAX_MESSAGES = 8;
-const MAX_MESSAGE_CHARS = 1800;
+const MAX_MESSAGE_CHARS = 4000;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 5;
 const requestBuckets = new Map();
@@ -50,7 +50,8 @@ function validateMessages(value) {
   const messages = [];
   for (const item of value) {
     if (!item || typeof item !== "object" || !["user", "assistant"].includes(item.role)) return null;
-    if (typeof item.content !== "string" || !item.content.trim() || item.content.length > MAX_MESSAGE_CHARS) return null;
+    const messageLimit = item.role === "user" ? 1800 : MAX_MESSAGE_CHARS;
+    if (typeof item.content !== "string" || !item.content.trim() || item.content.length > messageLimit) return null;
     messages.push({ role: item.role, content: item.content.trim() });
   }
   if (messages[messages.length - 1].role !== "user") return null;
