@@ -181,6 +181,7 @@ try {
     await siteToggle.click();
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Electrical learning-path language toggle failed");
   } else failures.push("Electrical learning-path language button missing");
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.goto(base + "/electronics-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
   const electronicsPathToggle = page.locator("[data-site-language-toggle]");
   if (await electronicsPathToggle.count() !== 1) {
