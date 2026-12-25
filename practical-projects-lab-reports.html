@@ -61,7 +61,7 @@ om:{dcName:'Qorannoo marsaa DC fi resistor',dcObjective:'Qoradhu akkamitti voolt
 function tr(k){return translations[lang][k]||translations.en[k]||k}
 function selected(){return $('projectSelect').value}
 function configure(){const p=selected(),defs={dc:{name:'dcName',objective:'dcObjective',steps:'dcSteps',a:'voltage',b:'resistance',av:12,bv:6,amin:1,amax:48,bmin:1,bmax:48,astep:1,bstep:1},motor:{name:'motorName',objective:'motorObjective',steps:'motorSteps',a:'frequency',b:'poles',c:'slip',av:50,bv:4,cv:4,amin:10,amax:60,bmin:2,bmax:12,astep:1,bstep:2,cmin:0,cmax:12,cstep:.5},hyd:{name:'hydName',objective:'hydObjective',steps:'hydSteps',a:'pressure',b:'area',av:100,bv:10,amin:1,amax:200,bmin:1,bmax:100,astep:1,bstep:1}}[p];
-$('projectName').textContent=tr(defs.name);$('projectObjective').textContent=tr(defs.objective);$('projectSteps').replaceChildren(...defs.steps.map(k=>{const li=document.createElement('li');li.textContent=tr(k);return li}));
+$('projectName').textContent=tr(defs.name);$('projectObjective').textContent=tr(defs.objective);$('projectSteps').replaceChildren(...translations[lang][defs.steps].map(k=>{const li=document.createElement('li');li.textContent=k;return li}));
 $('labelA').textContent=tr(defs.a);$('labelB').textContent=tr(defs.b);
 for(const [id,min,max,step,value] of [['inputA',defs.amin,defs.amax,defs.astep,defs.av],['inputB',defs.bmin,defs.bmax,defs.bstep,defs.bv]]){const el=$(id);el.min=min;el.max=max;el.step=step;el.value=value}
 $('fieldC').hidden=!defs.c;if(defs.c){$('labelC').textContent=tr(defs.c);$('inputC').min=defs.cmin;$('inputC').max=defs.cmax;$('inputC').step=defs.cstep;$('inputC').value=defs.cv}
