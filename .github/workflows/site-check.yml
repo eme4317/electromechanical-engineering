@@ -203,6 +203,7 @@ jobs:
           base = "https://electromechanical-engineering.pages.dev"
           markers = {
               "/electronics-engineering-foundations.html": "Fakkeenya 1 — Resistor LED daangessu",
+              "/electronics-engineering-learning-path.html": "ADC resolution:",
               "/level-4-electronics-instrumentation-control.html": "Fakkeenya 4–20 mA",
               "/industrial-instrumentation-sensors.html": "inst-title",
               "/control-systems-modelling-pid.html": "pid-title",
