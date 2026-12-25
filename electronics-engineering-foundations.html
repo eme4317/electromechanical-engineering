@@ -200,6 +200,24 @@ footer{background:var(--navy);color:#eaf3f7;padding:22px 0;margin-top:20px}foote
  setLanguage(lang);
 })();
 </script>
+<script>
+(function(){
+  var button=document.getElementById("languageBtn");
+  function apply(language){
+    document.documentElement.lang=language;
+    document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
+    document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
+    button.textContent=language==="en"?"Afaan Oromoo":"English";
+    button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
+    button.setAttribute("aria-pressed",language==="om"?"true":"false");
+    try{localStorage.setItem("eme-language",language);}catch(error){}
+  }
+  var initial="en";
+  try{initial=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
+  apply(initial);
+  button.addEventListener("click",function(){apply(document.documentElement.lang==="om"?"en":"om");});
+})();
+</script>
 <script src="site-footer.js" defer></script>
 </body>
 </html>
