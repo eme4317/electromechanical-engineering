@@ -12,9 +12,12 @@
     button.textContent=language==="en"?"Afaan Oromoo":"English";
     button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
     button.setAttribute("aria-pressed",language==="om"?"true":"false");
+    try{window.localStorage.setItem("eme-language",language);}catch(error){}
   }
   button.addEventListener("click",function(){
     setLanguage(document.documentElement.lang==="om"?"en":"om");
   });
-  setLanguage("en");
+  var savedLanguage="en";
+  try{savedLanguage=window.localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
+  setLanguage(savedLanguage);
 })();
