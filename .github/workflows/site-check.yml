@@ -43,6 +43,7 @@ jobs:
           sleep 2
           node tests/mobile-smoke.mjs
           node tests/visual-media-studio.mjs
+          node tests/advanced-assessment.mjs
           python tests/visual-media-audit.py
 
       - name: Validate local links, page IDs and sitemap
@@ -261,6 +262,7 @@ jobs:
               "/practical-projects-lab-reports.html": "Practical Engineering Projects & Lab Reports",
               "/engineering-portfolio-data-analysis.html": "Engineering Portfolio & Data Analysis",
               "/engineering-visual-media-studio.html": "Engineering Visual Media Studio",
+              "/advanced-engineering-assessment.html": "ADVANCED PRACTICE · RANDOMIZED QUESTION BANK",
           }
 
           def get(path):
