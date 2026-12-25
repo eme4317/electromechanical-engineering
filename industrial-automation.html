@@ -239,7 +239,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 </main>
 <footer><div class="inner"><p>© EME | Electromechanical Engineering · Learn · Build · Maintain</p><a href="index.html"><span class="en">Return to homepage</span><span class="om" hidden>Gara fuula jalqabaatti deebi'i</span></a></div></footer>
 <script>
-const languageBtn=document.getElementById("languageBtn");let currentLanguage="en";
+const languageBtn=document.getElementById("languageBtn");let currentLanguage=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(e){return "en";}})();
 function setLanguage(language){currentLanguage=language;document.querySelectorAll(".en").forEach(el=>el.hidden=language!=="en");document.querySelectorAll(".om").forEach(el=>el.hidden=language!=="om");document.documentElement.lang=language;languageBtn.textContent=language==="en"?"Afaan Oromoo":"English";document.title=language==="en"?"Industrial Automation Components | EME":"Qaamolee Automation Warshaa | EME";}
 languageBtn.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"om":"en"));setLanguage("en");
 </script>
