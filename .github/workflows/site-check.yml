@@ -46,6 +46,9 @@ jobs:
           node tests/advanced-assessment.mjs
           python tests/visual-media-audit.py
 
+      - name: Test D1 migration schema and constraints
+        run: python3 tests/d1-schema-test.py
+
       - name: Validate local links, page IDs and sitemap
         run: |
           python - <<'PY'
