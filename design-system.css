@@ -88,3 +88,56 @@ main details summary{color:var(--eme-navy);font-weight:800;cursor:pointer}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @media print{header,nav,footer,button,.skip-link,.skip{display:none!important}body{color:#000;background:#fff}a{color:#000;text-decoration:none}main .content,main .notice,main .unit{box-shadow:none}}
+
+
+/* SITE-WIDE LINK VISIBILITY STANDARD — consistent contrast and interaction states */
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle) {
+  color: #075b96 !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):visited {
+  color: #064b7c !important;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):hover {
+  color: #083b63 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 3px !important;
+  border-radius: 3px;
+}
+/* Preserve high contrast on dark or branded surfaces. */
+.hero a:not(.btn),
+.project a:not(.btn),
+.callout a:not(.btn),
+footer a,
+body > header:not(.header):not(.site-header) a:not(.brand) {
+  color: #85e5de !important;
+}
+.hero a:not(.btn):visited,
+.project a:not(.btn):visited,
+.callout a:not(.btn):visited,
+footer a:visited,
+body > header:not(.header):not(.site-header) a:not(.brand):visited {
+  color: #a5f1eb !important;
+}
+.hero a:not(.btn):hover,
+.project a:not(.btn):hover,
+.callout a:not(.btn):hover,
+footer a:hover,
+body > header:not(.header):not(.site-header) a:not(.brand):hover {
+  color: #ffffff !important;
+}
+/* Navigation keeps its existing surface-specific text treatment. */
+.navigation a,
+nav[aria-label="Tutorial sections"] a {
+  text-decoration-thickness: 1px;
+}
+.navigation a:focus-visible,
+nav[aria-label="Tutorial sections"] a:focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 2px !important;
+}

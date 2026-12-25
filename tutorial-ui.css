@@ -50,3 +50,56 @@ header .brand, .brand{font-size:1.4rem!important;font-weight:800;line-height:1.1
 .brand strong{font-size:1.65rem!important}
 .brand small{font-size:.9rem!important;letter-spacing:1.2px}
 @media(max-width:650px){header .brand,.brand{font-size:1.15rem!important}.brand strong{font-size:1.4rem!important}.brand small{font-size:.78rem!important}}
+
+
+/* SITE-WIDE LINK VISIBILITY STANDARD — consistent contrast and interaction states */
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle) {
+  color: #075b96 !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):visited {
+  color: #064b7c !important;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):hover {
+  color: #083b63 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 3px !important;
+  border-radius: 3px;
+}
+/* Preserve high contrast on dark or branded surfaces. */
+.hero a:not(.btn),
+.project a:not(.btn),
+.callout a:not(.btn),
+footer a,
+body > header:not(.header):not(.site-header) a:not(.brand) {
+  color: #85e5de !important;
+}
+.hero a:not(.btn):visited,
+.project a:not(.btn):visited,
+.callout a:not(.btn):visited,
+footer a:visited,
+body > header:not(.header):not(.site-header) a:not(.brand):visited {
+  color: #a5f1eb !important;
+}
+.hero a:not(.btn):hover,
+.project a:not(.btn):hover,
+.callout a:not(.btn):hover,
+footer a:hover,
+body > header:not(.header):not(.site-header) a:not(.brand):hover {
+  color: #ffffff !important;
+}
+/* Navigation keeps its existing surface-specific text treatment. */
+.navigation a,
+nav[aria-label="Tutorial sections"] a {
+  text-decoration-thickness: 1px;
+}
+.navigation a:focus-visible,
+nav[aria-label="Tutorial sections"] a:focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 2px !important;
+}

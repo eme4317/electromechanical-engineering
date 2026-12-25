@@ -1379,3 +1379,56 @@ footer a{display:inline-block;padding:5px 0}
 @media(min-width:701px){.header-inner{min-height:68px!important;gap:14px!important}.brand-mark{width:48px!important;height:48px!important}.brand{gap:9px!important;font-size:.96rem!important}}
 @media(max-width:700px){.header-inner{min-height:60px!important;padding-block:6px!important}.brand-mark{width:44px!important;height:44px!important}.brand{gap:8px!important;font-size:.92rem!important}}
 @media(max-width:380px){.brand-mark{width:40px!important;height:40px!important}.brand{font-size:.88rem!important}}
+
+
+/* SITE-WIDE LINK VISIBILITY STANDARD — consistent contrast and interaction states */
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle) {
+  color: #075b96 !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):visited {
+  color: #064b7c !important;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):hover {
+  color: #083b63 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+}
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 3px !important;
+  border-radius: 3px;
+}
+/* Preserve high contrast on dark or branded surfaces. */
+.hero a:not(.btn),
+.project a:not(.btn),
+.callout a:not(.btn),
+footer a,
+body > header:not(.header):not(.site-header) a:not(.brand) {
+  color: #85e5de !important;
+}
+.hero a:not(.btn):visited,
+.project a:not(.btn):visited,
+.callout a:not(.btn):visited,
+footer a:visited,
+body > header:not(.header):not(.site-header) a:not(.brand):visited {
+  color: #a5f1eb !important;
+}
+.hero a:not(.btn):hover,
+.project a:not(.btn):hover,
+.callout a:not(.btn):hover,
+footer a:hover,
+body > header:not(.header):not(.site-header) a:not(.brand):hover {
+  color: #ffffff !important;
+}
+/* Navigation keeps its existing surface-specific text treatment. */
+.navigation a,
+nav[aria-label="Tutorial sections"] a {
+  text-decoration-thickness: 1px;
+}
+.navigation a:focus-visible,
+nav[aria-label="Tutorial sections"] a:focus-visible {
+  outline: 3px solid #087b83 !important;
+  outline-offset: 2px !important;
+}
