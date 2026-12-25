@@ -194,6 +194,7 @@ jobs:
           import concurrent.futures
           import time
           import urllib.request
+          import urllib.parse
           import xml.etree.ElementTree as ET
 
           base = "https://electromechanical-engineering.pages.dev"
@@ -228,7 +229,7 @@ jobs:
           root = ET.fromstring(sitemap_body)
           ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           urls = [node.text.strip() for node in root.findall(".//sm:loc", ns) if node.text]
-          paths = sorted({urllib.request.urlparse(url).path for url in urls})
+          paths = sorted({urllib.parse.urlparse(url).path for url in urls})
           def check_path(path):
               try:
                   status, _ = get(path)
