@@ -69,7 +69,7 @@ function render(){
  root.innerHTML="";
  questions.forEach(function(q,i){
   var card=document.createElement("fieldset");card.className="question";card.id="question-"+i;
-  var legend=document.createElement("legend");legend.className="visually-hidden";legend.textContent=(i+1)+". "+q.q;card.appendChild(legend);
+  var legend=document.createElement("legend");legend.className="visually-hidden";legend.textContent=(i+1)+". "+(lang==="om"?(q.omq||q.q):q.q);card.appendChild(legend);
   var tag=document.createElement("div");tag.className="discipline";tag.textContent=lang==="om"?(om[q.d]||q.d):q.d;card.appendChild(tag);
   var heading=document.createElement("h2");heading.textContent=(i+1)+". "+(lang==="om"?(q.omq||q.q):q.q);card.appendChild(heading);
   var opts=document.createElement("div");opts.className="options";
