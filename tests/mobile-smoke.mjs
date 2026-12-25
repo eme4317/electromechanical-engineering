@@ -531,11 +531,20 @@ try {
 
   await page.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#modelPrimary").innerText() !== "2.00 A" || await page.locator("#modelSecondary").innerText() !== "Resistor power: 24.00 W") failures.push("Practical project DC defaults are incorrect");
+  const localReportDate = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); });
+  if (await page.locator("#reportDate").inputValue() !== localReportDate) failures.push("Practical report default date does not use the device's local date");
+  await page.locator("#inputA").fill("49");
+  if (await page.locator("#modelPrimary").innerText() !== "—") failures.push("Practical project accepted DC voltage outside the configured range");
   await page.locator("#inputA").fill("24");
   if (await page.locator("#modelPrimary").innerText() !== "4.00 A" || await page.locator("#modelSecondary").innerText() !== "Resistor power: 96.00 W") failures.push("Practical project DC calculation did not update");
   await page.locator("#projectSelect").selectOption("motor");
   if (await page.locator("#modelPrimary").innerText() !== "1500.0 rpm synchronous" || await page.locator("#modelSecondary").innerText() !== "Rotor speed: 1440.0 rpm") failures.push("Practical project motor defaults are incorrect");
+  await page.locator("#inputB").fill("3");
+  if (await page.locator("#modelPrimary").innerText() !== "—") failures.push("Practical project accepted an invalid odd induction-motor pole count");
   await page.locator("#inputB").fill("6");
+  await page.locator("#inputC").fill("12.5");
+  if (await page.locator("#modelPrimary").innerText() !== "—") failures.push("Practical project accepted slip outside the configured range");
+  await page.locator("#inputC").fill("4");
   if (await page.locator("#modelPrimary").innerText() !== "1000.0 rpm synchronous" || await page.locator("#modelSecondary").innerText() !== "Rotor speed: 960.0 rpm") failures.push("Practical project motor calculation did not update");
   await page.locator("#projectSelect").selectOption("hyd");
   if (await page.locator("#modelPrimary").innerText() !== "10.00 kN") failures.push("Practical project hydraulic default is incorrect");
@@ -553,8 +562,13 @@ try {
   await page.locator("#addObservation").click();
   if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#previewObservationTable").innerText()).includes("Trial 1")) failures.push("Practical report observation was not recorded");
   if (!(await page.locator("#previewObjective").innerText()).includes("pressure and piston area") || !(await page.locator("#previewAuthor").innerText()).includes("Test learner")) failures.push("Practical report preview did not include report details");
+  await page.evaluate(() => { window.__emePrintCalled = false; window.print = () => { window.__emePrintCalled = true; }; });
+  await page.locator("#printReport").click();
+  if (!(await page.evaluate(() => window.__emePrintCalled))) failures.push("Practical report Print / Save as PDF action did not invoke the print workflow");
   await page.locator("#observationRows button.remove").click();
   if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#observationRows").innerText()).includes("No observations")) failures.push("Practical report observation removal or empty state failed");
+  await page.locator("#resetReport").click();
+  if (await page.locator("#studentName").inputValue() !== "" || await page.locator("#objective").inputValue() !== "") failures.push("Practical report reset did not clear report fields");
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Pirojektoota")) failures.push("Practical project Afaan Oromoo translation failed");
   await page.reload({ waitUntil: "domcontentloaded" });
