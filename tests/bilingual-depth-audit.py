@@ -52,6 +52,7 @@ def words(parts):
     return len(re.findall(r"[\wÀ-ỹ’'-]+", " ".join(parts), flags=re.UNICODE))
 
 rows = []
+no_text = []
 for path in sorted(ROOT.rglob("*.html")):
     if path.name == "google43b089bf03086202.html":
         continue
@@ -63,10 +64,15 @@ for path in sorted(ROOT.rglob("*.html")):
     en, om = words(parser.en), words(parser.om)
     if om:
         rows.append((om / max(en, 1), om, en, path.relative_to(ROOT).as_posix()))
+    else:
+        no_text.append(path.relative_to(ROOT).as_posix())
 
 rows.sort()
 short = [row for row in rows if row[0] < 0.25]
 print(f"Approximate translation-depth report: {len(rows)} pages contain extractable Oromo text.")
+print(f"{len(no_text)} pages have no extractable Oromo text.")
+for path in no_text:
+    print(f"  NO OROMO TEXT · {path}")
 print(f"{len(short)} pages have Oromo text below 25% of their English text volume (review candidates, not automatic failures).")
 for ratio, om, en, path in short[:20]:
     print(f"  {ratio:.0%} · {om} Oromo words / {en} English words · {path}")
