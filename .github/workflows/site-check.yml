@@ -264,7 +264,10 @@ jobs:
           deadline = time.time() + 360
           while True:
               try:
-                  marker_results = {path: get(path) for path in markers}
+                  # Fetch marker pages concurrently: a slow single page must not
+                  # serialize dozens of network requests and stall deployment verification.
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+                      marker_results = dict(zip(markers, pool.map(get, markers)))
                   if all(status == 200 and marker.encode("utf-8") in body for path, (status, body) in marker_results.items() for marker in [markers[path]]):
                       break
               except Exception:
