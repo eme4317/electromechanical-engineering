@@ -10,6 +10,7 @@ This directory contains an **undeployed prototype** for a separate Cloudflare Wo
 - Require a non-empty subject, valid token timestamps and `email_verified: true`.
 - Expose a health endpoint.
 - Read or update a learner profile in D1, always using the verified token subject as `user_id`.
+- Read and update lesson progress, list/add/remove bookmarks, and record/list assessment attempts, always scoped to the verified learner ID.
 - Reject browser-supplied identity fields, unexpected profile fields, unsupported languages and oversized bodies.
 - Apply exact-origin CORS when `ALLOWED_ORIGIN` is configured.
 
@@ -20,11 +21,27 @@ The prototype uses the open-source MIT-licensed `jose` package, pinned to versio
 From this directory:
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund
+npm install --no-audit --no-fund
 npm test
+npm run test:local
 ```
 
-Tests use generated RSA keys and synthetic identities. They do not contact Firebase, create accounts, use real email addresses, or connect to a remote database.
+The unit tests use generated RSA keys and synthetic identities. They do not contact Firebase, create accounts, use real email addresses, or connect to a remote database. The local integration test starts Wrangler with a local-only D1 binding and applies the repository migration; it does not create or access a remote Cloudflare database.
+
+
+## Prototype API routes
+
+All routes below require a Firebase ID token in the `Authorization: Bearer <ID_TOKEN>` header. The Worker derives the learner ID from the verified token; callers must never submit a `user_id`.
+
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/me` | GET | Read the signed-in learner's profile |
+| `/api/me/profile` | POST | Update display name and preferred language (`en` or `om`) |
+| `/api/me/progress` | GET, POST | List progress or upsert one resource status |
+| `/api/me/bookmarks` | GET, POST, DELETE | List, add or remove a resource bookmark |
+| `/api/me/assessments` | GET, POST | List recent attempts or record a score |
+
+Resource keys are limited to 160 safe identifier characters. Assessment totals are limited to 200 questions and scores cannot exceed the total. List endpoints have server-enforced limits. Assessment records store scores and totals only, not question answers.
 
 ## Runtime bindings required later
 
@@ -45,6 +62,6 @@ Do not add project secrets or credentials to this repository. Do not create or d
 - No rate limiting, App Check enforcement, account deletion workflow, export workflow, backup/restore, or production monitoring is implemented.
 - No account registration or email verification flow is implemented in this Worker. Firebase must perform email/password sign-in and send its built-in verification/reset emails; the Worker only accepts already-verified ID tokens.
 - CORS is not an authentication mechanism. Every private request still requires a valid bearer token.
-- D1 access is restricted to the token subject, but the complete API authorization test suite and security review are still outstanding.
+- D1 access for profiles, progress, bookmarks and assessment attempts is scoped to the verified token subject. Automated tests cover representative ownership, validation and score-boundary cases, but full cross-user integration testing and independent security review are still outstanding.
 
 **Do not deploy this prototype or collect real learner information.** Keep all public lessons and learning tools usable without an account.
