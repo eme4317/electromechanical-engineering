@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Structural quality gate for the eight-level EME engineering curriculum."""
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+LEVELS = [
+    "level-1-engineering-foundations.html",
+    "level-2-advanced-electrical-engineering.html",
+    "level-3-advanced-mechanical-engineering.html",
+    "level-4-electronics-instrumentation-control.html",
+    "level-5-industrial-automation-robotics-embedded.html",
+    "level-6-electromechanical-design-simulation.html",
+    "level-7-maintenance-reliability.html",
+    "level-8-research-professional-practice.html",
+]
+NAV_ONLY = {
+    "index.html", "learning-system.html", "learning-library.html",
+    "advanced-electromechanical-roadmap.html", "subject-learning-standard.html",
+}
+errors = []
+
+class CurriculumParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.ids = set()
+        self.text_parts = []
+        self.in_title = False
+        self.title = ""
+        self.h1_count = 0
+        self.in_h1 = False
+        self.h1_text = ""
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+        if tag == "h1":
+            self.h1_count += 1
+            self.in_h1 = True
+        if tag == "title":
+            self.in_title = True
+
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        self.text_parts.append(data)
+        if self.in_title:
+            self.title += data
+        if self.in_h1:
+            self.h1_text += data
+
+def parse_page(path):
+    parser = CurriculumParser()
+    source = path.read_text(encoding="utf-8")
+    parser.feed(source)
+    return source, parser, re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
+
+hub_path = ROOT / "learning-system.html"
+if not hub_path.exists():
+    errors.append("Missing learning-system.html")
+else:
+    hub_source, _, hub_text = parse_page(hub_path)
+    for level in LEVELS:
+        if level not in hub_source:
+            errors.append(f"Learning system does not link to {level}")
+    if "Eight connected learning levels" not in hub_text:
+        errors.append("Learning system does not clearly describe the eight-level curriculum")
+
+lesson_total = 0
+for index, filename in enumerate(LEVELS, start=1):
+    path = ROOT / filename
+    if not path.exists():
+        errors.append(f"Missing curriculum level {index}: {filename}")
+        continue
+    source, parser, visible = parse_page(path)
+    if not parser.title.strip():
+        errors.append(f"{filename}: missing page title")
+    if parser.h1_count < 1 or not parser.h1_text.strip():
+        errors.append(f"{filename}: missing primary lesson heading")
+    if len(visible) < 2500:
+        errors.append(f"{filename}: curriculum overview is unexpectedly short ({len(visible)} visible characters)")
+    if not re.search(r"expected competence|learning outcomes|competencies", visible, re.I):
+        errors.append(f"{filename}: no explicit competence or learning-outcome statement")
+    if not (re.search(r'class=["\'][^"\']*\bom\b', source, re.I) or "data-om=" in source or "curriculum-om" in source):
+        errors.append(f"{filename}: no Afaan Oromoo alternative detected")
+    lesson_links = set()
+    for href in parser.links:
+        if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "//")):
+            continue
+        target = href.split("#", 1)[0].split("?", 1)[0]
+        if target.endswith(".html") and target not in NAV_ONLY and target != filename:
+            lesson_links.add(target)
+    if len(lesson_links) < 3:
+        errors.append(f"{filename}: expected at least three linked detailed lessons; found {len(lesson_links)}")
+    lesson_total += len(lesson_links)
+
+standard_path = ROOT / "subject-learning-standard.html"
+if not standard_path.exists():
+    errors.append("Missing subject-learning-standard.html")
+else:
+    standard_source, _, standard_text = parse_page(standard_path)
+    for stage in ("Explain", "Illustrate", "Calculate", "Simulate", "Apply", "Assess"):
+        if stage.lower() not in standard_text.lower():
+            errors.append(f"Subject standard is missing the {stage} learning stage")
+    if "Fourteen components expected in every subject" not in standard_text:
+        errors.append("Subject standard does not state the 14-component lesson structure")
+    if "Technical report and presentation" not in standard_text:
+        errors.append("Subject standard is missing its technical reporting component")
+
+if errors:
+    print("EME curriculum audit failed:")
+    for error in errors:
+        print(" - " + error)
+    sys.exit(1)
+
+print(f"EME curriculum audit passed: all {len(LEVELS)} levels have substantial bilingual overviews, explicit competence outcomes and {lesson_total} linked lesson entries.")
+print("The six-stage learning cycle and 14-component subject standard are present.")
