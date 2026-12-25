@@ -179,16 +179,19 @@ try {
     ["/industrial-automation.html", "[data-tool='plc-permissive'] [data-tool-result]", "RUN"]
   ];
   for (const [path, selector, expected] of checks) {
+    await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const output = await page.locator(selector).textContent();
     if (!output || !output.includes(expected)) failures.push(path + " interactive tool expected " + expected + " but returned " + output);
   }
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.goto(base + "/industrial-automation.html", { waitUntil: "domcontentloaded" });
   await page.locator("[data-tool='plc-permissive'] [data-input='guard']").uncheck();
   const plcStopped = await page.locator("[data-tool='plc-permissive'] [data-tool-result]").textContent();
   if (!plcStopped || !plcStopped.includes("guard is open")) failures.push("PLC permissive simulation did not stop when guard opened");
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.goto(base + "/industrial-automation.html", { waitUntil: "domcontentloaded" });
   await page.locator("#loopCurrent").fill("20");
   const scaledPressure = await page.locator("#scaledPressure").textContent();
