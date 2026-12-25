@@ -552,7 +552,7 @@ html { scroll-padding-top: 92px; }
     </div>
 
     <p class="library-link" style="margin:18px 0;padding:15px 18px;background:#f0f6fa;border-left:4px solid #087b83;border-radius:8px"><strong data-en="All learning materials in one place" data-om="Meeshaaleen barnootaa hundi bakka tokkotti">All learning materials in one place</strong><br><a href="learning-library.html" data-en="Open the complete EME Learning Library →" data-om="Kuusaa Barnootaa EME Guutuu Bani →">Open the complete EME Learning Library →</a></p>
-    <div class="search-area">
+    <div class="search-area" hidden>
       <label for="lessonSearch" data-en="Search engineering lessons" data-om="Barnoota injinariingii barbaadi">Search engineering lessons</label>
       <div class="search-control">
         <input type="search" id="lessonSearch"
@@ -565,7 +565,7 @@ html { scroll-padding-top: 92px; }
       <p id="searchNoResults" class="search-status" hidden><a href="work-with-eme.html" data-en="Request this tutorial from EME →" data-om="Barnoota kana EME irraa gaafadhu →">Request this tutorial from EME →</a></p>
     </div>
 
-    <div class="topic-filters" role="group" aria-label="Filter lessons by subject">
+    <div class="topic-filters" role="group" aria-label="Filter lessons by subject" hidden>
       <button class="topic-filter active" type="button" data-filter="all" aria-pressed="true" data-en="All lessons" data-om="Barnoota hunda">All lessons</button>
       <button class="topic-filter" type="button" data-filter="electrical" aria-pressed="false" data-en="Electrical" data-om="Elektirikii">Electrical</button>
       <button class="topic-filter" type="button" data-filter="mechanical" aria-pressed="false" data-en="Mechanical" data-om="Makaanikaa">Mechanical</button>
@@ -575,122 +575,79 @@ html { scroll-padding-top: 92px; }
       <button class="topic-filter" type="button" data-filter="safety" aria-pressed="false" data-en="Safety" data-om="Nageenya">Safety</button>
     </div>
 
-    <div class="lesson-collections" id="lessonGrid">
-<article class="card lesson-card" data-category="electrical" data-keywords="motor electric motor basics types working principle applications induction dc ac">
-        <img class="lesson-image" src="images/electric-motor-schematic.svg" alt="Simplified electric motor cross-section showing stator, rotor and shaft." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
-        <span class="card-meta" data-en="Beginner · Approx. 12 min read" data-om="Jalqaba · Dubbisa tilmaamaan Daqiiqaa 12">Beginner · Approx. 12 min read</span>
-        <h3 data-en="Electric Motor Basics" data-om="Bu'uura Mootora Elektirikii">Electric Motor Basics</h3>
-        <p data-en="Understand motor types, main components, working principles and practical applications."
-           data-om="Gosa mootoraa, qaamolee ijoo, akkaataa itti hojjetanii fi itti fayyadama isaanii hubadhu.">
-          Understand motor types, main components, working principles and practical applications.
-        </p>
-        <a class="text-link" href="motors-basics.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
+    <div class="lesson-collections" id="lessonGrid" hidden>
 
-<article class="card lesson-card" data-category="electrical" data-keywords="electrical power energy active reactive apparent power ac circuits formulas">
-        <img class="lesson-image" src="images/electrical-power-energy.svg" alt="Illustration of electrical power, energy and power factor concepts." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
-        <span class="card-meta" data-en="Beginner · Approx. 11 min read" data-om="Jalqaba · Dubbisa tilmaamaan Daqiiqaa 11">Beginner · Approx. 11 min read</span>
-        <h3 data-en="Electrical Power & Energy" data-om="Humna fi Anniisaa Elektirikii">Electrical Power &amp; Energy</h3>
-        <p data-en="Learn active, reactive and apparent power, their relationships and applications in AC circuits."
-           data-om="Humna active, reactive fi apparent, walitti dhufeenya isaanii fi itti fayyadama isaanii sirna AC keessatti baradhu.">
-          Learn active, reactive and apparent power, their relationships and applications in AC circuits.
-        </p>
-        <a class="text-link" href="electrical-power-energy.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
 
-<article class="card lesson-card" data-category="electrical" data-keywords="three phase transformer electrical transformer principle construction operation applications">
-        <img class="lesson-image" src="images/three-phase-transformer-schematic.svg" alt="Three-phase transformer core and primary and secondary windings." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
-        <span class="card-meta" data-en="Intermediate · Approx. 12 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 12">Intermediate · Approx. 12 min read</span>
-        <h3 data-en="Three-Phase Transformers" data-om="Tiraansfoormara Faazii Sadii">Three-Phase Transformers</h3>
-        <p data-en="Explore transformer construction, operating principles, connections and applications."
-           data-om="Ijaarsa tiraansfoormaraa, seera hojii, walqabsiisa fi itti fayyadama isaa qoradhu.">
-          Explore transformer construction, operating principles, connections and applications.
-        </p>
-        <a class="text-link" href="three-phase-transformers.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
 
-<article class="card lesson-card" data-category="electrical" data-keywords="star delta motor starter three phase induction motor starting control contactor electrical">
-        <img class="lesson-image" src="images/star-delta-schematic.svg" alt="Conceptual star-delta motor winding connections." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</span>
-        <span class="card-meta" data-en="Intermediate · Approx. 16 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 16">Intermediate · Approx. 16 min read</span>
-        <h3 data-en="Star-Delta Motor Starter" data-om="Starter Mootora Star-Delta">Star-Delta Motor Starter</h3>
-        <p data-en="Understand the star-delta starting method, its operating sequence and control circuit."
-           data-om="Mala jalqabsiisa star-delta, tartiiba hojii fi marsaa to'annoo isaa hubadhu.">
-          Understand the star-delta starting method, its operating sequence and control circuit.
-        </p>
-        <a class="text-link" href="star-delta-motor-starter.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
 
-<article class="card lesson-card" data-category="mechanical" data-keywords="mechanical parts machine elements fasteners bolts nuts screws shafts keys bearings bushings gears belts pulleys chains couplings springs brakes seals gaskets lubrication maintenance">
-        <img class="lesson-image" src="images/mechanical-elements-overview.svg" alt="Illustrated overview of gears, shafts, couplings, belt drives, springs and fasteners." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Mechanical Engineering" data-om="Injinariingii Makaanikaa">Mechanical Engineering</span>
-        <span class="card-meta" data-en="Beginner · Approx. 12 min read" data-om="Jalqaba · Dubbisa tilmaamaan Daqiiqaa 12">Beginner · Approx. 12 min read</span>
-        <h3 data-en="Mechanical Parts & Machine Elements" data-om="Qaamolee Makaanikaa fi Qaamolee Maashinii">Mechanical Parts &amp; Machine Elements</h3>
-        <p data-en="Learn the functions of common machine components, gear and belt drives, bearings, couplings, maintenance and workshop safety."
-           data-om="Hojii qaamolee maashinii beekamoo, geerii fi beeltii dabarsan, beriingii, coupling, kunuunsa fi nageenya workshop baradhu.">
-          Learn the functions of common machine components, gear and belt drives, bearings, couplings, maintenance and workshop safety.
-        </p>
-        <a class="text-link" href="mechanical-parts.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-        <br><a class="text-link" href="mechanical-engineering-learning-path.html" data-en="Follow Mechanical Engineering Learning Path →" data-om="Karaa Barnoota Injinariingii Makaanikaa Hordofi →">Follow Mechanical Engineering Learning Path →</a>
-      </article>
 
-<article class="card lesson-card" data-category="mechanical" data-keywords="pumps compressors centrifugal pump reciprocating compressor fluid machinery hydraulic pneumatic fluid power flow head pressure calculation maintenance">
-        <img class="lesson-image" src="images/centrifugal-pump-cutaway.svg" alt="Centrifugal pump cutaway showing suction, impeller, casing and discharge." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Mechanical Engineering" data-om="Injinariingii Makaanikaa">Mechanical Engineering</span>
-        <span class="card-meta" data-en="Intermediate · Approx. 9 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 9">Intermediate · Approx. 9 min read</span>
-        <h3 data-en="Pumps, Compressors & Fluid Power" data-om="Pampii, Kompireeserii fi Humna Dhangala'aa">Pumps, Compressors &amp; Fluid Power</h3>
-        <p data-en="Learn pump types, compressor operation, hydraulic systems, engineering calculations, maintenance and safety."
-           data-om="Gosa pump, hojii compressor, sirna hydraulic, shallaggii injinariingii, kunuunsa fi nageenya baradhu.">
-          Learn pump types, compressor operation, hydraulic systems, engineering calculations, maintenance and safety.
-        </p>
-        <a class="text-link" href="pumps-compressors-fluid-systems.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
 
-<article class="card lesson-card" data-category="automation" data-keywords="industrial automation PLC sensors transducers HMI SCADA relays contactors motor starters VFD soft starter pneumatic hydraulic actuators solenoids encoders industrial networks safety light curtain emergency stop">
-        <img class="lesson-image" src="images/industrial-automation-schematic.svg" alt="Industrial automation flow from sensors through a PLC to actuators." width="640" height="360" loading="lazy" decoding="async">
-        <div class="card-content">
-          <span class="card-tag" data-en="Automation" data-om="Automation">Automation</span>
-          <span class="card-meta" data-en="Intermediate · Approx. 8 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 8">Intermediate · Approx. 8 min read</span>
-        <span class="card-meta" data-en="Intermediate · Approx. 7 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 7">Intermediate · Approx. 7 min read</span>
-        <h3 data-en="Industrial Automation" data-om="Automation Warshaa">Industrial Automation</h3>
-          <p data-en="Learn sensors, PLCs, HMI, SCADA, drives, actuators, pneumatic and hydraulic systems, industrial networks and safety components."
-             data-om="Sensara, PLC, HMI, SCADA, drive, actuator, sirna pneumatic fi hydraulic, network warshaa fi qaamolee nageenyaa baradhu.">Learn sensors, PLCs, HMI, SCADA, drives, actuators, pneumatic and hydraulic systems, industrial networks and safety components.</p>
-          <a class="text-link" href="industrial-automation.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-        </div>
-      </article>
 
-<article class="card lesson-card" data-category="maintenance" data-keywords="maintenance reliability preventive predictive corrective maintenance inspection lubrication vibration thermography condition monitoring troubleshooting failure analysis asset management">
-        <img class="lesson-image" src="images/maintenance-condition-monitoring.svg" alt="Condition-monitoring illustration using vibration and temperature trends." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Maintenance &amp; Reliability" data-om="Kunuunsa fi Amanamummaa">Maintenance &amp; Reliability</span>
-        <span class="card-meta" data-en="Intermediate · Approx. 6 min read" data-om="Giddugaleessa · Dubbisa tilmaamaan Daqiiqaa 6">Intermediate · Approx. 6 min read</span>
-        <h3 data-en="Maintenance &amp; Reliability" data-om="Kunuunsa fi Amanamummaa">Maintenance &amp; Reliability</h3>
-        <p data-en="Learn maintenance strategies, planning, inspection, lubrication, condition monitoring, troubleshooting and equipment reliability."
-           data-om="Mala kunuunsaa, karoorsuu, sakatta'iinsa, zayita dibuu, hordoffii haala meeshaa, rakkoo adda baasuu fi amanamummaa meeshaalee baradhu.">Learn maintenance strategies, planning, inspection, lubrication, condition monitoring, troubleshooting and equipment reliability.</p>
-        <a class="text-link" href="maintenance-reliability.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
-      </article>
 
-<article class="card lesson-card" data-category="design" data-keywords="engineering design simulation CAD technical drawing 2D 3D modelling electrical circuit simulation mechanical analysis FEA CFD verification validation">
-        <img class="lesson-image" src="images/design-simulation-workflow.svg" alt="Engineering design and simulation workflow." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Design &amp; Simulation" data-om="Dizaayinii fi Simuleeshinii">Design &amp; Simulation</span>
+
+
+
+
+
+
+
+
+
+
+      
+
+
+    <div class="discipline-directory" aria-label="Browse learning materials by discipline">
+      <article class="discipline-directory-card electrical-directory">
+        <span class="card-label" data-en="Electrical systems and machines" data-om="Sirna elektirikii fi maashinoota">Electrical systems and machines</span>
+        <h3 data-en="Electrical Engineering" data-om="Injinariingii Elektirikii">Electrical Engineering</h3>
+        <p data-en="Study circuits, electric motors, transformers, electrical power, motor starting, protection and electrical installations in one organised subject area." data-om="Marsaa, mootora elektirikii, tiraansfoormara, humna elektirikii, jalqabsiisa mootoraa, eegumsa fi ijaarsa elektirikii bakka qindaa'aa tokko keessatti baradhu.">Study circuits, electric motors, transformers, electrical power, motor starting, protection and electrical installations in one organised subject area.</p>
+        <ul>
+          <li><a href="motors-basics.html" data-en="Electric Motor Basics" data-om="Bu'uura Mootora Elektirikii">Electric Motor Basics</a></li>
+          <li><a href="electrical-power-energy.html" data-en="Electrical Power &amp; Energy" data-om="Humna fi Anniisaa Elektirikii">Electrical Power &amp; Energy</a></li>
+          <li><a href="three-phase-transformers.html" data-en="Three-Phase Transformers" data-om="Tiraansfoormara Faazii Sadii">Three-Phase Transformers</a></li>
+          <li><a href="star-delta-motor-starter.html" data-en="Star-Delta Motor Starter" data-om="Starter Mootora Star-Delta">Star-Delta Motor Starter</a></li>
+        </ul>
+        <a class="text-link" href="electrical-engineering-learning-path.html" data-en="Open Electrical Engineering section →" data-om="Kutaa Injinariingii Elektirikii bani →">Open Electrical Engineering section →</a>
+      </article>
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Machines and mechanical systems" data-om="Maashinoota fi sirna makaanikaa">Machines and mechanical systems</span>
+        <h3 data-en="Mechanical Engineering" data-om="Injinariingii Makaanikaa">Mechanical Engineering</h3>
+        <p data-en="Find machine elements, bearings, gears, pumps, compressors, fluid systems and thermal engineering lessons together." data-om="Barnoota qaamolee maashinii, bearing, gear, pump, compressor, sirna dhangala'aa fi injinariingii ho'aa walitti qabaman argadhu.">Find machine elements, bearings, gears, pumps, compressors, fluid systems and thermal engineering lessons together.</p>
+        <a class="text-link" href="mechanical-engineering-learning-path.html" data-en="Open Mechanical Engineering section →" data-om="Kutaa Injinariingii Makaanikaa bani →">Open Mechanical Engineering section →</a>
+      </article>
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Control and industrial systems" data-om="To'annoo fi sirna industirii">Control and industrial systems</span>
+        <h3 data-en="Industrial Automation" data-om="Automation Industirii">Industrial Automation</h3>
+        <p data-en="Explore PLCs, sensors, instrumentation, drives, actuators, HMI, SCADA and industrial networks." data-om="PLC, sensara, meeshaalee safartuu, drive, actuator, HMI, SCADA fi network industirii qoradhu.">Explore PLCs, sensors, instrumentation, drives, actuators, HMI, SCADA and industrial networks.</p>
+        <a class="text-link" href="industrial-automation.html" data-en="Open Automation section →" data-om="Kutaa Automation bani →">Open Automation section →</a>
+      </article>
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Inspection and asset care" data-om="Sakatta'iinsa fi kunuunsa qabeenyaa">Inspection and asset care</span>
+        <h3 data-en="Maintenance &amp; Reliability" data-om="Suphaa fi Amanamummaa">Maintenance &amp; Reliability</h3>
+        <p data-en="Keep preventive, predictive and corrective maintenance, condition monitoring and troubleshooting in one place." data-om="Suphaa ittisaa, tilmaamaa fi sirreessaa, hordoffii haala meeshaa fi rakkoo furuu bakka tokko keessatti baradhu.">Keep preventive, predictive and corrective maintenance, condition monitoring and troubleshooting in one place.</p>
+        <a class="text-link" href="maintenance-reliability.html" data-en="Open Maintenance section →" data-om="Kutaa Suphaa bani →">Open Maintenance section →</a>
+      </article>
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Engineering development" data-om="Misooma injinariingii">Engineering development</span>
         <h3 data-en="Design &amp; Simulation" data-om="Dizaayinii fi Simuleeshinii">Design &amp; Simulation</h3>
-        <p data-en="Learn engineering design methods, technical drawings, CAD, electrical and mechanical simulation, modelling, analysis and design verification."
-           data-om="Mala dizaayinii injinariingii, fakkii teeknikaa, CAD, simuleeshinii elektirikii fi makaanikaa, moodeela, xiinxalaa fi mirkaneessa dizaayinii baradhu.">Learn engineering design methods, technical drawings, CAD, electrical and mechanical simulation, modelling, analysis and design verification.</p>
-        <a class="text-link" href="design-simulation.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
+        <p data-en="Group design methods, CAD, modelling, calculations and engineering simulations." data-om="Mala dizaayinii, CAD, moodeelii, shallaggii fi simuleeshinii injinariingii walitti qindeessi.">Group design methods, CAD, modelling, calculations and engineering simulations.</p>
+        <a class="text-link" href="design-simulation.html" data-en="Open Design &amp; Simulation section →" data-om="Kutaa Dizaayinii fi Simuleeshinii bani →">Open Design &amp; Simulation section →</a>
       </article>
-
-      <article class="card lesson-card" data-category="safety" data-keywords="safety practice workshop electrical safety PPE hazard risk assessment lockout tagout LOTO isolation tools measurement practical skills emergency response">
-        <img class="lesson-image" src="images/engineering-safety-isolation.svg" alt="Safe-work sequence: stop, isolate energy and verify zero energy." width="640" height="360" loading="lazy" decoding="async">
-        <span class="card-label" data-en="Safety &amp; Practice" data-om="Nageenyaa fi Shaakala">Safety &amp; Practice</span>
-        <span class="card-meta" data-en="Beginner · Approx. 6 min read" data-om="Jalqaba · Dubbisa tilmaamaan Daqiiqaa 6">Beginner · Approx. 6 min read</span>
-        <h3 data-en="Safety &amp; Practical Engineering Skills" data-om="Nageenyaa fi Dandeettii Shaakala Injinariingii">Safety &amp; Practical Engineering Skills</h3>
-        <p data-en="Learn risk assessment, PPE, isolation, electrical and workshop safety, tools, measurement and supervised practical skills."
-           data-om="Madaallii balaa, PPE, addaan baasuu, nageenya elektirikii fi workshop, meeshaalee, safartuu fi dandeettii shaakala to'atame baradhu.">Learn risk assessment, PPE, isolation, electrical and workshop safety, tools, measurement and supervised practical skills.</p>
-        <a class="text-link" href="safety-practice.html" data-en="Read Tutorial" data-om="Barnoota Dubbisi">Read Tutorial</a>
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Safe work and standards" data-om="Hojii nageenya qabu fi istaandardii">Safe work and standards</span>
+        <h3 data-en="Safety &amp; Engineering Practice" data-om="Nageenya fi Shaakala Injinariingii">Safety &amp; Engineering Practice</h3>
+        <p data-en="Collect risk assessment, isolation, PPE, workshop practice and engineering standards in the safety area." data-om="Madaallii balaa, addaan baasuu, PPE, shaakala workshop fi istaandardii injinariingii kutaa nageenyaa keessatti walitti qabi.">Collect risk assessment, isolation, PPE, workshop practice and engineering standards in the safety area.</p>
+        <a class="text-link" href="safety-practice.html" data-en="Open Safety section →" data-om="Kutaa Nageenyaa bani →">Open Safety section →</a>
       </article>
-
+      <article class="discipline-directory-card">
+        <span class="card-label" data-en="Applied learning" data-om="Barnoota hojii irra ooluu">Applied learning</span>
+        <h3 data-en="Projects" data-om="Pirojektoota">Projects</h3>
+        <p data-en="Browse practical projects and case studies, organised by their engineering discipline." data-om="Pirojektoota qabatamaa fi qorannoowwan haalaa gosa injinariingii isaaniitiin qindaa'an ilaali.">Browse practical projects and case studies, organised by their engineering discipline.</p>
+        <a class="text-link" href="projects.html" data-en="Open Project Directory →" data-om="Kuusaa Pirojektootaa bani →">Open Project Directory →</a>
+      </article>
+    </div>
+    <p class="library-link" style="margin:24px 0 0;padding:15px 18px;background:#f0f6fa;border-left:4px solid #087b83;border-radius:8px"><strong data-en="Looking for a specific lesson?" data-om="Barnoota addaa barbaadaa?">Looking for a specific lesson?</strong> <a href="learning-library.html" data-en="Browse the complete EME Learning Library →" data-om="Kuusaa Barnootaa EME guutuu ilaali →">Browse the complete EME Learning Library →</a></p>
     </div>
   </div>
 </section>

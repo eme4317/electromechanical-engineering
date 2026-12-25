@@ -60,3 +60,16 @@ body{color:var(--home-ink);background:#fff;font-family:Inter,"Segoe UI",Roboto,A
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.brand-mark{width:48px;height:48px}.hero{padding:52px 0 58px}.hero h1{font-size:clamp(2.15rem,9vw,3.2rem)}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .btn{min-width:0;width:100%;min-height:48px;padding:12px 10px;font-size:.86rem;text-align:center}.hero-visual{padding:10px;gap:9px}.hero-tile{min-height:125px;padding:15px}.quick-start-grid,.subject-pathway-grid{grid-template-columns:1fr}.quick-start-card{min-height:0;padding:22px}.subject-pathway-card{min-height:0;padding:22px}.lesson-card .lesson-image{max-height:210px}.section{padding:50px 0}}
 @media(max-width:380px){.wrap{width:calc(100% - 26px)}.hero-actions{grid-template-columns:1fr}.hero-tile{min-height:112px}.hero h1{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){.quick-start-card,.subject-pathway-card,.lesson-card{transition:none}.quick-start-card:hover,.subject-pathway-card:hover,.lesson-card:hover{transform:none}}
+
+/* Homepage subject-first learning directory: individual lessons live inside their discipline pages */
+.search-area[hidden],.topic-filters[hidden],.lesson-collections[hidden]{display:none!important}
+.discipline-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:8px}
+.discipline-directory-card{min-width:0;padding:clamp(20px,3vw,28px);border:1px solid var(--home-line);border-radius:18px;background:linear-gradient(155deg,#fff,#f8fbfc);box-shadow:0 7px 22px rgba(10,32,56,.05)}
+.discipline-directory-card h3{margin:9px 0;color:var(--home-navy);font-size:1.25rem}
+.discipline-directory-card p{color:var(--home-muted);margin:8px 0 14px}
+.discipline-directory-card ul{margin:14px 0 18px;padding-left:21px;color:var(--home-ink)}
+.discipline-directory-card li{margin:7px 0}
+.discipline-directory-card li a{font-weight:650}
+.discipline-directory-card .text-link{font-weight:800}
+.electrical-directory{grid-row:span 2;border-color:#9fcacb;background:linear-gradient(150deg,#effaf8,#fff 66%);box-shadow:0 10px 28px rgba(8,127,131,.08)}
+@media(max-width:700px){.discipline-directory{grid-template-columns:1fr}.electrical-directory{grid-row:auto}}
