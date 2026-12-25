@@ -108,6 +108,7 @@ function init(){
  let active="all",language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
  function setLanguage(next){
   language=next;
+  try{localStorage.setItem("eme-language",language);}catch(error){}
   document.documentElement.lang=language;
   document.querySelectorAll("[data-en][data-om]").forEach(function(el){
    if(el.children.length===0)el.textContent=el.getAttribute(language==="om"?"data-om":"data-en");
