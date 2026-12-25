@@ -227,6 +227,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
  var button=document.getElementById("languageBtn"),language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
  function setLanguage(next){
   language=next;
+  try { localStorage.setItem("eme-language", language); } catch (error) { /* Keep language switching available when storage is blocked. */ }
   document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
   document.querySelectorAll(".om").forEach(function(el){el.hidden=language!=="om";});
   document.documentElement.lang=language==="en"?"en":"om";
