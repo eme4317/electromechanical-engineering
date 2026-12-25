@@ -166,7 +166,7 @@ function boundedLimit(value, fallback = 50, maximum = 100) {
 
 async function handleLearnerRecords(request, env, uid, url, headers) {
   const path = url.pathname;
-  const reply = (data, status = 200) => json(data, status, headers);
+  const reply = (data, status = 200, extraHeaders = {}) => json(data, status, { ...headers, ...extraHeaders });
   const now = new Date().toISOString();
 
   if (path === "/api/me/progress") {
