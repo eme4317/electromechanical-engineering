@@ -191,6 +191,9 @@ jobs:
       - name: Report bilingual translation depth
         run: python tests/bilingual-depth-audit.py
 
+      - name: Audit eight-level engineering curriculum
+        run: python tests/curriculum-audit.py
+
       - name: Verify published Cloudflare Pages deployment
         run: |
           python - <<'PY'
