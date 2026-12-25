@@ -118,6 +118,7 @@ function init(){
   }
   search.placeholder=language==="en"?"Search motors, bearings, PLC, thermodynamics…":"Mootora, bearing, PLC fi thermodynamics barbaadi…";
   search.setAttribute("aria-label",language==="en"?"Search all lessons":"Barnoota hunda barbaadi");
+  filters.setAttribute("aria-label",language==="en"?"Filter lessons by curriculum level":"Barnoota sadarkaa sagantaatiin calali");
   if(count)count.textContent=language==="en"?count.dataset.enText:count.dataset.omText;
   if(empty)empty.textContent=language==="en"?"No matching lessons. Try another keyword or clear the level filter.":"Barnoonni walsimu hin argamne. Jecha biraa yaali ykn filannoo sadarkaa haqi.";
   render();
