@@ -529,6 +529,47 @@ try {
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="virtual-engineering-laboratory.html"]').count() !== 1) failures.push("Learning Library does not expose Virtual Engineering Laboratory exactly once");
 
+  await page.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator("#modelPrimary").innerText() !== "2.00 A" || await page.locator("#modelSecondary").innerText() !== "Resistor power: 24.00 W") failures.push("Practical project DC defaults are incorrect");
+  await page.locator("#inputA").fill("24");
+  if (await page.locator("#modelPrimary").innerText() !== "4.00 A" || await page.locator("#modelSecondary").innerText() !== "Resistor power: 96.00 W") failures.push("Practical project DC calculation did not update");
+  await page.locator("#projectSelect").selectOption("motor");
+  if (await page.locator("#modelPrimary").innerText() !== "1500.0 rpm synchronous" || await page.locator("#modelSecondary").innerText() !== "Rotor speed: 1440.0 rpm") failures.push("Practical project motor defaults are incorrect");
+  await page.locator("#inputB").fill("6");
+  if (await page.locator("#modelPrimary").innerText() !== "1000.0 rpm synchronous" || await page.locator("#modelSecondary").innerText() !== "Rotor speed: 960.0 rpm") failures.push("Practical project motor calculation did not update");
+  await page.locator("#projectSelect").selectOption("hyd");
+  if (await page.locator("#modelPrimary").innerText() !== "10.00 kN") failures.push("Practical project hydraulic default is incorrect");
+  await page.locator("#inputB").fill("20");
+  if (await page.locator("#modelPrimary").innerText() !== "20.00 kN") failures.push("Practical project hydraulic force did not update");
+  await page.locator("#studentName").fill("Test learner");
+  await page.locator("#objective").fill("Study the relationship between pressure and piston area.");
+  await page.locator("#method").fill("Changed one input at a time in the educational model.");
+  await page.locator("#observations").fill("The calculated force doubled when area doubled.");
+  await page.locator("#conclusion").fill("Force is proportional to piston area in this ideal model.");
+  await page.locator("#obsLabel").fill("Trial 1");
+  await page.locator("#obsValue").fill("20");
+  await page.locator("#obsUnit").fill("kN");
+  await page.locator("#obsNote").fill("Simulated model output");
+  await page.locator("#addObservation").click();
+  if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#previewObservationTable").innerText()).includes("Trial 1")) failures.push("Practical report observation was not recorded");
+  if (!(await page.locator("#previewObjective").innerText()).includes("pressure and piston area") || !(await page.locator("#previewAuthor").innerText()).includes("Test learner")) failures.push("Practical report preview did not include report details");
+  await page.locator("#observationRows button.remove").click();
+  if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#observationRows").innerText()).includes("No observations")) failures.push("Practical report observation removal or empty state failed");
+  await page.locator("#languageToggle").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Pirojektoota")) failures.push("Practical project Afaan Oromoo translation failed");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Practical project language preference did not persist");
+  await page.locator("#languageToggle").click();
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (dimensions.documentWidth > dimensions.width + 2) failures.push("Practical project workspace has horizontal overflow at " + width + "px");
+  }
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Learning Library does not expose Practical Projects & Lab Reports exactly once");
+  await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Projects directory does not expose the practical report workspace exactly once");
+
   await page.goto(base + "/engineering-assessment-centre.html", { waitUntil: "domcontentloaded" });
   if (await page.locator("#questions .question").count() !== 14) failures.push("Assessment Centre did not render all 14 questions");
   if (await page.locator("#answeredCount").innerText() !== "0 of 14 answered") failures.push("Assessment Centre initial progress count is incorrect");
