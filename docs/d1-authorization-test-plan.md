@@ -31,10 +31,10 @@ Use two synthetic users, Alice and Bob, in a disposable local database. Do not u
 
 ## Implementation requirements
 
-1. Evaluate a maintained authentication library compatible with Workers and D1; Better Auth is a candidate, not yet approved.
-2. Generate auth tables using the selected library's official migrations. Never create a custom password table or implement password/session cryptography.
-3. Validate sessions server-side on every private endpoint.
-4. Derive user identity only from the validated session.
+1. Prototype Firebase Authentication email/password sign-in on the Spark plan, using synthetic test identities only. Do not create a live production project without approval.
+2. Verify Firebase ID tokens in the Worker using Google's published signing keys and strict issuer, audience, subject, expiry and issued-at checks; confirm key rotation handling.
+3. Validate the token on every private endpoint and derive the user ID only from its verified `sub` claim.
+4. Decide and test the token revocation/disabled-account strategy; document the maximum exposure window for a stolen but unexpired ID token.
 5. Scope every learner-owned SQL statement to that identity.
 6. Use prepared statements and strict request/body limits.
 7. Rate-limit registration, sign-in, recovery, and write endpoints.
