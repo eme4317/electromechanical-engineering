@@ -260,6 +260,7 @@ jobs:
               "/virtual-engineering-laboratory.html": "Virtual Engineering Laboratory",
               "/practical-projects-lab-reports.html": "Practical Engineering Projects & Lab Reports",
               "/engineering-portfolio-data-analysis.html": "Engineering Portfolio & Data Analysis",
+              "/engineering-visual-media-studio.html": "Engineering Visual Media Studio",
           }
 
           def get(path):
