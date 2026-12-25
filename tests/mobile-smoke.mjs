@@ -522,7 +522,9 @@ try {
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om" ||
       !(await page.locator("#question-0 h2").innerText()).includes("Dhiyeessiin") ||
-      !(await page.locator("#question-0 .feedback").innerText()).includes("Seerri Ohm")) {
+      !(await page.locator("#question-0 .feedback").innerText()).includes("Seerri Ohm") ||
+      await page.locator("#submitAssessment").innerText() !== "Madaallii ergi" ||
+      await page.locator("#languageToggle").innerText() !== "English") {
     failures.push("Assessment Centre did not translate questions and explanations into Afaan Oromoo");
   }
   await page.locator("#resetAssessment").click();
