@@ -1,0 +1,12 @@
+{
+  "name": "eme-learning-api-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Isolated, un-deployed EME Worker API prototype",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  }
+}
