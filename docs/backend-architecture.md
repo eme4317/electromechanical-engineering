@@ -14,9 +14,11 @@ Current documented Free allowances include 100,000 Workers requests per day, 10 
 
 This is a design selection only. No Worker, D1 database, authentication service, email provider or student data has been configured. Do not enable a paid Workers plan. Keep usage within Free quotas and stop optional backend requests gracefully if limits are reached.
 
-### Why not select Supabase or Firebase?
+### Why split identity from learner data?
 
-They offer integrated backend capabilities, but add another provider and separate free-tier rules. Supabase also has inactivity pausing and email/backup constraints described in its current plan. Firebase Spark can be useful, but some capabilities have billing requirements or separate limits. For EME's existing Cloudflare-hosted site and strict zero-ETB constraint, Cloudflare Workers + D1 is the better first architecture to prototype. This is not a claim that it is universally better or that its Free tier is unlimited.
+Firebase Authentication is being evaluated only for identity, password handling, email verification and password recovery. It does not replace D1 in this design. Cloudflare Workers remain the only public API for learner data, and D1 stores the learner profile, progress, bookmarks and assessment history. The Worker must verify Firebase ID tokens and scope every database query to the verified Firebase UID.
+
+This split avoids building password storage or email delivery ourselves while keeping the existing website and learner records on Cloudflare. It introduces a second provider and its own free-tier limits, so the integration is only a candidate until a local prototype and security review pass. Do not enable Firebase paid billing (Blaze).
 
 ## 2. First release scope
 
