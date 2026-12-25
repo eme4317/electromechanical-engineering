@@ -25,7 +25,8 @@ const paths = [
   "/advanced-electrical-circuit-analysis.html",
   "/finite-element-analysis-structural-simulation.html",
   "/engineering-design-optimisation-sensitivity.html",
-  "/industrial-safety-risk-assessment-permit-to-work.html"
+  "/industrial-safety-risk-assessment-permit-to-work.html",
+  "/engineering-visual-media-studio.html"
 ];
 const failures = [];
 const browser = await chromium.launch({ headless: true });
