@@ -20,7 +20,9 @@ try {
   if (await page.locator(".eme-curriculum-bridge .en").isVisible()) failures.push("English curriculum bridge remained visible in Oromo mode");
   if (!(await page.locator("#txSchematicImage").getAttribute("alt")).startsWith("Fakkii yaadaa")) failures.push("Schematic image alternative text did not translate");
   if (await page.locator("#txVoltageDiagram").getAttribute("aria-label") !== "Walbira qabuu voolteejii jalqabaa fi lammaffaa") failures.push("Voltage diagram accessible name did not translate");
-  if (!(await page.locator("#txVoltageDiagram tspan.om").isVisible())) failures.push("Oromo voltage-chart labels are not visible");
+  const oromoChartLabels = page.locator("#txVoltageDiagram tspan.om");
+  if (await oromoChartLabels.count() !== 2) failures.push("Expected two Oromo voltage-chart labels");
+  if (!(await oromoChartLabels.first().isVisible()) || !(await oromoChartLabels.nth(1).isVisible())) failures.push("Oromo voltage-chart labels are not visible");
   if (await page.locator("#txVoltageDiagram tspan.en").isVisible()) failures.push("English voltage-chart labels remain visible in Oromo mode");
 
   await page.locator("#txRatio").evaluate(el => { el.value = "5"; el.dispatchEvent(new Event("input", { bubbles: true })); });
