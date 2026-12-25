@@ -28,7 +28,8 @@ const paths = [
   "/industrial-safety-risk-assessment-permit-to-work.html",
   "/engineering-visual-media-studio.html",
   "/advanced-engineering-assessment.html",
-  "/three-phase-transformers.html"
+  "/three-phase-transformers.html",
+  "/ai-tutor.html"
 ];
 const failures = [];
 const browser = await chromium.launch({ headless: true });
