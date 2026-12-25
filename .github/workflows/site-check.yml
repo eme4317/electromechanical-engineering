@@ -253,7 +253,7 @@ jobs:
               "/servo-drives-precision-motion-control.html": "Tacc=Jα≈0.012×523.6≈6.28 N·m",
               "/engineering-assessment-centre.html": "There are 14 questions",
               "/virtual-engineering-laboratory.html": "Virtual Engineering Laboratory",
-              "/practical-projects-lab-reports.html": "Practical Engineering Projects & Lab Reports",
+              "/practical-projects-lab-reports.html": "Practical Engineering Projects & Lab Reports",\n              "/engineering-portfolio-data-analysis.html": "Engineering Portfolio & Data Analysis",
           }
 
           def get(path):
