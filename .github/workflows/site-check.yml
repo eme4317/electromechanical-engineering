@@ -252,6 +252,7 @@ jobs:
               "/regenerative-braking-energy-recovery.html": "Ekin=½Jω²≈0.5×0.8×157.08²≈9.87 kJ",
               "/servo-drives-precision-motion-control.html": "Tacc=Jα≈0.012×523.6≈6.28 N·m",
               "/engineering-assessment-centre.html": "There are 14 questions",
+              "/virtual-engineering-laboratory.html": "Virtual Engineering Laboratory",
           }
 
           def get(path):
