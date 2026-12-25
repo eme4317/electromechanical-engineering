@@ -73,12 +73,25 @@ try {
     if (await menu.getAttribute("aria-expanded") !== "false") failures.push("Homepage mobile menu did not close on Escape");
   }
 
-  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.evaluate(() => { localStorage.removeItem("eme-language"); localStorage.removeItem("eme-learning-progress-v1"); });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/learning-system.html", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
   const lessonCount = await page.locator("#lessonGrid .system-card").count();
   if (lessonCount < 30) failures.push("Learning system did not render its lesson registry; found " + lessonCount + " cards");
+  const firstProgressButton = page.locator("#lessonGrid button[data-progress-toggle]").first();
+  if (await firstProgressButton.count()) {
+    await firstProgressButton.click();
+    if (await firstProgressButton.getAttribute("aria-pressed") !== "true") failures.push("Learning progress button did not mark a resource complete");
+    const progressAfterClick = await page.locator("#learningProgress").innerText();
+    if (!/1 of 37 resources completed/.test(progressAfterClick)) failures.push("Learning progress summary did not update after completion");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(100);
+    if (await page.locator("#lessonGrid button[data-progress-toggle]").first().getAttribute("aria-pressed") !== "true") failures.push("Learning progress did not persist after reload");
+    if (!/1 of 37 resources completed/.test(await page.locator("#learningProgress").innerText())) failures.push("Persisted learning progress summary is incorrect");
+    await page.locator("#clearLearningProgress").click();
+    if (!/0 of 37 resources completed/.test(await page.locator("#learningProgress").innerText())) failures.push("Learning progress reset did not clear completed resources");
+  } else failures.push("Learning progress controls were not rendered");
   const systemLanguage = page.locator("#systemLanguageToggle");
   if (await systemLanguage.count()) {
     await systemLanguage.click();
