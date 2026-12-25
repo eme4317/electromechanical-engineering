@@ -73,9 +73,9 @@ function render(){
   var tag=document.createElement("div");tag.className="discipline";tag.textContent=lang==="om"?(om[q.d]||q.d):q.d;card.appendChild(tag);
   var heading=document.createElement("h2");heading.textContent=(i+1)+". "+(lang==="om"?(q.omq||q.q):q.q);card.appendChild(heading);
   var opts=document.createElement("div");opts.className="options";
-  q.o.forEach(function(option,j){var label=document.createElement("label");label.className="option";var input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=String(j);input.checked=selected[i]===j;input.disabled=graded;input.addEventListener("change",function(){selected[i]=j;updateProgress()});var span=document.createElement("span");span.textContent=option;label.appendChild(input);label.appendChild(span);opts.appendChild(label)});
+  q.o.forEach(function(option,j){var label=document.createElement("label");label.className="option";var input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=String(j);input.checked=selected[i]===j;input.disabled=graded;input.addEventListener("change",function(){selected[i]=j;updateProgress()});var span=document.createElement("span");span.textContent=lang==="om"?(q.omo[j]||option):option;label.appendChild(input);label.appendChild(span);opts.appendChild(label)});
   card.appendChild(opts);
-  var feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=!graded; if(graded){var good=selected[i]===q.a;feedback.classList.add(good?"correct":"incorrect");feedback.textContent=(good?text("Correct. ","Sirrii. "):text("Review this one. ","Kana irra deebi'i. "))+q.e;}
+  var feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=!graded; if(graded){var good=selected[i]===q.a;feedback.classList.add(good?"correct":"incorrect");feedback.textContent=(good?text("Correct. ","Sirrii. "):text("Review this one. ","Kana irra deebi'i. "))+ (lang==="om"?(q.ome||q.e):q.e);}
   card.appendChild(feedback);root.appendChild(card);
  });
  updateProgress();
@@ -85,7 +85,55 @@ function grade(){graded=true;var score=0,stats={};questions.forEach(function(q,i
 document.getElementById("assessmentForm").addEventListener("submit",function(e){e.preventDefault();if(Object.keys(selected).length!==questions.length){var first=questions.findIndex(function(q,i){return selected[i]===undefined});document.getElementById("question-"+first).scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("answeredCount").textContent=text("Please answer all 14 questions before submitting.","Maaloo gaaffilee 14 hunda deebisi; achiis ergi.");return}grade()});
 document.getElementById("resetAssessment").addEventListener("click",function(){selected={};graded=false;document.getElementById("result").hidden=true;document.getElementById("submitAssessment").disabled=false;render();document.getElementById("assessmentForm").scrollIntoView({behavior:"smooth",block:"start"})});
 document.getElementById("languageToggle").addEventListener("click",function(){setTimeout(function(){lang=document.documentElement.lang==="om"?"om":"en";render();if(graded)grade()},0)});
-var original=questions.map(function(q){return q.q});questions.forEach(function(q,i){q.omq=[ "Dhiyeessiin DC 24 V resistara 12 Ω irratti walqabate. Kaarentiin meeqa?","Fe'umsii faazii-sadii madaalawaan line voltage 400 V, line current 10 A fi power factor 0.8 qaba. Humni hojii tilmaamaan meeqa?","Diode silikoonii forward bias keessatti current waliigalaa kallattii kamiin dabarsa?","Kaayyoon guddaan pull-up resistor input dijitaalaa irratti maali?","Shaft tokko 5 kW saffisa 1,000 rpm irratti dabarsa. Torque tilmaami; T = 9550P/n fayyadami.","Gear oofaan ilkaan 20 qabu 900 rpm'n naanna'a; gear ilkaan 60 qabu oofa. Saffisni gear lammaffaa meeqa?","PLC keessatti meeshaan kamtu wanta osoo hin tuqin argama isaa adda baasa?","Emergency-stop contact normally closed yeroo button dhiibamu maal godha?","Kaayyoon guddaan preventive maintenance maali?","Bearing sagalee hin baramne fi ho'a dabalaa qaba. Tarkaanfiin jalqabaa sirrii maali?","Simulation model mirkaneessuun maaliif barbaachisa?","Drawing teeknikaa keessatti dimension tolerance qabu maal ibsa?","Meeshaa elektirikii irratti hojjechuu dura tarkaanfiin nageenyaa murteessaan maali?","Risk assessment balaa cimaa hin to'atamne agarsiise yoo ta'e maal gochuu qabda?"][i]});
+var oromoQuestions=[
+"Dhiyeessiin DC 24 V resistara 12 Ω irratti walqabate. Kaarentiin meeqa?",
+"Fe'umsii faazii-sadii madaalawaan line voltage 400 V, line current 10 A fi power factor 0.8 qaba. Humni hojii tilmaamaan meeqa?",
+"Diode silikoonii forward bias keessatti current waliigalaa kallattii kamiin dabarsa?",
+"Kaayyoon guddaan pull-up resistor input dijitaalaa irratti maali?",
+"Shaft tokko 5 kW saffisa 1,000 rpm irratti dabarsa. Torque tilmaami; T = 9550P/n fayyadami.",
+"Gear oofaan ilkaan 20 qabu 900 rpm'n naanna'a; gear ilkaan 60 qabu oofa. Saffisni gear lammaffaa meeqa?",
+"PLC keessatti meeshaan kamtu wanta osoo hin tuqin argama isaa adda baasa?",
+"Emergency-stop contact normally closed yeroo button dhiibamu maal godha?",
+"Kaayyoon guddaan preventive maintenance maali?",
+"Bearing sagalee hin baramne fi ho'a dabalaa qaba. Tarkaanfiin jalqabaa sirrii maali?",
+"Simulation model mirkaneessuun maaliif barbaachisa?",
+"Drawing teeknikaa keessatti dimension tolerance qabu maal ibsa?",
+"Meeshaa elektirikii irratti hojjechuu dura tarkaanfiin nageenyaa murteessaan maali?",
+"Risk assessment balaa cimaa hin to'atamne agarsiise yoo ta'e maal gochuu qabda?"
+];
+var oromoOptions=[
+["0.5 A","2 A","12 A","288 A"],
+["1.85 kW","3.20 kW","5.54 kW","8.00 kW"],
+["Cathode irraa gara anode","Anode irraa gara cathode","Kallattii lamaan walqixa","Terminal lamaan irraa hin darbu"],
+["Voltaajii dhiyeessii dabaluuf","Input akka high logic murtaa'eetti tursiisuuf","AC gara DC jijjiiruuf","Saffisa mootoraa hir'isuuf"],
+["4.78 N·m","47.8 N·m","95.5 N·m","955 N·m"],
+["300 rpm","900 rpm","1,800 rpm","2,700 rpm"],
+["Contactor","Proximity sensor","Fuse","Overload relay"],
+["Circuit to'annoo bana","Saffisa mootoraa dabala","Eegumsa irra darba","Frequency dhiyeessii dabala"],
+["Balaa kufaatii karooraan hir'isuuf","Hanga kufaatii eeguu qofa","Sakatta'iinsa hunda balleessuuf","Ho'a hojii dabaluuf"],
+["Hanga dhaabbatutti tuffachuu","Fe'umsaa dabaluun qoruu","Tartiiba nageenyaa hordofuun sakatta'uu fi sababaa qorachuu","Lubrikant kamiyyuu battalumatti dabaluu"],
+["Fakkii isaa bareechuuf","Moodeelli sirna dhugaa kaayyoo isaaf gahumsa qabuun bakka bu'uu isaa mirkaneessuuf","Tilmaama hunda balleessuuf","Haala hojii fuulduraa hunda mirkaneessuuf"],
+["Gatii nominal qofa","Jijjiirama safartuu hayyamame","Halluu meeshaa","Baasi oomishaa"],
+["Switch qofa gahaa dha jedhanii fudhachuu","Madda humnaa addaan kutuu, deebisanii banuu ittisuu fi voltaajii dhabamuu mirkaneessuu","Yeroo humni jiru saffisaan hojjechuu","Nama biraa ilaalaa dhaabuu qofa"],
+["Of eeggannoo qofaan itti fufuu","Hojii dhaabuu fi to'annoo balaa kaa'uu dura hin jalqabin","Mallattoo akeekkachiisaa haquu","PPE qofa irratti hirkachuu"]
+];
+var oromoExplanations=[
+"Seerri Ohm: I = V ÷ R = 24 ÷ 12 = 2 A.",
+"Foormulaan P = √3 × V_L × I_L × cosφ. Kanaaf 1.732 × 400 × 10 × 0.8 ≈ 5.54 kW.",
+"Forward bias keessatti anode cathode caalaa positive dha; current waliigalaa anode irraa gara cathode yaa'a.",
+"Pull-up resistor input yeroo meeshaan biraa gadi hin harkisne sadarkaa logic-high murtaa'e irratti tursa.",
+"T = 9550 × 5 ÷ 1000 = 47.75 N·m; tilmaamaan 47.8 N·m.",
+"N₂ = N₁ × Z₁/Z₂ = 900 × 20/60 = 300 rpm. Geeriin guddaan suuta naanna'a.",
+"Proximity sensor wanta daangaa sensing isaa keessatti argamu osoo hin tuqin adda baasa.",
+"Emergency-stop normally-closed yeroo dhiibamu circuit to'annoo bana. Dizaayiniin nageenyaa meeshaa safety-rated fi madaallii balaa barbaada.",
+"Preventive maintenance sakatta'iinsa ykn tajaajila karooraan raawwatamuun carraa kufaatii hir'isa.",
+"Tartiiba bakka hojii hordofi; sakatta'iinsa dura balaa madaali, yoo barbaachise humna addaan kuti. Sababni isaa lubrikant qofa ta'uu hin qabu.",
+"Moodeelaaf ragaa safartuu, tiyoorii fudhatama qabu ykn qorannoo walaba waliin madaaluun bakka bu'iinsa isaa mirkaneessa.",
+"Tolerance jijjiirama safartuu hayyamame ibsa; walitti dhufeenya qaamolee, hojii fi sakatta'iinsa oomishaa deeggera.",
+"Tartiiba isolation/lockout bakka hojii hordofi; meeshaa qorannoo voltaajii madaalawaan humni dhabamuu mirkaneessi. Hojii ogummaa ykn to'annoo barbaadu namni gahumsa qabu haa raawwatu.",
+"Hojii dhaabi; balaa balleessi ykn to'annoo gahaa kaa'i. PPE qofti balaa balleessuu ykn to'achuu hin bakka bu'u."
+];
+questions.forEach(function(q,i){q.omq=oromoQuestions[i];q.omo=oromoOptions[i];q.ome=oromoExplanations[i]});
 render();
 })();
 </script>
