@@ -125,6 +125,7 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Hydraulic lesson Afaan Oromoo summary toggle failed");
   } else failures.push("Hydraulic lesson language control missing");
 
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/electrical-engineering-learning-path.html", { waitUntil: "domcontentloaded" });
   const siteToggle = page.locator("[data-site-language-toggle], #language");
