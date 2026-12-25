@@ -53,6 +53,7 @@ jobs:
         run: |
           npm install --prefix backend/worker --ignore-scripts --no-audit --no-fund --package-lock=false
           npm test --prefix backend/worker
+          npm run test:local --prefix backend/worker
 
       - name: Validate local links, page IDs and sitemap
         run: |
