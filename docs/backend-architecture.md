@@ -74,7 +74,7 @@ Use UUID primary keys and UTC timestamps. Keep authentication credentials in the
 - English is the default; the user's optional Afaan Oromoo preference persists.
 - Invalid, oversized and unexpected input is rejected safely.
 - No secret key appears in the repository, page source, browser network responses or build artifacts.
-- RLS tests prove both permitted and forbidden operations.
+- Automated Worker authorization tests prove both permitted and forbidden operations, including cross-user isolation and expired/revoked-token behavior.
 - Backup/export and restore are demonstrated before real records are collected.
 - The static learning website remains usable when the backend is offline.
 
