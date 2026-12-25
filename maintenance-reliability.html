@@ -228,7 +228,7 @@ footer{background:var(--navy);color:white;padding:25px 0}footer a{color:var(--mi
 <script>
 (function(){
   var button=document.getElementById("languageBtn");
-  var language="en";
+  var language=(function(){try{return localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return "en";}})();
   function setLanguage(next){
     language=next;
     document.querySelectorAll(".en").forEach(function(el){el.hidden=language!=="en";});
