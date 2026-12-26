@@ -2,7 +2,7 @@
 
 ## What is included
 - `ai-tutor.html`, `ai-tutor.css`, and `ai-tutor.js`: responsive, English-first / Afaan Oromoo chat interface. The page uses the shared `site-language.js` controller so the language toggle, saved preference, translated labels and question placeholder stay synchronized.
-- `functions/api/ai/chat.js`: Cloudflare Pages Function at `/api/ai/chat`; the model call stays server-side.
+- `functions/api/ai/chat.js`: Cloudflare Pages Function at `/api/ai/chat`; the model call and Turnstile Siteverify check stay server-side.\n- `functions/api/ai/config.js`: exposes only the public Turnstile site key on the dedicated AI Tutor Preview branch.
 - `tests/ai-tutor.test.mjs`: request validation, origin, setup, model-call and failure tests.
 
 ## AI provider and cost guardrail
@@ -13,6 +13,19 @@ Do not run live Workers AI inference during local development or CI. Cloudflare 
 Cloudflare pricing and model availability can change. Re-check the official Workers AI pricing and model catalogue before changing models:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/models/
+
+## Turnstile bot protection (required before live AI answers)
+
+Turnstile must be configured before the AI endpoint can run. The browser widget alone is not security: the API independently validates every token with Cloudflare Siteverify, requires a successful response, the exact AI Tutor Preview hostname and the action `eme_ai_chat`, and rejects missing, expired, replayed, wrong-host or wrong-action tokens. The secret is never sent to the browser. Tokens are single-use and expire after five minutes.
+
+1. In the Cloudflare dashboard, open Turnstile and create a widget named `EME AI Tutor Preview`.
+2. Restrict its allowed hostname to exactly `feature-eme-ai-tutor.electromechanical-engineering.pages.dev`. Do not add the Production hostname or wildcard hostnames.
+3. Copy the public site key and private secret key.
+4. In the Pages project `electromechanical-engineering`, add Preview-only settings: `TURNSTILE_SITE_KEY` as a plain-text variable and `TURNSTILE_SECRET_KEY` as an encrypted secret. Keep the secret out of GitHub and all browser code.
+5. Do not save these settings under Production. If the dashboard does not clearly identify Preview, stop and verify the environment before saving.
+6. The API fails closed if either Turnstile setting is missing or verification fails.
+
+Cloudflare's free Turnstile service is separate from Workers AI usage. Confirm the current Turnstile plan before activation; EME's zero-cost rule remains in force.
 
 ## Cloudflare Pages Preview activation (required before live AI answers)
 1. Open the Cloudflare dashboard and select the Pages project `electromechanical-engineering`.
@@ -30,7 +43,7 @@ https://developers.cloudflare.com/workers-ai/configuration/bindings/
 
 ## Security and limits
 - The browser never receives a Cloudflare API token or model credential.
-- Requests require the exact configured Origin, JSON content, a supported language, bounded message count and size, and a last user message.
+- Requests require an allowed HTTPS EME Pages origin, JSON content, a supported language, bounded message count and size, a last user message, and a successful server-verified Turnstile token bound to the dedicated Tutor preview hostname and action.
 - A small per-isolate IP throttle allows at most five requests per minute per observed IP. This is best-effort, not a globally consistent abuse-control system. In addition, the API rejects all deployments except the exact `feature/eme-ai-tutor` branch before checking or invoking the AI binding. This branch gate is an extra containment layer, not a substitute for keeping the binding in Preview only. Cloudflare documents that Workers Free requests beyond the 10,000-Neuron daily allocation fail rather than being billed on the Free plan. Never upgrade the account or add billing details to bypass this limit. Verify the dashboard still shows Workers Free before activation.
 - No chat history is saved by this feature. Conversation state remains in the current browser page only.
 - No automatic retries are made, to avoid multiplying model usage.
@@ -38,4 +51,4 @@ https://developers.cloudflare.com/workers-ai/configuration/bindings/
 - The function returns generic errors rather than exposing provider details.
 
 ## Current release status
-The source implementation is prepared, but the AI binding must be added in the Cloudflare Pages dashboard before live inference works. Until then, the interface intentionally reports that setup is pending. A code commit alone does not activate the AI model.
+The source implementation now requires both a Preview-only Workers AI binding and Preview-only Turnstile keys before live inference works. Until then, the interface intentionally reports that setup is pending. A code commit alone does not activate the AI model.
