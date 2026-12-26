@@ -26,7 +26,7 @@ const validBody = {
 };
 
 test("rejects requests from an unapproved origin", async () => {
-  const response = await onRequestPost({ request: request(validBody, { origin: "https://attacker.example" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } } });
+  const response = await onRequestPost({ request: request(validBody, { origin: "https://attacker.example" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SECRET_KEY: "test-secret", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_VERIFY: async () => ({ success: true, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "eme_ai_chat" }), AI: { run: async () => ({ response: "no" }) } } });
   assert.equal(response.status, 403);
 });
 
@@ -88,7 +88,7 @@ test("rejects invalid message roles and oversized content", async () => {
 
 test("calls only the selected model with bounded output and returns its answer", async () => {
   let captured;
-  const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async (model, input) => { captured = { model, input }; return { response: "Real power is P = √3 V_L I_L cos φ." }; } } };
+  const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SECRET_KEY: "test-secret", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_VERIFY: async () => ({ success: true, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "eme_ai_chat" }), AI: { run: async (model, input) => { captured = { model, input }; return { response: "Real power is P = √3 V_L I_L cos φ." }; } } };
   const response = await onRequestPost({ request: request(validBody), env });
   const data = await response.json();
   assert.equal(response.status, 200);
@@ -124,4 +124,29 @@ test("answers preflight requests only for the approved origin", async () => {
   const response = await onRequestOptions({ request: request(null, { method: "OPTIONS" }), env: {} });
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+});
+
+test("rejects a missing Turnstile token before inference", async () => {
+  let calls = 0;
+  const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SECRET_KEY: "test-secret", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_VERIFY: async () => ({ success: true, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "eme_ai_chat" }), AI: { run: async () => { calls += 1; return { response: "no" }; } } };
+  const body = { ...validBody, turnstileToken: "" };
+  const response = await onRequestPost({ request: request(body), env });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "TURNSTILE_REQUIRED");
+  assert.equal(calls, 0);
+});
+
+test("rejects failed, wrong-host and wrong-action Turnstile validations", async () => {
+  for (const result of [
+    { success: false, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "eme_ai_chat" },
+    { success: true, hostname: "attacker.example", action: "eme_ai_chat" },
+    { success: true, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "other_action" },
+  ]) {
+    let calls = 0;
+    const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SECRET_KEY: "test-secret", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_VERIFY: async () => result, AI: { run: async () => { calls += 1; return { response: "no" }; } } };
+    const response = await onRequestPost({ request: request(validBody), env });
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).code, "TURNSTILE_FAILED");
+    assert.equal(calls, 0);
+  }
 });
