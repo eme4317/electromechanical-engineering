@@ -24,6 +24,7 @@ function request(body, options = {}) {
   return new Request("https://eme.test/api/ai/chat", init);
 }
 const validBody = {
+  turnstileToken: "test-turnstile-token",
   language: "en",
   messages: [{ role: "user", content: "Explain three-phase power." }],
 };
@@ -61,7 +62,7 @@ test("blocks AI inference on every deployment except the dedicated tutor branch"
 test("rejects lookalike Pages domains", async () => {
   const response = await onRequestPost({
     request: request(validBody, { origin: "https://evil-electromechanical-engineering.pages.dev" }),
-    env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } },
+    env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SECRET_KEY: "test-secret", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_VERIFY: async () => ({ success: true, hostname: "feature-eme-ai-tutor.electromechanical-engineering.pages.dev", action: "eme_ai_chat" }), AI: { run: async () => ({ response: "no" }) } },
   });
   assert.equal(response.status, 403);
 });
