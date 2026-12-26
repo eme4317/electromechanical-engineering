@@ -15,10 +15,7 @@ const enabledEnv = (run) => ({
 function makeRequest(body, requestOrigin = origin) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: {
-      "Origin": requestOrigin,
-      "Content-Type": "application/json"
-    },
+    headers: { Origin: requestOrigin, "Content-Type": "application/json" },
     body: JSON.stringify(body)
   });
 }
@@ -26,7 +23,7 @@ function makeRequest(body, requestOrigin = origin) {
 function makeRawRequest(raw, headers = {}) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { "Origin": origin, "Content-Type": "application/json", ...headers },
+    headers: { Origin: origin, "Content-Type": "application/json", ...headers },
     body: raw
   });
 }
@@ -59,14 +56,16 @@ test("preflight permits only the EME origin", async () => {
   assert.equal(denied.status, 403);
 });
 
-test("rejects a declared oversized body before reading or invoking the model", async () => {
-  let calls = 0;
-  const response = await onRequestPost({
-    request: makeRawRequest("{}", { "Content-Length": "16001" }),
-    env: enabledEnv(async () => { calls++; })
-  });
-  assert.equal(response.status, 413);
-  assert.equal(calls, 0);
+test("rejects malformed and oversized Content-Length before reading or invoking the model", async () => {
+  for (const [header, expectedStatus] of [["not-a-number", 400], ["16001", 413]]) {
+    let calls = 0;
+    const response = await onRequestPost({
+      request: makeRawRequest("{}", { "Content-Length": header }),
+      env: enabledEnv(async () => { calls++; })
+    });
+    assert.equal(response.status, expectedStatus);
+    assert.equal(calls, 0);
+  }
 });
 
 test("rejects an oversized streamed body even without a declared content length", async () => {
@@ -88,10 +87,47 @@ test("rejects an oversized streamed body even without a declared content length"
   assert.equal(calls, 0);
 });
 
-test("rejects malformed JSON without invoking the model", async () => {
+test("rejects non-JSON content types before reading the body", async () => {
   let calls = 0;
   const response = await onRequestPost({
+    request: makeRawRequest("{}", { "Content-Type": "text/plain" }),
+    env: enabledEnv(async () => { calls++; })
+  });
+  assert.equal(response.status, 415);
+  assert.equal(calls, 0);
+});
+
+test("rejects malformed JSON and invalid UTF-8 without invoking the model", async () => {
+  let calls = 0;
+  const malformed = await onRequestPost({
     request: makeRawRequest("{not json"),
+    env: enabledEnv(async () => { calls++; })
+  });
+  assert.equal(malformed.status, 400);
+
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array([0xff, 0xfe, 0xfd]));
+      controller.close();
+    }
+  });
+  const invalidUtf8 = await onRequestPost({
+    request: new Request(origin + "/api/ai-tutor", {
+      method: "POST",
+      headers: { Origin: origin, "Content-Type": "application/json" },
+      body,
+      duplex: "half"
+    }),
+    env: enabledEnv(async () => { calls++; })
+  });
+  assert.equal(invalidUtf8.status, 400);
+  assert.equal(calls, 0);
+});
+
+test("rejects empty request bodies without invoking the model", async () => {
+  let calls = 0;
+  const response = await onRequestPost({
+    request: makeRawRequest(""),
     env: enabledEnv(async () => { calls++; })
   });
   assert.equal(response.status, 400);
@@ -132,7 +168,7 @@ test("validates message count and per-message character limits", async () => {
 test("routes a valid model request through the configured AI Gateway with output cap", async () => {
   let captured;
   const response = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }] }),
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }]),
     env: enabledEnv(async (...args) => {
       captured = args;
       return { response: "Voltage is the electrical potential difference between two points." };
