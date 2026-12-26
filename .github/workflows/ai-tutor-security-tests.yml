@@ -1,0 +1,25 @@
+name: AI Tutor security tests
+
+on:
+  push:
+    branches:
+      - security/ai-tutor-visitor-limiter
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ai-tutor-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run AI Tutor API and limiter tests
+        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-limiter.test.mjs
