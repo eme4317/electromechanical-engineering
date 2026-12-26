@@ -181,6 +181,34 @@ test("fails closed when the per-visitor limiter binding is missing", async () =>
   assert.equal(calls, 0);
 });
 
+test("fails closed when limiter returns HTTP 200 but explicitly denies the visitor", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => Response.json({ allowed: false }) })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
+});
+
+test("fails closed when limiter returns malformed JSON with HTTP 200", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => new Response("not-json", { status: 200 }) })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
+});
+
 test("blocks a visitor after the limiter rejects the request", async () => {
   let calls = 0;
   const limiter = {
