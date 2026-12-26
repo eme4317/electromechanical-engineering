@@ -1,6 +1,6 @@
 # EME AI Tutor visitor limiter
 
-A private Durable Object namespace for the Pages Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP hash per 60 seconds. The raw IP is never stored; Pages hashes Cloudflare's edge-provided `CF-Connecting-IP` with SHA-256 and uses that digest as the Durable Object name.
+A private Durable Object namespace for the Pages Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP pseudonym per 60 seconds. The raw IP is never stored. Pages uses HMAC-SHA-256 with the secret `AI_TUTOR_IP_HASH_SECRET` to derive the Durable Object name, preventing straightforward guessing of visitor IPs from an unkeyed hash.
 
 ## Deploy
 
@@ -20,7 +20,7 @@ In Cloudflare Dashboard → Workers & Pages → Pages → `electromechanical-eng
 - Durable Object namespace: `VisitorRateLimiter` from Worker `eme-ai-tutor-limiter`
 - Configure it for Production (and Preview if desired).
 
-Redeploy Pages after adding the binding. Do not set `AI_TUTOR_ENABLED=true` as part of this setup. The API deliberately fails closed if this binding is missing.
+Add a Pages secret named `AI_TUTOR_IP_HASH_SECRET` containing at least 32 bytes of randomly generated secret material. Generate it with a trusted password manager; never commit it to Git or paste it into source code. Configure it for the same environments as the binding. Redeploy Pages after adding the binding and secret. Do not set `AI_TUTOR_ENABLED=true` as part of this setup. The API deliberately fails closed if the binding or secret is missing. Rotating this secret changes visitor identifiers and resets their rate-limit identity.
 
 ## Behavior and limitations
 
@@ -29,4 +29,4 @@ Redeploy Pages after adding the binding. Do not set `AI_TUTOR_ENABLED=true` as p
 - This is abuse friction, not user authentication or a guaranteed global spending cap.
 - Durable Object storage and requests have free allowances but can exceed free quotas; do not enable billing or upgrade. Keep the AI Tutor disabled unless the account's no-charge behavior is verified.
 - Requests are counted before inference. Rejected requests never reach Workers AI.
-- No raw IP, prompt, or conversation content is stored in the Durable Object.
+- No raw IP, prompt, or conversation content is stored in the Durable Object. The HMAC secret is held as a Pages secret, not in source control.
