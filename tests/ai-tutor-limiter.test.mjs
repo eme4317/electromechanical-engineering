@@ -12,7 +12,7 @@ function makeLimiter() {
     setAlarm: async (time) => alarms.push(time)
   };
   return {
-    limiter: new VisitorRateLimiter({ storage }, {}),
+    limiter: new VisitorRateLimiter({ storage, blockConcurrencyWhile: (callback) => callback() }, {}),
     values,
     alarms
   };
