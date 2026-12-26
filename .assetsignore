@@ -3,3 +3,7 @@ backend/
 migrations/
 tests/
 docs/
+functions/
+wrangler.toml
+.github/
+.assetsignore
