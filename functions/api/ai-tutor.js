@@ -91,7 +91,7 @@ export async function onRequestPost({ request, env }) {
     }, 503);
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().split(";")[0].trim().includes("application/json")) {
+  if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
     return json({ error: "Send a JSON request." }, 415);
   }
 
