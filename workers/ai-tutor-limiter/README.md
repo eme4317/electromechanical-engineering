@@ -28,5 +28,5 @@ Add a Pages secret named `AI_TUTOR_IP_HASH_SECRET` containing at least 32 bytes 
 - NAT/shared networks share a quota; mobile carrier IP changes can affect continuity.
 - This is abuse friction, not user authentication or a guaranteed global spending cap.
 - Durable Object storage and requests have free allowances but can exceed free quotas; do not enable billing or upgrade. Keep the AI Tutor disabled unless the account's no-charge behavior is verified.
-- Requests are counted before inference. Rejected requests never reach Workers AI.
+- Structurally invalid requests are rejected before they consume quota. Valid requests are counted by the Durable Object before inference; rate-limited requests never reach Workers AI.
 - No raw IP, prompt, or conversation content is stored in the Durable Object. The HMAC secret is held as a Pages secret, not in source control.
