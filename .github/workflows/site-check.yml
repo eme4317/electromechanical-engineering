@@ -223,7 +223,7 @@ jobs:
 
           def request(path, method="GET", body=None):
               data = None if body is None else json.dumps(body).encode("utf-8")
-              headers = {"User-Agent": "EME-AI-Tutor-preview-check/1.0"}
+              headers = {"User-Agent": "EME-AI-Tutor-preview-check/1.0", "Origin": base}
               if data is not None:
                   headers["Content-Type"] = "application/json"
               req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
