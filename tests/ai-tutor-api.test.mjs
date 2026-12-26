@@ -6,16 +6,21 @@ const source = await readFile(new URL("../functions/api/ai-tutor.js", import.met
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const { onRequestPost, onRequestOptions } = await import(moduleUrl);
 const origin = "https://electromechanical-engineering.pages.dev";
-const enabledEnv = (run) => ({
+const allowedLimiter = {
+  idFromName: (name) => name,
+  get: () => ({ fetch: async () => Response.json({ allowed: true }) })
+};
+const enabledEnv = (run, limiter = allowedLimiter) => ({
   AI_TUTOR_ENABLED: "true",
   AI_GATEWAY_ID: "eme-ai-gateway",
+  AI_TUTOR_LIMITER: limiter,
   AI: { run }
 });
 
 function makeRequest(body, requestOrigin = origin) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: requestOrigin, "Content-Type": "application/json" },
+    headers: { Origin: requestOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
     body: JSON.stringify(body)
   });
 }
@@ -23,7 +28,7 @@ function makeRequest(body, requestOrigin = origin) {
 function makeRawRequest(raw, headers = {}) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/json", ...headers },
+    headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
     body: raw
   });
 }
@@ -78,7 +83,7 @@ test("rejects an oversized streamed body even without a declared content length"
   });
   const request = new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/json" },
+    headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
     body,
     duplex: "half"
   });
@@ -114,7 +119,7 @@ test("rejects malformed JSON and invalid UTF-8 without invoking the model", asyn
   const invalidUtf8 = await onRequestPost({
     request: new Request(origin + "/api/ai-tutor", {
       method: "POST",
-      headers: { Origin: origin, "Content-Type": "application/json" },
+      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
       body,
       duplex: "half"
     }),
@@ -163,6 +168,46 @@ test("validates message count and per-message character limits", async () => {
     assert.equal(response.status, 400);
     assert.equal(calls, 0);
   }
+});
+
+
+test("fails closed when the per-visitor limiter binding is missing", async () => {
+  let calls = 0;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, undefined)
+  });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
+});
+
+test("blocks a visitor after the limiter rejects the request", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => new Response(JSON.stringify({ allowed: false }), {
+      status: 429, headers: { "retry-after": "37" }
+    }) })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "37");
+  assert.equal(calls, 0);
+});
+
+test("does not call inference if Cloudflare visitor IP is unavailable", async () => {
+  let calls = 0;
+  const request = new Request(origin + "/api/ai-tutor", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "Explain voltage." }] })
+  });
+  const response = await onRequestPost({ request, env: enabledEnv(async () => { calls++; }) });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
 });
 
 test("routes a valid model request through the configured AI Gateway with output cap", async () => {
