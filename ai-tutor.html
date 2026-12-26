@@ -60,7 +60,7 @@
         <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
         <div class="composer-row">
           <p class="hint" id="privacyHint">Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.</p>
-          <button id="sendButton" type="submit" disabled>Send (not enabled)</button>
+          <button id="sendButton" type="submit">Send</button>
         </div>
       </form>
     </section>
@@ -102,14 +102,30 @@
         $("privacyHint").textContent=c.privacy;$("sendButton").textContent=c.send;$("safetyNote").textContent=c.safety;
       }
       $("languageButton").addEventListener("click",()=>setLanguage(lang==="en"?"om":"en"));
+      const history=[];
       $("chatForm").addEventListener("submit",async event=>{
         event.preventDefault();
         const question=$("question").value.trim();
         if(!question)return;
-        const node=document.createElement("div");node.className="message user";node.textContent=question;$("messages").append(node);
-        $("question").value="";
-        const error=document.createElement("div");error.className="message assistant";error.textContent=copy[lang].error;$("messages").append(error);
+        const button=$("sendButton");
+        const userNode=document.createElement("div");userNode.className="message user";userNode.textContent=question;$("messages").append(userNode);
+        history.push({role:"user",content:question});
+        $("question").value="";button.disabled=true;button.textContent=lang==="en"?"Sending…":"Ergaa jira…";
+        const reply=document.createElement("div");reply.className="message assistant";reply.textContent=lang==="en"?"Connecting to the tutor…":"Gargaaraa waliin wal qunnamaa jira…";$("messages").append(reply);
         $("messages").scrollTop=$("messages").scrollHeight;
+        try{
+          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-8)})});
+          const data=await response.json();
+          if(!response.ok)throw new Error(data.error||copy[lang].error);
+          if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
+          reply.textContent=data.answer;history.push({role:"assistant",content:data.answer});
+        }catch(error){
+          reply.textContent=error.message||copy[lang].error;
+          history.pop();
+        }finally{
+          button.disabled=false;button.textContent=lang==="en"?"Send":"Ergi";
+          $("messages").scrollTop=$("messages").scrollHeight;
+        }
       });
       setLanguage("en");
     })();
