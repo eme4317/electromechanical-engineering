@@ -14,6 +14,7 @@ const enabledEnv = (run, limiter = allowedLimiter) => ({
   AI_TUTOR_ENABLED: "true",
   AI_GATEWAY_ID: "eme-ai-gateway",
   AI_TUTOR_LIMITER: limiter,
+  AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
   AI: { run }
 });
 
@@ -283,5 +284,18 @@ test("fails closed when the limiter service throws", async () => {
   });
   assert.equal(response.status, 503);
   assert.doesNotMatch(await response.text(), /limiter unavailable/);
+  assert.equal(calls, 0);
+});
+
+
+test("fails closed when the visitor IP HMAC secret is missing", async () => {
+  let calls = 0;
+  const env = enabledEnv(async () => { calls++; });
+  delete env.AI_TUTOR_IP_HASH_SECRET;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env
+  });
+  assert.equal(response.status, 503);
   assert.equal(calls, 0);
 });
