@@ -40,23 +40,23 @@
   <main class="tutor-shell">
     <header class="tutor-head">
       <h1 id="pageTitle" data-en="EME AI Tutor" data-om="Gargaaraa AI Barnootaa EME">EME AI Tutor</h1>
-      <p id="intro">Ask engineering questions, request step-by-step calculations, or review a topic.</p>
+      <p id="intro" data-en="Ask engineering questions, request step-by-step calculations, or review a topic." data-om="Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.">Ask engineering questions, request step-by-step calculations, or review a topic.</p>
       <div class="tutor-toolbar">
         <a href="index.html" id="homeLink">← Back to EME</a>
         <button class="language-switch language-button" id="languageButton" type="button" aria-label="Switch language">Afaan Oromoo</button>
       </div>
     </header>
 
-    <div class="status" id="status" role="status" aria-live="polite">
+    <div class="status" id="status" role="status" aria-live="polite" data-en="AI Tutor preview status" data-om="Haala agarsiisa gargaaraa AI">
       Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured.
     </div>
 
     <section class="chat-panel" aria-label="AI Tutor chat">
       <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
-        <div class="message assistant" id="welcome">Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.</div>
+        <div class="message assistant" id="welcome" data-en="Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet." data-om="Akkam! Yaad-rimeewwan injinariingii ibsuu fi shallaggii irratti si gargaaruu nan danda'a. Walitti hidhamiinsi AI ammallee hin banamne.">Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.</div>
       </div>
       <form class="composer" id="chatForm">
-        <label for="question" id="questionLabel">Your engineering question</label>
+        <label for="question" id="questionLabel" data-en="Your engineering question" data-om="Gaaffii injinariingii kee">Your engineering question</label>
         <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
         <div class="composer-row">
           <p class="hint" id="privacyHint">Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.</p>
@@ -65,7 +65,7 @@
       </form>
     </section>
 
-    <p class="notice" id="safetyNote">Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.</p>
+    <p class="notice" id="safetyNote" data-en="Learning support only." data-om="Deeggarsa barnootaa qofa.">Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.</p>
   </main>
 
   <script>
