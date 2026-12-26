@@ -64,7 +64,7 @@ test("rejects lookalike Pages domains", async () => {
 });
 
 test("returns a clear setup response when Workers AI is not bound", async () => {
-  const response = await onRequestPost({ request: request(validBody), env: {} });
+  const response = await onRequestPost({ request: request(validBody), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor" } });
   assert.equal(response.status, 503);
   assert.equal((await response.json()).code, "AI_NOT_CONFIGURED");
 });
