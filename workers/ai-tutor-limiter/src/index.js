@@ -27,9 +27,10 @@ export class VisitorRateLimiter {
       const now = Date.now();
       const currentWindow = Math.floor(now / WINDOW_MS);
       const stored = await this.ctx.storage.get("rate");
-      const state = stored?.window === currentWindow
-        ? stored
-        : { window: currentWindow, count: 0 };
+      const isNewWindow = stored?.window !== currentWindow;
+      const state = isNewWindow
+        ? { window: currentWindow, count: 0 }
+        : stored;
 
       if (state.count >= MAX_REQUESTS) {
         const retryAfter = Math.max(1, Math.ceil(((currentWindow + 1) * WINDOW_MS - now) / 1000));
@@ -41,7 +42,10 @@ export class VisitorRateLimiter {
 
       state.count += 1;
       await this.ctx.storage.put("rate", state);
-      await this.ctx.storage.setAlarm((currentWindow + 2) * WINDOW_MS);
+      // One alarm per active window is enough; avoid an extra SQLite write per request.
+      if (isNewWindow) {
+        await this.ctx.storage.setAlarm((currentWindow + 2) * WINDOW_MS);
+      }
 
       return Response.json(
         { allowed: true, remaining: MAX_REQUESTS - state.count },
@@ -51,7 +55,10 @@ export class VisitorRateLimiter {
   }
 
   async alarm() {
-    await this.ctx.storage.delete("rate");
+    // Serialize cleanup with fetch so an expiry alarm cannot delete a newer window.
+    await this.ctx.blockConcurrencyWhile(async () => {
+      await this.ctx.storage.delete("rate");
+    });
   }
 }
 
