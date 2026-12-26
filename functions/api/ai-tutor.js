@@ -132,6 +132,17 @@ export async function onRequestPost({ request, env }) {
     if (!limitResponse.ok) {
       return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
     }
+
+    // Fail closed: a successful HTTP status alone does not prove the visitor was allowed.
+    let limitResult;
+    try {
+      limitResult = await limitResponse.json();
+    } catch {
+      return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
+    if (limitResult?.allowed !== true) {
+      return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
   } catch {
     return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
   }
