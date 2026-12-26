@@ -49,6 +49,7 @@ test("rejects invalid actions and non-POST requests", async () => {
   }));
   assert.equal(method.status, 405);
   assert.equal(action.status, 400);
+  assert.equal(values.has("rate"), false);
 });
 
 test("alarm removes expired visitor counter state", async () => {
@@ -57,4 +58,32 @@ test("alarm removes expired visitor counter state", async () => {
   assert.equal(values.has("rate"), true);
   await limiter.alarm();
   assert.equal(values.has("rate"), false);
+});
+
+
+test("serializes concurrent requests so no more than five are accepted", async () => {
+  const values = new Map();
+  let queue = Promise.resolve();
+  const storage = {
+    get: async (key) => values.get(key),
+    put: async (key, value) => values.set(key, structuredClone(value)),
+    delete: async (key) => values.delete(key),
+    setAlarm: async () => {}
+  };
+  const ctx = {
+    storage,
+    blockConcurrencyWhile(callback) {
+      const result = queue.then(callback);
+      queue = result.catch(() => {});
+      return result;
+    }
+  };
+  const limiter = new VisitorRateLimiter(ctx, {});
+  const responses = await Promise.all(Array.from({ length: 30 }, () => check(limiter)));
+  const accepted = responses.filter(response => response.status === 200);
+  const rejected = responses.filter(response => response.status === 429);
+
+  assert.equal(accepted.length, 5);
+  assert.equal(rejected.length, 25);
+  assert.equal(values.get("rate").count, 5);
 });
