@@ -20,6 +20,8 @@ In Cloudflare Dashboard → Workers & Pages → Pages → `electromechanical-eng
 - Durable Object namespace: `VisitorRateLimiter` from Worker `eme-ai-tutor-limiter`
 - Configure it for Production (and Preview if desired).
 
+For Preview browser testing, configure a plain-text Pages variable `AI_TUTOR_ALLOWED_ORIGIN` with the exact origin of the Preview deployment (for example, `https://<deployment-id>.electromechanical-engineering.pages.dev`). Do not use `*` or a broad wildcard. Production defaults to `https://electromechanical-engineering.pages.dev` when this variable is unset; if you set it in Production, use that exact production origin.
+
 Add a Pages secret named `AI_TUTOR_IP_HASH_SECRET` containing at least 32 bytes of randomly generated secret material. Generate it with a trusted password manager; never commit it to Git or paste it into source code. Configure it for the same environments as the binding. Redeploy Pages after adding the binding and secret. Do not set `AI_TUTOR_ENABLED=true` as part of this setup. The API deliberately fails closed if the binding or secret is missing. Rotating this secret changes visitor identifiers and resets their rate-limit identity.
 
 ## Behavior and limitations
