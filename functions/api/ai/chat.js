@@ -92,6 +92,12 @@ export async function onRequestPost({ request, env }) {
   const origin = allowedOrigin(request, env);
   if (!origin) return json({ error: "Origin not allowed." }, 403);
 
+  // Preview bindings are shared across every Pages preview deployment. Fail closed
+  // unless this request is running on the dedicated AI Tutor feature branch.
+  if (env.CF_PAGES_BRANCH !== "feature/eme-ai-tutor") {
+    return json({ error: "The EME AI Tutor is not enabled for this deployment." }, 404, origin);
+  }
+
   if (!env.AI || typeof env.AI.run !== "function") {
     return json({
       error: "The EME AI service has not been activated yet.",
