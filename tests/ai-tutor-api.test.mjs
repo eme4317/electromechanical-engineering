@@ -11,11 +11,12 @@ const allowedLimiter = {
   get: () => ({ fetch: async () => Response.json({ allowed: true }) })
 };
 const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
-const enabledEnv = (run, limiter = allowedLimiter) => ({
-  CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter",
+const enabledEnv = (run, limiter = allowedLimiter, environment = "production") => ({
+  CF_PAGES_BRANCH: environment === "preview" ? "security/ai-tutor-visitor-limiter" : "main",
   CF_PAGES_URL: previewOrigin,
   AI_TUTOR_ENABLED: "true",
-  AI_TUTOR_PREVIEW_ENABLED: "true",
+  AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
+  AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
   AI_GATEWAY_ID: "eme-ai-gateway",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
@@ -81,7 +82,7 @@ test("preflight permits the exact production origin or current Preview deploymen
 test("Preview inference uses only its exact current deployment origin", async () => {
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
-    env: enabledEnv(async () => ({ response: "Voltage is potential difference." }))
+    env: enabledEnv(async () => ({ response: "Voltage is potential difference." }), allowedLimiter, "preview")
   });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), previewOrigin);
