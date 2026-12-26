@@ -55,11 +55,46 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
   assert.equal(calls, 0);
 });
 
-test("preflight permits only the EME origin", async () => {
-  const allowed = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }) });
-  const denied = await onRequestOptions({ request: new Request(origin, { headers: { Origin: "https://example.com" } }) });
-  assert.equal(allowed.status, 204);
+test("preflight permits only the configured environment origin", async () => {
+  const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
+  const allowedProduction = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: origin } }),
+    env: {}
+  });
+  const allowedPreview = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: previewOrigin } }),
+    env: { AI_TUTOR_ALLOWED_ORIGIN: previewOrigin }
+  });
+  const denied = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: "https://example.com" } }),
+    env: { AI_TUTOR_ALLOWED_ORIGIN: previewOrigin }
+  });
+  assert.equal(allowedProduction.status, 204);
+  assert.equal(allowedPreview.status, 204);
+  assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
   assert.equal(denied.status, 403);
+});
+
+test("Preview inference uses only its explicitly configured origin", async () => {
+  const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
+    env: {
+      ...enabledEnv(async () => ({ response: "Voltage is potential difference." })),
+      AI_TUTOR_ALLOWED_ORIGIN: previewOrigin
+    }
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), previewOrigin);
+
+  const wrongOrigin = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
+    env: {
+      ...enabledEnv(async () => ({ response: "Should not run." })),
+      AI_TUTOR_ALLOWED_ORIGIN: previewOrigin
+    }
+  });
+  assert.equal(wrongOrigin.status, 403);
 });
 
 test("rejects malformed and oversized Content-Length before reading or invoking the model", async () => {
