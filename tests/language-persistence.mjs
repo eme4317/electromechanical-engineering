@@ -37,7 +37,7 @@ try {
     }
     await oromoButton.click();
     try {
-      await page.waitForFunction(() => document.documentElement.lang === "om", { timeout: 4000 });
+      await page.waitForFunction(() => document.documentElement.lang === "om", null, { timeout: 4000 });
     } catch {
       failures.push(item.path + ": switching to Afaan Oromoo did not update the document language");
       continue;
@@ -64,7 +64,7 @@ try {
 
     await page.locator(item.english).first().click();
     try {
-      await page.waitForFunction(() => document.documentElement.lang === "en", { timeout: 4000 });
+      await page.waitForFunction(() => document.documentElement.lang === "en", null, { timeout: 4000 });
     } catch {
       failures.push(item.path + ": switching back to English failed");
       continue;
