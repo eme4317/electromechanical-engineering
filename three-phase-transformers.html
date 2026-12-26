@@ -989,8 +989,6 @@ function setLanguage(language) {
     voltageDiagram.setAttribute("aria-label", isOromo
       ? "Walbira qabuu voolteejii jalqabaa fi lammaffaa"
       : "Primary and secondary voltage comparison");
-    // SVG's hidden attribute is not consistently reflected by browser
-    // visibility APIs; explicitly switch the chart's SVG text labels.
     voltageDiagram.querySelectorAll("tspan.en").forEach(element => {
       if (isOromo) element.setAttribute("hidden", "");
       else element.removeAttribute("hidden");
