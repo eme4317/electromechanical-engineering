@@ -145,17 +145,21 @@ export async function onRequestPost({ request, env }) {
 
   let verification;
   try {
-    const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        secret: env.TURNSTILE_SECRET_KEY,
-        response: turnstileToken,
-        remoteip: request.headers.get("CF-Connecting-IP") || undefined,
-      }),
-    });
-    if (!verifyResponse.ok) throw new Error("Turnstile verification service unavailable");
-    verification = await verifyResponse.json();
+    if (typeof env.TURNSTILE_VERIFY === "function") {
+      verification = await env.TURNSTILE_VERIFY(turnstileToken, request);
+    } else {
+      const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: turnstileToken,
+          remoteip: request.headers.get("CF-Connecting-IP") || undefined,
+        }),
+      });
+      if (!verifyResponse.ok) throw new Error("Turnstile verification service unavailable");
+      verification = await verifyResponse.json();
+    }
   } catch {
     return json({ error: "Security verification is temporarily unavailable. Please try again.", code: "TURNSTILE_UNAVAILABLE" }, 503, origin);
   }
