@@ -84,7 +84,7 @@ try {
     failures.forEach(item => console.error(" - " + item));
     process.exitCode = 1;
   } else {
-    console.log("EME bilingual language checks passed: 14 page types, English default, Afaan Oromoo switching, content visibility and cross-reload preference persistence.");
+    console.log("EME bilingual language checks passed: 15 page types, English default, Afaan Oromoo switching, content visibility and cross-reload preference persistence.");
   }
 } finally {
   await browser.close();
