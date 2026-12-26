@@ -91,6 +91,35 @@ export async function onRequestPost({ request, env }) {
     }, 503);
   }
 
+  if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
+    return json({ error: "Send a JSON request." }, 415);
+  }
+
+  const parsed = await readLimitedJson(request);
+  if (parsed.error) return json({ error: parsed.error }, parsed.status);
+  const payload = parsed.payload;
+
+  if (!Array.isArray(payload?.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES) {
+    return json({ error: "Please send up to eight recent messages." }, 400);
+  }
+
+  const messages = [];
+  for (let index = 0; index < payload.messages.length; index++) {
+    const item = payload.messages[index];
+    const expectedRole = index % 2 === 0 ? "user" : "assistant";
+    if (!item || item.role !== expectedRole ||
+        typeof item.content !== "string" ||
+        item.content.trim().length < 1 ||
+        item.content.length > MAX_MESSAGE_CHARS) {
+      return json({ error: "Messages must alternate between user and assistant, start with a user message, and stay within the length limit." }, 400);
+    }
+    messages.push({ role: item.role, content: item.content.trim() });
+  }
+
+  if (messages[messages.length - 1].role !== "user") {
+    return json({ error: "Your latest message must be a question." }, 400);
+  }
+
   // Per-visitor protection must be available before any model inference.
   // Cloudflare sets CF-Connecting-IP at its edge; never trust a client-supplied identity.
   if (!env.AI_TUTOR_LIMITER || typeof env.AI_TUTOR_LIMITER.idFromName !== "function") {
@@ -153,35 +182,6 @@ export async function onRequestPost({ request, env }) {
     }
   } catch {
     return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
-  }
-
-  if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
-    return json({ error: "Send a JSON request." }, 415);
-  }
-
-  const parsed = await readLimitedJson(request);
-  if (parsed.error) return json({ error: parsed.error }, parsed.status);
-  const payload = parsed.payload;
-
-  if (!Array.isArray(payload?.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES) {
-    return json({ error: "Please send up to eight recent messages." }, 400);
-  }
-
-  const messages = [];
-  for (let index = 0; index < payload.messages.length; index++) {
-    const item = payload.messages[index];
-    const expectedRole = index % 2 === 0 ? "user" : "assistant";
-    if (!item || item.role !== expectedRole ||
-        typeof item.content !== "string" ||
-        item.content.trim().length < 1 ||
-        item.content.length > MAX_MESSAGE_CHARS) {
-      return json({ error: "Messages must alternate between user and assistant, start with a user message, and stay within the length limit." }, 400);
-    }
-    messages.push({ role: item.role, content: item.content.trim() });
-  }
-
-  if (messages[messages.length - 1].role !== "user") {
-    return json({ error: "Your latest message must be a question." }, 400);
   }
 
   if (!env.AI || typeof env.AI.run !== "function") {
