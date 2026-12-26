@@ -27,9 +27,9 @@ Independent checks are added in `tests/technical-calculation-audit.mjs` and incl
 | Induction motor | 50 Hz, 4 poles | Synchronous speed = 1,500 rpm |
 | Induction motor | 1,440 rpm at 1,500 rpm synchronous speed | Slip = 4% |
 | Motor shaft | 7.5 kW at 1,440 rpm | Torque ≈ 49.7 N·m |
-| Three-phase motor | 400 V, 12 A, PF 0.85 | Input power ≈ 7.06 kW |
-| Three-phase motor | 90% efficiency | Output power ≈ 6.35 kW |
-| Three-phase motor | Output 6.35 kW at 1,440 rpm | Torque ≈ 42.1 N·m |
+| Three-phase motor | 400 V, 12 A, PF 0.85 | Input power ≈ 7.07 kW |
+| Three-phase motor | 90% efficiency | Output power ≈ 6.36 kW |
+| Three-phase motor | Output 6.36 kW at 1,440 rpm | Torque ≈ 42.2 N·m |
 | Transformer | 400 V star line voltage | Phase voltage ≈ 230.9 V |
 | Transformer | 100 kVA, 11 kV / 400 V | Line currents ≈ 5.25 A / 144.3 A |
 | Star-delta starter | 400 V line voltage in star | Winding phase voltage ≈ 230.9 V |
