@@ -269,3 +269,19 @@ test("returns a safe error when the model throws or returns no answer", async ()
   });
   assert.equal(empty.status, 502);
 });
+
+
+test("fails closed when the limiter service throws", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => { throw new Error("limiter unavailable"); } })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.doesNotMatch(await response.text(), /limiter unavailable/);
+  assert.equal(calls, 0);
+});
