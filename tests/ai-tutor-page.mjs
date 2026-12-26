@@ -24,7 +24,7 @@ try {
   await page.locator("[data-prompt-en]").first().click();
   if (!(await page.locator("#questionInput").inputValue()).includes("three-phase induction motor")) failures.push("Suggested question did not populate the composer.");
 
-  await page.route("**/api/ai/chat", async route => {
+  await page.route("**/api/ai/chat", async route => {\n    const submitted = route.request().postDataJSON();\n    if (submitted.turnstileToken !== "test-turnstile-token") failures.push("AI Tutor did not submit the verified Turnstile token.");
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -50,7 +50,8 @@ try {
   await browser.close();
 }
 if (failures.length) {
-  console.error(failures.join("\n"));
+  console.error(failures.join("
+"));
   process.exit(1);
 }
 console.log("EME AI Tutor page, language, chat, safe rendering and responsive checks passed.");
