@@ -12,6 +12,8 @@
   var clear=document.getElementById("clearChat");
   var history=[];
   var busy=false;
+  var turnstileToken="";
+  var turnstileWidget=null;
   function lang(){return document.documentElement.lang==="om"?"om":"en";}
   function words(en,om){return lang()==="om"?om:en;}
   function setText(el,en,om){if(el)el.textContent=words(en,om);}
@@ -58,7 +60,9 @@
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({messages:history.slice(-8),language:lang(),turnstileToken:turnstileToken})
       });
-      var data=await response.json().catch(function(){return {};});\n      turnstileToken="";\n      if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);
+      var data=await response.json().catch(function(){return {};});
+      turnstileToken="";
+      if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);
       if(!response.ok){
         var error=new Error(data.error||words("The AI service is not available yet.","Tajaajilli AI ammaaf hin jiru."));
         error.code=data.code||"AI_REQUEST_FAILED";
