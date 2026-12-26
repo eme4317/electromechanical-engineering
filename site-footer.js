@@ -6,6 +6,8 @@
     savedLanguage=window.localStorage.getItem("eme-language")==="om"?"om":"en";
   }catch(error){}
   document.documentElement.lang=savedLanguage;
+  // Let page-specific language controllers refresh titles, diagrams and other custom UI.
+  try{if(typeof window.setLanguage==="function")window.setLanguage(savedLanguage);}catch(error){}
   var footer=document.querySelector("footer");
   if(!footer){footer=document.createElement("footer");document.body.appendChild(footer);}
   footer.className="site-footer eme-global-footer";
