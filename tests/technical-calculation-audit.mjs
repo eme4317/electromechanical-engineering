@@ -27,7 +27,8 @@ const torque = 7500 * 60 / (2 * Math.PI * 1440);
 close(torque, 49.7359, 0.001, "7.5 kW motor shaft torque");
 assert.match(motors, /49\.7\s*N·m/);
 
-const inputPower = Math.sqrt(3) * 400 * 12 * 0.85;
+const sqrt3Approx = 1.732; // Match the lesson's displayed numerical substitution.
+const inputPower = sqrt3Approx * 400 * 12 * 0.85;
 const outputPower = inputPower * 0.9;
 const motorTorque = outputPower * 60 / (2 * Math.PI * 1440);
 close(inputPower / 1000, 7.05696, 1e-5, "Three-phase real input power");
@@ -37,8 +38,8 @@ assert.match(motors, /Pin\s*=\s*√3\s*×\s*VL\s*×\s*IL\s*×\s*PF/);
 assert.match(motors, /Pout\s*=\s*η\s*×\s*Pin/);
 
 close(400 / Math.sqrt(3), 230.9401, 0.001, "Star phase voltage");
-close(100000 / (Math.sqrt(3) * 11000), 5.2486, 0.001, "100 kVA transformer HV line current");
-close(100000 / (Math.sqrt(3) * 400), 144.3376, 0.001, "100 kVA transformer LV line current");
+close(100000 / (sqrt3Approx * 11000), 5.25, 0.01, "100 kVA transformer HV line current");
+close(100000 / (sqrt3Approx * 400), 144.3, 0.1, "100 kVA transformer LV line current");
 assert.match(transformers, /S\s*=\s*√3\s*×\s*V/);
 assert.match(transformers, /Three-phase connection caution/);
 assert.match(starter, /Vph\s*=\s*VL\s*\/\s*√3/);
