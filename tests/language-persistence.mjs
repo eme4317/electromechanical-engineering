@@ -15,7 +15,8 @@ const cases = [
   { path: "/about.html", oromo: "#oromoBtn", english: "#englishBtn" },
   { path: "/privacy.html", oromo: "#omBtn", english: "#enBtn" },
   { path: "/learning-store.html", oromo: "#lang", english: "#lang" },
-  { path: "/learning-system.html", oromo: "#systemLanguageToggle", english: "#systemLanguageToggle" }
+  { path: "/learning-system.html", oromo: "#systemLanguageToggle", english: "#systemLanguageToggle" },
+  { path: "/level-1-engineering-foundations.html", oromo: "[data-curriculum-language-toggle]", english: "[data-curriculum-language-toggle]" }
 ];
 
 const failures = [];
