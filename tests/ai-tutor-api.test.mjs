@@ -31,10 +31,10 @@ function makeRequest(body, requestOrigin = origin) {
   });
 }
 
-function makeRawRequest(raw, headers = {}) {
+function makeRawRequest(raw, headers = {}, requestOrigin = origin) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    headers: { Origin: requestOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
     body: raw
   });
 }
@@ -89,7 +89,7 @@ test("Preview inference uses only its exact current deployment origin", async ()
 
   const wrongOrigin = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
-    env: enabledEnv(async () => ({ response: "Should not run." }))
+    env: enabledEnv(async () => ({ response: "Should not run." }), allowedLimiter, "preview")
   });
   assert.equal(wrongOrigin.status, 403);
 });
@@ -369,22 +369,22 @@ test("validates requests before consuming visitor quota and checks limiter befor
     }
   });
   const invalidRequests = [
-    makeRawRequest("{}", { "Content-Type": "text/plain" }),
-    makeRawRequest("{not json"),
-    makeRawRequest("{}", { "Content-Length": "not-a-number" }),
-    makeRawRequest("{}", { "Content-Length": "16001" }),
-    makeRawRequest(""),
-    makeRequest({ messages: [{ role: "assistant", content: "invalid first role" }] }),
-    makeRequest({ messages: Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })) }),
+    makeRawRequest("{}", { "Content-Type": "text/plain" }, previewOrigin),
+    makeRawRequest("{not json", {}, previewOrigin),
+    makeRawRequest("{}", { "Content-Length": "not-a-number" }, previewOrigin),
+    makeRawRequest("{}", { "Content-Length": "16001" }, previewOrigin),
+    makeRawRequest("", {}, previewOrigin),
+    makeRequest({ messages: [{ role: "assistant", content: "invalid first role" }] }, previewOrigin),
+    makeRequest({ messages: Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })) }, previewOrigin),
     new Request(origin + "/api/ai-tutor", {
       method: "POST",
-      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      headers: { Origin: previewOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
       body: oversizedBody,
       duplex: "half"
     }),
     new Request(origin + "/api/ai-tutor", {
       method: "POST",
-      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      headers: { Origin: previewOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
       body: invalidUtf8Body,
       duplex: "half"
     })
