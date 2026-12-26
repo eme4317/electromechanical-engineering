@@ -41,6 +41,10 @@ The calculations use the assumptions stated in the lessons: balanced three-phase
 
 ## Technical observations
 
+### Correction made on this review branch
+
+The motor lesson's balanced three-phase worked example originally rounded its input power, output power and torque to 7.06 kW, 6.35 kW and 42.1 N·m. Recalculation using the lesson's stated 1.732 approximation gives 7.06656 kW, 6.359904 kW and 42.1754 N·m. The lesson now reports 7.07 kW, 6.36 kW and 42.2 N·m, and the automated test asserts these corrected values. This correction is not yet in the Production branch.
+
 ### Sound practices observed
 
 - Motor lesson distinguishes synchronous speed from loaded induction-motor rotor speed, explains slip, gives consistent SI units and states the assumptions for its balanced three-phase input-power example.
