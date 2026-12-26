@@ -2,7 +2,8 @@
 
 ## What is included
 - `ai-tutor.html`, `ai-tutor.css`, and `ai-tutor.js`: responsive, English-first / Afaan Oromoo chat interface. The page uses the shared `site-language.js` controller so the language toggle, saved preference, translated labels and question placeholder stay synchronized.
-- `functions/api/ai/chat.js`: Cloudflare Pages Function at `/api/ai/chat`; the model call and Turnstile Siteverify check stay server-side.\n- `functions/api/ai/config.js`: exposes only the public Turnstile site key on the dedicated AI Tutor Preview branch.
+- `functions/api/ai/chat.js`: Cloudflare Pages Function at `/api/ai/chat`; the model call and Turnstile Siteverify check stay server-side.
+- `functions/api/ai/config.js`: exposes only the public Turnstile site key on the dedicated AI Tutor Preview branch.
 - `tests/ai-tutor.test.mjs`: request validation, origin, setup, model-call and failure tests.
 
 ## AI provider and cost guardrail
