@@ -56,9 +56,9 @@
       var response=await fetch("/api/ai/chat",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({messages:history.slice(-8),language:lang()})
+        body:JSON.stringify({messages:history.slice(-8),language:lang(),turnstileToken:turnstileToken})
       });
-      var data=await response.json().catch(function(){return {};});
+      var data=await response.json().catch(function(){return {};});\n      turnstileToken="";\n      if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);
       if(!response.ok){
         var error=new Error(data.error||words("The AI service is not available yet.","Tajaajilli AI ammaaf hin jiru."));
         error.code=data.code||"AI_REQUEST_FAILED";
@@ -116,6 +116,37 @@
     input.placeholder=words("Ask an engineering question…","Gaaffii injinariingii gaafadhu…");
   }
   updatePlaceholder();
+
+  async function setupTurnstile(){
+    try{
+      var configResponse=await fetch("/api/ai/config",{cache:"no-store"});
+      if(!configResponse.ok)throw new Error("Security verification is not configured.");
+      var config=await configResponse.json();
+      if(!config.siteKey)throw new Error("Security verification is not configured.");
+      var widget=document.getElementById("turnstileWidget");
+      if(!widget)return;
+      widget.hidden=false;
+      await new Promise(function(resolve,reject){
+        if(window.turnstile){resolve();return;}
+        var script=document.createElement("script");
+        script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async=true;script.defer=true;
+        script.onload=resolve;script.onerror=reject;
+        document.head.appendChild(script);
+      });
+      turnstileWidget=window.turnstile.render(widget,{
+        sitekey:config.siteKey,
+        action:"eme_ai_chat",
+        theme:"auto",
+        callback:function(token){turnstileToken=token;},
+        "expired-callback":function(){turnstileToken="";},
+        "error-callback":function(){turnstileToken="";setStatus("Security verification failed to load. Refresh the page and try again.","Mirkaneessi nageenyaa hin fe'amne. Fuula haaromsiitii irra deebi'ii yaali.",false);}
+      });
+    }catch(error){
+      setStatus("Security verification is not configured yet. The AI Tutor remains disabled until it is safely set up.","Mirkaneessi nageenyaa amma hin qophoofne. Gorsaan AI hanga sirnaan qophaa'utti cufaa dha.",false);
+    }
+  }
+  setupTurnstile();
   if(typeof MutationObserver!=="undefined"){
     var languageObserver=new MutationObserver(updatePlaceholder);
     languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
