@@ -23,29 +23,31 @@ export class VisitorRateLimiter {
       return Response.json({ error: "Invalid request." }, { status: 400 });
     }
 
-    const now = Date.now();
-    const currentWindow = Math.floor(now / WINDOW_MS);
-    const stored = await this.ctx.storage.get("rate");
-    const state = stored?.window === currentWindow
-      ? stored
-      : { window: currentWindow, count: 0 };
+    return this.ctx.blockConcurrencyWhile(async () => {
+      const now = Date.now();
+      const currentWindow = Math.floor(now / WINDOW_MS);
+      const stored = await this.ctx.storage.get("rate");
+      const state = stored?.window === currentWindow
+        ? stored
+        : { window: currentWindow, count: 0 };
 
-    if (state.count >= MAX_REQUESTS) {
-      const retryAfter = Math.max(1, Math.ceil(((currentWindow + 1) * WINDOW_MS - now) / 1000));
+      if (state.count >= MAX_REQUESTS) {
+        const retryAfter = Math.max(1, Math.ceil(((currentWindow + 1) * WINDOW_MS - now) / 1000));
+        return Response.json(
+          { allowed: false, retryAfter },
+          { status: 429, headers: { "retry-after": String(retryAfter), "cache-control": "no-store" } }
+        );
+      }
+
+      state.count += 1;
+      await this.ctx.storage.put("rate", state);
+      await this.ctx.storage.setAlarm((currentWindow + 2) * WINDOW_MS);
+
       return Response.json(
-        { allowed: false, retryAfter },
-        { status: 429, headers: { "retry-after": String(retryAfter), "cache-control": "no-store" } }
+        { allowed: true, remaining: MAX_REQUESTS - state.count },
+        { headers: { "cache-control": "no-store" } }
       );
-    }
-
-    state.count += 1;
-    await this.ctx.storage.put("rate", state);
-    await this.ctx.storage.setAlarm((currentWindow + 2) * WINDOW_MS);
-
-    return Response.json(
-      { allowed: true, remaining: MAX_REQUESTS - state.count },
-      { headers: { "cache-control": "no-store" } }
-    );
+    });
   }
 
   async alarm() {
