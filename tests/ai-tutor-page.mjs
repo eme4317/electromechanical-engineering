@@ -6,6 +6,8 @@ const failures = [];
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 820 } });
   page.on("pageerror", error => failures.push("AI Tutor browser error: " + error.message));
+  await page.route("**/api/ai/config", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ siteKey: "test-site-key" }) }));
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js**", route => route.fulfill({ status: 200, contentType: "application/javascript", body: "window.turnstile={render:function(el,opts){setTimeout(function(){opts.callback('test-turnstile-token');},0);return 'test-widget';},reset:function(){}};" }));
   await page.goto(base + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
   if (!(await page.title()).includes("EME AI Tutor")) failures.push("AI Tutor page title is missing.");
   if (!(await page.locator("#chatForm").count())) failures.push("AI Tutor chat form did not render.");
