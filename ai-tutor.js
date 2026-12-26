@@ -138,8 +138,8 @@
         sitekey:config.siteKey,
         action:"eme_ai_chat",
         theme:"auto",
-        callback:function(token){turnstileToken=token;},
-        "expired-callback":function(){turnstileToken="";},
+        callback:function(token){turnstileToken=token;widget.setAttribute("data-verified","true");},
+        "expired-callback":function(){turnstileToken="";widget.removeAttribute("data-verified");},
         "error-callback":function(){turnstileToken="";setStatus("Security verification failed to load. Refresh the page and try again.","Mirkaneessi nageenyaa hin fe'amne. Fuula haaromsiitii irra deebi'ii yaali.",false);}
       });
     }catch(error){
