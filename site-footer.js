@@ -50,19 +50,31 @@
   updateFooterLanguage();
   function syncLanguageButtons(){
     var language=document.documentElement.lang==="om"?"om":"en";
-    document.querySelectorAll("button").forEach(function(button){
-      if(button.matches("#languageToggle,#systemLanguageToggle,#language,#languageBtn,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.language-button,.eme-auto-language-toggle")){
-        button.textContent=language==="en"?"Afaan Oromoo":"English";
-        button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
-        button.setAttribute("aria-pressed",language==="om"?"true":"false");
-      }
+    var toggleSelector="#languageToggle,#systemLanguageToggle,#language,#languageBtn,#lang,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.lang,.language-button,.eme-auto-language-toggle";
+    document.querySelectorAll(toggleSelector).forEach(function(button){
+      button.textContent=language==="en"?"Afaan Oromoo":"English";
+      button.setAttribute("aria-label",language==="en"?"Switch to Afaan Oromoo":"Switch to English");
+      button.setAttribute("aria-pressed",language==="om"?"true":"false");
     });
+    var englishButtons=document.querySelectorAll("#enBtn,#englishBtn,#englishButton");
+    var oromoButtons=document.querySelectorAll("#omBtn,#oromoBtn,#oromoButton");
+    englishButtons.forEach(function(button){
+      button.classList.toggle("active",language==="en");
+      button.setAttribute("aria-pressed",language==="en"?"true":"false");
+    });
+    oromoButtons.forEach(function(button){
+      button.classList.toggle("active",language==="om");
+      button.setAttribute("aria-pressed",language==="om"?"true":"false");
+    });
+  }
+  function saveLanguagePreference(){
+    try{window.localStorage.setItem("eme-language",document.documentElement.lang==="om"?"om":"en");}catch(error){}
   }
   document.addEventListener("click",function(event){
     var button=event.target.closest&&event.target.closest("button");
     if(!button)return;
-    if(button.matches("#languageToggle,#systemLanguageToggle,#language,#languageBtn,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.language-button,.eme-auto-language-toggle")){
-      try{window.localStorage.setItem("eme-language",document.documentElement.lang==="om"?"om":"en");}catch(error){}
+    if(button.matches("#languageToggle,#systemLanguageToggle,#language,#languageBtn,#lang,#enBtn,#omBtn,#englishBtn,#oromoBtn,#englishButton,#oromoButton,[data-site-language-toggle],[data-curriculum-language-toggle],.lang-btn,.lang,.language-button,.eme-auto-language-toggle")){
+      saveLanguagePreference();
     }
   });
   function syncBilingualContent(){
@@ -75,14 +87,17 @@
     updateFooterLanguage();
     syncLanguageButtons();
   }
-  new MutationObserver(syncBilingualContent).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(function(){
+    saveLanguagePreference();
+    syncBilingualContent();
+  }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   syncBilingualContent();
   syncLanguageButtons();
   var header=document.querySelector("header");
   var headerNav=header&&header.querySelector("nav");
   var languageContainer=headerNav||(header&&(header.querySelector(".top")||header));
   var bilingualContent=(document.querySelector(".en")&&document.querySelector(".om"))||document.querySelector("[data-en][data-om]");
-  var existingLanguageButton=!!document.querySelector("[data-curriculum-language-toggle],[data-site-language-toggle],#language,#languageBtn,#systemLanguageToggle")||(header&&Array.from(header.querySelectorAll("button")).some(function(btn){
+  var existingLanguageButton=!!document.querySelector("[data-curriculum-language-toggle],[data-site-language-toggle],#language,#languageBtn,#lang,#systemLanguageToggle,#enBtn,#omBtn,#englishBtn,#oromoBtn,#englishButton,#oromoButton")||(header&&Array.from(header.querySelectorAll("button")).some(function(btn){
     return /afaan\s*oromoo|switch language|english|language/i.test(btn.textContent+" "+btn.id+" "+btn.className);
   }));
   if(languageContainer&&bilingualContent&&!existingLanguageButton){
