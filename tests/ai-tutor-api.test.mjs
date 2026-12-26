@@ -397,7 +397,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
   assert.deepEqual(events, [], "invalid requests must not consume visitor quota or invoke inference");
 
   const validResponse = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
     env
   });
   assert.equal(validResponse.status, 200);
