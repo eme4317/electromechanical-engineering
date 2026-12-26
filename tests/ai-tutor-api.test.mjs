@@ -175,7 +175,7 @@ test("fails closed when the per-visitor limiter binding is missing", async () =>
   let calls = 0;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
-    env: enabledEnv(async () => { calls++; }, undefined)
+    env: enabledEnv(async () => { calls++; }, null)
   });
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
