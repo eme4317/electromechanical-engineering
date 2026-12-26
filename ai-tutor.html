@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn electromechanical engineering with the EME AI Tutor. Ask questions about electrical, mechanical, automation and maintenance topics.">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>EME AI Tutor | Electromechanical Engineering</title>
+  <link rel="canonical" href="https://electromechanical-engineering.pages.dev/ai-tutor.html">
+  <link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai-tutor.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to main content" data-om="Gara qabiyyee ijoo darbi">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap ai-header">
+    <a class="brand" href="index.html" aria-label="EME homepage">
+      <img class="brand-mark" src="images/eme-logo.svg" alt="" width="48" height="48">
+      <span><strong>EME |</strong><br>Electromechanical</span>
+    </a>
+    <nav class="ai-nav" aria-label="Main navigation">
+      <a href="index.html" data-en="Home" data-om="Mana">Home</a>
+      <a href="learning-hub.html" data-en="Learning Hub" data-om="Wiirtuu Barnootaa">Learning Hub</a>
+      <a href="engineering-calculators.html" data-en="Calculators" data-om="Shallaggii">Calculators</a>
+      <button id="language" class="language-button" data-site-language-toggle type="button">Afaan Oromoo</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="ai-main">
+  <section class="ai-intro">
+    <div class="wrap">
+      <p class="ai-eyebrow" data-en="Learn · Build · Maintain" data-om="Baradhu · Ijaari · Suphi">Learn · Build · Maintain</p>
+      <h1 data-en="Meet the EME AI Tutor" data-om="Gorsaa AI EME waliin wal baradhu">Meet the EME AI Tutor</h1>
+      <p class="ai-lead" data-en="Ask engineering questions and learn through clear explanations, worked examples and practical reasoning." data-om="Gaaffilee injinariingii gaafadhu; ibsa ifaa, fakkeenya furmaata qabu fi yaada hojii qabatamaa irraa baradhu.">Ask engineering questions and learn through clear explanations, worked examples and practical reasoning.</p>
+      <div class="ai-promise">
+        <span aria-hidden="true">✓</span>
+        <span data-en="English first · Afaan Oromoo available · Designed for learning" data-om="Afaan Ingilizii jalqaba · Afaan Oromoo ni jira · Barachuuf kan qophaa'e">English first · Afaan Oromoo available · Designed for learning</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap ai-workspace" aria-label="AI Tutor workspace">
+    <aside class="ai-sidebar">
+      <div class="ai-status-card">
+        <span class="ai-status-dot" id="serviceDot" aria-hidden="true"></span>
+        <div>
+          <strong id="serviceStatus" data-en="Setup pending" data-om="Qophiin eegamaa jira">Setup pending</strong>
+          <p id="serviceDescription" data-en="The tutor interface is ready. The secure AI service still needs its Cloudflare binding." data-om="Fuulli gorsaa qophaa'eera. Tajaajilli AI nageenya qabu binding Cloudflare isaa barbaada.">The tutor interface is ready. The secure AI service still needs its Cloudflare binding.</p>
+        </div>
+      </div>
+      <h2 data-en="What can I help with?" data-om="Maal irratti si gargaaruu?">What can I help with?</h2>
+      <ul class="ai-capabilities">
+        <li data-en="Electrical machines and power" data-om="Maashinoota elektirikii fi humna">Electrical machines and power</li>
+        <li data-en="Mechanical systems and fluids" data-om="Sirnoota makaanikaa fi dhangala'oo">Mechanical systems and fluids</li>
+        <li data-en="Automation, PLCs and control" data-om="Automation, PLC fi to'annoo">Automation, PLCs and control</li>
+        <li data-en="Maintenance and troubleshooting theory" data-om="Suphaa fi qorannoo rakkoo">Maintenance and troubleshooting theory</li>
+        <li data-en="Formulas and worked calculations" data-om="Foormulaa fi shallaggii furmaata qabu">Formulas and worked calculations</li>
+      </ul>
+      <div class="ai-safety-note">
+        <strong data-en="Engineering safety" data-om="Nageenya injinariingii">Engineering safety</strong>
+        <p data-en="AI can make mistakes. Never use its answer as the only basis for live electrical work, machinery isolation, protection settings or safety-critical decisions. Follow approved procedures and qualified supervision." data-om="AI dogoggoruu danda'a. Deebii isaa qofa irratti hundaa'uun hojii elektirikii hojii irra jiru, maashinii addaan kutuu, qindaa'ina eegumsaa ykn murtii nageenyaaf murteessaa hin raawwatin. Adeemsa mirkanaa'e fi to'annoo ogeessaa hordofi.">AI can make mistakes. Never use its answer as the only basis for live electrical work, machinery isolation, protection settings or safety-critical decisions. Follow approved procedures and qualified supervision.</p>
+      </div>
+    </aside>
+
+    <section class="ai-chat-card" aria-label="Chat with EME AI">
+      <div class="ai-chat-heading">
+        <div>
+          <p class="ai-eyebrow" data-en="Your learning partner" data-om="Hiriyaa barnootaa kee">Your learning partner</p>
+          <h2 data-en="Ask an engineering question" data-om="Gaaffii injinariingii gaafadhu">Ask an engineering question</h2>
+        </div>
+        <button id="clearChat" class="ai-clear" type="button" data-en="New chat" data-om="Mari'aa haaraa">New chat</button>
+      </div>
+      <div id="chatMessages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <article class="ai-message ai-assistant">
+          <span class="ai-avatar" aria-hidden="true">EME</span>
+          <div class="ai-bubble">
+            <strong data-en="EME AI Tutor" data-om="Gorsaa AI EME">EME AI Tutor</strong>
+            <p data-en="Welcome! Ask me to explain a concept, work through a calculation or compare engineering systems. I will aim to explain it, illustrate it, demonstrate it and check your understanding." data-om="Baga nagaan dhuftan! Yaada tokko akka ibsu, shallaggii akka furu ykn sirnoota injinariingii akka walbira qabu na gaafadhu. Ibsa, fakkii, agarsiisa fi qorannoo hubannoo kennuuf nan yaala.">Welcome! Ask me to explain a concept, work through a calculation or compare engineering systems. I will aim to explain it, illustrate it, demonstrate it and check your understanding.</p>
+          </div>
+        </article>
+      </div>
+      <div class="ai-suggestions" aria-label="Suggested questions">
+        <button type="button" data-prompt-en="Explain how a three-phase induction motor works." data-prompt-om="Motoriin induction faazii sadii akkamitti akka hojjetu ibsi." data-en="How does a 3-phase motor work?" data-om="Motoriin faazii sadii akkamitti hojjetaa?">How does a 3-phase motor work?</button>
+        <button type="button" data-prompt-en="Show the steps to calculate three-phase power." data-prompt-om="Tarkaanfiiwwan humna faazii sadii shallagu agarsiisi." data-en="Calculate 3-phase power" data-om="Humna faazii sadii shallagi">Calculate 3-phase power</button>
+        <button type="button" data-prompt-en="Explain the difference between a pump and a compressor." data-prompt-om="Garaagarummaa pump fi compressor ibsi." data-en="Pump vs compressor" data-om="Pump fi compressor">Pump vs compressor</button>
+      </div>
+      <div id="turnstileWidget" class="ai-turnstile" aria-label="Security verification" hidden></div>
+      <form id="chatForm" class="ai-composer">
+        <label for="questionInput" data-en="Your question" data-om="Gaaffii kee">Your question</label>
+        <textarea id="questionInput" name="question" rows="3" maxlength="1800" required placeholder="Ask an engineering question..." data-en-placeholder="Ask an engineering question..." data-om-placeholder="Gaaffii injinariingii gaafadhu..."></textarea>
+        <div class="ai-composer-bottom">
+          <span id="inputHint" data-en="Keep personal information and confidential project data out of chat." data-om="Odeeffannoo dhuunfaa fi daataa pirojektii iccitii marii keessatti hin galchin.">Keep personal information and confidential project data out of chat.</span>
+          <button id="sendButton" type="submit" data-en="Send question" data-om="Gaaffii ergi">Send question</button>
+        </div>
+      </form>
+      <p id="chatStatus" class="ai-chat-status" role="status" aria-live="polite" data-en="AI setup is not complete yet. You can explore the interface; answers become available after the service is activated." data-om="Qophiin AI hin xumuramne. Fuula kana qorachuu dandeessa; deebiin tajaajilichi erga hojii jalqabee booda ni argama.">AI setup is not complete yet. You can explore the interface; answers become available after the service is activated.</p>
+      <p class="ai-disclaimer" data-en="This first release uses a general AI model; it is not yet connected to a searchable index of every EME lesson or live equipment data. AI-generated explanations are educational, may contain errors and are not professional engineering approval or certification." data-om="Gosa jalqabaa kana keessatti moodeela AI waliigalaa fayyadamna; hanga ammaatti kuusaa barbaacha barnoota EME hunda ykn daataa meeshaalee yeroo ammaa waliin hin walqabne. Ibsi AI uume barnootaaf qofa; dogoggora qabaachuu danda'a; ragaa ogummaa ykn mirkaneessa injinariingii miti.">AI-generated explanations are for education, may contain errors and are not professional engineering approval or certification.</p>
+    </section>
+  </section>
+</main>
+<footer></footer>
+<script src="site-footer.js"></script>
+<script src="site-language.js" defer></script>
+<script src="ai-tutor.js" defer></script>
+</body>
+</html>

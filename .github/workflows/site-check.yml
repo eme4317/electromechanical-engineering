@@ -19,13 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate JavaScript syntax
         run: |
           for file in *.js; do
             node --check "$file"
           done
+
+      - name: Test EME AI Tutor API validation and model handling
+        run: node --test tests/ai-tutor.test.mjs
 
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
@@ -45,6 +48,7 @@ jobs:
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
+          node tests/ai-tutor-page.mjs
           python tests/visual-media-audit.py
 
       - name: Test D1 migration schema and constraints
@@ -207,6 +211,65 @@ jobs:
       - name: Audit eight-level engineering curriculum
         run: python tests/curriculum-audit.py
 
+      - name: Verify isolated AI Tutor Preview deployment
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          import urllib.request
+          import urllib.error
+
+          base = "https://feature-eme-ai-tutor.electromechanical-engineering.pages.dev"
+
+          def request(path, method="GET", body=None):
+              data = None if body is None else json.dumps(body).encode("utf-8")
+              headers = {"User-Agent": "EME-AI-Tutor-preview-check/1.0", "Origin": base}
+              if data is not None:
+                  headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      return response.status, response.read()
+              except urllib.error.HTTPError as error:
+                  return error.code, error.read()
+
+          deadline = time.time() + 360
+          while True:
+              try:
+                  page_status, page = request("/ai-tutor.html")
+                  js_status, js = request("/ai-tutor.js")
+                  css_status, css = request("/ai-tutor.css")
+                  if page_status == 200 and b'id="turnstileWidget"' in page and js_status == 200 and b"/api/ai/config" in js and css_status == 200:
+                      break
+              except Exception:
+                  pass
+              if time.time() >= deadline:
+                  raise SystemExit("AI Tutor Preview page/assets did not become available with the expected security integration within six minutes.")
+              time.sleep(10)
+
+          config_status, config_body = request("/api/ai/config")
+          if config_status == 503:
+              config = json.loads(config_body or b"{}")
+              if "not configured" not in config.get("error", "").lower():
+                  raise SystemExit("Preview config returned an unexpected 503 response.")
+              print("Preview config is safely disabled because Turnstile keys are not configured.")
+          elif config_status == 200:
+              config = json.loads(config_body)
+              if not isinstance(config.get("siteKey"), str) or not config["siteKey"]:
+                  raise SystemExit("Preview config returned 200 without a public Turnstile site key.")
+              if "secret" in config or "secretKey" in config:
+                  raise SystemExit("Preview config exposed a field that looks like a secret.")
+              print("Preview config exposes the public Turnstile site key only.")
+          else:
+              raise SystemExit(f"Unexpected Preview config status: HTTP {config_status}")
+
+          chat_status, chat_body = request("/api/ai/chat", "POST", {"language": "en", "messages": [{"role": "user", "content": "Preview security check"}]})
+          if chat_status == 200:
+              raise SystemExit("AI Tutor Preview accepted a chat request without a Turnstile token.")
+          if chat_status not in (403, 503):
+              raise SystemExit(f"Unexpected no-token chat response: HTTP {chat_status}")
+          print(f"AI Tutor Preview no-token protection passed: HTTP {chat_status}; no unauthenticated inference was accepted.")
+          PY
       - name: Verify published Cloudflare Pages deployment
         run: |
           python - <<'PY'
