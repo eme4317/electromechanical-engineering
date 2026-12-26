@@ -97,12 +97,20 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "The tutor's visitor protection is not connected yet." }, 503);
   }
   const visitorIp = request.headers.get("cf-connecting-ip");
-  if (!visitorIp) {
+  const hashSecret = env.AI_TUTOR_IP_HASH_SECRET;
+  if (!visitorIp || typeof hashSecret !== "string" || hashSecret.length < 32) {
     return json({ error: "Visitor verification is temporarily unavailable." }, 503);
   }
   let visitorKey;
   try {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visitorIp));
+    const hmacKey = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(hashSecret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"]
+    );
+    const digest = await crypto.subtle.sign("HMAC", hmacKey, new TextEncoder().encode(visitorIp));
     visitorKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   } catch {
     return json({ error: "Visitor verification is temporarily unavailable." }, 503);
