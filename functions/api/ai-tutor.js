@@ -18,6 +18,53 @@ function json(data, status, origin = SITE_ORIGIN) {
   });
 }
 
+async function readLimitedJson(request) {
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null) {
+    if (!/^\d+$/.test(declaredLength)) {
+      return { error: "The request size is invalid.", status: 400 };
+    }
+    if (Number(declaredLength) > MAX_BODY_BYTES) {
+      return { error: "Your message is too large.", status: 413 };
+    }
+  }
+
+  if (!request.body) return { error: "The request body is empty.", status: 400 };
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return { error: "Your message is too large.", status: 413 };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { error: "The request could not be read. Please try again.", status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return { payload: JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) };
+  } catch {
+    return { error: "Send valid UTF-8 JSON.", status: 400 };
+  }
+}
+
 export async function onRequestOptions({ request }) {
   const origin = request.headers.get("Origin");
   if (origin !== SITE_ORIGIN) return new Response(null, { status: 403 });
@@ -37,41 +84,34 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
   if (origin !== SITE_ORIGIN) return json({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
+  // Keep the service closed unless both explicit enablement and the Gateway are configured.
   if (env.AI_TUTOR_ENABLED !== "true" || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
     return json({
-      error: "The EME AI Tutor is not enabled yet. Its AI Gateway rate limit and usage protections must be configured first."
+      error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
     }, 503);
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+  if (!request.headers.get("content-type")?.toLowerCase().split(";")[0].trim().includes("application/json")) {
     return json({ error: "Send a JSON request." }, 415);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > MAX_BODY_BYTES) return json({ error: "Your message is too large." }, 413);
-
-  let payload;
-  try {
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
-      return json({ error: "Your message is too large." }, 413);
-    }
-    payload = JSON.parse(raw);
-  } catch {
-    return json({ error: "The request could not be read. Please try again." }, 400);
-  }
+  const parsed = await readLimitedJson(request);
+  if (parsed.error) return json({ error: parsed.error }, parsed.status);
+  const payload = parsed.payload;
 
   if (!Array.isArray(payload?.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES) {
     return json({ error: "Please send up to eight recent messages." }, 400);
   }
 
   const messages = [];
-  for (const item of payload.messages) {
-    if (!item || !["user", "assistant"].includes(item.role) ||
+  for (let index = 0; index < payload.messages.length; index++) {
+    const item = payload.messages[index];
+    const expectedRole = index % 2 === 0 ? "user" : "assistant";
+    if (!item || item.role !== expectedRole ||
         typeof item.content !== "string" ||
         item.content.trim().length < 1 ||
         item.content.length > MAX_MESSAGE_CHARS) {
-      return json({ error: "One of the messages is invalid or too long." }, 400);
+      return json({ error: "Messages must alternate between user and assistant, start with a user message, and stay within the length limit." }, 400);
     }
     messages.push({ role: item.role, content: item.content.trim() });
   }
