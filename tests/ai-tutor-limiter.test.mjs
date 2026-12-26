@@ -37,7 +37,7 @@ test("allows five requests and rejects the sixth within one fixed window", async
   assert.equal(blocked.status, 429);
   assert.ok(Number(blocked.headers.get("retry-after")) > 0);
   assert.equal(values.get("rate").count, 5);
-  assert.ok(alarms.length >= 5);
+  assert.equal(alarms.length, 1);
 });
 
 test("rejects invalid actions and non-POST requests", async () => {
