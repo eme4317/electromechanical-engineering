@@ -36,6 +36,9 @@ close(outputPower / 1000, 6.359904, 1e-5, "Motor mechanical output power");
 close(motorTorque, 42.1754, 0.001, "Motor shaft torque from output power");
 assert.match(motors, /Pin\s*=\s*√3\s*×\s*VL\s*×\s*IL\s*×\s*PF/);
 assert.match(motors, /Pout\s*=\s*η\s*×\s*Pin/);
+assert.match(motors, /7\.07 kW/);
+assert.match(motors, /6\.36 kW/);
+assert.match(motors, /42\.2 N·m/);
 
 close(400 / Math.sqrt(3), 230.9401, 0.001, "Star phase voltage");
 close(100000 / (sqrt3Approx * 11000), 5.25, 0.01, "100 kVA transformer HV line current");
