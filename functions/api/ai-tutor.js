@@ -6,10 +6,30 @@ const MAX_MESSAGE_CHARS = 3_000;
 const MAX_OUTPUT_TOKENS = 450;
 
 function allowedOriginFor(env) {
-  const configured = typeof env?.AI_TUTOR_ALLOWED_ORIGIN === "string"
-    ? env.AI_TUTOR_ALLOWED_ORIGIN.trim()
-    : "";
-  return configured || SITE_ORIGIN;
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
+  if (branch && branch !== "main") {
+    const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
+    try {
+      const parsed = new URL(deploymentUrl);
+      if (parsed.protocol === "https:" &&
+          parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
+          parsed.origin === deploymentUrl) {
+        return parsed.origin;
+      }
+    } catch {
+      // A Preview without a valid Cloudflare deployment URL must fail closed.
+    }
+    return null;
+  }
+  return SITE_ORIGIN;
+}
+
+function environmentEnabled(env) {
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
+  const environmentFlag = branch === "main"
+    ? env?.AI_TUTOR_PRODUCTION_ENABLED
+    : env?.AI_TUTOR_PREVIEW_ENABLED;
+  return env?.AI_TUTOR_ENABLED === "true" && environmentFlag === "true";
 }
 
 function json(data, status, origin = SITE_ORIGIN) {
@@ -95,7 +115,7 @@ export async function onRequestPost({ request, env }) {
   if (origin !== allowedOrigin) return reply({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
   // Keep the service closed unless both explicit enablement and the Gateway are configured.
-  if (env.AI_TUTOR_ENABLED !== "true" || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
+  if (!environmentEnabled(env) || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
     return reply({
       error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
     }, 503);
