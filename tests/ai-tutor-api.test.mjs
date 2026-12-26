@@ -10,8 +10,12 @@ const allowedLimiter = {
   idFromName: (name) => name,
   get: () => ({ fetch: async () => Response.json({ allowed: true }) })
 };
+const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
 const enabledEnv = (run, limiter = allowedLimiter) => ({
+  CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter",
+  CF_PAGES_URL: previewOrigin,
   AI_TUTOR_ENABLED: "true",
+  AI_TUTOR_PREVIEW_ENABLED: "true",
   AI_GATEWAY_ID: "eme-ai-gateway",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
@@ -55,19 +59,18 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
   assert.equal(calls, 0);
 });
 
-test("preflight permits only the configured environment origin", async () => {
-  const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
+test("preflight permits the exact production origin or current Preview deployment URL", async () => {
   const allowedProduction = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: origin } }),
     env: {}
   });
   const allowedPreview = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
-    env: { AI_TUTOR_ALLOWED_ORIGIN: previewOrigin }
+    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
   });
   const denied = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: "https://example.com" } }),
-    env: { AI_TUTOR_ALLOWED_ORIGIN: previewOrigin }
+    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
   });
   assert.equal(allowedProduction.status, 204);
   assert.equal(allowedPreview.status, 204);
@@ -75,24 +78,17 @@ test("preflight permits only the configured environment origin", async () => {
   assert.equal(denied.status, 403);
 });
 
-test("Preview inference uses only its explicitly configured origin", async () => {
-  const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
+test("Preview inference uses only its exact current deployment origin", async () => {
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
-    env: {
-      ...enabledEnv(async () => ({ response: "Voltage is potential difference." })),
-      AI_TUTOR_ALLOWED_ORIGIN: previewOrigin
-    }
+    env: enabledEnv(async () => ({ response: "Voltage is potential difference." }))
   });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), previewOrigin);
 
   const wrongOrigin = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
-    env: {
-      ...enabledEnv(async () => ({ response: "Should not run." })),
-      AI_TUTOR_ALLOWED_ORIGIN: previewOrigin
-    }
+    env: enabledEnv(async () => ({ response: "Should not run." }))
   });
   assert.equal(wrongOrigin.status, 403);
 });
@@ -346,7 +342,10 @@ test("validates requests before consuming visitor quota and checks limiter befor
     } })
   };
   const env = {
+    CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter",
+    CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
+    AI_TUTOR_PREVIEW_ENABLED: "true",
     AI_GATEWAY_ID: "eme-ai-gateway",
     AI_TUTOR_LIMITER: limiter,
     AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
