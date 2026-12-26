@@ -31,9 +31,9 @@ const sqrt3Approx = 1.732; // Match the lesson's displayed numerical substitutio
 const inputPower = sqrt3Approx * 400 * 12 * 0.85;
 const outputPower = inputPower * 0.9;
 const motorTorque = outputPower * 60 / (2 * Math.PI * 1440);
-close(inputPower / 1000, 7.05696, 1e-5, "Three-phase real input power");
-close(outputPower / 1000, 6.351264, 1e-5, "Motor mechanical output power");
-close(motorTorque, 42.11, 0.02, "Motor shaft torque from output power");
+close(inputPower / 1000, 7.06656, 1e-5, "Three-phase real input power");
+close(outputPower / 1000, 6.359904, 1e-5, "Motor mechanical output power");
+close(motorTorque, 42.1754, 0.001, "Motor shaft torque from output power");
 assert.match(motors, /Pin\s*=\s*√3\s*×\s*VL\s*×\s*IL\s*×\s*PF/);
 assert.match(motors, /Pout\s*=\s*η\s*×\s*Pin/);
 
