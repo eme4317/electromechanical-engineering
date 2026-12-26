@@ -6,7 +6,7 @@
 - `tests/ai-tutor.test.mjs`: request validation, origin, setup, model-call and failure tests.
 
 ## AI provider and cost guardrail
-The initial model is `@cf/meta/llama-3.1-8b-instruct-fp8-fast`, listed in Cloudflare's current model pricing catalogue. Cloudflare documents 10,000 Neurons per day at no charge on Workers Free; exceeding the Free allocation causes further operations to fail unless the account upgrades to Workers Paid. EME must remain on Workers Free. Do not enable billing, add a payment method, upgrade, or accept paid usage. The function must treat quota errors as temporary unavailability and must never retry automatically.
+The initial model is `@cf/meta/llama-3.1-8b-instruct-fast`, which Cloudflare's May 8, 2026 model update lists as an active fast variant. Verify its current catalogue entry and pricing before changing models. Cloudflare documents 10,000 Neurons per day at no charge on Workers Free; exceeding the Free allocation causes further operations to fail unless the account upgrades to Workers Paid. EME must remain on Workers Free. Do not enable billing, add a payment method, upgrade, or accept paid usage. The function must treat quota errors as temporary unavailability and must never retry automatically.
 
 Do not run live Workers AI inference during local development or CI. Cloudflare states that `wrangler dev` / `cf dev` inference calls count toward the same daily limits. Automated tests must use a mocked `AI` binding and must never call the real model. This protects the free daily allocation.
 
@@ -14,14 +14,16 @@ Cloudflare pricing and model availability can change. Re-check the official Work
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/models/
 
-## Cloudflare Pages activation (required before live AI answers)
+## Cloudflare Pages Preview activation (required before live AI answers)
 1. Open the Cloudflare dashboard and select the Pages project `electromechanical-engineering`.
-2. Open Settings, select the Production environment, then open Bindings → Add → Workers AI.
-3. Set the Variable name to exactly `AI`, then save the binding.
-4. Keep the project on the Free plan. Do not add a payment method or upgrade.
-5. In the Production environment's Variables and Secrets settings, set `EME_ALLOWED_ORIGIN` to `https://electromechanical-engineering.pages.dev`. The function also accepts HTTPS deployments under the exact `electromechanical-engineering.pages.dev` project hostname (including hashed and branch previews), while rejecting lookalike domains.
-6. Trigger a new Pages deployment after saving bindings/variables.
-7. Test the live page and API from the production origin. Confirm a successful answer, then verify that the API returns a clear temporary-unavailable response when the binding is absent or quota is exhausted.
+2. Open Settings and explicitly select the **Preview** environment (not Production) before opening Bindings → Add → Workers AI.
+3. Set the Variable name to exactly `AI`. Save only after the dashboard clearly identifies the Preview environment.
+4. This Preview binding applies to **all Preview deployments in this Pages project**, not only the AI Tutor branch. Production must remain without an AI binding.
+5. Keep the account on the Workers Free plan. Do not enable billing, add a payment method, or upgrade. The free allocation is 10,000 Neurons per day; on Workers Free, further operations fail after the allowance is exhausted.
+6. Trigger a new Preview deployment after saving the binding.
+7. First verify that the AI Tutor Preview responds with the expected setup/error behavior. Only then perform a small, deliberate live inference test and monitor Neuron usage. Do not test from the production domain.
+
+Do not add `EME_ALLOWED_ORIGIN` unless a specific need is established. The function already accepts HTTPS origins under this exact Pages project hostname, including hashed and branch Preview URLs, while rejecting lookalike domains.
 
 Cloudflare documents Workers AI bindings for Pages Functions here:
 https://developers.cloudflare.com/workers-ai/configuration/bindings/
