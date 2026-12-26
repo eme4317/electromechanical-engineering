@@ -26,7 +26,7 @@ const validBody = {
 };
 
 test("rejects requests from an unapproved origin", async () => {
-  const response = await onRequestPost({ request: request(validBody, { origin: "https://attacker.example" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  const response = await onRequestPost({ request: request(validBody, { origin: "https://attacker.example" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } } });
   assert.equal(response.status, 403);
 });
 
@@ -37,7 +37,7 @@ test("accepts this EME project's hashed and branch preview origins", async () =>
   ]) {
     const response = await onRequestPost({
       request: request(validBody, { origin }),
-      env: {},
+      env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor" },
     });
     assert.equal(response.status, 503);
     assert.equal((await response.json()).code, "AI_NOT_CONFIGURED");
@@ -45,10 +45,20 @@ test("accepts this EME project's hashed and branch preview origins", async () =>
   }
 });
 
+test("blocks AI inference on every deployment except the dedicated tutor branch", async () => {
+  let calls = 0;
+  const response = await onRequestPost({
+    request: request(validBody),
+    env: { CF_PAGES_BRANCH: "main", AI: { run: async () => { calls += 1; return { response: "no" }; } } },
+  });
+  assert.equal(response.status, 404);
+  assert.equal(calls, 0);
+});
+
 test("rejects lookalike Pages domains", async () => {
   const response = await onRequestPost({
     request: request(validBody, { origin: "https://evil-electromechanical-engineering.pages.dev" }),
-    env: { AI: { run: async () => ({ response: "no" }) } },
+    env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } },
   });
   assert.equal(response.status, 403);
 });
@@ -60,7 +70,7 @@ test("returns a clear setup response when Workers AI is not bound", async () => 
 });
 
 test("rejects non-JSON requests", async () => {
-  const response = await onRequestPost({ request: request(validBody, { contentType: "text/plain" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  const response = await onRequestPost({ request: request(validBody, { contentType: "text/plain" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } } });
   assert.equal(response.status, 415);
 });
 
@@ -71,14 +81,14 @@ test("rejects invalid message roles and oversized content", async () => {
     [{ role: "assistant", content: "x".repeat(4001) }],
     [{ role: "assistant", content: "not a final user question" }],
   ]) {
-    const response = await onRequestPost({ request: request({ language: "en", messages }), env: { AI: { run: async () => ({ response: "no" }) } } });
+    const response = await onRequestPost({ request: request({ language: "en", messages }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } } });
     assert.equal(response.status, 400);
   }
 });
 
 test("calls only the selected model with bounded output and returns its answer", async () => {
   let captured;
-  const env = { AI: { run: async (model, input) => { captured = { model, input }; return { response: "Real power is P = √3 V_L I_L cos φ." }; } } };
+  const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async (model, input) => { captured = { model, input }; return { response: "Real power is P = √3 V_L I_L cos φ." }; } } };
   const response = await onRequestPost({ request: request(validBody), env });
   const data = await response.json();
   assert.equal(response.status, 200);
@@ -89,19 +99,19 @@ test("calls only the selected model with bounded output and returns its answer",
 });
 
 test("does not accept an unknown language", async () => {
-  const response = await onRequestPost({ request: request({ ...validBody, language: "xx" }), env: { AI: { run: async () => ({ response: "no" }) } } });
+  const response = await onRequestPost({ request: request({ ...validBody, language: "xx" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "no" }) } } });
   assert.equal(response.status, 400);
 });
 
 test("handles model quota or service errors without retrying", async () => {
   let calls = 0;
-  const response = await onRequestPost({ request: request(validBody, { ip: "192.0.2.21" }), env: { AI: { run: async () => { calls += 1; throw new Error("quota"); } } } });
+  const response = await onRequestPost({ request: request(validBody, { ip: "192.0.2.21" }), env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => { calls += 1; throw new Error("quota"); } } } });
   assert.equal(response.status, 503);
   assert.equal(calls, 1);
 });
 
 test("applies a short per-IP request limit", async () => {
-  const env = { AI: { run: async () => ({ response: "A short engineering answer." }) } };
+  const env = { CF_PAGES_BRANCH: "feature/eme-ai-tutor", AI: { run: async () => ({ response: "A short engineering answer." }) } };
   let last;
   for (let i = 0; i < 6; i += 1) {
     last = await onRequestPost({ request: request(validBody, { ip: "198.51.100.90" }), env });
