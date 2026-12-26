@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 const source = await readFile(new URL("../functions/api/ai/chat.js", import.meta.url), "utf8");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const { onRequestPost, onRequestOptions } = await import(moduleUrl);
+const configSource = await readFile(new URL("../functions/api/ai/config.js", import.meta.url), "utf8");
+const configModuleUrl = "data:text/javascript;base64," + Buffer.from(configSource).toString("base64");
+const { onRequestGet } = await import(configModuleUrl);
 const ORIGIN = "https://electromechanical-engineering.pages.dev";
 
 function request(body, options = {}) {
@@ -149,4 +152,14 @@ test("rejects failed, wrong-host and wrong-action Turnstile validations", async 
     assert.equal((await response.json()).code, "TURNSTILE_FAILED");
     assert.equal(calls, 0);
   }
+});
+
+test("exposes only the public Turnstile site key on the dedicated Tutor branch", async () => {
+  const allowed = await onRequestGet({ env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SITE_KEY: "public-site-key", TURNSTILE_SECRET_KEY: "private-secret" } });
+  assert.equal(allowed.status, 200);
+  assert.deepEqual(await allowed.json(), { siteKey: "public-site-key" });
+  const otherBranch = await onRequestGet({ env: { CF_PAGES_BRANCH: "main", TURNSTILE_SITE_KEY: "public-site-key", TURNSTILE_SECRET_KEY: "private-secret" } });
+  assert.equal(otherBranch.status, 404);
+  const missing = await onRequestGet({ env: { CF_PAGES_BRANCH: "feature/eme-ai-tutor", TURNSTILE_SITE_KEY: "public-site-key" } });
+  assert.equal(missing.status, 503);
 });
