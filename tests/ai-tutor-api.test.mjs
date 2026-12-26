@@ -321,15 +321,43 @@ test("validates requests before consuming visitor quota and checks limiter befor
     } }
   };
 
+  const oversizedBody = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("x".repeat(16_001)));
+      controller.close();
+    }
+  });
+  const invalidUtf8Body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array([0xff, 0xfe, 0xfd]));
+      controller.close();
+    }
+  });
   const invalidRequests = [
     makeRawRequest("{}", { "Content-Type": "text/plain" }),
     makeRawRequest("{not json"),
-    makeRequest({ messages: [{ role: "assistant", content: "invalid first role" }] })
+    makeRawRequest("{}", { "Content-Length": "not-a-number" }),
+    makeRawRequest("{}", { "Content-Length": "16001" }),
+    makeRawRequest(""),
+    makeRequest({ messages: [{ role: "assistant", content: "invalid first role" }] }),
+    makeRequest({ messages: Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })) }),
+    new Request(origin + "/api/ai-tutor", {
+      method: "POST",
+      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      body: oversizedBody,
+      duplex: "half"
+    }),
+    new Request(origin + "/api/ai-tutor", {
+      method: "POST",
+      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      body: invalidUtf8Body,
+      duplex: "half"
+    })
   ];
 
   for (const request of invalidRequests) {
     const response = await onRequestPost({ request, env });
-    assert.ok([400, 415].includes(response.status));
+    assert.ok([400, 413, 415].includes(response.status));
   }
   assert.deepEqual(events, [], "invalid requests must not consume visitor quota or invoke inference");
 
