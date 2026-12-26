@@ -68,9 +68,9 @@ for (const item of cases) {
   for (const phrase of item.required) {
     assert.ok(om.toLowerCase().includes(phrase.toLowerCase()), `${item.file}: missing technical topic: ${phrase}`);
   }
-  const headings = [...om.matchAll(/<h[2-3]\\b/gi)].length;
-  const paragraphs = [...om.matchAll(/<p\\b/gi)].length;
-  const lists = [...om.matchAll(/<li\\b/gi)].length;
+  const headings = [...om.matchAll(/<h[2-3]\b/gi)].length;
+  const paragraphs = [...om.matchAll(/<p\b/gi)].length;
+  const lists = [...om.matchAll(/<li\b/gi)].length;
   assert.ok(headings >= (item.minHeadings ?? 8), `${item.file}: insufficient topic headings (${headings})`);
   assert.ok(paragraphs >= 8, `${item.file}: insufficient Oromo explanations (${paragraphs})`);
   assert.ok(lists >= 12, `${item.file}: insufficient applied list content (${lists})`);
