@@ -13,9 +13,12 @@ try {
   await page.locator("#language").click();
   await page.waitForFunction(() => document.documentElement.lang === "om");
   if (!(await page.locator(".ai-intro h1").innerText()).includes("Gorsaa AI")) failures.push("Afaan Oromoo heading did not appear.");
+  if (!(await page.locator("label[for=questionInput]").innerText()).includes("Gaaffii kee")) failures.push("Afaan Oromoo form label did not update.");
+  if (!(await page.locator("#questionInput").getAttribute("placeholder")).includes("Gaaffii injinariingii")) failures.push("Afaan Oromoo input placeholder did not update.");
 
   await page.locator("#language").click();
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  if (!(await page.locator("#questionInput").getAttribute("placeholder")).includes("Ask an engineering question")) failures.push("English input placeholder did not restore.");
   await page.locator("[data-prompt-en]").first().click();
   if (!(await page.locator("#questionInput").inputValue()).includes("three-phase induction motor")) failures.push("Suggested question did not populate the composer.");
 
