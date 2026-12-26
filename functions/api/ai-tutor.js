@@ -91,6 +91,51 @@ export async function onRequestPost({ request, env }) {
     }, 503);
   }
 
+  // Per-visitor protection must be available before any model inference.
+  // Cloudflare sets CF-Connecting-IP at its edge; never trust a client-supplied identity.
+  if (!env.AI_TUTOR_LIMITER || typeof env.AI_TUTOR_LIMITER.idFromName !== "function") {
+    return json({ error: "The tutor's visitor protection is not connected yet." }, 503);
+  }
+  const visitorIp = request.headers.get("cf-connecting-ip");
+  if (!visitorIp) {
+    return json({ error: "Visitor verification is temporarily unavailable." }, 503);
+  }
+  let visitorKey;
+  try {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visitorIp));
+    visitorKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return json({ error: "Visitor verification is temporarily unavailable." }, 503);
+  }
+  try {
+    const limiterId = env.AI_TUTOR_LIMITER.idFromName(visitorKey);
+    const limiter = env.AI_TUTOR_LIMITER.get(limiterId);
+    const limitResponse = await limiter.fetch("https://ai-tutor-limiter.internal/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "check" })
+    });
+    if (limitResponse.status === 429) {
+      const retryAfter = limitResponse.headers.get("retry-after") || "60";
+      return new Response(JSON.stringify({ error: "You have reached the tutor request limit. Please try again shortly." }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": SITE_ORIGIN,
+          "vary": "Origin",
+          "retry-after": retryAfter,
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!limitResponse.ok) {
+      return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
+  } catch {
+    return json({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+  }
+
   if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
     return json({ error: "Send a JSON request." }, 415);
   }
