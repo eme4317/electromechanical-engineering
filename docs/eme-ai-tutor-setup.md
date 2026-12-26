@@ -1,7 +1,7 @@
 # EME AI Tutor — implementation and activation
 
 ## What is included
-- `ai-tutor.html`, `ai-tutor.css`, and `ai-tutor.js`: responsive, English-first / Afaan Oromoo chat interface.
+- `ai-tutor.html`, `ai-tutor.css`, and `ai-tutor.js`: responsive, English-first / Afaan Oromoo chat interface. The page uses the shared `site-language.js` controller so the language toggle, saved preference, translated labels and question placeholder stay synchronized.
 - `functions/api/ai/chat.js`: Cloudflare Pages Function at `/api/ai/chat`; the model call stays server-side.
 - `tests/ai-tutor.test.mjs`: request validation, origin, setup, model-call and failure tests.
 
