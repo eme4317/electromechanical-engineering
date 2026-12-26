@@ -54,8 +54,7 @@ try {
   await browser.close();
 }
 if (failures.length) {
-  console.error(failures.join("
-"));
+  console.error(failures.join("\n"));
   process.exit(1);
 }
 console.log("EME AI Tutor page, language, chat, safe rendering and responsive checks passed.");
