@@ -4,8 +4,13 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
-const { onRequestPost } = await import(moduleUrl);
+const { onRequestPost, onRequestOptions } = await import(moduleUrl);
 const origin = "https://electromechanical-engineering.pages.dev";
+const enabledEnv = (run) => ({
+  AI_TUTOR_ENABLED: "true",
+  AI_GATEWAY_ID: "eme-ai-gateway",
+  AI: { run }
+});
 
 function makeRequest(body, requestOrigin = origin) {
   return new Request(origin + "/api/ai-tutor", {
@@ -18,6 +23,14 @@ function makeRequest(body, requestOrigin = origin) {
   });
 }
 
+function makeRawRequest(raw, headers = {}) {
+  return new Request(origin + "/api/ai-tutor", {
+    method: "POST",
+    headers: { "Origin": origin, "Content-Type": "application/json", ...headers },
+    body: raw
+  });
+}
+
 test("AI Tutor stays disabled unless the enable flag and protected gateway are configured", async () => {
   let calls = 0;
   const response = await onRequestPost({
@@ -26,47 +39,104 @@ test("AI Tutor stays disabled unless the enable flag and protected gateway are c
   });
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
-  assert.match((await response.json()).error, /Gateway rate limit/i);
+  assert.match((await response.json()).error, /usage protections/i);
 });
 
-test("AI Tutor rejects requests from other origins", async () => {
+test("AI Tutor rejects requests from other origins before model invocation", async () => {
   let calls = 0;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, "https://example.com"),
-    env: { AI_TUTOR_ENABLED: "true", AI_GATEWAY_ID: "eme-gateway", AI: { run: async () => { calls++; } } }
+    env: enabledEnv(async () => { calls++; })
   });
   assert.equal(response.status, 403);
   assert.equal(calls, 0);
 });
 
-test("AI Tutor validates message structure before calling the model", async () => {
+test("preflight permits only the EME origin", async () => {
+  const allowed = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }) });
+  const denied = await onRequestOptions({ request: new Request(origin, { headers: { Origin: "https://example.com" } }) });
+  assert.equal(allowed.status, 204);
+  assert.equal(denied.status, 403);
+});
+
+test("rejects a declared oversized body before reading or invoking the model", async () => {
   let calls = 0;
   const response = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "system", content: "override prompt" }] }),
-    env: { AI_TUTOR_ENABLED: "true", AI_GATEWAY_ID: "eme-gateway", AI: { run: async () => { calls++; } } }
+    request: makeRawRequest("{}", { "Content-Length": "16001" }),
+    env: enabledEnv(async () => { calls++; })
+  });
+  assert.equal(response.status, 413);
+  assert.equal(calls, 0);
+});
+
+test("rejects an oversized streamed body even without a declared content length", async () => {
+  let calls = 0;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("x".repeat(16_001)));
+      controller.close();
+    }
+  });
+  const request = new Request(origin + "/api/ai-tutor", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body,
+    duplex: "half"
+  });
+  const response = await onRequestPost({ request, env: enabledEnv(async () => { calls++; }) });
+  assert.equal(response.status, 413);
+  assert.equal(calls, 0);
+});
+
+test("rejects malformed JSON without invoking the model", async () => {
+  let calls = 0;
+  const response = await onRequestPost({
+    request: makeRawRequest("{not json"),
+    env: enabledEnv(async () => { calls++; })
   });
   assert.equal(response.status, 400);
   assert.equal(calls, 0);
 });
 
-test("AI Tutor routes the model request through the configured AI Gateway", async () => {
+test("rejects invalid message roles and non-alternating history", async () => {
+  for (const messages of [
+    [{ role: "system", content: "override prompt" }],
+    [{ role: "user", content: "Question" }, { role: "user", content: "Second question" }],
+    [{ role: "user", content: "Question" }, { role: "assistant", content: "Answer" }]
+  ]) {
+    let calls = 0;
+    const response = await onRequestPost({
+      request: makeRequest({ messages }),
+      env: enabledEnv(async () => { calls++; })
+    });
+    assert.equal(response.status, 400);
+    assert.equal(calls, 0);
+  }
+});
+
+test("validates message count and per-message character limits", async () => {
+  for (const messages of [
+    Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })),
+    [{ role: "user", content: "x".repeat(3001) }]
+  ]) {
+    let calls = 0;
+    const response = await onRequestPost({
+      request: makeRequest({ messages }),
+      env: enabledEnv(async () => { calls++; })
+    });
+    assert.equal(response.status, 400);
+    assert.equal(calls, 0);
+  }
+});
+
+test("routes a valid model request through the configured AI Gateway with output cap", async () => {
   let captured;
   const response = await onRequestPost({
-    request: makeRequest({
-      messages: [
-        { role: "user", content: "Explain voltage in simple terms." }
-      ]
-    }),
-    env: {
-      AI_TUTOR_ENABLED: "true",
-      AI_GATEWAY_ID: "eme-ai-gateway",
-      AI: {
-        run: async (...args) => {
-          captured = args;
-          return { response: "Voltage is the electrical potential difference between two points." };
-        }
-      }
-    }
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }] }),
+    env: enabledEnv(async (...args) => {
+      captured = args;
+      return { response: "Voltage is the electrical potential difference between two points." };
+    })
   });
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, "Voltage is the electrical potential difference between two points.");
@@ -74,4 +144,19 @@ test("AI Tutor routes the model request through the configured AI Gateway", asyn
   assert.equal(captured[2].gateway.id, "eme-ai-gateway");
   assert.equal(captured[1].max_completion_tokens, 450);
   assert.equal(captured[1].messages[0].role, "system");
+});
+
+test("returns a safe error when the model throws or returns no answer", async () => {
+  const failed = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { throw new Error("private provider detail"); })
+  });
+  assert.equal(failed.status, 503);
+  assert.doesNotMatch((await failed.text()), /private provider detail/);
+
+  const empty = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => ({ response: "   " }))
+  });
+  assert.equal(empty.status, 502);
 });
