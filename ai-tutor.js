@@ -10,7 +10,6 @@
   var serviceDescription=document.getElementById("serviceDescription");
   var serviceDot=document.getElementById("serviceDot");
   var clear=document.getElementById("clearChat");
-  var languageButton=document.getElementById("language");
   var history=[];
   var busy=false;
   function lang(){return document.documentElement.lang==="om"?"om":"en";}
@@ -111,17 +110,14 @@
     appendMessage("assistant",welcome);
     setStatus("New conversation started. Your previous chat is not stored by this page.","Mariin haaraan jalqabameera. Mariin duraanii fuula kanaan hin kuufamu.",false);
   });
-  languageButton.addEventListener("click",function(){
-    var next=lang()==="en"?"om":"en";
-    document.documentElement.lang=next;
-    languageButton.textContent=next==="en"?"Afaan Oromoo":"English";
-    languageButton.setAttribute("aria-label",next==="en"?"Switch to Afaan Oromoo":"Switch to English");
-    try{localStorage.setItem("eme-language",next);}catch(error){}
+  // The shared site-language.js owns the page-wide toggle and saved preference.
+  // Watch its language attribute so the textarea placeholder follows the selection.
+  function updatePlaceholder(){
     input.placeholder=words("Ask an engineering question…","Gaaffii injinariingii gaafadhu…");
-  });
-  var saved="en";
-  try{saved=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
-  document.documentElement.lang=saved;
-  languageButton.textContent=saved==="en"?"Afaan Oromoo":"English";
-  input.placeholder=saved==="en"?"Ask an engineering question…":"Gaaffii injinariingii gaafadhu…";
+  }
+  updatePlaceholder();
+  if(typeof MutationObserver!=="undefined"){
+    var languageObserver=new MutationObserver(updatePlaceholder);
+    languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
 })();
