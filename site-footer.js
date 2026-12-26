@@ -26,6 +26,7 @@
         '<a href="index.html#projects" data-footer-en="Projects" data-footer-om="Pirojektoota">Projects</a>'+
         '<a href="index.html#resources" data-footer-en="Study Resources" data-footer-om="Maddoota barnootaa">Study Resources</a>'+
         '<a href="learning-system.html" data-footer-en="Learning System" data-footer-om="Sirna barnootaa">Learning System</a>'+
+      '<a href="ai-tutor.html" data-footer-en="AI Tutor" data-footer-om="Gargaaraa AI">AI Tutor</a>'+
         '<a href="learning-library.html" data-footer-en="Learning Library" data-footer-om="Kuusaa barnootaa">Learning Library</a>'+
         '<a href="advanced-electromechanical-roadmap.html" data-footer-en="Roadmap" data-footer-om="Karoora daandii">Roadmap</a>'+
         '<a href="subject-learning-standard.html" data-footer-en="Learning Standard" data-footer-om="Istaandardii barnootaa">Learning Standard</a>'+
