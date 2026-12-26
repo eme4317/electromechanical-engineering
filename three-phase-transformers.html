@@ -992,9 +992,13 @@ function setLanguage(language) {
     // SVG's hidden attribute is not consistently reflected by browser
     // visibility APIs; explicitly switch the chart's SVG text labels.
     voltageDiagram.querySelectorAll("tspan.en").forEach(element => {
+      if (isOromo) element.setAttribute("hidden", "");
+      else element.removeAttribute("hidden");
       element.style.display = isOromo ? "none" : "inline";
     });
     voltageDiagram.querySelectorAll("tspan.om").forEach(element => {
+      if (isOromo) element.removeAttribute("hidden");
+      else element.setAttribute("hidden", "");
       element.style.display = isOromo ? "inline" : "none";
     });
   }
