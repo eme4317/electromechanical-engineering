@@ -27,6 +27,11 @@ jobs:
             node --check "$file"
           done
 
+      - name: Validate EME AI Tutor Function and tests
+        run: |
+          node --input-type=module --check < functions/api/ai-tutor.js
+          node --test tests/ai-tutor-api.test.mjs
+
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
 
