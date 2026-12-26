@@ -98,7 +98,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "The EME AI Tutor is not enabled for this deployment." }, 404, origin);
   }
 
-  if (!env.AI || typeof env.AI.run !== "function") {
+  if (!env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_SITE_KEY) {\n    return json({ error: "Bot verification is not configured yet.", code: "AI_NOT_CONFIGURED" }, 503, origin);\n  }\n\n  if (!env.AI || typeof env.AI.run !== "function") {
     return json({
       error: "The EME AI service has not been activated yet.",
       code: "AI_NOT_CONFIGURED",
@@ -136,6 +136,36 @@ export async function onRequestPost({ request, env }) {
   const language = body?.language === "om" ? "om" : body?.language === "en" ? "en" : null;
   if (!messages || !language) {
     return json({ error: "Please send a valid question and language." }, 400, origin);
+  }
+
+  const turnstileToken = typeof body?.turnstileToken === "string" ? body.turnstileToken : "";
+  if (!turnstileToken || turnstileToken.length > 2048) {
+    return json({ error: "Please complete the security check and try again.", code: "TURNSTILE_REQUIRED" }, 403, origin);
+  }
+
+  let verification;
+  try {
+    const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret: env.TURNSTILE_SECRET_KEY,
+        response: turnstileToken,
+        remoteip: request.headers.get("CF-Connecting-IP") || undefined,
+      }),
+    });
+    if (!verifyResponse.ok) throw new Error("Turnstile verification service unavailable");
+    verification = await verifyResponse.json();
+  } catch {
+    return json({ error: "Security verification is temporarily unavailable. Please try again.", code: "TURNSTILE_UNAVAILABLE" }, 503, origin);
+  }
+
+  if (
+    verification?.success !== true ||
+    verification?.hostname !== "feature-eme-ai-tutor.electromechanical-engineering.pages.dev" ||
+    verification?.action !== "eme_ai_chat"
+  ) {
+    return json({ error: "Security check failed or expired. Please verify again.", code: "TURNSTILE_FAILED" }, 403, origin);
   }
 
   if (rateLimited(request)) {
