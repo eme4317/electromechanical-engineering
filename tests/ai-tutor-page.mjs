@@ -33,6 +33,8 @@ try {
       body: JSON.stringify({ answer: "A three-phase induction motor creates a rotating magnetic field. <script>not executable</script>" })
     });
   });
+  await page.locator("#turnstileWidget").waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.querySelector("#turnstileWidget")?.getAttribute("data-verified") === "true");
   await page.locator("#questionInput").fill("Explain a three-phase induction motor.");
   await page.locator("#sendButton").click();
   await page.getByText("A three-phase induction motor creates a rotating magnetic field.", { exact: false }).waitFor();
