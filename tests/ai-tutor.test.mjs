@@ -83,7 +83,7 @@ test("calls only the selected model with bounded output and returns its answer",
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.match(data.answer, /Real power/);
-  assert.equal(captured.model, "@cf/meta/llama-3.1-8b-instruct-fp8-fast");
+  assert.equal(captured.model, "@cf/meta/llama-3.1-8b-instruct-fast");
   assert.equal(captured.input.max_tokens, 650);
   assert.equal(captured.input.messages[0].role, "system");
 });
