@@ -299,3 +299,44 @@ test("fails closed when the visitor IP HMAC secret is missing", async () => {
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
 });
+
+
+test("validates requests before consuming visitor quota and checks limiter before inference", async () => {
+  const events = [];
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => {
+      events.push("limiter");
+      return Response.json({ allowed: true });
+    } })
+  };
+  const env = {
+    AI_TUTOR_ENABLED: "true",
+    AI_GATEWAY_ID: "eme-ai-gateway",
+    AI_TUTOR_LIMITER: limiter,
+    AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
+    AI: { run: async () => {
+      events.push("inference");
+      return { response: "A valid educational answer." };
+    } }
+  };
+
+  const invalidRequests = [
+    makeRawRequest("{}", { "Content-Type": "text/plain" }),
+    makeRawRequest("{not json"),
+    makeRequest({ messages: [{ role: "assistant", content: "invalid first role" }] })
+  ];
+
+  for (const request of invalidRequests) {
+    const response = await onRequestPost({ request, env });
+    assert.ok([400, 415].includes(response.status));
+  }
+  assert.deepEqual(events, [], "invalid requests must not consume visitor quota or invoke inference");
+
+  const validResponse = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env
+  });
+  assert.equal(validResponse.status, 200);
+  assert.deepEqual(events, ["limiter", "inference"], "limiter must run before model inference");
+});
