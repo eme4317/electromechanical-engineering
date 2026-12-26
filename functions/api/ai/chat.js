@@ -98,13 +98,6 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "The EME AI Tutor is not enabled for this deployment." }, 404, origin);
   }
 
-  if (!env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_SITE_KEY) {\n    return json({ error: "Bot verification is not configured yet.", code: "AI_NOT_CONFIGURED" }, 503, origin);\n  }\n\n  if (!env.AI || typeof env.AI.run !== "function") {
-    return json({
-      error: "The EME AI service has not been activated yet.",
-      code: "AI_NOT_CONFIGURED",
-    }, 503, origin);
-  }
-
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.toLowerCase().includes("application/json")) {
     return json({ error: "Content-Type must be application/json." }, 415, origin);
@@ -136,6 +129,13 @@ export async function onRequestPost({ request, env }) {
   const language = body?.language === "om" ? "om" : body?.language === "en" ? "en" : null;
   if (!messages || !language) {
     return json({ error: "Please send a valid question and language." }, 400, origin);
+  }
+
+  if (!env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_SITE_KEY || !env.AI || typeof env.AI.run !== "function") {
+    return json({
+      error: "The EME AI service or its security verification is not configured yet.",
+      code: "AI_NOT_CONFIGURED",
+    }, 503, origin);
   }
 
   const turnstileToken = typeof body?.turnstileToken === "string" ? body.turnstileToken : "";
