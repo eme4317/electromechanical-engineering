@@ -168,7 +168,7 @@ test("validates message count and per-message character limits", async () => {
 test("routes a valid model request through the configured AI Gateway with output cap", async () => {
   let captured;
   const response = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }]),
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }] }),
     env: enabledEnv(async (...args) => {
       captured = args;
       return { response: "Voltage is the electrical potential difference between two points." };
