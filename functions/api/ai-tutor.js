@@ -37,9 +37,9 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
   if (origin !== SITE_ORIGIN) return json({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
-  if (env.AI_TUTOR_ENABLED !== "true") {
+  if (env.AI_TUTOR_ENABLED !== "true" || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
     return json({
-      error: "The EME AI Tutor is not enabled yet. It is being prepared with usage protections."
+      error: "The EME AI Tutor is not enabled yet. Its AI Gateway rate limit and usage protections must be configured first."
     }, 503);
   }
 
@@ -102,6 +102,8 @@ export async function onRequestPost({ request, env }) {
       messages: [systemMessage, ...messages],
       max_completion_tokens: MAX_OUTPUT_TOKENS,
       temperature: 0.35
+    }, {
+      gateway: { id: env.AI_GATEWAY_ID.trim() }
     });
 
     const answer = typeof result?.response === "string"
