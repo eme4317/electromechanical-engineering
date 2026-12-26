@@ -41,7 +41,7 @@ test("allows five requests and rejects the sixth within one fixed window", async
 });
 
 test("rejects invalid actions and non-POST requests", async () => {
-  const { limiter } = makeLimiter();
+  const { limiter, values } = makeLimiter();
   const method = await limiter.fetch(new Request("https://limiter.internal/check"));
   const action = await limiter.fetch(new Request("https://limiter.internal/check", {
     method: "POST",
