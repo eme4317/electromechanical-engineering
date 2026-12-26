@@ -39,11 +39,11 @@
 <body>
   <main class="tutor-shell">
     <header class="tutor-head">
-      <h1 id="pageTitle">EME AI Tutor</h1>
+      <h1 id="pageTitle" data-en="EME AI Tutor" data-om="Gargaaraa AI Barnootaa EME">EME AI Tutor</h1>
       <p id="intro">Ask engineering questions, request step-by-step calculations, or review a topic.</p>
       <div class="tutor-toolbar">
         <a href="index.html" id="homeLink">← Back to EME</a>
-        <button class="language-switch" id="languageButton" type="button" aria-label="Switch language">Afaan Oromoo</button>
+        <button class="language-switch language-button" id="languageButton" type="button" aria-label="Switch language">Afaan Oromoo</button>
       </div>
     </header>
 
@@ -92,6 +92,7 @@
         }
       };
       let lang="en";
+      try{lang=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
       const $=id=>document.getElementById(id);
       function setLanguage(next){
         lang=next;const c=copy[lang];
@@ -101,7 +102,11 @@
         $("questionLabel").textContent=c.label;$("question").placeholder=c.placeholder;
         $("privacyHint").textContent=c.privacy;$("sendButton").textContent=c.send;$("safetyNote").textContent=c.safety;
       }
-      $("languageButton").addEventListener("click",()=>setLanguage(lang==="en"?"om":"en"));
+      $("languageButton").addEventListener("click",()=>{
+        const next=lang==="en"?"om":"en";
+        try{localStorage.setItem("eme-language",next);}catch(error){}
+        setLanguage(next);
+      });
       const history=[];
       $("chatForm").addEventListener("submit",async event=>{
         event.preventDefault();
@@ -127,8 +132,9 @@
           $("messages").scrollTop=$("messages").scrollHeight;
         }
       });
-      setLanguage("en");
+      setLanguage(lang);
     })();
   </script>
+  <script src="site-footer.js" defer></script>
 </body>
 </html>
