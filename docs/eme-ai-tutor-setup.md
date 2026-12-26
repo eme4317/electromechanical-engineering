@@ -8,6 +8,8 @@
 ## AI provider and cost guardrail
 The initial model is `@cf/meta/llama-3.1-8b-instruct-fp8-fast`, listed in Cloudflare's current model pricing catalogue. Cloudflare documents 10,000 Neurons per day at no charge on Workers Free; exceeding the Free allocation causes further operations to fail unless the account upgrades to Workers Paid. EME must remain on Workers Free. Do not enable billing, add a payment method, upgrade, or accept paid usage. The function must treat quota errors as temporary unavailability and must never retry automatically.
 
+Do not run live Workers AI inference during local development or CI. Cloudflare states that `wrangler dev` / `cf dev` inference calls count toward the same daily limits. Automated tests must use a mocked `AI` binding and must never call the real model. This protects the free daily allocation.
+
 Cloudflare pricing and model availability can change. Re-check the official Workers AI pricing and model catalogue before changing models:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/models/
