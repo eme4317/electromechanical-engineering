@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Ask the EME AI Tutor for clear explanations, worked examples and engineering study support.">
+  <title>AI Tutor | EME Electromechanical</title>
+  <link rel="canonical" href="https://electromechanical-engineering.pages.dev/ai-tutor.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--pale);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    .tutor-shell{width:min(900px,94%);margin:30px auto 56px}
+    .tutor-head{background:linear-gradient(125deg,var(--navy),#164c72);color:#fff;border-radius:18px 18px 0 0;padding:26px}
+    .tutor-head h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.4rem)}
+    .tutor-head p{margin:0;color:#e4edf5}
+    .tutor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .tutor-toolbar a{color:var(--mint);font-weight:700}
+    .language-switch{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:8px;padding:8px 12px;font-weight:700}
+    .status{padding:13px 16px;background:#fff7e6;border:1px solid #ead6a7;color:#614b18;font-size:.92rem}
+    .chat-panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;overflow:hidden;box-shadow:0 8px 28px rgba(11,31,58,.08)}
+    .messages{min-height:320px;max-height:58vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+    .message{max-width:min(88%,680px);padding:12px 15px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .message.assistant{align-self:flex-start;background:#eef4f8;border:1px solid var(--line)}
+    .message.user{align-self:flex-end;background:var(--navy);color:#fff}
+    .composer{border-top:1px solid var(--line);padding:16px;display:grid;gap:10px}
+    .composer textarea{width:100%;min-height:94px;resize:vertical;border:1px solid #b9cbd8;border-radius:10px;padding:12px;font:inherit;font-size:1rem}
+    .composer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .composer button{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:12px 20px;font-weight:700;min-height:46px}
+    .composer button:disabled{opacity:.55;cursor:not-allowed}
+    .hint{font-size:.82rem;color:var(--muted);margin:0}
+    .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+    a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+    @media(max-width:560px){.tutor-shell{margin:16px auto 32px}.tutor-head{padding:20px}.messages{min-height:280px;padding:14px}.message{max-width:96%}.composer{padding:12px}.composer button{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="tutor-shell">
+    <header class="tutor-head">
+      <h1 id="pageTitle">EME AI Tutor</h1>
+      <p id="intro">Ask engineering questions, request step-by-step calculations, or review a topic.</p>
+      <div class="tutor-toolbar">
+        <a href="index.html" id="homeLink">← Back to EME</a>
+        <button class="language-switch" id="languageButton" type="button" aria-label="Switch language">Afaan Oromoo</button>
+      </div>
+    </header>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+      Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured.
+    </div>
+
+    <section class="chat-panel" aria-label="AI Tutor chat">
+      <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
+        <div class="message assistant" id="welcome">Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.</div>
+      </div>
+      <form class="composer" id="chatForm">
+        <label for="question" id="questionLabel">Your engineering question</label>
+        <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
+        <div class="composer-row">
+          <p class="hint" id="privacyHint">Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.</p>
+          <button id="sendButton" type="submit" disabled>Send (not enabled)</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="notice" id="safetyNote">Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.</p>
+  </main>
+
+  <script>
+    (function(){
+      "use strict";
+      const copy = {
+        en:{
+          title:"EME AI Tutor",intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
+          home:"← Back to EME",language:"Afaan Oromoo",status:"Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured.",
+          welcome:"Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.",
+          label:"Your engineering question",placeholder:"For example: Explain how a three-phase induction motor works.",
+          privacy:"Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.",
+          send:"Send (not enabled)",safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
+          you:"You",assistant:"EME AI Tutor",error:"The tutor is not available yet. Please try again later."
+        },
+        om:{
+          title:"Gargaaraa AI Barnootaa EME",intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
+          home:"← Gara EME deebi'i",language:"English",status:"Agarsiisa duraa: fuulli gargaaraa qophaa'eera; garuu tajaajilli AI ammallee hin banamne. Eegumsi itti fayyadamaa hanga qophaa'utti hin hojjetu.",
+          welcome:"Akkam! Yaad-rimeewwan injinariingii ibsuu fi shallaggii irratti si gargaaruu nan danda'a. Walitti hidhamiinsi AI ammallee hin banamne.",
+          label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
+          privacy:"Gabaasni haasawa kee yeroo gargaaraan baname qofa gara tajaajila AI ergame. Odeeffannoo dhuunfaa hin galchin.",
+          send:"Ergi (hin banamne)",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
+          you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
+        }
+      };
+      let lang="en";
+      const $=id=>document.getElementById(id);
+      function setLanguage(next){
+        lang=next;const c=copy[lang];
+        document.documentElement.lang=lang;
+        $("pageTitle").textContent=c.title;$("intro").textContent=c.intro;$("homeLink").textContent=c.home;
+        $("languageButton").textContent=c.language;$("status").textContent=c.status;$("welcome").textContent=c.welcome;
+        $("questionLabel").textContent=c.label;$("question").placeholder=c.placeholder;
+        $("privacyHint").textContent=c.privacy;$("sendButton").textContent=c.send;$("safetyNote").textContent=c.safety;
+      }
+      $("languageButton").addEventListener("click",()=>setLanguage(lang==="en"?"om":"en"));
+      $("chatForm").addEventListener("submit",async event=>{
+        event.preventDefault();
+        const question=$("question").value.trim();
+        if(!question)return;
+        const node=document.createElement("div");node.className="message user";node.textContent=question;$("messages").append(node);
+        $("question").value="";
+        const error=document.createElement("div");error.className="message assistant";error.textContent=copy[lang].error;$("messages").append(error);
+        $("messages").scrollTop=$("messages").scrollHeight;
+      });
+      setLanguage("en");
+    })();
+  </script>
+</body>
+</html>
