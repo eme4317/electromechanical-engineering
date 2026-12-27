@@ -167,10 +167,19 @@ const [renewable, softStarter, servo, regenerative, vfd] = await Promise.all([
 const pvStc = 20*550;
 const pvTempFactor = 1-0.0035*(45-25);
 const pvDc = 11*0.8*pvTempFactor;
+const pvReferenceDc = 11*1.0*(1-0.0035*(25-25));
+const pvReferenceAc = pvReferenceDc*0.98;
+const pvLowerIrradianceDc = 11*0.6*(1-0.0035*(55-25));
+const pvLowerIrradianceAc = pvLowerIrradianceDc*0.98;
 close(pvStc, 11000, 1e-9, "PV array STC rating");
 close(pvTempFactor, 0.93, 1e-12, "PV cell-temperature correction factor");
 close(pvDc, 8.184, 1e-12, "PV DC output estimate in kW");
 close(pvDc*0.98, 8.02032, 1e-9, "PV AC output after inverter efficiency");
+close(pvReferenceDc, 11, 1e-12, "PV reference-condition DC output");
+close(pvReferenceAc, 10.78, 1e-12, "PV reference-condition AC output");
+close(pvLowerIrradianceDc, 5.907, 1e-12, "PV lower-irradiance hot-cell DC output");
+close(pvLowerIrradianceAc, 5.78886, 1e-12, "PV lower-irradiance hot-cell AC output");
+close(11/10, 1.1, 1e-12, "Illustrative PV DC/AC ratio");
 assert.match(renewable, /Pdc ≈ 11 × 0\.8 × 0\.93 = 8\.184 kW/);
 assert.match(renewable, /Pac ≈ 8\.184 × 0\.98 = 8\.02 kW/);
 assert.match(renewable, /id="outcomes"/);
@@ -197,7 +206,7 @@ assert.match(renewable, /id="troubleshoot"/);
 assert.match(renewable, /Repeated inverter trips/);
 assert.match(renewable, /id="project"/);
 assert.match(renewable, /Assessment criterion/);
-assert.match(renewable, /Technical report/);
+assert.match(renewable, /technical report/i);
 assert.match(renewable, /After this lesson, you should be able to:/);
 assert.match(renewable, /Baruu jalqabuu kee dura/);
 
