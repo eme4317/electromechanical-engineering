@@ -91,7 +91,7 @@ function valid(values,limits){return values.every(function(v,i){return Number.is
 document.getElementById("powerButton").addEventListener("click",function(){
 var v=number("voltage"),i=number("current"),pf=number("pf"),out=document.getElementById("powerResult");out.dataset.calculated="true";
 if(!valid([v,i,pf],[[0.1,100000],[0.1,100000],[0.01,1]])){out.textContent=lang==="om"?"Gatii sirrii galchi. PF 0.01 hanga 1 ta'uu qaba.":"Enter valid positive values. Power factor must be between 0.01 and 1.";return;}
-var kw=Math.sqrt(3)*v*i*pf/1000;out.innerHTML=(lang==="om"?"Humni dhugaa tilmaamame":"Estimated real power")+'<strong>'+kw.toFixed(3)+' kW</strong><span>'+ (kw*1000).toFixed(1)+' W</span><span class="worked">'+(lang==="om"?"Bakka buusuu: ":"Substitution: ")+"P = √3 × "+v+" V × "+i+" A × "+pf+" = "+kw.toFixed(3)+" kW</span>";
+var kw=Math.sqrt(3)*v*i*pf/1000;out.innerHTML=(lang==="om"?"Humni dhugaa tilmaamame":"Estimated real power")+'<strong>'+kw.toFixed(3)+' kW</strong><span>'+ (kw*1000).toFixed(1)+' W</span><span class="worked">'+(lang==="om"?"Bakka buusuu: ":"Substitution: ")+"P = √3 × "+v+" V × "+i+" A × "+pf+" ÷ 1000 = "+kw.toFixed(3)+" kW</span>";
 });
 document.getElementById("motorButton").addEventListener("click",function(){
 var p=number("motorPower"),v=number("motorVoltage"),eta=number("efficiency"),pf=number("motorPf"),out=document.getElementById("motorResult");out.dataset.calculated="true";
