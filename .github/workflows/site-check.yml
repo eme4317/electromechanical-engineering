@@ -52,6 +52,7 @@ jobs:
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
+          node tests/fea-bilingual-lesson.mjs
           node tests/motor-starter-models.mjs
           python tests/visual-media-audit.py
 
