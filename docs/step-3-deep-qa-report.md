@@ -28,8 +28,8 @@ Regression coverage checks language switching with populated model inputs, repor
 
 ## Latest automated verification — passed
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52069427996
-- Commit tested: `8c160b77a1b221b94cb0e8ec3d33e94d93522c26`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52069823040
+- Commit tested: `8ea2954a67b7b5ecf6c4c109d64d14f63d60cb78`
 - Result: **success**
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
@@ -55,7 +55,7 @@ An earlier production-branch check also confirmed all 99 sitemap URLs returned H
 
 ### Separate Cloudflare Workers Build warning
 
-The Cloudflare Pages preview and the `validate-site` workflow passed. A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` remains failed on the QA branch; the same service check was also failed on the production `main` commit during this audit. This is a pre-existing, separate Cloudflare service/build issue, not a failure of the Pages deployment or the successful site-validation workflow. Its private dashboard build logs were not accessible here, so its root cause is not asserted.
+The Cloudflare Pages preview and the `validate-site` workflow passed. A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` remains failed on the QA branch; the same service check was also failed on the production `main` commit during this audit. This is a separate service check from the Pages deployment and the successful `validate-site` workflow. The check is also failed against the production `main` commit, while the Pages preview and site-validation job pass. The repository's isolated Worker prototype is named `eme-learning-api-prototype`, whereas the failed dashboard check identifies `eme-ai-tutor-limiter`; the available evidence does not establish that these are the same deployment or explain the failure. Its private dashboard build logs were not accessible here, so the root cause remains unresolved and must not be dismissed.
 
 ## Curriculum, lessons and learning tools sampled
 
