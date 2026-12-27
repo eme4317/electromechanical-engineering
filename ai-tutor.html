@@ -47,19 +47,19 @@
       </div>
     </header>
 
-    <div class="status" id="status" role="status" aria-live="polite" data-en="Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured." data-om="Agarsiisa duraa: fuulli gargaaraa qophaa'eera; garuu tajaajilli AI ammallee hin banamne. Eegumsi itti fayyadamaa hanga qophaa'utti hin hojjetu.">
-      Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured.
+    <div class="status" id="status" role="status" aria-live="polite" data-en="Service availability may vary during the beta. Ask engineering questions and review AI answers carefully." data-om="Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.">
+      Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.
     </div>
 
     <section class="chat-panel" aria-label="AI Tutor chat">
       <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
-        <div class="message assistant" id="welcome" data-en="Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet." data-om="Akkam! Yaad-rimeewwan injinariingii ibsuu fi shallaggii irratti si gargaaruu nan danda'a. Walitti hidhamiinsi AI ammallee hin banamne.">Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.</div>
+        <div class="message assistant" id="welcome" data-en="Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step." data-om="Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.">Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.</div>
       </div>
       <form class="composer" id="chatForm">
         <label for="question" id="questionLabel" data-en="Your engineering question" data-om="Gaaffii injinariingii kee">Your engineering question</label>
         <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
         <div class="composer-row">
-          <p class="hint" id="privacyHint">Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.</p>
+          <p class="hint" id="privacyHint">When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.</p>
           <button id="sendButton" type="submit">Send</button>
         </div>
       </form>
@@ -74,19 +74,19 @@
       const copy = {
         en:{
           title:"EME AI Tutor",intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
-          home:"← Back to EME",language:"Afaan Oromoo",status:"Preview: the tutor interface is ready, but the AI service is not enabled yet. It will remain unavailable until usage protections are configured.",
-          welcome:"Hello! I can help explain engineering concepts and work through calculations. The live AI connection is not enabled yet.",
+          home:"← Back to EME",language:"Afaan Oromoo",status:"Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.",
+          welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
           label:"Your engineering question",placeholder:"For example: Explain how a three-phase induction motor works.",
-          privacy:"Your conversation is sent to the AI service only when the tutor is enabled. Do not enter private or sensitive information.",
+          privacy:"When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.",
           send:"Send",safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
           you:"You",assistant:"EME AI Tutor",error:"The tutor is not available yet. Please try again later."
         },
         om:{
           title:"Gargaaraa AI Barnootaa EME",intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
-          home:"← Gara EME deebi'i",language:"English",status:"Agarsiisa duraa: fuulli gargaaraa qophaa'eera; garuu tajaajilli AI ammallee hin banamne. Eegumsi itti fayyadamaa hanga qophaa'utti hin hojjetu.",
-          welcome:"Akkam! Yaad-rimeewwan injinariingii ibsuu fi shallaggii irratti si gargaaruu nan danda'a. Walitti hidhamiinsi AI ammallee hin banamne.",
+          home:"← Gara EME deebi'i",language:"English",status:"Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.",
+          welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
           label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
-          privacy:"Gabaasni haasawa kee yeroo gargaaraan baname qofa gara tajaajila AI ergame. Odeeffannoo dhuunfaa hin galchin.",
+          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
           send:"Ergi",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
           you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
         }

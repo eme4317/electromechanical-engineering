@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler",
+  "name": "eme-ai-tutor-limiter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "VISITOR_LIMITER",
+        "class_name": "VisitorRateLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["VisitorRateLimiter"]
+    }
+  ]
+}
