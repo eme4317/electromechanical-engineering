@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const researchSource = await readFile(new URL("../functions/_lib/ai-tutor-research.js", import.meta.url), "utf8");
 const apiSource = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
-const source = apiSource.replace('import { searchEngineeringSources } from "../_lib/ai-tutor-research.js";\\n\\n', researchSource + "\\n\\n");
+const source = apiSource.replace(/^import \\{ searchEngineeringSources \\} from "\\.\\.\\/_lib\\/ai-tutor-research\\.js";\\r?\\n\\r?\\n/, researchSource + "\\n\\n");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const { onRequestPost, onRequestOptions } = await import(moduleUrl);
 const origin = "https://electromechanical-engineering.pages.dev";
@@ -438,7 +438,7 @@ test("opt-in research sources are retrieved, passed as untrusted context and ret
   assert.equal(body.sources.length, 1);
   assert.equal(body.sources[0].id, "R1");
   assert.equal(body.sources[0].provider, "Crossref");
-  assert.equal(body.sources[0].url, "https://doi.org/10.1234%2Fmotor-study");
+  assert.equal(body.sources[0].url, "https://doi.org/10.1234/motor-study");
   const researchMessage = modelMessages.find((message) => message.content.includes("External scholarly research records"));
   assert.ok(researchMessage);
   assert.match(researchMessage.content, /Vibration signals can identify bearing faults/);
