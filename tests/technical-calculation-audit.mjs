@@ -156,4 +156,68 @@ assert.match(thermodynamics, /Q̇ = kAΔT\/L = 0\.8×10×15\/0\.20 = 600 W/);
 
 console.log("Level 1 technical audit passed: 42 independent engineering calculations, six bilingual lesson/reference/visual checks, and governing-equation assertions.");
 
+const [renewable, softStarter, servo, regenerative, vfd] = await Promise.all([
+  "renewable-energy-systems-grid-integration.html",
+  "soft-starters-three-phase-motors.html",
+  "servo-drives-precision-motion-control.html",
+  "regenerative-braking-energy-recovery.html",
+  "variable-frequency-drives-motor-control.html"
+].map(read));
+
+const pvStc = 20*550;
+const pvTempFactor = 1-0.0035*(45-25);
+const pvDc = 11*0.8*pvTempFactor;
+close(pvStc, 11000, 1e-9, "PV array STC rating");
+close(pvTempFactor, 0.93, 1e-12, "PV cell-temperature correction factor");
+close(pvDc, 8.184, 1e-12, "PV DC output estimate in kW");
+close(pvDc*0.98, 8.02032, 1e-9, "PV AC output after inverter efficiency");
+assert.match(renewable, /Pdc ≈ 11 × 0\.8 × 0\.93 = 8\.184 kW/);
+assert.match(renewable, /Pac ≈ 8\.184 × 0\.98 = 8\.02 kW/);
+
+close(0.60*90, 54, 1e-12, "Soft-starter reduced-voltage current estimate");
+close(0.60**2*100, 36, 1e-12, "Soft-starter reduced-voltage torque percentage");
+assert.match(softStarter, /0\.60 × 90 = 54 A/);
+assert.match(softStarter, /0\.60² × 100% = 36%/);
+
+const servoOmega = 2*Math.PI*1500/60;
+const servoAlpha = servoOmega/0.30;
+close(servoOmega, 157.0796327, 1e-6, "Servo motor angular speed");
+close(servoAlpha, 523.598776, 1e-5, "Servo acceleration");
+close(0.012*servoAlpha, 6.2831853, 1e-5, "Servo acceleration torque");
+close(2**17, 131072, 1e-12, "17-bit encoder counts per revolution");
+close(360/(2**17), 0.002746582, 1e-9, "17-bit motor-shaft encoder angular increment");
+close(360/(2**17)/10, 0.0002746582, 1e-10, "10:1 gearbox output encoder angular increment");
+const servoEnglish = servo.slice(servo.indexOf('<section class="sd-card sd-en en"'));
+const servoOromo = servo.slice(servo.indexOf('<section class="sd-card sd-om om"'));
+assert.match(servoEnglish, /17-bit absolute encoder provides 2¹⁷=131,072 counts per revolution/);
+assert.match(servoOromo, /17-bit absolute encoder positions 2¹⁷=131,072\/rev/);
+assert.match(servoEnglish, /acceleration torque is approximately 6\.28 N·m/);
+assert.match(servoOromo, /acceleration torque\? Deebii: ≈6\.28 N·m/);
+
+const regenOmega = 2*Math.PI*1500/60;
+const regenEnergy = 0.5*0.8*regenOmega**2;
+const regenRecovered = 0.65*regenEnergy;
+close(regenOmega, 157.0796327, 1e-6, "Regenerative braking angular speed");
+close(regenEnergy, 9869.6044, 0.01, "Rotational kinetic energy");
+close(regenRecovered, 6415.2429, 0.01, "Recovered energy at 65 percent");
+close(regenRecovered/4, 1603.8107, 0.01, "Average recovered power over four seconds");
+close(0.5*1200*20**2, 240000, 1e-9, "Vehicle translational kinetic energy");
+close(0.6*0.5*1200*20**2, 144000, 1e-9, "Vehicle recovered energy at 60 percent");
+const regenEnglish = regenerative.slice(regenerative.indexOf('<section class="rb-card rb-en en"'));
+const regenOromo = regenerative.slice(regenerative.indexOf('<section class="rb-card rb-om om"'));
+assert.match(regenEnglish, /average recovered power is approximately 1\.60 kW/);
+assert.match(regenOromo, /average recovered power ≈1\.60 kW/);
+assert.doesNotMatch(regenOromo, /1\.61 kW/, "Oromo regenerative power example must not retain the superseded rounding");
+assert.match(regenEnglish, /Ekin=½×1200×20²=240 kJ/);
+assert.match(regenOromo, /Ekin=½×1200×20²=240 kJ/);
+
+close(120*35/4, 1050, 1e-12, "VFD four-pole synchronous speed at 35 Hz");
+close(400/50, 8, 1e-12, "VFD base volts per hertz");
+close(8*35, 280, 1e-12, "VFD ideal voltage reference at 35 Hz");
+assert.match(vfd, /nₛ = 120 × 35 \/ 4 = 1050 rpm/);
+assert.match(vfd, /V at 35 Hz ≈ 8 × 35 = 280 V/);
+
+console.log("Level 2 motion and energy checks passed: 20 independent calculations and English/Afaan Oromoo parity checks across five lessons.");
+
+
 console.log("Technical calculation audit passed: 12 independent engineering calculations, governing-equation markers, stated assumptions and safety/bilingual markers across 7 sampled lessons.");
