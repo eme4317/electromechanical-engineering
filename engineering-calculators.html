@@ -83,9 +83,10 @@
 <script>
 (function(){
 "use strict";
-var lang="en", language=document.getElementById("language"), calculated={power:false,motor:false,torque:false,speed:false};
-function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-en][data-om]").forEach(function(el){if(!el.children.length)el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});language.textContent=next==="en"?"Afaan Oromo":"English";["power","motor","torque","speed"].forEach(function(key){if(calculated[key])document.getElementById(key+"Button").click();else document.getElementById(key+"Result").textContent=next==="om"?"Bu'aan kee asitti mul'ata.":"Your result will appear here.";});}
+var lang=(function(){try{return window.localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){return document.documentElement.lang==="om"?"om":"en";}})(), language=document.getElementById("language"), calculated={power:false,motor:false,torque:false,speed:false};
+function setLanguage(next){lang=next;document.documentElement.lang=next;try{window.localStorage.setItem("eme-language",next);}catch(error){}document.querySelectorAll("[data-en][data-om]").forEach(function(el){if(!el.children.length)el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});language.textContent=next==="en"?"Afaan Oromoo":"English";["power","motor","torque","speed"].forEach(function(key){if(calculated[key])document.getElementById(key+"Button").click();else document.getElementById(key+"Result").textContent=next==="om"?"Bu'aan kee asitti mul'ata.":"Your result will appear here.";});}
 language.addEventListener("click",function(){setLanguage(lang==="en"?"om":"en");});
+setLanguage(lang);
 function number(id){return Number(document.getElementById(id).value);}
 function valid(values,limits){return values.every(function(v,i){return Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1];});}
 document.getElementById("powerButton").addEventListener("click",function(){
