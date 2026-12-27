@@ -39,13 +39,13 @@ try {
   await page.locator("#languageBtn").click();
   if (await page.locator("html").getAttribute("lang") !== "om" ||
       await page.locator("#languageBtn").getAttribute("aria-pressed") !== "true" ||
-      !(await page.locator("#safety .om").isVisible())) {
+      !(await page.locator("#safety .om").first().isVisible())) {
     failures.push("PLC Afaan Oromoo safety translation did not activate");
   }
   await page.locator("#languageBtn").click();
   if (await page.locator("html").getAttribute("lang") !== "en" ||
       await page.locator("#languageBtn").getAttribute("aria-pressed") !== "false" ||
-      !(await page.locator("#safety .en").isVisible())) {
+      !(await page.locator("#safety .en").first().isVisible())) {
     failures.push("PLC English language did not restore");
   }
 
