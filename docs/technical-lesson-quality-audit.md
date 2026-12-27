@@ -122,3 +122,39 @@ The automated technical-calculation test now checks both language sections for t
 A further paired review compared all visible English and Afaan Oromoo worked-example calculations and practice answer keys in the six Level 1 lessons. This review found the above mismatches; it does not replace full independent translation review or verification of every lesson activity, diagram and calculator.
 
 **Release status:** this second-pass correction changes the Step 4 review branch after the previously successful CI run. A new full CI run and exact-head Cloudflare Preview verification are required before this updated state can be considered verified.
+
+
+## Level 2 technical audit — first motion and energy sample
+
+**Review scope:** five detailed Level 2 lessons:
+
+- `renewable-energy-systems-grid-integration.html`
+- `soft-starters-three-phase-motors.html`
+- `servo-drives-precision-motion-control.html`
+- `regenerative-braking-energy-recovery.html`
+- `variable-frequency-drives-motor-control.html`
+
+### Confirmed calculations and corrections
+
+1. **Solar PV temperature-adjusted estimate:** 20 × 550 W = 11 kW STC; the stated −0.35%/°C coefficient over a 20°C rise gives a 0.93 temperature factor; at 800 W/m², the simplified DC estimate is 8.184 kW; at 98% inverter efficiency, AC output is approximately 8.02 kW. This remains an idealised estimate with the lesson's stated uniform-irradiance, no-shading and maximum-power assumptions.
+2. **Soft-starter estimate:** with a 0.60 voltage ratio and approximately constant locked-rotor impedance, the simplified current estimate is 54 A from a 90 A DOL reference and the square-law torque estimate is 36% of reference torque. The lesson correctly warns that actual soft-starter behaviour depends on motor, firing strategy, load and current-limit mode.
+3. **Servo sizing:** J=0.012 kg·m², 0 to 1,500 rpm in 0.30 s gives α≈523.6 rad/s² and acceleration-only torque ≈6.28 N·m. The 17-bit encoder gives 131,072 counts/revolution, or an ideal 0.00275° motor-shaft increment; a 10:1 gearbox gives an ideal 0.000275° output increment before backlash, compliance and accuracy limits.
+4. **Regenerative braking:** J=0.8 kg·m² at 1,500 rpm gives approximately 9.87 kJ rotational kinetic energy. At 65% recovery, Erec≈6.42 kJ; over 4 s, average recovered power is approximately **1.60 kW**, not 1.61 kW. The Oromo example's rounded power value was corrected. A 1,200 kg vehicle at 20 m/s has 240 kJ kinetic energy; 60% effective recovery gives 144 kJ.
+5. **VFD estimate:** a four-pole motor at 35 Hz has 1,050 rpm synchronous speed; the ideal constant V/f reference is 8 V/Hz and 280 V at 35 Hz. Actual loaded shaft speed is below synchronous speed in motoring operation.
+
+### Bilingual parity correction
+
+The servo and regenerative-braking lessons contained extended technical notes and worked checks in a separate Afaan Oromoo-only section, without equivalent English baseline content. English versions of these extended notes, calculations, practice answers and safety guidance have now been added. The regenerative braking average-power rounding has been corrected in the Oromo section and the matching English version.
+
+### Automated verification added
+
+`tests/technical-calculation-audit.mjs` now includes 20 independent Level 2 calculation checks and assertions that the English and Afaan Oromoo sections both contain the same key servo and regenerative-braking values. The test rejects the superseded 1.61 kW Oromo result. These tests are part of the full website CI workflow.
+
+### Remaining Level 2 acceptance work
+
+- Audit the detailed worked examples, practice answers, assumptions and interactive calculators of all other Level 2 lessons, including protection, circuit analysis, transformer and motor resources.
+- Check visual quality and responsive behaviour of each SVG, chart, table and interactive model at real phone, tablet and desktop widths.
+- Obtain qualified engineering review of motor-drive sizing, power-system protection, grid integration, braking systems, electrical safety and applicable standards.
+- Obtain fluent Afaan Oromoo technical review of all extended translations, safety notes and answer explanations.
+
+**Release status:** Level 2 is in progress. The changes are on the Step 4 review branch only; fresh full CI and exact-commit Preview verification are required for the current update. No Production change is authorised.
