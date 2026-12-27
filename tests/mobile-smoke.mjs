@@ -621,11 +621,24 @@ try {
       failures.push("Practical report language toggle did not preserve project inputs, report fields, saved observations, pending observation inputs and calculated preview");
     }
     await page.locator("#languageToggle").click();
-    if (await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+    if (await page.locator("html").getAttribute("lang") !== "en" ||
+        await page.locator("#projectSelect").inputValue() !== "dc" ||
+        await page.locator("#inputA").inputValue() !== "18" ||
+        await page.locator("#inputB").inputValue() !== "9" ||
+        await page.locator("#modelPrimary").innerText() !== "2.00 A" ||
+        await page.locator("#studentName").inputValue() !== "Language preservation test" ||
+        await page.locator("#reportDate").inputValue() !== "2026-12-01" ||
+        await page.locator("#objective").inputValue() !== "Preserve this objective." ||
+        await page.locator("#method").inputValue() !== "Preserve this method." ||
+        await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
+        await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
         await page.locator("#obsValue").inputValue() !== "3" ||
         await page.locator("#obsUnit").inputValue() !== "A" ||
-        await page.locator("#obsNote").inputValue() !== "Not yet submitted") {
-      failures.push("Practical report did not preserve unsaved observation inputs when switching back to English");
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
+        !(await page.locator("#previewObservationTable").innerText()).includes("Preserved trial") ||
+        await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
+      failures.push("Practical report did not preserve the complete project, report, saved-observation and pending-entry state when switching back to English");
     }
     await page.locator("#languageToggle").click();
   
