@@ -28,8 +28,8 @@ Regression coverage checks language switching in both directions with populated 
 
 ## Latest automated verification — passed
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52069823040
-- Commit tested: `8ea2954a67b7b5ecf6c4c109d64d14f63d60cb78`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071123884
+- Commit tested: `d6bc2f224b8a0fd25fab29d8fd5382afe33e1aee`
 - Result: **success**
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
@@ -38,13 +38,15 @@ The latest successful workflow completed:
 - JavaScript syntax, AI Tutor and inline-script checks.
 - Responsive browser/interaction tests, including bidirectional lab-report preservation of saved and unsaved observation data and the non-UTC local-date regression.
 - Four engineering calculator worked-example, bilingual-state and invalid-input tests.
+- Virtual laboratory model tests: DC circuit, induction motor speed/slip, hydraulic force, edge cases, bilingual state preservation and four viewport widths.
+- Motor-starter regression tests: soft-starter current/torque estimates and validation, bilingual result preservation, star-delta current/torque comparison, interlock/safety markers and four viewport widths.
 - Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
 - Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
 - Transformer lesson tests: bilingual content, diagrams, accessibility labels, responsive layout, interactive calculations, assessment and language persistence.
 - D1 schema/constraint tests and isolated Worker authentication/profile API tests.
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
-- The mobile smoke suite reported 12 tested pages and four viewport widths.
+- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `d6bc2f224b8a0fd25fab29d8fd5382afe33e1aee`.
 
 Additional audit output:
 - **99/99** public pages contain paired English/Afaan Oromoo source markers.
@@ -108,7 +110,8 @@ No real electrical/mechanical build, energization, commissioning or safety certi
 | Afaan Oromoo | 99/99 paired source markers; partial content expansion | Human language/technical review and missing detailed translations |
 | Diagrams and learning media | Automated visual audit and four-model browser checks passed | Human review of technical correctness, labels, units, legibility and attribution |
 | Project safety | Selected project pages sampled | Qualified professional review; supervised physical validation where appropriate |
-| Virtual lab | Three basic models checked | More models, boundary/invalid-input and precision testing |
+| Virtual lab | Three basic models; DC, motor and hydraulic edge cases; bilingual state and responsive tests passed | More models, engineering validation of assumptions and expanded precision testing |
+| Motor starter models | Soft-starter and star-delta calculations, safety markers, bilingual state and responsive regression tests passed | Broader engineering review and supervised physical validation where appropriate |
 | Assessments | Automated checks passed; question bank still small | Broader question banks and progress/history checks |
 | Android/accessibility | Automated responsive checks passed at selected widths | Real Android-device, keyboard, screen-reader, contrast and touch-target testing |
 | Published website | Automated PR-preview verification and prior production HTTP checks passed | Independent manual navigation, PDF viewing, language switching and accessibility checks |
