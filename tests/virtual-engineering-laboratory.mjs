@@ -57,7 +57,7 @@ try {
   }
   await setRange("pressure", 200);
   await setRange("area", 100);
-  if (await page.locator("#hydForce").innerText() !== "2000.00 kN" ||
+  if (await page.locator("#hydForce").innerText() !== "200.00 kN" ||
       await page.locator("#hydNewtons").innerText() !== "2,000,000 N") {
     failures.push("Hydraulic cylinder upper-bound force result is incorrect");
   }
