@@ -60,7 +60,7 @@ try {
   await page.locator("#projectSelect").selectOption("hyd");
   if (!(await page.locator("#modelPrimary").innerText()).includes("10.00 kN")) failures.push("Hydraulic cylinder force calculation is incorrect: " + await page.locator("#modelPrimary").innerText() + " / " + await page.locator("#modelSecondary").innerText());
   await page.locator("#resetReport").click();
-  if (!(await page.locator("#previewObjective").innerText()).includes("Hin galfamne")) failures.push("Report reset did not clear the objective");
+  if (!(await page.locator("#previewObjective").innerText()).includes("Not entered.")) failures.push("Report reset did not clear the objective");
   if (await page.locator("#observationRows tr").count() !== 1) failures.push("Report reset did not clear observation rows");
   if (await page.locator("#reportDate").inputValue() !== "2026-12-26") failures.push("Report reset did not restore the local calendar date");
   for (const width of [360, 390, 768, 1280]) {
