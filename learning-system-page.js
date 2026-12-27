@@ -418,8 +418,8 @@ function init(){
   if(empty)empty.hidden=true;
  }
  function safeLessonHref(value){
-  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\\\")||value.split("/").includes(".."))return null;
-  return /^[a-z0-9][a-z0-9._/-]*\\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
+  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\")||value.split("/").includes(".."))return null;
+  return /^[a-z0-9][a-z0-9._/-]*\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
  }
  function createLessonLink(label,value){
   const link=document.createElement("a");
