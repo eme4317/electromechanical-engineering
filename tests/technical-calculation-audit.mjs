@@ -212,6 +212,28 @@ assert.match(renewable, /Baruu jalqabuu kee dura/);
 
 close(0.60*90, 54, 1e-12, "Soft-starter reduced-voltage current estimate");
 close(0.60**2*100, 36, 1e-12, "Soft-starter reduced-voltage torque percentage");
+for (const [k, expectedCurrent, expectedTorque] of [[0.4,36,16],[0.6,54,36],[0.8,72,64],[1.0,90,100]]) {
+  close(k*90, expectedCurrent, 1e-12, "Soft-starter current at voltage ratio " + k);
+  close(k*k*100, expectedTorque, 1e-12, "Soft-starter torque at voltage ratio " + k);
+}
+assert.match(softStarter, /x\.validity\.valid/);
+assert.match(softStarter, /i>2000/);
+assert.match(softStarter, /t>500/);
+assert.match(softStarter, /id="outcomes"/);
+assert.match(softStarter, /id="design"/);
+assert.match(softStarter, /AC-53a\/AC-53b/);
+assert.match(softStarter, /id="lab"/);
+assert.match(softStarter, /id="troubleshoot"/);
+assert.match(softStarter, /id="project"/);
+assert.match(softStarter, /id="references"/);
+assert.match(softStarter, /ABB Softstarter Handbook/);
+assert.match(softStarter, /IEC 60947-4-2:2020\+AMD1:2024/);
+assert.match(softStarter, /Schneider Electric ATS480 User Manual/);
+assert.match(softStarter, /explanations=\{/);
+assert.match(softStarter, /The simplified torque law is proportional to voltage squared/);
+assert.match(softStarter, /Sababii voltage yeroo hir'atu/);
+assert.doesNotMatch(softStarter, /Estimated starting torque:.*N·m/);
+
 assert.match(softStarter, /0\.60 × 90 = 54 A/);
 assert.match(softStarter, /0\.60² × 100% = 36%/);
 
