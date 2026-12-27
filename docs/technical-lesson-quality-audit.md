@@ -320,3 +320,8 @@ The interactive position model is first-order and illustrative only. It omits cu
 ### Acceptance status
 
 Source and automated regression changes are prepared on the Step 4 review branch. A fresh exact-head full CI run, exact-head Cloudflare Preview and mobile smoke are required before automated acceptance can be recorded. Qualified motion-control engineering review, fluent Afaan Oromoo technical review and independent real Android-device visual review remain external release gates. No Production changes are authorized.
+
+
+### Servo plot readability correction
+
+The interactive response plot's axis labels were also enlarged and the chart capped at a 640 px width so labels remain legible when the SVG scales down on a phone. The dedicated servo browser regression now asserts the chart width cap and larger axis-label size. This final visual correction requires the same fresh exact-head CI and Preview verification as the other servo changes.
