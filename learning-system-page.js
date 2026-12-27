@@ -252,6 +252,32 @@ function init(){
    7:"Hojii Warshaa, Suphaa fi Amanamummaa",
    8:"Qorannoo, Kalaqa fi Hojii Ogummaa"
   };
+  const levelFocusOm={
+   1:"Herrega, fiiziksii, meeshaalee, thermodynamics, dhangala'oo fi shallaggii kompiitaraa.",
+   2:"Sarkiyuutii, maashinoota, tiraansfoormaroota, sirna humnaa, drive fi eegumsa.",
+   3:"Makaaniksii, qaamolee maashinii, sirnoota ho'aa-dhangala'oo fi oomisha.",
+   4:"Elektirooniksii, sensaroota, safartuu, moodeelii fi to'annoo deebii.",
+   5:"PLC, HMI, networkii, roobootiksii, embedded control fi walitti makuu.",
+   6:"CAD, FEA, thermal/CFD, co-simulation, fooyyessa dizaayinii fi digital twins.",
+   7:"Tarsiimoo suphaa, hordoffii haala meeshaa, FMEA, nageenyaa fi umurii qabeenyaa.",
+   8:"Mala qorannoo, kalaqa, ragaa teeknikaa, naamusa fi hojii ogummaa."
+  };
+  const prerequisiteOm={
+   "Engineering foundations":"Bu'uura injinariingii",
+   "AC circuits and phasors":"Sarkiyuutii AC fi phasors",
+   "Motor fundamentals":"Bu'uura mootaraa",
+   "Basic electrical quantities":"Safartuuwwan elektirikii bu'uuraa",
+   "Electrical safety":"Nageenya elektirikii",
+   "Control fundamentals":"Bu'uura to'annoo",
+   "Algebra and trigonometry":"Algebra fi trigonometry",
+   "Calculus and basic programming":"Calculus fi programming bu'uuraa",
+   "Mathematics and physics":"Herrega fi fiiziksii",
+   "Fluid mechanics":"Makaaniksii dhangala'oo",
+   "Fluid mechanics and pressure":"Makaaniksii dhangala'oo fi dhiibbaa",
+   "Thermodynamics and heat transfer":"Thermodynamics fi daddarbinsa ho'aa",
+   "Mechanics and materials":"Makaaniksii fi meeshaalee",
+   "Measurement science and basic electronics":"Saayinsii safartuu fi elektirooniksii bu'uuraa"
+  };
   registry.levels.forEach(function(level){
    const items=registry.lessons.filter(function(item){return item.level===level.id;});
    const done=items.filter(function(item){return completed.has(item.id);}).length;
@@ -273,7 +299,7 @@ function init(){
    progress.setAttribute("aria-label",isOm?"Adeemsa sadarkaa "+level.id:"Level "+level.id+" completion");
    article.appendChild(progress);
    const focus=document.createElement("p");
-   focus.textContent=isOm?(level.focus||""):(level.focus||"");
+   focus.textContent=isOm?(levelFocusOm[level.id]||level.focus||""):(level.focus||"");
    article.appendChild(focus);
    if(next){
     const nextLabel=document.createElement("p");
@@ -287,7 +313,7 @@ function init(){
     if(next.prerequisites&&next.prerequisites.length){
      const prerequisites=document.createElement("p");
      prerequisites.className="system-meta";
-     prerequisites.textContent=(isOm?"Beekumsa duraa: ":"Prerequisites: ")+next.prerequisites.join("; ");
+     prerequisites.textContent=(isOm?"Beekumsa duraa: ":"Prerequisites: ")+(isOm?next.prerequisites.map(function(value){return prerequisiteOm[value]||value;}):next.prerequisites).join("; ");
      article.appendChild(prerequisites);
     }
    }else{
