@@ -113,3 +113,46 @@ test("caps provider results and de-duplicates identical URLs", async () => {
   assert.equal(results.length, 3);
   assert.ok(results.length <= 5);
 });
+
+
+test("Firecrawl uses a three-page markdown budget and supports an optional secret API key", async () => {
+  let firecrawlRequest;
+  const results = await searchEngineeringSources("industrial motor maintenance", async (url, options) => {
+    if (String(url).startsWith("https://api.firecrawl.dev/")) {
+      firecrawlRequest = { headers: options.headers, body: JSON.parse(options.body) };
+      return Response.json({ success: true, data: [{
+        title: "Industrial motor maintenance",
+        url: "https://engineering.example.org/maintenance",
+        markdown: "x".repeat(3000)
+      }] });
+    }
+    if (String(url).startsWith("https://api.crossref.org/")) return jsonResponse({ message: { items: [] } });
+    return new Response("<feed></feed>");
+  }, "fc-test-key");
+  assert.equal(firecrawlRequest.headers.Authorization, "Bearer fc-test-key");
+  assert.equal(firecrawlRequest.body.limit, 3);
+  assert.deepEqual(firecrawlRequest.body.sources, ["web"]);
+  assert.deepEqual(firecrawlRequest.body.scrapeOptions.formats, ["markdown"]);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].content.length, 2200);
+});
+
+test("oversized external provider responses are rejected without blocking other sources", async () => {
+  const results = await searchEngineeringSources("electrical engineering topic", async (url) => {
+    if (String(url).startsWith("https://api.firecrawl.dev/")) {
+      const body = new ReadableStream({
+        start(controller) {
+          controller.enqueue(new Uint8Array(512_001));
+          controller.close();
+        }
+      });
+      return new Response(body, { status: 200 });
+    }
+    if (String(url).startsWith("https://api.crossref.org/")) {
+      return jsonResponse({ message: { items: [{ DOI: "10.1111/safe", title: ["Safe metadata"] }] } });
+    }
+    return new Response("<feed></feed>");
+  });
+  assert.equal(results.length, 1);
+  assert.equal(results[0].provider, "Crossref");
+});
