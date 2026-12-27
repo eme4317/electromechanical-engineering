@@ -225,3 +225,10 @@ The technical calculation audit now asserts the design ratio and key virtual-lab
 ### CI assertion correction
 
 The first full run after adding the 14-component learning material reached the technical calculation audit and failed on a case-sensitive test phrase: the lesson correctly used “technical report” in sentence case, while the test expected “Technical report”. The lesson content itself and the dedicated Playwright lesson test had passed. The assertion has been corrected to be case-insensitive, and independent arithmetic assertions now cover the reference and lower-irradiance virtual-lab cases plus the illustrative DC/AC ratio. The browser test also checks all four component groups, three laboratory cases, four troubleshooting scenarios and that project-rubric weights total 100%. A fresh exact-head CI run is required.
+
+
+### Supervised laboratory boundary and zero-budget access
+
+The virtual lab remains fully usable without equipment. An optional physical extension now applies only if an approved, pre-wired extra-low-voltage PV training rig is already available; the instructor operates it and learners record displayed values. The lesson explicitly prohibits learner wiring changes, opening enclosures, shorting modules or connecting to utility mains. No purchase is required. The dedicated browser test checks that the no-purchase virtual fallback and supervised-only boundary remain present.
+
+**Automated verification baseline:** full website CI run #1255 passed on exact head `c966ed52e5a02d41672ac64826af8a0a1ee25bcd`, including the dedicated renewable-energy browser test, 12 independent calculation checks across seven sampled lessons, all responsive/browser regression scripts, 99 live sitemap URLs returning HTTP 200, and exact-head Preview mobile smoke. The optional physical-lab wording added after that run requires a new exact-head CI/Preview pass before it is considered verified.
