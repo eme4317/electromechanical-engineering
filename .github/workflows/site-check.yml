@@ -49,6 +49,7 @@ jobs:
           node tests/mobile-smoke.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
+          node tests/assessment-history.mjs
           node tests/transformer-lesson.mjs
           python tests/visual-media-audit.py
 
