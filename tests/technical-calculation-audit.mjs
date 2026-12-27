@@ -183,6 +183,12 @@ assert.match(renewable, /w>2000/);
 assert.match(renewable, /g>1400/);
 assert.match(renewable, /t>100/);
 assert.match(renewable, /gamma< -0\.01/);
+assert.match(renewable, /explanations=\{/);
+assert.match(renewable, /PV cells produce direct current/);
+assert.match(renewable, /Anti-islanding prevents an inverter/);
+assert.match(renewable, /Filannoon cable fi breaker dizaayinii guutuu/);
+assert.match(renewable, /After this lesson, you should be able to:/);
+assert.match(renewable, /Baruu jalqabuu kee dura/);
 
 close(0.60*90, 54, 1e-12, "Soft-starter reduced-voltage current estimate");
 close(0.60**2*100, 36, 1e-12, "Soft-starter reduced-voltage torque percentage");
