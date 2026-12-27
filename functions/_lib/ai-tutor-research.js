@@ -31,7 +31,7 @@ function crossrefSources(payload) {
   return items.slice(0, MAX_RESULTS_PER_PROVIDER).flatMap((item) => {
     const title = cleanText(item?.title?.[0], 240);
     const doi = cleanText(item?.DOI, 160);
-    const url = doi ? safeHttpUrl("https://doi.org/" + encodeURIComponent(doi)) : safeHttpUrl(item?.URL);
+    const validDoi = /^10\\.\\d{4,9}\\/[-._;()/:A-Z0-9]+$/i.test(doi);\n    const url = validDoi ? safeHttpUrl("https://doi.org/" + doi) : safeHttpUrl(item?.URL);
     if (!title || !url) return [];
     const authors = Array.isArray(item.author)
       ? item.author.slice(0, 4).map((author) => cleanText([author.given, author.family].filter(Boolean).join(" "), 80)).filter(Boolean)
