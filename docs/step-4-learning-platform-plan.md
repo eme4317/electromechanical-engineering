@@ -82,3 +82,8 @@ Added an eight-level pathway view to the learning-system dashboard. Each level s
 - Complete real Android-device, keyboard-only, screen-reader and contrast review. Automated Chromium checks cannot certify these.
 - Re-run all branch CI after the latest changes and inspect the actual preview deployment. Keep any Cloudflare Worker build issue separate from the Pages site; do not deploy the isolated Worker prototype as part of this step.
 - Step 4 remains a draft until all applicable acceptance items have evidence. No production merge or deployment is implied.
+
+
+## Expanded balanced assessment bank
+
+Expanded the bilingual bank from 20 to 32 questions, with eight questions per discipline. New coverage includes single-phase active power, induction-motor slip, parallel resistance, hydraulic pump power, shaft torsional shear stress, beam bending moment, linear transmitter scaling, ADC resolution, emergency-stop safety design, inherent availability, FMEA RPN and asset-specific vibration-trend response. Worked explanations state equations, units and key assumptions. The browser test now verifies 32 total questions, eight per discipline, existing Foundation filtering, numerical grading, worked feedback and responsive layouts. This remains a practice bank; it is not a formal qualification or certification examination.
