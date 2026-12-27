@@ -63,3 +63,7 @@ Added a fourth virtual laboratory experiment for balanced three-phase power. The
 ## Assessment bank expansion
 
 Expanded the randomized advanced assessment bank from 16 to 20 questions and balanced it at five questions per discipline. Four new items cover ideal hydraulic cylinder force (Mechanical), normally-open digital contacts (Automation), MTTR and inherent availability (Maintenance). English and Afaan Oromoo question/feedback text is supplied, with worked calculations or unambiguous answer reasoning. The browser regression verifies 20 total questions, five per discipline, the one-question Electrical/Foundation filter and the randomized eight-question attempt.
+
+
+## Fifth virtual laboratory experiment: ideal transformer
+Added a fifth interactive experiment for the ideal single-phase transformer. Learners can vary primary voltage, primary turns, secondary turns and secondary load current; the model displays secondary voltage, ideal primary current, apparent power and turns ratio. The bilingual schematic, worked default case, assumptions and limitations are included. The browser regression checks step-down defaults, step-up operation, equal-turn ratio, ideal power balance, translated title and accessible diagram title. This is an ideal educational model only; it does not validate transformer ratings, insulation, temperature rise, protection or real-world suitability.
