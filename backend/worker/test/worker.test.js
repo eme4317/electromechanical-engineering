@@ -200,6 +200,25 @@ test("rejects oversized streamed profile bodies before database access", async (
   assert.equal(db.calls.length, 0);
 });
 
+test("rejects non-JSON content types before database access", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "text/plain",
+    },
+    body: JSON.stringify({ resource_key: "motor-basics", status: "completed" }),
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
 test("accepts a valid declared content length for learner progress", async () => {
   const db = fakeDb();
   const raw = JSON.stringify({ resource_key: "motor-basics", status: "completed" });

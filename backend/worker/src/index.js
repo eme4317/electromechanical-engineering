@@ -156,6 +156,8 @@ async function readBoundedText(request, maxBytes) {
 }
 
 async function readJsonObject(request, maxBytes = MAX_PROFILE_BODY_BYTES) {
+  const contentType = request.headers.get("content-type") || "";
+  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return null;
   const raw = await readBoundedText(request, maxBytes);
   if (raw === null) return null;
   try {
