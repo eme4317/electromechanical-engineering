@@ -178,7 +178,8 @@ function init(){
    const saved=JSON.parse(localStorage.getItem("eme-assessment-history-v1")||"[]");
    if(!Array.isArray(saved))return [];
    return saved.filter(function(item){
-    return item&&typeof item.date==="string"&&Number.isFinite(item.score)&&Number.isFinite(item.total)&&item.total>0&&item.score>=0&&item.score<=item.total&&Number.isFinite(item.percent)&&item.percent>=0&&item.percent<=100&&typeof item.topic==="string"&&typeof item.difficulty==="string";
+    const date=item&&typeof item.date==="string"?new Date(item.date):null;
+    return item&&date&&!Number.isNaN(date.getTime())&&Number.isFinite(item.score)&&Number.isFinite(item.total)&&item.total>0&&item.score>=0&&item.score<=item.total&&Number.isFinite(item.percent)&&item.percent===Math.round(item.score/item.total*100)&&typeof item.topic==="string"&&typeof item.difficulty==="string";
    }).slice(0,10);
   }catch(error){return [];}
  }
@@ -193,26 +194,27 @@ function init(){
   const attempts=readAssessmentHistory();
   const overview=document.createElement("p");
   overview.setAttribute("aria-live","polite");
+  let list=null;
   if(!attempts.length){
    overview.textContent=isOm?"Yaaliin madaallii hin jiru. Shaakala madaallii jalqabi.":"No assessment attempts yet. Start a practice assessment.";
   }else{
    const best=Math.max.apply(null,attempts.map(function(item){return item.percent;}));
    overview.textContent=isOm?"Yaaliiwwan dhiheenyaa "+attempts.length+" · qabxii gaarii "+best+"%":attempts.length+" recent attempts · best score "+best+"%";
-   const list=document.createElement("ul");
+   list=document.createElement("ul");
    const topicOmLabels={Electrical:"Elektirikii",Mechanical:"Makaanikaa",Automation:"Automation",Maintenance:"Suphaa"};
    const difficultyOmLabels={Foundation:"Bu'uura",Intermediate:"Giddugaleessa",Advanced:"Ol'aanaa"};
    attempts.slice(0,3).forEach(function(item){
     const li=document.createElement("li");
     const date=new Date(item.date);
-    const dateLabel=Number.isNaN(date.getTime())?"":date.toLocaleDateString();
+    const dateLabel=date.toLocaleDateString();
     const topic=isOm?(topicOmLabels[item.topic]||item.topic):item.topic;
     const difficulty=isOm?(difficultyOmLabels[item.difficulty]||item.difficulty):item.difficulty;
     li.textContent=dateLabel+" — "+item.score+"/"+item.total+" ("+item.percent+"%) · "+topic+" · "+difficulty;
     list.appendChild(li);
    });
-   section.appendChild(list);
   }
   section.appendChild(overview);
+  if(list)section.appendChild(list);
   const link=document.createElement("a");
   link.href="advanced-engineering-assessment.html";
   link.textContent=isOm?"Madaallii sadarkaa olaanaa bani →":"Open advanced assessments →";
@@ -228,6 +230,7 @@ function init(){
   const validIds=new Set(registry.lessons.map(item=>item.id));
   completed=new Set(Array.from(completed).filter(id=>validIds.has(id)));
   const total=registry.lessons.length,done=completed.size,percent=total?Math.round(done/total*100):0,isOm=language==="om";
+  progressPanel.setAttribute("aria-label",isOm?"Adeemsa barnootaa":"Learning progress");
   progressPanel.innerHTML='<h3>'+(isOm?'Adeemsa barnootaa kee':'Your learning progress')+'</h3>'+
    '<p>'+(isOm?done+' / '+total+' barnoota xumurame ('+percent+'%)':done+' of '+total+' resources completed ('+percent+'%)')+'</p>'+
    '<progress max="'+total+'" value="'+done+'" aria-label="'+(isOm?'Barnoota xumurame':'Completed learning resources')+'" style="width:100%;height:1.1rem"></progress>'+
