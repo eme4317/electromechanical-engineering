@@ -602,6 +602,7 @@ try {
     await page.locator("#obsUnit").fill("A");
     await page.locator("#obsNote").fill("Not yet submitted");
     await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "true") failures.push("Practical report language toggle did not expose its active Afaan Oromoo state");
     if (await page.locator("#projectSelect").inputValue() !== "dc" ||
         await page.locator("#inputA").inputValue() !== "18" ||
         await page.locator("#inputB").inputValue() !== "9" ||
@@ -621,6 +622,7 @@ try {
       failures.push("Practical report language toggle did not preserve project inputs, report fields, saved observations, pending observation inputs and calculated preview");
     }
     await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "false") failures.push("Practical report language toggle did not expose its English inactive state");
     if (await page.locator("html").getAttribute("lang") !== "en" ||
         await page.locator("#projectSelect").inputValue() !== "dc" ||
         await page.locator("#inputA").inputValue() !== "18" ||
