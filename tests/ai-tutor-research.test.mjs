@@ -34,7 +34,9 @@ test("retrieves and normalizes Crossref metadata and arXiv abstracts", async () 
   assert.equal(calls.length, 3);
   assert.equal(results.length, 3);
   assert.equal(results[0].id, "R1");
-  assert.equal(results[0].provider, "Firecrawl web search");\n  assert.match(results[0].content, /Inspect vibration trends/);\n  assert.equal(results[1].provider, "Crossref");
+  assert.equal(results[0].provider, "Firecrawl web search");
+  assert.match(results[0].content, /Inspect vibration trends/);
+  assert.equal(results[1].provider, "Crossref");
   assert.equal(results[1].url, "https://doi.org/10.1234/example.1");
   assert.match(results[1].abstract, /Motor vibration analysis/);
   assert.equal(results[1].year, 2025);
