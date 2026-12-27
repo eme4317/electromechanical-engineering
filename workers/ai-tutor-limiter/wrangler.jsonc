@@ -15,7 +15,10 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["VisitorRateLimiter"]
+      "new_sqlite_classes": [
+        "VisitorRateLimiter"
+      ]
     }
-  ]
+  ],
+  "previews": {}
 }
