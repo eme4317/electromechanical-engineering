@@ -220,6 +220,48 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: "The AI service is not connected. Please try again later." }, 503);
   }
 
+  // A single shared Durable Object enforces a hard monthly inference ceiling
+  // across all visitors. Reserve only after validation and visitor throttling.
+  try {
+    const budgetId = env.AI_TUTOR_LIMITER.idFromName("eme-ai-tutor-global-monthly-budget-v1");
+    const budget = env.AI_TUTOR_LIMITER.get(budgetId);
+    const budgetResponse = await budget.fetch("https://ai-tutor-limiter.internal/monthly-budget", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "reserve-monthly-inference" })
+    });
+    if (budgetResponse.status === 429) {
+      const retryAfter = budgetResponse.headers.get("retry-after") || "86400";
+      return new Response(JSON.stringify({
+        error: "The tutor has reached its monthly usage limit. Please try again next month."
+      }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": allowedOrigin,
+          "vary": "Origin",
+          "retry-after": retryAfter,
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!budgetResponse.ok) {
+      return reply({ error: "The tutor usage limit could not be verified. The request was stopped." }, 503);
+    }
+    let budgetResult;
+    try {
+      budgetResult = await budgetResponse.json();
+    } catch {
+      return reply({ error: "The tutor usage limit could not be verified. The request was stopped." }, 503);
+    }
+    if (budgetResult?.allowed !== true) {
+      return reply({ error: "The tutor usage limit could not be verified. The request was stopped." }, 503);
+    }
+  } catch {
+    return reply({ error: "The tutor usage limit could not be verified. The request was stopped." }, 503);
+  }
+
   // Research is explicitly opt-in until its source quality, limits and cost controls pass review.
   // Free-tier web and scholarly providers supply bounded page excerpts and research metadata.
   let researchSources = [];
