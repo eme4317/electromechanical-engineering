@@ -1,0 +1,124 @@
+const CROSSREF_ENDPOINT = "https://api.crossref.org/works";
+const ARXIV_ENDPOINT = "https://export.arxiv.org/api/query";
+const MAX_QUERY_CHARS = 180;
+const MAX_RESULTS_PER_PROVIDER = 3;
+const MAX_ABSTRACT_CHARS = 1800;
+
+function cleanText(value, limit = MAX_ABSTRACT_CHARS) {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, limit);
+}
+
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function crossrefSources(payload) {
+  const items = Array.isArray(payload?.message?.items) ? payload.message.items : [];
+  return items.slice(0, MAX_RESULTS_PER_PROVIDER).flatMap((item) => {
+    const title = cleanText(item?.title?.[0], 240);
+    const doi = cleanText(item?.DOI, 160);
+    const url = doi ? safeHttpUrl("https://doi.org/" + encodeURIComponent(doi)) : safeHttpUrl(item?.URL);
+    if (!title || !url) return [];
+    const authors = Array.isArray(item.author)
+      ? item.author.slice(0, 4).map((author) => cleanText([author.given, author.family].filter(Boolean).join(" "), 80)).filter(Boolean)
+      : [];
+    const dateParts = item.published?.["date-parts"]?.[0];
+    const year = Array.isArray(dateParts) && Number.isInteger(dateParts[0]) ? dateParts[0] : null;
+    return [{
+      provider: "Crossref",
+      title,
+      url,
+      authors,
+      year,
+      abstract: cleanText(item.abstract),
+      publication: cleanText(item["container-title"]?.[0], 160)
+    }];
+  });
+}
+
+function arxivSources(xml) {
+  const entries = String(xml).match(/<entry>[\s\S]*?<\/entry>/g) || [];
+  return entries.slice(0, MAX_RESULTS_PER_PROVIDER).flatMap((entry) => {
+    const value = (tag) => {
+      const match = entry.match(new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + tag + ">"));
+      return match ? cleanText(match[1], tag === "summary" ? MAX_ABSTRACT_CHARS : 240) : "";
+    };
+    const title = value("title");
+    const url = safeHttpUrl(value("id"));
+    if (!title || !url) return [];
+    const published = value("published");
+    const yearMatch = published.match(/^(\\d{4})-/);
+    const authors = [...entry.matchAll(/<author>[\\s\\S]*?<name>([\\s\\S]*?)<\\/name>[\\s\\S]*?<\\/author>/g)]
+      .slice(0, 4).map((match) => cleanText(match[1], 80)).filter(Boolean);
+    return [{
+      provider: "arXiv",
+      title,
+      url,
+      authors,
+      year: yearMatch ? Number(yearMatch[1]) : null,
+      abstract: value("summary"),
+      publication: "arXiv preprint"
+    }];
+  });
+}
+
+async function requestText(fetchImpl, url, accept) {
+  const response = await fetchImpl(url, {
+    method: "GET",
+    headers: { Accept: accept, "User-Agent": "EME-AI-Tutor/1.0 (educational research retrieval)" },
+    signal: AbortSignal.timeout(6500),
+    redirect: "error"
+  });
+  if (!response.ok) throw new Error("Research provider returned HTTP " + response.status);
+  return response;
+}
+
+/**
+ * Searches free scholarly metadata sources. These results are discovery aids,
+ * not proof of peer review or technical correctness.
+ */
+export async function searchEngineeringSources(query, fetchImpl = fetch) {
+  const safeQuery = cleanText(query, MAX_QUERY_CHARS);
+  if (!safeQuery) return [];
+
+  const crossrefUrl = CROSSREF_ENDPOINT + "?query.bibliographic=" +
+    encodeURIComponent(safeQuery) + "&rows=" + MAX_RESULTS_PER_PROVIDER +
+    "&select=DOI,title,author,published,URL,container-title,abstract";
+  const arxivUrl = ARXIV_ENDPOINT + "?search_query=all:" +
+    encodeURIComponent(safeQuery) + "&start=0&max_results=" + MAX_RESULTS_PER_PROVIDER +
+    "&sortBy=relevance&sortOrder=descending";
+
+  const [crossrefResult, arxivResult] = await Promise.allSettled([
+    requestText(fetchImpl, crossrefUrl, "application/json").then((response) => response.json()).then(crossrefSources),
+    requestText(fetchImpl, arxivUrl, "application/atom+xml, application/xml, text/xml").then((response) => response.text()).then(arxivSources)
+  ]);
+
+  const results = [];
+  if (crossrefResult.status === "fulfilled") results.push(...crossrefResult.value);
+  if (arxivResult.status === "fulfilled") results.push(...arxivResult.value);
+
+  const seen = new Set();
+  return results.filter((source) => {
+    const key = source.url.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 5).map((source, index) => ({
+    id: "R" + (index + 1),
+    ...source
+  }));
+}
