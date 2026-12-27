@@ -229,7 +229,8 @@ jobs:
       - name: Verify published Cloudflare Pages deployment
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            PREVIEW_BRANCH=$(printf '%s' "$GITHUB_HEAD_REF" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g')
+            # Cloudflare Pages branch-preview hostnames are limited to 28 characters.
+            PREVIEW_BRANCH=$(printf '%s' "$GITHUB_HEAD_REF" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28)
             export EME_BASE_URL="https://${PREVIEW_BRANCH}.electromechanical-engineering.pages.dev"
           else
             export EME_BASE_URL="https://electromechanical-engineering.pages.dev"
