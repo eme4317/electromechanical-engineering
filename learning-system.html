@@ -48,6 +48,16 @@
 .system-stage:before{counter-increment:stage;content:counter(stage) ". ";color:#087b83}
 .system-empty{padding:18px;background:#fff;border:1px dashed #b9cbd8;border-radius:10px}
 .assessment-summary{margin-top:18px;padding-top:14px;border-top:1px solid #dce6ee}.assessment-summary h4{margin:0 0 8px;color:#0b1f3a}.assessment-summary ul{margin:8px 0;padding-left:20px}.assessment-summary li{margin:5px 0;overflow-wrap:anywhere}
+.guided-pathways{margin-top:20px;padding-top:16px;border-top:1px solid #dce6ee}
+.guided-pathway-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.guided-pathway-card{min-width:0;border:1px solid #dce6ee;border-radius:10px;padding:13px;background:#f9fbfd}
+.guided-pathway-card h5{margin:0 0 8px;color:#0b1f3a;font-size:.96rem}
+.guided-pathway-card p{margin:7px 0;overflow-wrap:anywhere}
+.guided-pathway-card progress{display:block;width:100%;height:10px}
+.guided-pathway-card a{font-weight:700;overflow-wrap:anywhere}
+.system-pathway-complete{color:#087b83;font-weight:700}
+@media(max-width:760px){.guided-pathway-grid{grid-template-columns:1fr}}
+
 @media(max-width:760px){.level-grid,.lesson-grid{grid-template-columns:1fr}.system-standard{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.system-search{grid-template-columns:1fr}.system-search button{min-height:44px}}
 </style>
