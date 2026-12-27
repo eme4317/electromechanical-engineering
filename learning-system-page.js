@@ -173,6 +173,56 @@ function init(){
  progressPanel.style.margin="1rem 0";
  lessonGrid.parentNode.insertBefore(progressPanel,lessonGrid);
  function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(Array.from(completed)));}catch(error){}}
+ function readAssessmentHistory(){
+  try{
+   const saved=JSON.parse(localStorage.getItem("eme-assessment-history-v1")||"[]");
+   if(!Array.isArray(saved))return [];
+   return saved.filter(function(item){
+    return item&&typeof item.date==="string"&&Number.isFinite(item.score)&&Number.isFinite(item.total)&&item.total>0&&item.score>=0&&item.score<=item.total&&Number.isFinite(item.percent)&&item.percent>=0&&item.percent<=100&&typeof item.topic==="string"&&typeof item.difficulty==="string";
+   }).slice(0,10);
+  }catch(error){return [];}
+ }
+ function renderAssessmentSummary(isOm){
+  const section=document.createElement("section");
+  section.className="assessment-summary";
+  section.setAttribute("aria-labelledby","assessmentSummaryTitle");
+  const heading=document.createElement("h4");
+  heading.id="assessmentSummaryTitle";
+  heading.textContent=isOm?"Yaaliiwwan madaallii dhiheenyaa":"Recent assessment attempts";
+  section.appendChild(heading);
+  const attempts=readAssessmentHistory();
+  const overview=document.createElement("p");
+  overview.setAttribute("aria-live","polite");
+  if(!attempts.length){
+   overview.textContent=isOm?"Yaaliin madaallii hin jiru. Shaakala madaallii jalqabi.":"No assessment attempts yet. Start a practice assessment.";
+  }else{
+   const best=Math.max.apply(null,attempts.map(function(item){return item.percent;}));
+   overview.textContent=isOm?"Yaaliiwwan dhiheenyaa "+attempts.length+" · qabxii gaarii "+best+"%":attempts.length+" recent attempts · best score "+best+"%";
+   const list=document.createElement("ul");
+   const topicOmLabels={Electrical:"Elektirikii",Mechanical:"Makaanikaa",Automation:"Automation",Maintenance:"Suphaa"};
+   const difficultyOmLabels={Foundation:"Bu'uura",Intermediate:"Giddugaleessa",Advanced:"Ol'aanaa"};
+   attempts.slice(0,3).forEach(function(item){
+    const li=document.createElement("li");
+    const date=new Date(item.date);
+    const dateLabel=Number.isNaN(date.getTime())?"":date.toLocaleDateString();
+    const topic=isOm?(topicOmLabels[item.topic]||item.topic):item.topic;
+    const difficulty=isOm?(difficultyOmLabels[item.difficulty]||item.difficulty):item.difficulty;
+    li.textContent=dateLabel+" — "+item.score+"/"+item.total+" ("+item.percent+"%) · "+topic+" · "+difficulty;
+    list.appendChild(li);
+   });
+   section.appendChild(list);
+  }
+  section.appendChild(overview);
+  const link=document.createElement("a");
+  link.href="advanced-engineering-assessment.html";
+  link.textContent=isOm?"Madaallii sadarkaa olaanaa bani →":"Open advanced assessments →";
+  section.appendChild(link);
+  const privacy=document.createElement("p");
+  privacy.className="system-meta";
+  privacy.textContent=isOm?"Cuunfaan kun meeshaa kana irratti qofa kuufama; deebiiwwan gaaffii hin kuufaman.":"This summary uses attempt metadata saved on this device only; question answers are not stored.";
+  section.appendChild(privacy);
+  progressPanel.appendChild(section);
+ }
  function renderProgress(){
   if(!registry)return;
   const validIds=new Set(registry.lessons.map(item=>item.id));
@@ -183,6 +233,7 @@ function init(){
    '<progress max="'+total+'" value="'+done+'" aria-label="'+(isOm?'Barnoota xumurame':'Completed learning resources')+'" style="width:100%;height:1.1rem"></progress>'+
    '<p class="system-meta">'+(isOm?'Galmeen kun meeshaa kana irratti qofa kuufama; account ykn meeshaa biraatti hin wal-simsiisu.':'Progress is saved on this device only; it is not synced to an account or other devices.')+'</p>'+
    '<button class="system-filter" id="clearLearningProgress" type="button">'+(isOm?'Galmee xumurame haqi':'Reset progress')+'</button>';
+  renderAssessmentSummary(isOm);
  }
 
 
@@ -294,6 +345,9 @@ function init(){
  });
  progressPanel.addEventListener("click",event=>{
   if(event.target.closest("#clearLearningProgress")){completed.clear();saveProgress();render();}
+ });
+ window.addEventListener("storage",event=>{
+  if(event.key==="eme-assessment-history-v1"||event.key===null)renderProgress();
  });
  search.addEventListener("input",render);
  const clear=document.getElementById("clearSystemSearch");
