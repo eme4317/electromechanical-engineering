@@ -14,6 +14,13 @@ try {
 
   if (await page.locator(".re-flow li").count() !== 5) failures.push("Solar PV architecture does not show all five conversion/protection stages");
   if (!(await page.locator(".re-flow").getAttribute("aria-label")) || await page.locator(".re-monitor").count() !== 1) failures.push("Solar PV architecture is missing its accessible label or monitoring/control stage");
+  if (await page.locator("#design .re-table.en tbody tr").count() !== 4) failures.push("Component-selection matrix must cover four component groups");
+  if (await page.locator("#lab .re-table.en tbody tr").count() !== 3) failures.push("Virtual laboratory must include all three operating cases");
+  if (await page.locator("#troubleshoot .re-table.en tbody tr").count() !== 4) failures.push("Troubleshooting activity must include four evidence-led fault scenarios");
+  if (await page.locator("#project .re-table.en tbody tr").count() !== 6) failures.push("PV mini-project rubric must include six assessment criteria");
+  const rubricWeights = await page.locator("#project .re-table.en tbody tr td:nth-child(2)").allTextContents();
+  const rubricTotal = rubricWeights.reduce((sum, value) => sum + Number(value.replace("%", "").trim()), 0);
+  if (rubricTotal !== 100) failures.push("PV mini-project rubric weights must total 100%; got " + rubricTotal);
 
   for (const width of [360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
