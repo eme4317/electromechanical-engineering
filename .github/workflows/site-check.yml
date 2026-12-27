@@ -317,6 +317,8 @@ jobs:
               base = "https://electromechanical-engineering.pages.dev"
 
           print("Verifying published site: " + base)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write("EME_BASE_URL=" + base + "\\n")
           markers = {
               "/electronics-engineering-foundations.html": "Fakkeenya 1 — Resistor LED daangessu",
               "/electronics-engineering-learning-path.html": "ADC resolution:",
@@ -417,4 +419,6 @@ jobs:
               raise SystemExit(f"{len(failures)} of {len(paths)} sitemap URLs failed live verification.")
           print(f"Cloudflare Pages live verification passed: {len(paths)} sitemap URLs returned HTTP 200 and all latest-content markers are present.")
           PY
-          BASE_URL="$EME_BASE_URL" node tests/mobile-smoke.mjs
+
+      - name: Run mobile smoke against exact Preview
+        run: BASE_URL="$EME_BASE_URL" node tests/mobile-smoke.mjs
