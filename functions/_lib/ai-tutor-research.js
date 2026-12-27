@@ -62,8 +62,8 @@ function arxivSources(xml) {
     const url = safeHttpUrl(value("id"));
     if (!title || !url) return [];
     const published = value("published");
-    const yearMatch = published.match(/^(\\d{4})-/);
-    const authors = [...entry.matchAll(/<author>[\\s\\S]*?<name>([\\s\\S]*?)<\\/name>[\\s\\S]*?<\\/author>/g)]
+    const yearMatch = published.match(/^(\d{4})-/);
+    const authors = [...entry.matchAll(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>[\s\S]*?<\/author>/g)]
       .slice(0, 4).map((match) => cleanText(match[1], 80)).filter(Boolean);
     return [{
       provider: "arXiv",
