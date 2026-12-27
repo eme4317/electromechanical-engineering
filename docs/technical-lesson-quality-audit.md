@@ -198,3 +198,10 @@ The worked estimate remains an explicitly simplified maximum-power estimate at s
 ### Acceptance status
 
 Source changes and regression assertions have been prepared on the Step 4 review branch. The lesson is **not yet accepted**: a fresh CI run on the exact updated head, exact-head Cloudflare Preview verification, visual checks at responsive widths, independent technical review, and fluent Afaan Oromoo technical review remain required. No merge to `main`, Production deployment, Worker activation or AI Tutor activation is authorised.
+
+
+### Responsive diagram correction and dedicated browser regression
+
+A subsequent phone-readability review found that the original 940-unit-wide SVG was scaled to a width of roughly 300 CSS pixels on a small phone, making its embedded labels too small to read. The wide SVG has been replaced with a semantic five-stage flow diagram: horizontal on wider screens and vertical on narrow screens, with bilingual stage labels and a separate monitoring/control stage. The workflow now runs `tests/renewable-energy-lesson.mjs`, which checks the layout at 360, 390, 768 and 1,280 px, diagram text size and direction, horizontal overflow, estimator boundary rejection and valid recalculation, plus bilingual assessment explanations.
+
+**Current acceptance state:** the previous exact-head run passed for commit `75dbcbf`, but it predates this responsive diagram and dedicated browser-test addition. The updated head must pass a fresh full CI run and exact-head Preview checks before this lesson can be accepted.
