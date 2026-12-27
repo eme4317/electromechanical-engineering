@@ -38,7 +38,7 @@ Regression coverage checks language switching in both directions with populated 
 
 The latest successful workflow completed:
 - JavaScript syntax, AI Tutor and inline-script checks.
-- Responsive browser/interaction tests, including bidirectional lab-report preservation of saved and unsaved observation data and the non-UTC local-date regression.
+- Responsive browser/interaction tests, including the original lab-report language-switch and local-date checks. The deterministic UTC/local-midnight fixture and expanded round-trip assertions were added after this historical run and are awaiting fresh verification.
 - Four engineering calculator worked-example, bilingual-state and invalid-input tests.
 - Virtual laboratory model tests: DC circuit, induction motor speed/slip, hydraulic force, edge cases, bilingual state preservation and four viewport widths.
 - Motor-starter regression tests: soft-starter current/torque estimates and validation, bilingual result preservation, star-delta current/torque comparison, interlock/safety markers and four viewport widths.
@@ -52,7 +52,7 @@ The latest successful workflow completed:
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
 - Curriculum PDF delivery check: valid PDF signature and `application/pdf` content type, opens in a new tab and does not force an attachment download.
-- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The newer regression-test commits are not covered by that historical result.
+- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The deterministic timezone fixture, expanded round-trip assertions and accessible lab-report toggle-state test were added after that historical result and are not covered by it.
 
 Additional audit output:
 - **99/99** public pages contain paired English/Afaan Oromoo source markers.
