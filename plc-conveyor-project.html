@@ -99,6 +99,26 @@ MOTOR_RUN = RUN_REQUEST</pre>
 <p><a class="btn" href="industrial-automation.html">Read Industrial Automation Tutorial</a></p>
 </main>
 <footer><div class="inner"><strong>EME | Electromechanical</strong><p>Learn · Build · Maintain</p><a href="index.html">Home</a> · <a href="contact.html">Contact</a></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.getElementById("languageBtn");
+  if (!button) return;
+  function syncLanguageButton() {
+    const isOromo = document.documentElement.lang === "om";
+    button.textContent = isOromo ? "English" : "Afaan Oromoo";
+    button.setAttribute("aria-label", isOromo ? "Switch to English" : "Switch to Afaan Oromoo");
+    button.setAttribute("aria-pressed", String(isOromo));
+  }
+  button.addEventListener("click", function () {
+    const nextLanguage = document.documentElement.lang === "om" ? "en" : "om";
+    document.documentElement.lang = nextLanguage;
+    try { localStorage.setItem("eme-language", nextLanguage); } catch (error) {}
+    syncLanguageButton();
+  });
+  syncLanguageButton();
+});
+</script>
+
 <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
 </body></html>
