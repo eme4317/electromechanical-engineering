@@ -26,11 +26,12 @@ Regression coverage checks language switching in both directions with populated 
 - Empty, valid and invalid result states are handled separately so a language change does not replace an error message with the empty-result placeholder.
 - Regression tests cover all four numerical outputs, substitutions, invalid power factor, zero shaft speed/frequency, bilingual result preservation and four viewport widths.
 
-## Latest automated verification — passed
+## Last completed full automated verification — passed on the previous code head
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52075169967
-- Commit tested: `e33889b467d267ba5517aa35ac0db4f768a23e06`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52087476006
+- Commit tested: `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`
 - Result: **success**
+- This is historical evidence for the previous PR head, not a pass for the newer timezone-test corrections. The deterministic timezone and bidirectional state assertions were added afterward and require a fresh complete workflow run.
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
 
@@ -50,7 +51,7 @@ The latest successful workflow completed:
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
 - Curriculum PDF delivery check: valid PDF signature and `application/pdf` content type, opens in a new tab and does not force an attachment download.
-- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `e33889b467d267ba5517aa35ac0db4f768a23e06`.
+- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The newer regression-test commits are not covered by that historical result.
 
 Additional audit output:
 - **99/99** public pages contain paired English/Afaan Oromoo source markers.
@@ -147,7 +148,7 @@ These are browser regression checks against the educational models and their sta
 
 ## Final Step 3 head verification — 2026-12-27
 
-The current PR head at the time of this check is `17b929cd01b01e6deebbd7f5c92e6380ebf48733`. GitHub Actions workflow run [52081752771](https://github.com/eme4317/electromechanical-engineering/actions/runs/52081752771) (run number 1138) completed with **success** for this exact PR head. This is the latest verified `validate-site` result recorded for Step 3 in this report update.
+The last full successful PR workflow recorded for Step 3 is [run 52087476006](https://github.com/eme4317/electromechanical-engineering/actions/runs/52087476006), which tested commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The report previously referenced run 52081752771 while its associated PR snapshot already pointed at a different head; that reference was ambiguous and has been replaced with the commit-specific successful run. The current QA branch has since advanced with deterministic timezone and round-trip language-state test improvements; those newer changes remain pending a fresh complete run.
 
 The PR currently contains 16 changed files and includes more than the lab-report language-preservation correction: engineering calculators, ATS safety-boundary content/tests, PLC conveyor safety content/tests, the FEA structural-simulation lesson/tests, mechanical calculation regressions, motor-starter models, virtual-laboratory tests, mobile smoke coverage and workflow/QA documentation. The earlier executive description of this PR as a focused lab-report correction should therefore not be read as a complete inventory of its scope.
 
