@@ -32,7 +32,7 @@ try {
   await page.goto(base + "/star-delta-motor-starter.html", { waitUntil: "domcontentloaded" });
   if (!(await page.locator("#sdStarOut").innerText()).includes("2.00 × Irated") ||
       !(await page.locator("#sdTorqueOut").innerText()).includes("33.3%")) failures.push("Star-delta default one-third current and torque comparison is incorrect");
-  await page.locator("#sdDolCurrent").fill("7.5");
+  await page.locator("#sdDolCurrent").evaluate(el => { el.value = "7.5"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   if (!(await page.locator("#sdStarOut").innerText()).includes("2.50 × Irated") ||
       !(await page.locator("#sdDolOut").innerText()).includes("7.5 × Irated")) failures.push("Star-delta interactive current estimator did not update from the DOL reference");
 
