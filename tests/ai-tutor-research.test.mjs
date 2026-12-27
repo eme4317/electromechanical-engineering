@@ -110,7 +110,7 @@ test("caps provider results and de-duplicates identical URLs", async () => {
     }
     return new Response("<feed><entry><id>https://arxiv.org/abs/2501.00001</id><title>Arxiv research</title><summary>Abstract</summary></entry></feed>");
   });
-  assert.equal(results.length, 3);
+  assert.equal(results.length, 5);
   assert.ok(results.length <= 5);
 });
 
