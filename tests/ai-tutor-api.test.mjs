@@ -444,7 +444,8 @@ test("opt-in web and scholarly research are passed as untrusted context and retu
   assert.equal(searchCalls, 3);
   assert.equal(body.sources.length, 2);
   assert.equal(body.sources[0].id, "R1");
-  assert.equal(body.sources[0].provider, "Firecrawl web search");\n  assert.match(body.answer, /\\[R1\\]/);
+  assert.equal(body.sources[0].provider, "Firecrawl web search");
+  assert.match(body.answer, /\[R1\]/);
   assert.equal(body.sources[0].url, "https://engineering.example.org/motor-vibration");
   assert.equal(body.sources[1].provider, "Crossref");
   assert.equal(body.sources[1].url, "https://doi.org/10.1234/motor-study");
