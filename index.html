@@ -560,7 +560,7 @@ html { scroll-padding-top: 92px; }
     </div>
 
     <p class="library-link" style="margin:18px 0;padding:15px 18px;background:#f0f6fa;border-left:4px solid #087b83;border-radius:8px"><strong data-en="All learning materials in one place" data-om="Meeshaaleen barnootaa hundi bakka tokkotti">All learning materials in one place</strong><br><a href="learning-library.html" data-en="Open the complete EME Learning Library →" data-om="Kuusaa Barnootaa EME Guutuu Bani →">Open the complete EME Learning Library →</a></p>
-    <div class="search-area" hidden>
+    <div class="search-area">
       <label for="lessonSearch" data-en="Search engineering lessons" data-om="Barnoota injinariingii barbaadi">Search engineering lessons</label>
       <div class="search-control">
         <input type="search" id="lessonSearch"
@@ -573,7 +573,7 @@ html { scroll-padding-top: 92px; }
       <p id="searchNoResults" class="search-status" hidden><a href="work-with-eme.html" data-en="Request this tutorial from EME →" data-om="Barnoota kana EME irraa gaafadhu →">Request this tutorial from EME →</a></p>
     </div>
 
-    <div class="topic-filters" role="group" aria-label="Filter lessons by subject" hidden>
+    <div class="topic-filters" role="group" aria-label="Filter lessons by subject">
       <button class="topic-filter active" type="button" data-filter="all" aria-pressed="true" data-en="All lessons" data-om="Barnoota hunda">All lessons</button>
       <button class="topic-filter" type="button" data-filter="electrical" aria-pressed="false" data-en="Electrical" data-om="Elektirikii">Electrical</button>
       <button class="topic-filter" type="button" data-filter="mechanical" aria-pressed="false" data-en="Mechanical" data-om="Makaanikaa">Mechanical</button>
@@ -583,7 +583,44 @@ html { scroll-padding-top: 92px; }
       <button class="topic-filter" type="button" data-filter="safety" aria-pressed="false" data-en="Safety" data-om="Nageenya">Safety</button>
     </div>
 
-    <div class="lesson-collections" id="lessonGrid" hidden>
+    <div class="lesson-collections" id="lessonGrid">
+      <article class="card lesson-card" data-category="electrical" data-keywords="electric motor basics induction motor rotating magnetic field slip torque">
+        <span class="card-label" data-en="Electrical · Foundations" data-om="Elektirikii · Bu'uura">Electrical · Foundations</span>
+        <h3 data-en="Electric Motor Basics" data-om="Bu'uura Mootara Elektirikii">Electric Motor Basics</h3>
+        <p data-en="Understand how electric motors convert electrical energy into mechanical motion, with core operating principles and key terms." data-om="Mootaroonni elektirikii akkamitti anniisaa elektirikii gara sochii makaanikaatti akka jijjiiran, seera hojii fi jechoota ijoo waliin hubadhu.">Understand how electric motors convert electrical energy into mechanical motion, with core operating principles and key terms.</p>
+        <a href="motors-basics.html" data-en="Open motor lesson →" data-om="Barnoota mootaraa bani →">Open motor lesson →</a>
+      </article>
+      <article class="card lesson-card" data-category="electrical" data-keywords="three phase transformer turns ratio voltage current winding star delta">
+        <span class="card-label" data-en="Electrical · Machines" data-om="Elektirikii · Maashinoota">Electrical · Machines</span>
+        <h3 data-en="Three-Phase Transformers" data-om="Tiraansifoormara Faazii Sadii">Three-Phase Transformers</h3>
+        <p data-en="Explore transformer operation, three-phase connections, voltage relationships and practical applications." data-om="Hojii tiraansifoormaraa, walqabsiisa faazii sadii, hariiroo voltage fi hojii irra oolmaa qoradhu.">Explore transformer operation, three-phase connections, voltage relationships and practical applications.</p>
+        <a href="three-phase-transformers.html" data-en="Open transformer lesson →" data-om="Barnoota tiraansifoormaraa bani →">Open transformer lesson →</a>
+      </article>
+      <article class="card lesson-card" data-category="electrical" data-keywords="electrical power energy real reactive apparent power factor three phase">
+        <span class="card-label" data-en="Electrical · Power systems" data-om="Elektirikii · Sirna humnaa">Electrical · Power systems</span>
+        <h3 data-en="Electrical Power &amp; Energy" data-om="Humnaa fi Anniisaa Elektirikii">Electrical Power &amp; Energy</h3>
+        <p data-en="Learn real, reactive and apparent power, energy use, power factor and three-phase calculations." data-om="Humna dhugaa, reactive fi apparent, fayyadama anniisaa, power factor fi shallaggii faazii sadii baradhu.">Learn real, reactive and apparent power, energy use, power factor and three-phase calculations.</p>
+        <a href="electrical-power-energy.html" data-en="Open power lesson →" data-om="Barnoota humnaa bani →">Open power lesson →</a>
+      </article>
+      <article class="card lesson-card" data-category="mechanical" data-keywords="pumps compressors fluid systems flow head pressure centrifugal">
+        <span class="card-label" data-en="Mechanical · Fluid systems" data-om="Makaanikaa · Sirna dhangala'oo">Mechanical · Fluid systems</span>
+        <h3 data-en="Pumps, Compressors &amp; Fluid Systems" data-om="Pump, Compressor fi Sirna Dhangala'oo">Pumps, Compressors &amp; Fluid Systems</h3>
+        <p data-en="Compare fluid-moving machines and learn the roles of flow, pressure, head and system resistance." data-om="Maashinoota dhangala'oo sochoosan walbira qabi; hojii flow, pressure, head fi mormii sirnaa baradhu.">Compare fluid-moving machines and learn the roles of flow, pressure, head and system resistance.</p>
+        <a href="pumps-compressors-fluid-systems.html" data-en="Open fluid-systems lesson →" data-om="Barnoota sirna dhangala'oo bani →">Open fluid-systems lesson →</a>
+      </article>
+      <article class="card lesson-card" data-category="automation" data-keywords="PLC conveyor automation sensors ladder logic sequence control">
+        <span class="card-label" data-en="Automation · Control" data-om="Automation · To'annoo">Automation · Control</span>
+        <h3 data-en="PLC Conveyor Automation Design" data-om="Dizaayinii Automation Conveyor PLC">PLC Conveyor Automation Design</h3>
+        <p data-en="Follow a structured introduction to PLC inputs, sequence logic, outputs, testing and machine-safety boundaries." data-om="Seensa qindaa'aa PLC input, loojikii tartiibaa, output, qorannoo fi daangaa nageenya maashinii hordofi.">Follow a structured introduction to PLC inputs, sequence logic, outputs, testing and machine-safety boundaries.</p>
+        <a href="plc-conveyor-automation-design.html" data-en="Open PLC lesson →" data-om="Barnoota PLC bani →">Open PLC lesson →</a>
+      </article>
+      <article class="card lesson-card" data-category="maintenance" data-keywords="bearings rolling element lubrication failure maintenance">
+        <span class="card-label" data-en="Maintenance · Machine elements" data-om="Suphaa · Qaamolee maashinii">Maintenance · Machine elements</span>
+        <h3 data-en="Bearings: Types, Selection &amp; Care" data-om="Bearing: Gosoota, Filannoo fi Kunuunsa">Bearings: Types, Selection &amp; Care</h3>
+        <p data-en="Identify common bearing types and understand selection factors, lubrication, inspection and failure clues." data-om="Gosoota bearing beekamoo adda baasi; ulaagaalee filannoo, lubrication, sakatta'iinsa fi mallattoolee kufaatii hubadhu.">Identify common bearing types and understand selection factors, lubrication, inspection and failure clues.</p>
+        <a href="bearings-guide.html" data-en="Open bearings lesson →" data-om="Barnoota bearing bani →">Open bearings lesson →</a>
+      </article>
+    </div>
     <p class="library-link" style="margin:24px 0 0;padding:15px 18px;background:#f0f6fa;border-left:4px solid #087b83;border-radius:8px"><strong data-en="Looking for a specific lesson?" data-om="Barnoota addaa barbaadaa?">Looking for a specific lesson?</strong> <a href="learning-library.html" data-en="Browse the complete EME Learning Library →" data-om="Kuusaa Barnootaa EME guutuu ilaali →">Browse the complete EME Learning Library →</a></p>
     </div>
   </div>
@@ -1009,6 +1046,7 @@ html { scroll-padding-top: 92px; }
   document.getElementById("year").textContent = new Date().getFullYear();
 
   setLanguage(currentLanguage);
+  filterLessons();
 })();
 </script>
 

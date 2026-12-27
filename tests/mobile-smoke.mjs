@@ -221,6 +221,29 @@ try {
   }
 
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  const homepageLessonCards = page.locator("#lessonGrid .lesson-card");
+  if (await homepageLessonCards.count() !== 6) failures.push("Homepage must show six static featured lesson cards; found " + await homepageLessonCards.count());
+  if (!(await page.locator("#lessonGrid").isVisible()) || !(await page.locator(".search-area").isVisible()) || !(await page.locator(".topic-filters").isVisible())) {
+    failures.push("Homepage lesson cards, search and subject filters must be visible without JavaScript-generated content");
+  }
+  for (const href of ["motors-basics.html","three-phase-transformers.html","electrical-power-energy.html","pumps-compressors-fluid-systems.html","plc-conveyor-automation-design.html","bearings-guide.html"]) {
+    if (await page.locator('#lessonGrid .lesson-card a[href="' + href + '"]').count() !== 1) failures.push("Homepage featured lesson is missing or duplicated: " + href);
+  }
+  await page.locator('.topic-filter[data-filter="mechanical"]').click();
+  if (await page.locator("#lessonGrid .lesson-card:visible").count() !== 1) failures.push("Homepage Mechanical filter did not isolate the mechanical featured lesson");
+  await page.locator('.topic-filter[data-filter="all"]').click();
+  await page.locator("#lessonSearch").fill("transformer");
+  if (await page.locator("#lessonGrid .lesson-card:visible").count() !== 1 || !(await page.locator("#lessonGrid .lesson-card:visible h3").innerText()).includes("Transformers")) {
+    failures.push("Homepage lesson search did not find the transformer lesson");
+  }
+  await page.locator("#clearLessonSearch").click();
+  await page.locator("#language").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" ||
+      !(await page.locator('#lessonGrid .lesson-card a[href="motors-basics.html"]').innerText()).includes("bani")) {
+    failures.push("Homepage featured lesson cards did not translate into Afaan Oromoo");
+  }
+  await page.locator("#language").click();
+  if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Homepage featured lesson language did not return to English");
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
   await page.evaluate(() => localStorage.removeItem("eme-language"));

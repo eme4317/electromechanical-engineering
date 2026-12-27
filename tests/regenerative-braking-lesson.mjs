@@ -24,8 +24,8 @@ try {
   if (await page.locator("#explain table").nth(1).locator("tbody tr").count() !== 3) failures.push("Braking-method comparison must distinguish regenerative, resistor and mechanical braking");
   if (!(await page.locator("#simulate").innerText()).includes("Equivalent inertia J")) failures.push("Simulator inertia label is missing");
 
-  if (!(await page.locator("#simulate").innerText()).includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
-  const simulatorText = await page.locator("#simulate").innerText();
+  const simulatorText = (await page.locator("#simulate").textContent()).replace(/\\s+/g, " ").trim();
+  if (!simulatorText.includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
   if (simulatorText.includes("Simulate it") || simulatorText.includes("Interactive deceleration energy estimator")) failures.push("Simulator heading must describe an energy estimator, not a deceleration simulation");
   if (!simulatorText.includes("Estimate it") || !simulatorText.includes("Interactive kinetic-energy estimator")) failures.push("Simulator heading must positively identify the kinetic-energy estimator");
   if (await page.locator("#lab table tbody tr").count() !== 4) failures.push("Virtual laboratory must contain four cases");
