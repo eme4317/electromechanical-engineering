@@ -31,7 +31,7 @@
     .composer button{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:12px 20px;font-weight:700;min-height:46px}
     .composer button:disabled{opacity:.55;cursor:not-allowed}
     .hint{font-size:.82rem;color:var(--muted);margin:0}
-    .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+    .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}\n    .research-sources{align-self:flex-start;max-width:min(92%,680px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;font-size:.9rem}\n    .research-sources h2{font-size:1rem;margin:0 0 8px}\n    .research-sources ul{margin:0;padding-left:20px}\n    .research-sources li+li{margin-top:8px}\n    .research-sources a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}\n    .research-meta{display:block;color:var(--muted);font-size:.8rem}
     a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
     @media(max-width:560px){.tutor-shell{margin:16px auto 32px}.tutor-head{padding:20px}.messages{min-height:280px;padding:14px}.message{max-width:96%}.composer{padding:12px}.composer button{width:100%}}
   </style>
@@ -107,6 +107,33 @@
         try{localStorage.setItem("eme-language",next);}catch(error){}
         setLanguage(next);
       });
+      function appendSources(container,sources){
+        if(!Array.isArray(sources)||!sources.length)return;
+        const section=document.createElement("section");
+        section.className="research-sources";
+        section.setAttribute("aria-label",lang==="en"?"Research sources":"Maddoota qorannoo");
+        const heading=document.createElement("h2");
+        heading.textContent=lang==="en"?"Research sources":"Maddoota qorannoo";
+        section.append(heading);
+        const list=document.createElement("ul");
+        for(const source of sources){
+          if(!source||typeof source.title!=="string"||typeof source.url!=="string")continue;
+          let parsed;
+          try{parsed=new URL(source.url);}catch(error){continue;}
+          if(parsed.protocol!=="https:")continue;
+          const item=document.createElement("li");
+          const link=document.createElement("a");
+          link.href=parsed.href;link.target="_blank";link.rel="noopener noreferrer";
+          link.textContent="["+String(source.id||"R")+"] "+source.title;
+          item.append(link);
+          const meta=document.createElement("span");
+          meta.className="research-meta";
+          meta.textContent=[source.provider,source.publication,source.year].filter(Boolean).join(" · ");
+          item.append(meta);list.append(item);
+        }
+        if(!list.children.length)return;
+        section.append(list);container.append(section);
+      }
       const history=[];
       $("chatForm").addEventListener("submit",async event=>{
         event.preventDefault();
@@ -123,7 +150,7 @@
           const data=await response.json();
           if(!response.ok)throw new Error(data.error||copy[lang].error);
           if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
-          reply.textContent=data.answer;history.push({role:"assistant",content:data.answer});
+          reply.textContent=data.answer;appendSources($("messages"),data.sources);history.push({role:"assistant",content:data.answer});
         }catch(error){
           reply.textContent=error.message||copy[lang].error;
           history.pop();
