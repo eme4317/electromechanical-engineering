@@ -2,7 +2,7 @@ const FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/search";
 const CROSSREF_ENDPOINT = "https://api.crossref.org/works";
 const ARXIV_ENDPOINT = "https://export.arxiv.org/api/query";
 const MAX_QUERY_CHARS = 180;
-const MAX_RESULTS_PER_PROVIDER = 3;
+// Limit web retrieval to three pages: Firecrawl search plus page scraping stays within its free-credit model.\nconst MAX_RESULTS_PER_PROVIDER = 3;
 const MAX_ABSTRACT_CHARS = 1800;
 const MAX_WEB_CONTENT_CHARS = 2200;
 
