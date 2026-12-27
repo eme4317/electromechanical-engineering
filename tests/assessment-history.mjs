@@ -16,7 +16,7 @@ try {
   await page.locator("#difficulty").selectOption("Foundation");
   await page.locator("#start").click();
   if (await page.locator(".question").count() !== 1) failures.push("Expected one filtered foundation question");
-  await page.locator(".question input[type=number]").fill("4");
+  await page.locator("#questions .question input[type=number]").fill("4");
   await page.locator("#submit").click();
   if (!(await page.locator("#historySummary").innerText()).includes("best score 100%")) {
     failures.push("Completed attempt was not recorded with its best score");
