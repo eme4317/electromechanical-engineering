@@ -192,7 +192,7 @@ const servoOromo = servo.slice(servo.indexOf('<section class="sd-card sd-om om"'
 assert.match(servoEnglish, /17-bit absolute encoder provides 2¹⁷=131,072 counts per revolution/);
 assert.match(servoOromo, /17-bit absolute encoder positions 2¹⁷=131,072\/rev/);
 assert.match(servoEnglish, /acceleration torque is approximately 6\.28 N·m/);
-assert.match(servoOromo, /acceleration torque\? Deebii: ≈6\.28 N·m/);
+assert.match(servoOromo, /acceleration torque\?[\s\S]*?Deebii:<\/strong> ≈6\.28 N·m/);
 
 const regenOmega = 2*Math.PI*1500/60;
 const regenEnergy = 0.5*0.8*regenOmega**2;
