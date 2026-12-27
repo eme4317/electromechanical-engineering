@@ -36,6 +36,8 @@ try {
   if (await levelTwo.locator('a[href="star-delta-motor-starter.html"]').count() !== 1) {
     failures.push("Suggested next lesson did not advance after completion");
   }
+  await page.locator("#systemMenuToggle").click();
+  if (await page.locator("#systemMenuToggle").getAttribute("aria-expanded") !== "true") failures.push("Mobile navigation did not open before language selection");
   await page.locator("#systemLanguageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Guided pathways did not follow the Afaan Oromoo language selection");
   if (!(await page.locator("#guidedPathwaysTitle").innerText()).includes("Daandiiwwan")) failures.push("Guided pathway heading did not translate");
