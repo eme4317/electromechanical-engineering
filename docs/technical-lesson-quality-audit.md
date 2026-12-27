@@ -174,3 +174,6 @@ Representative worked examples and practice answers were independently recalcula
 The technical-calculation audit now includes 32 additional independent calculation checks for these two lessons, covering the English and Oromo worked-example values and selected practice answers.
 
 **Release status:** these additional corrections and tests are on the Step 4 review branch and require a fresh full CI run and exact-commit Cloudflare Preview verification. They are not yet accepted.
+
+
+The same RL discrepancy was also present in the interactive calculator's static initial values. Those defaults are now aligned with the live calculation model: (|Z|=37.24\,Ω), (I=6.18\,A), and (P=762.8\,W). Regression assertions cover the worked examples and the visible default outputs so the page does not display contradictory results before the learner moves a slider.
