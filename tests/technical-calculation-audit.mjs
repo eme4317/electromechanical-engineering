@@ -187,6 +187,17 @@ assert.match(renewable, /explanations=\{/);
 assert.match(renewable, /PV cells produce direct current/);
 assert.match(renewable, /Anti-islanding prevents an inverter/);
 assert.match(renewable, /Filannoon cable fi breaker dizaayinii guutuu/);
+assert.match(renewable, /id="design"/);
+assert.match(renewable, /DC\/AC ratio = PV array STC power/);
+assert.match(renewable, /11 kWp ÷ 10 kW = 1\.10/);
+assert.match(renewable, /id="lab"/);
+assert.match(renewable, /5\.907 kW/);
+assert.match(renewable, /5\.79 kW/);
+assert.match(renewable, /id="troubleshoot"/);
+assert.match(renewable, /Repeated inverter trips/);
+assert.match(renewable, /id="project"/);
+assert.match(renewable, /Assessment criterion/);
+assert.match(renewable, /Technical report/);
 assert.match(renewable, /After this lesson, you should be able to:/);
 assert.match(renewable, /Baruu jalqabuu kee dura/);
 
