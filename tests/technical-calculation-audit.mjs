@@ -271,6 +271,9 @@ assert.match(circuits, /P = I²R ≈ 763 W/);
 assert.match(circuits, /I=230\/37\.24≈6\.176 A/);
 assert.match(circuits, /P=I²R≈763 W/);
 assert.doesNotMatch(circuits, /P = I²R ≈ 761 W|P=I²R≈761 W/, "Series RL real-power rounding must not retain the superseded result");
+assert.match(circuits, /id="rlZ">37\.24 Ω/);
+assert.match(circuits, /id="rlI">6\.18 A/);
+assert.match(circuits, /id="rlP">762\.8 W/);
 
 console.log("Level 2 power-systems and circuit-analysis checks passed: 32 independent calculations and bilingual worked-example assertions across two lessons.");
 
