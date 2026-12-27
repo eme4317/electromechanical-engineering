@@ -56,6 +56,7 @@ jobs:
           node tests/ats-safety-boundary.mjs
           node tests/plc-conveyor-safety.mjs
           node tests/mechanical-calculation-regressions.mjs
+          node tests/advanced-lesson-models.mjs
           node tests/motor-starter-models.mjs
           python tests/visual-media-audit.py
 
