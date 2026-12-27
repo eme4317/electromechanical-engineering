@@ -59,6 +59,9 @@ try {
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Language toggle did not set document language to Afaan Oromoo");
   const extendedOromo = page.locator("section.rb-card.rb-om.om[lang='om']");
   if (!(await extendedOromo.isVisible())) failures.push("Extended Afaan Oromoo technical notes remain hidden");
+  if (!(await page.locator("#simulate label").first().innerText()).includes("Inertia wal-qixa")) failures.push("Simulator input labels are not translated into Afaan Oromoo");
+  if (!(await page.locator("#explain table").first().locator("tbody .rb-om").first().isVisible())) failures.push("Four-quadrant table rows are not visible in Afaan Oromoo");
+  if (!(await page.locator("#design table tbody .rb-om").first().isVisible())) failures.push("Component-selection table rows are not visible in Afaan Oromoo");
   for (const id of sections) {
     if (!(await page.locator("#" + id + " .rb-om").first().isVisible())) failures.push(id + " section has no visible Afaan Oromoo content");
     if (await page.locator("#" + id + " .rb-en").first().isVisible()) failures.push(id + " English content remains visible in Oromo mode");
