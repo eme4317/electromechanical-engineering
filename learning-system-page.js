@@ -225,6 +225,92 @@ function init(){
   section.appendChild(privacy);
   progressPanel.appendChild(section);
  }
+
+ function renderGuidedPathways(isOm){
+  const section=document.createElement("section");
+  section.className="guided-pathways";
+  section.setAttribute("aria-labelledby","guidedPathwaysTitle");
+  const heading=document.createElement("h4");
+  heading.id="guidedPathwaysTitle";
+  heading.textContent=isOm?"Daandiiwwan barnootaa saddeettan":"Your eight guided learning pathways";
+  section.appendChild(heading);
+  const intro=document.createElement("p");
+  intro.className="system-meta";
+  intro.textContent=isOm
+   ?"Sadarkaa tokko filadhu, barnoota hin xumuramne itti aanu hordofi. Kun yaada barnootaa kenna; daangaa ykn hayyama hin uumu."
+   :"Choose a curriculum level, then continue with its next uncompleted resource. These are recommendations, not locked prerequisites.";
+  section.appendChild(intro);
+  const grid=document.createElement("div");
+  grid.className="guided-pathway-grid";
+  const levelTitlesOm={
+   1:"Bu'uura Saayinsii Injinariingii fi Herregaa",
+   2:"Injinariingii Elektirikii Sadarkaa Ol'aanaa",
+   3:"Injinariingii Makaanikaa Sadarkaa Ol'aanaa",
+   4:"Elektirooniksii, Safartuu fi To'annoo",
+   5:"Automation Warshaa, Roobootiksii fi Embedded Systems",
+   6:"Dizaayinii Elektromekaanikaa fi Simuleeshinii",
+   7:"Hojii Warshaa, Suphaa fi Amanamummaa",
+   8:"Qorannoo, Kalaqa fi Hojii Ogummaa"
+  };
+  registry.levels.forEach(function(level){
+   const items=registry.lessons.filter(function(item){return item.level===level.id;});
+   const done=items.filter(function(item){return completed.has(item.id);}).length;
+   const total=items.length;
+   const next=items.find(function(item){return !completed.has(item.id);});
+   const article=document.createElement("article");
+   article.className="guided-pathway-card";
+   article.dataset.guidedLevel=String(level.id);
+   const title=document.createElement("h5");
+   title.textContent=(isOm?"Sadarkaa ":"Level ")+level.id+" · "+(isOm?(levelTitlesOm[level.id]||level.title):level.title);
+   article.appendChild(title);
+   const summary=document.createElement("p");
+   summary.className="system-meta";
+   summary.textContent=isOm?done+" / "+total+" madda xumurame":done+" of "+total+" resources completed";
+   article.appendChild(summary);
+   const progress=document.createElement("progress");
+   progress.max=Math.max(total,1);
+   progress.value=done;
+   progress.setAttribute("aria-label",isOm?"Adeemsa sadarkaa "+level.id:"Level "+level.id+" completion");
+   article.appendChild(progress);
+   const focus=document.createElement("p");
+   focus.textContent=isOm?(level.focus||""):(level.focus||"");
+   article.appendChild(focus);
+   if(next){
+    const nextLabel=document.createElement("p");
+    nextLabel.className="system-meta";
+    nextLabel.textContent=isOm?"Barnoota itti aanu:":"Suggested next lesson:";
+    article.appendChild(nextLabel);
+    const link=document.createElement("a");
+    link.href=next.url;
+    link.textContent=isOm?(omTitles[next.title]||next.title):next.title;
+    article.appendChild(link);
+    if(next.prerequisites&&next.prerequisites.length){
+     const prerequisites=document.createElement("p");
+     prerequisites.className="system-meta";
+     prerequisites.textContent=(isOm?"Beekumsa duraa: ":"Prerequisites: ")+next.prerequisites.join("; ");
+     article.appendChild(prerequisites);
+    }
+   }else{
+    const complete=document.createElement("p");
+    complete.className="system-pathway-complete";
+    complete.textContent=isOm?"Maddoonni sadarkaa kanaa hundi xumuramaniiru.":"All listed resources in this level are complete.";
+    article.appendChild(complete);
+   }
+   const levelLink=document.createElement("a");
+   levelLink.href=level.url;
+   levelLink.textContent=isOm?"Bal'ina sadarkaa ilaali →":"Explore level curriculum →";
+   article.appendChild(levelLink);
+   grid.appendChild(article);
+  });
+  section.appendChild(grid);
+  const privacy=document.createElement("p");
+  privacy.className="system-meta";
+  privacy.textContent=isOm
+   ?"Adeemsi kun browser kana irratti qofa kuufama; meeshaa biraatti hin wal-simsiisu."
+   :"Pathway progress is stored in this browser only and is not synced across devices.";
+  section.appendChild(privacy);
+  progressPanel.appendChild(section);
+ }
  function renderProgress(){
   if(!registry)return;
   const validIds=new Set(registry.lessons.map(item=>item.id));
@@ -237,6 +323,7 @@ function init(){
    '<p class="system-meta">'+(isOm?'Galmeen kun meeshaa kana irratti qofa kuufama; account ykn meeshaa biraatti hin wal-simsiisu.':'Progress is saved on this device only; it is not synced to an account or other devices.')+'</p>'+
    '<button class="system-filter" id="clearLearningProgress" type="button">'+(isOm?'Galmee xumurame haqi':'Reset progress')+'</button>';
   renderAssessmentSummary(isOm);
+  renderGuidedPathways(isOm);
  }
 
 
