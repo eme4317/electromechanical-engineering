@@ -273,6 +273,45 @@ test("does not call inference if Cloudflare visitor IP is unavailable", async ()
   assert.equal(calls, 0);
 });
 
+test("fails closed when the global monthly inference budget is denied", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: (name) => ({
+      fetch: async () => name === "eme-ai-tutor-global-monthly-budget-v1"
+        ? Response.json({ allowed: false })
+        : Response.json({ allowed: true })
+    })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /usage limit could not be verified/i);
+  assert.equal(calls, 0);
+});
+
+test("returns a monthly limit response and never invokes inference when the global budget is exhausted", async () => {
+  let calls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: (name) => ({
+      fetch: async () => name === "eme-ai-tutor-global-monthly-budget-v1"
+        ? new Response(JSON.stringify({ allowed: false }), { status: 429, headers: { "retry-after": "345600" } })
+        : Response.json({ allowed: true })
+    })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; }, limiter)
+  });
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "345600");
+  assert.match((await response.json()).error, /monthly usage limit/i);
+  assert.equal(calls, 0);
+});
+
 test("routes a valid model request through the configured AI Gateway with output cap", async () => {
   let captured;
   const response = await onRequestPost({
@@ -339,8 +378,8 @@ test("validates requests before consuming visitor quota and checks limiter befor
   const events = [];
   const limiter = {
     idFromName: (name) => name,
-    get: () => ({ fetch: async () => {
-      events.push("limiter");
+    get: (name) => ({ fetch: async () => {
+      events.push(name === "eme-ai-tutor-global-monthly-budget-v1" ? "monthly-budget" : "limiter");
       return Response.json({ allowed: true });
     } })
   };
@@ -403,7 +442,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     env
   });
   assert.equal(validResponse.status, 200);
-  assert.deepEqual(events, ["limiter", "inference"], "limiter must run before model inference");
+  assert.deepEqual(events, ["limiter", "monthly-budget", "inference"], "visitor and global monthly limits must run before model inference");
 });
 
 
