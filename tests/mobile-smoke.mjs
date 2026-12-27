@@ -589,6 +589,10 @@ try {
     await page.locator("#obsUnit").fill("A");
     await page.locator("#obsNote").fill("Simulated");
     await page.locator("#addObservation").click();
+    await page.locator("#obsLabel").fill("Pending observation");
+    await page.locator("#obsValue").fill("3");
+    await page.locator("#obsUnit").fill("A");
+    await page.locator("#obsNote").fill("Not yet submitted");
     await page.locator("#languageToggle").click();
     if (await page.locator("#projectSelect").inputValue() !== "dc" ||
         await page.locator("#inputA").inputValue() !== "18" ||
@@ -600,10 +604,22 @@ try {
         await page.locator("#method").inputValue() !== "Preserve this method." ||
         await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
         await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
         (await page.locator("#previewObservationTable").innerText()).indexOf("Preserved trial") < 0 ||
         await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
-      failures.push("Practical report language toggle did not preserve project inputs, report fields, observations and calculated preview");
+      failures.push("Practical report language toggle did not preserve project inputs, report fields, saved observations, pending observation inputs and calculated preview");
     }
+    await page.locator("#languageToggle").click();
+    if (await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted") {
+      failures.push("Practical report did not preserve unsaved observation inputs when switching back to English");
+    }
+    await page.locator("#languageToggle").click();
   
   } else {
     // Keep the production language-toggle smoke check without asserting an unmerged fix.
