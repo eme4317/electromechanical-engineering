@@ -28,8 +28,8 @@ Regression coverage checks language switching in both directions with populated 
 
 ## Latest automated verification — passed
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071123884
-- Commit tested: `d6bc2f224b8a0fd25fab29d8fd5382afe33e1aee`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071426084
+- Commit tested: `7ff6e501ed50e7d8966ab3308a2610673faab25e`
 - Result: **success**
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
@@ -73,7 +73,7 @@ Several worked calculations were independently checked and found plausible/corre
 
 ## Learning tools sampled
 
-- **Virtual laboratory:** three introductory models (DC circuit, induction motor speed/slip and hydraulic force). Sample outputs and equations were checked. These are educational models, not physical commissioning tools.
+- **Virtual laboratory:** three introductory models (DC circuit, induction motor speed/slip and hydraulic force). Dedicated automated tests verify default and boundary calculations, unit conversions, bilingual state preservation and four viewport widths. These are educational models, not physical commissioning tools.
 - **Engineering calculators:** all four core calculators now have automated worked-substitution, invalid-input, bilingual-state and responsive tests. Further calculators and more specialist edge cases can be added later.
 - **Assessment Centre:** 14 questions with progress, submission gating, scoring, explanations and reset.
 - **Advanced Assessment:** 16 randomized questions across electrical, mechanical, automation and maintenance topics, with difficulty levels, numerical grading and feedback. Its question bank remains small for a complete learning platform.
