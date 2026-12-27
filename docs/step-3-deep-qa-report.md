@@ -28,8 +28,8 @@ Regression coverage checks language switching in both directions with populated 
 
 ## Latest automated verification — passed
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071810002
-- Commit tested: `87aa18c6498bf5d3d62d64a90216ad315cc3fc27`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52075169967
+- Commit tested: `e33889b467d267ba5517aa35ac0db4f768a23e06`
 - Result: **success**
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
@@ -41,6 +41,8 @@ The latest successful workflow completed:
 - Virtual laboratory model tests: DC circuit, induction motor speed/slip, hydraulic force, edge cases, bilingual state preservation and four viewport widths.
 - Motor-starter regression tests: soft-starter current/torque estimates and validation, bilingual result preservation, star-delta current/torque comparison, interlock/safety markers and four viewport widths.
 - Finite Element Analysis bilingual lesson regression: expanded Oromo technical sections, language-toggle/accessibility state and four viewport widths.
+- ATS safety-boundary regression: source qualification, break-before-make, feedback/fault handling, independent interlock requirements, welded-contact warning, no-paralleling limitation, bilingual safety content and four viewport widths.
+- PLC conveyor safety regression: stop/emergency-stop boundary, fault and restart cases, bilingual safety guidance, lockout/tagout and responsive widths. It detected and led to correction of a previously nonfunctional language button.
 - Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
 - Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
 - Transformer lesson tests: bilingual content, diagrams, accessibility labels, responsive layout, interactive calculations, assessment and language persistence.
@@ -48,7 +50,7 @@ The latest successful workflow completed:
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
 - Curriculum PDF delivery check: valid PDF signature and `application/pdf` content type, opens in a new tab and does not force an attachment download.
-- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `87aa18c6498bf5d3d62d64a90216ad315cc3fc27`.
+- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `e33889b467d267ba5517aa35ac0db4f768a23e06`.
 
 Additional audit output:
 - **99/99** public pages contain paired English/Afaan Oromoo source markers.
@@ -99,6 +101,10 @@ Human visual review is still required for technical accuracy, diagram labels, un
 
 Project pages sampled include Arduino ATS, DOL motor starter, star-delta starter, soft starter, PLC conveyor logic/design and centrifugal-pump performance. They include diagrams, operating logic, test scenarios and safety boundaries. Simulations and illustrative data must not be presented as real test evidence.
 
+The ATS lesson now explicitly states that Arduino firmware must not be the sole protection against source overlap; it calls for independent hardware interlocking, welded-contact/feedback fault consideration, equipment/fault-rating coordination, neutral switching based on the earthing arrangement, and no utility-generator paralleling without a separately engineered synchronizing/protection system. A dedicated browser regression verifies the published safety requirements and bilingual rendering; it does not validate a real ATS circuit or controller.
+
+The PLC conveyor lesson now adds risk-assessed safety-component requirements, makes clear that ordinary PLC software is not a safety-rated emergency-stop system, and explicitly covers unexpected restart prevention, lockout/tagout and not defeating guards. Its language-toggle regression exposed and the QA branch fixed a button that previously did not change the page language.
+
 The additional soft-starter sample uses the expected first-order relationships Istart≈k·IDOL and Tstart≈k²·TDOL, explicitly noting their limits and load-dependent nonlinear behaviour. The star-delta material identifies the six-terminal / motor voltage requirements, electrical and mechanical interlocking, overload and short-circuit protection, and the hazard of simultaneous star/delta closure. The PLC conveyor design distinguishes normal PLC control from independent safety-rated functions and states that ordinary PLC logic must not replace emergency-stop or other certified safety functions.
 
 No real electrical/mechanical build, energization, commissioning or safety certification was performed. Safety-critical projects still require qualified review of isolation, interlocks, protection, ratings, applicable standards, risk controls and supervised test procedures.
@@ -113,7 +119,7 @@ No real electrical/mechanical build, energization, commissioning or safety certi
 | Engineering technical accuracy | Representative lesson sampling and 16 assessment answers reviewed | Broader lesson-by-lesson independent calculations and qualified review |
 | Afaan Oromoo | 99/99 paired source markers; FEA Level 6 detailed Oromo section expanded and browser-tested; separate content expansion branch passes CI | Human language/technical review and remaining detailed translations |
 | Diagrams and learning media | Automated visual audit and four-model browser checks passed | Human review of technical correctness, labels, units, legibility and attribution |
-| Project safety | Selected project pages sampled | Qualified professional review; supervised physical validation where appropriate |
+| Project safety | ATS and PLC safety boundaries expanded and browser regressions passed; other selected project pages sampled | Qualified professional review; supervised physical validation where appropriate |
 | Virtual lab | Three basic models; DC, motor and hydraulic edge cases; bilingual state and responsive tests passed | More models, engineering validation of assumptions and expanded precision testing |
 | Motor starter models | Soft-starter and star-delta calculations, safety markers, bilingual state and responsive regression tests passed | Broader engineering review and supervised physical validation where appropriate |
 | Assessments | Automated checks passed; question bank still small | Broader question banks and progress/history checks |
