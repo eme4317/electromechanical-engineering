@@ -140,3 +140,15 @@ The PR's 18 changed files include the practical lab-report workspace, engineerin
 Manual Android-device testing, human accessibility review, fluent Afaan Oromoo technical review, qualified engineering review and real-world supervised hardware validation remain outstanding. The platform is not technically certified, fully translated, physically tested or fully accessible based on automated checks alone.
 
 No PR merge or Production deployment is authorized by this QA work. Keep the AI Tutor disabled until its Preview/Production bindings, secrets, cost safeguards and activation approval are independently verified.
+
+
+## Current Step 3 verification status — 2026-12-27
+This section supersedes earlier head, workflow-run and Preview references above.
+
+- Latest Step 3 QA head: `127c0443d9d812e48dd34118078926c667f9b0dc`.
+- Full website CI [run #1198](https://github.com/eme4317/electromechanical-engineering/actions/runs/52132029429) passed on that exact head, including the practical-project workspace regression, responsive browser checks, D1 schema, isolated Worker API, links/sitemap, bilingual depth, eight-level curriculum and live Preview verification.
+- The practical workspace test covers DC/motor/hydraulic calculations, report fields, observation logging, safe text rendering, language preservation, reset and four viewport widths.
+- Cloudflare Pages Preview deployed: https://8ceed122.electromechanical-engineering.pages.dev/
+- The isolated `eme-ai-tutor-limiter` Worker Preview reports deployed: https://52117470-eme-ai-tutor-limiter.oolmaakeessan-a99.workers.dev/
+- PR #9 remains draft and unmerged. These are Preview deployments only; no Production merge or deployment is authorized.
+- Real Android-device, human accessibility, fluent Afaan Oromoo technical and qualified engineering reviews remain outstanding.

@@ -1,10 +1,10 @@
 # EME Account Data Lifecycle and Recovery Plan
 
-**Status:** Design and release-gate specification. No learner-account Worker/API, remote learner D1 database, Firebase project, user accounts, or real learner data are currently implemented or authorized.
+**Status:** Design and release-gate specification. An isolated learner profile/progress API prototype exists under `backend/worker` with synthetic unit tests and local-D1 integration tests; it is not deployed or configured for real learner accounts. No Firebase project, sign-in UI, remote learner D1 database, real accounts, or real learner data are implemented or authorized.
 
 **Separate service boundary:** The `eme-ai-tutor-limiter` Worker has a Production deployment for AI Tutor visitor-rate limiting, but the AI Tutor remains disabled. That Worker is not the learner-account backend and does not implement account export, account deletion, or learner-data recovery.
 **Budget:** 0 ETB. Do not enable billing, paid tiers, R2, Durable Objects, paid email, or paid add-ons.
-**Scope:** Future learner account export, deletion, recovery, and abuse controls for the isolated Worker prototype.
+**Scope:** Future learner account export, deletion, recovery, and abuse controls for the isolated Worker prototype. A local-only Wrangler configuration with placeholder project/database identifiers exists for tests; it is not a production binding.
 
 ## 1. Learner data export
 
@@ -88,7 +88,7 @@ Do not create public account UI, deploy the Worker, create a remote D1 database,
 
 ## 6. Current implementation status
 
-- Existing learner profile/progress API prototype: repository code and isolated tests exist; the prototype Worker is not deployed as a Production learner-account service.
+- Existing learner profile/progress API prototype: repository code and isolated tests exist, including streaming body-size limits, JSON content-type validation and token-derived ownership; the prototype Worker is not deployed as a Production learner-account service.
 - Account export: not implemented.
 - Account deletion: not implemented.
 - Backup/recovery: design only; no remote D1 exists.

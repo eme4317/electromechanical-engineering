@@ -11,7 +11,8 @@ This directory contains an **undeployed prototype** for a separate Cloudflare Wo
 - Expose a health endpoint.
 - Read or update a learner profile in D1, always using the verified token subject as `user_id`.
 - Read and update lesson progress, list/add/remove bookmarks, and record/list assessment attempts, always scoped to the verified learner ID.
-- Reject browser-supplied identity fields, unexpected profile fields, unsupported languages and oversized bodies.
+- Reject browser-supplied identity fields, unexpected profile fields, unsupported languages and non-JSON request bodies.
+- Read request bodies as streams with a strict byte limit; reject malformed content lengths and invalid UTF-8 before database access.
 - Apply exact-origin CORS when `ALLOWED_ORIGIN` is configured.
 
 The prototype uses the open-source MIT-licensed `jose` package, pinned to version 6.3.1.
@@ -43,21 +44,21 @@ All routes below require a Firebase ID token in the `Authorization: Bearer <ID_T
 
 Resource keys are limited to 160 safe identifier characters. Assessment totals are limited to 200 questions and scores cannot exceed the total. List endpoints have server-enforced limits. Assessment records store scores and totals only, not question answers. Scores are submitted by the client and are therefore self-reported, not independently verified; never use them for certification, prizes, ranking or other high-stakes decisions without server-side assessment validation.
 
-## Runtime bindings required later
+## Runtime bindings required for a real deployment
 
-These are not configured yet:
+A local-only `wrangler.toml` exists for tests. It uses a placeholder Firebase project ID and a placeholder D1 database ID with local migrations; it does not configure real Firebase credentials or a remote learner database. Production values are not configured:
 
-- `FIREBASE_PROJECT_ID`: the Firebase project ID used as the token audience and issuer.
+- `FIREBASE_PROJECT_ID`: the real Firebase project ID used as the token audience and issuer (the local config's `eme-test-project` is only a placeholder).
 - `FIREBASE_WEB_API_KEY`: the Firebase project's Web API key used for the documented `accounts:lookup` account-status check. This is a client API key, not a service-account credential; apply Firebase API restrictions where supported.
-- `ALLOWED_ORIGIN`: exactly `https://electromechanical-engineering.pages.dev` for the current production site.
-- `DB`: a Cloudflare D1 binding pointing to the EME database.
+- `ALLOWED_ORIGIN`: the exact approved production site origin, verified against the live Pages domain at deployment time.
+- `DB`: a Cloudflare D1 binding pointing to a deliberately created and reviewed remote EME database; the local placeholder binding is not a production database.
 
 Do not add project secrets or credentials to this repository. Do not create or deploy resources until the owner has reviewed the setup and explicitly approved the required account configuration.
 
 ## Deliberate limitations — not production-ready
 
 - No Firebase project or client-side sign-up/sign-in interface exists yet.
-- No Worker configuration, D1 binding, database instance, or deployment exists.
+- A local-only Wrangler config with a placeholder D1 binding exists for local tests; no remote D1 database or deployed learner-account Worker exists.
 - Revocation and disabled-user checks use Firebase `accounts:lookup` and compare the token's `auth_time` with the account's `validSince` value. This adds a Firebase network request to every authenticated API request; network failures currently fail closed. This behavior still requires integration testing against a real synthetic Firebase project before production.
 - No rate limiting, App Check enforcement, account deletion workflow, export workflow, backup/restore, or production monitoring is implemented.
 - No account registration or email verification flow is implemented in this Worker. Firebase must perform email/password sign-in and send its built-in verification/reset emails; the Worker only accepts already-verified ID tokens.
