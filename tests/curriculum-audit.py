@@ -122,11 +122,11 @@ for filename in LEVEL1_LESSONS:
         errors.append(f"{filename}: missing a separate Afaan Oromoo lesson section")
     if source.count('class="references"') < 2:
         errors.append(f"{filename}: missing bilingual references/further-study sections")
-    if len(re.findall(r'<a\\b[^>]*href="https?://', source, re.I)) < 2:
+    if len(re.findall(r'<a\b[^>]*href="https?://', source, re.I)) < 2:
         errors.append(f"{filename}: fewer than two external learning references")
-    if not re.search(r'<figure\\b', source, re.I):
+    if not re.search(r'<figure\b', source, re.I):
         errors.append(f"{filename}: missing an explanatory figure")
-    if not re.search(r'<svg\\b[^>]*role="img"[^>]*aria-labelledby=', source, re.I):
+    if not re.search(r'<svg\b[^>]*role="img"[^>]*aria-labelledby=', source, re.I):
         errors.append(f"{filename}: SVG illustration is missing accessible image semantics")
 
 level1_overview = ROOT / LEVELS[0]
