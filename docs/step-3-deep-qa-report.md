@@ -28,8 +28,8 @@ Regression coverage checks language switching in both directions with populated 
 
 ## Latest automated verification — passed
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071426084
-- Commit tested: `7ff6e501ed50e7d8966ab3308a2610673faab25e`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52071810002
+- Commit tested: `87aa18c6498bf5d3d62d64a90216ad315cc3fc27`
 - Result: **success**
 - Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
@@ -40,13 +40,14 @@ The latest successful workflow completed:
 - Four engineering calculator worked-example, bilingual-state and invalid-input tests.
 - Virtual laboratory model tests: DC circuit, induction motor speed/slip, hydraulic force, edge cases, bilingual state preservation and four viewport widths.
 - Motor-starter regression tests: soft-starter current/torque estimates and validation, bilingual result preservation, star-delta current/torque comparison, interlock/safety markers and four viewport widths.
+- Finite Element Analysis bilingual lesson regression: expanded Oromo technical sections, language-toggle/accessibility state and four viewport widths.
 - Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
 - Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
 - Transformer lesson tests: bilingual content, diagrams, accessibility labels, responsive layout, interactive calculations, assessment and language persistence.
 - D1 schema/constraint tests and isolated Worker authentication/profile API tests.
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
-- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `d6bc2f224b8a0fd25fab29d8fd5382afe33e1aee`.
+- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `87aa18c6498bf5d3d62d64a90216ad315cc3fc27`.
 
 Additional audit output:
 - **99/99** public pages contain paired English/Afaan Oromoo source markers.
@@ -83,6 +84,8 @@ Several worked calculations were independently checked and found plausible/corre
 
 English remains the default language; Afaan Oromoo is optional. Automated checks confirm paired language markers on all 99 public pages and extractable Oromo text. They cannot verify technical terminology, naturalness or completeness. Some sampled lessons have substantial paired bilingual explanations; some advanced lessons still provide only a short Oromo summary while detailed technical content remains in English.
 
+The Level 6 Finite Element Analysis lesson's hidden Afaan Oromoo version was expanded with additional technical sections on analysis types, element selection, material properties, mesh quality and singularities, and report contents. Its browser regression confirms the translated view is visible, the language toggle and accessibility state work, and four viewport widths do not overflow. The translated section contains approximately 973 words; this is a structural/content expansion, not proof of expert translation quality.
+
 PR #8 is a separate Oromo-content expansion and remains unmerged. Human review by a fluent Afaan Oromoo speaker with electromechanical subject knowledge is still required before claiming translations are fully reviewed.
 
 ## Visual media and accessibility
@@ -107,7 +110,7 @@ No real electrical/mechanical build, energization, commissioning or safety certi
 | Local report date | Non-UTC browser-context regression passed | Additional device/browser testing |
 | Four engineering calculators | Worked examples, invalid inputs, bilingual state and responsive tests passed | More specialist formulas and professional review of assumptions |
 | Engineering technical accuracy | Representative lesson sampling and 16 assessment answers reviewed | Broader lesson-by-lesson independent calculations and qualified review |
-| Afaan Oromoo | 99/99 paired source markers; partial content expansion | Human language/technical review and missing detailed translations |
+| Afaan Oromoo | 99/99 paired source markers; FEA Level 6 detailed Oromo section expanded and browser-tested; separate content expansion branch passes CI | Human language/technical review and remaining detailed translations |
 | Diagrams and learning media | Automated visual audit and four-model browser checks passed | Human review of technical correctness, labels, units, legibility and attribution |
 | Project safety | Selected project pages sampled | Qualified professional review; supervised physical validation where appropriate |
 | Virtual lab | Three basic models; DC, motor and hydraulic edge cases; bilingual state and responsive tests passed | More models, engineering validation of assumptions and expanded precision testing |
