@@ -274,12 +274,12 @@ jobs:
                           if "Deploying electromechanical-engineering with" not in body or "Cloudflare Pages" not in body:
                               continue
                           commit_match = re.search(
-                              r"<strong>Latest commit:</strong>\\s*</td>\\s*<td>\\s*<code>([0-9a-f]{7,40})</code>",
+                              r"<strong>Latest commit:</strong>\s*</td>\s*<td>\s*<code>([0-9a-f]{7,40})</code>",
                               body,
                               re.IGNORECASE | re.DOTALL,
                           )
                           preview_match = re.search(
-                              r"<strong>Preview URL:</strong>\\s*</td>\\s*<td>\\s*<a href=['\"]([^'\"]+)['\"]",
+                              r"<strong>Preview URL:</strong>\s*</td>\s*<td>\s*<a href=['\"]([^'\"]+)['\"]",
                               body,
                               re.IGNORECASE | re.DOTALL,
                           )
@@ -290,7 +290,7 @@ jobs:
                           host = (parsed.hostname or "").lower()
                           if (
                               parsed.scheme == "https"
-                              and re.fullmatch(r"[a-z0-9-]+\\.electromechanical-engineering\\.pages\\.dev", host)
+                              and re.fullmatch(r"[a-z0-9-]+\.electromechanical-engineering\.pages\.dev", host)
                               and parsed.path in ("", "/")
                               and not parsed.query
                               and not parsed.fragment
