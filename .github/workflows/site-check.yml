@@ -49,6 +49,9 @@ jobs:
           sleep 2
           node tests/mobile-smoke.mjs
           node tests/engineering-calculators.mjs
+          node tests/technical-calculation-audit.mjs
+          node tests/afaan-oromoo-technical-coverage.mjs
+          node tests/electronics-glossary-audit.mjs
           node tests/virtual-engineering-laboratory.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
