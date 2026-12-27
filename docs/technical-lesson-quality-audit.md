@@ -158,3 +158,19 @@ The servo and regenerative-braking lessons contained extended technical notes an
 - Obtain fluent Afaan Oromoo technical review of all extended translations, safety notes and answer explanations.
 
 **Release status:** Level 2 is in progress. The changes are on the Step 4 review branch only; fresh full CI and exact-commit Preview verification are required for the current update. No Production change is authorised.
+
+
+### Level 2 — power-system protection and circuit-analysis sample
+
+Two further detailed Level 2 lessons were reviewed:
+
+- `electrical-power-systems-protection.html`
+- `advanced-electrical-circuit-analysis.html`
+
+Representative worked examples and practice answers were independently recalculated, including three-phase load current, per-unit base conversion, transformer-limited fault MVA/current, capacitor compensation, nodal voltage/current, Thevenin resistance/load voltage, series-RL impedance/current/power factor/real power, RC time constants and step response, balanced star-load current/power, resistor power, parallel resistance and inductive reactance.
+
+**Correction:** the series-RL example used rounded intermediate values that produced 761 W. Recalculation from the displayed circuit values gives (|Z|≈37.24\,Ω), (I≈6.176\,A), (pf≈0.537), and (P≈763\,W). Both English and Afaan Oromoo worked examples have been updated to the consistent result. The regression test rejects the old 761 W result.
+
+The technical-calculation audit now includes 32 additional independent calculation checks for these two lessons, covering the English and Oromo worked-example values and selected practice answers.
+
+**Release status:** these additional corrections and tests are on the Step 4 review branch and require a fresh full CI run and exact-commit Cloudflare Preview verification. They are not yet accepted.
