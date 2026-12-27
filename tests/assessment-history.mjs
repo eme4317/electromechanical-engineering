@@ -28,6 +28,7 @@ try {
   await page.locator("#languageToggle").click();
   await page.waitForFunction(() => document.documentElement.lang === "om");
   if (await page.locator("#historyList li").count() !== 1) failures.push("Language switching duplicated a graded attempt");
+  if (!(await page.locator("#historySummary").innerText()).includes("Yaalii dhiheenyaa")) failures.push("Assessment history summary did not follow the selected language");
   await page.locator("#languageToggle").click();
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.locator("#clearHistory").click();
