@@ -26,6 +26,14 @@ async function check(limiter) {
   }));
 }
 
+function withTime(now, callback) {
+  const originalNow = Date.now;
+  Date.now = () => now;
+  return Promise.resolve()
+    .then(callback)
+    .finally(() => { Date.now = originalNow; });
+}
+
 test("allows five requests and rejects the sixth within one fixed window", async () => {
   const { limiter, values, alarms } = makeLimiter();
   for (let i = 0; i < 5; i++) {
@@ -54,12 +62,41 @@ test("rejects invalid actions and non-POST requests", async () => {
 
 test("alarm removes expired visitor counter state", async () => {
   const { limiter, values } = makeLimiter();
-  await check(limiter);
-  assert.equal(values.has("rate"), true);
-  await limiter.alarm();
-  assert.equal(values.has("rate"), false);
+  await withTime(60_000, async () => {
+    await check(limiter);
+    assert.equal(values.has("rate"), true);
+  });
+  await withTime(180_000, async () => {
+    await limiter.alarm();
+    assert.equal(values.has("rate"), false);
+  });
 });
 
+test("a stale cleanup alarm preserves a newer window counter and its five-request limit", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(60_000, async () => {
+    await check(limiter);
+    assert.deepEqual(values.get("rate"), { window: 1, count: 1 });
+  });
+
+  await withTime(120_000, async () => {
+    for (let i = 0; i < 3; i++) {
+      const response = await check(limiter);
+      assert.equal(response.status, 200);
+    }
+    assert.deepEqual(values.get("rate"), { window: 2, count: 3 });
+
+    // Simulate an already-dispatched alarm from the previous window.
+    await limiter.alarm();
+    assert.deepEqual(values.get("rate"), { window: 2, count: 3 });
+
+    assert.equal((await check(limiter)).status, 200);
+    assert.equal((await check(limiter)).status, 200);
+    const sixth = await check(limiter);
+    assert.equal(sixth.status, 429);
+    assert.deepEqual(values.get("rate"), { window: 2, count: 5 });
+  });
+});
 
 test("serializes concurrent requests so no more than five are accepted", async () => {
   const values = new Map();
