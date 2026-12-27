@@ -9,7 +9,7 @@ try {
   await page.goto(base + "/advanced-engineering-assessment.html", { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.removeItem("eme-assessment-history-v1"));
   await page.reload({ waitUntil: "networkidle" });
-  if (!(await page.locator("body").innerText()).includes("Question answers are not saved in your history.")) failures.push("English history privacy explanation is missing");
+  if (!(await page.locator("body").innerText()).includes("Question answers are not saved.")) failures.push("English history privacy explanation is missing");
   if (!(await page.locator("#historySummary").innerText()).includes("No completed attempts")) {
     failures.push("Empty assessment history state did not render");
   }
@@ -30,7 +30,7 @@ try {
   if (!(await page.locator("#historyList").innerText()).includes("Electrical")) failures.push("Saved attempt topic was not retained");
   await page.locator("#languageToggle").click();
   await page.waitForFunction(() => document.documentElement.lang === "om" && document.querySelector("#historySummary")?.textContent.includes("Yaalii dhiheenyaa"));
-  if (!(await page.locator("body").innerText()).includes("Deebiiwwan gaaffii seenaa keessatti hin kuufaman.")) failures.push("Afaan Oromoo history privacy explanation is missing");
+  if (!(await page.locator("body").innerText()).includes("deebiiwwan gaaffii hin kuufaman.")) failures.push("Afaan Oromoo history privacy explanation is missing");
   if (await page.locator("#historyList li").count() !== 1) failures.push("Language switching duplicated a graded attempt");
   if (!(await page.locator("#historySummary").innerText()).includes("Yaalii dhiheenyaa")) failures.push("Assessment history summary did not follow the selected language");
   await page.locator("#languageToggle").click();
