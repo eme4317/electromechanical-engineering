@@ -266,7 +266,7 @@ assert.match(protection, /90,000 \/\(1\.732×400×0\.90\) = 144\.3 A/);
 assert.match(protection, /0\.06 × \(10\/5\) = 0\.12 pu/);
 assert.match(protection, /4\.37 kA RMS symmetrical/);
 assert.match(protection, /55\.3 kVAr/);
-assert.match(circuits, /V = 230\/37\.24 ≈ 6\.176 A/);
+assert.match(circuits, /I = 230\/37\.24 ≈ 6\.176 A/);
 assert.match(circuits, /P = I²R ≈ 763 W/);
 assert.match(circuits, /I=230\/37\.24≈6\.176 A/);
 assert.match(circuits, /P=I²R≈763 W/);
