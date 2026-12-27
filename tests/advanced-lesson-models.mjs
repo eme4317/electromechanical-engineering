@@ -79,7 +79,7 @@ try {
   close(Number(output.match(/Damping ratio ζ:\s*([\d.]+)/)?.[1]), 40 / (2 * Math.sqrt(20000 * 5)), 0.0002, "SDOF damping ratio");
   if (!output.includes("underdamped")) failures.push("Default vibration model should classify the system as underdamped");
 
-  await page.locator("#dv-c").fill("632.4555");
+  await page.locator("#dv-c").fill(String(2 * Math.sqrt(20000 * 5)));
   if (!(await page.locator("#dv-result").innerText()).includes("critically damped")) {
     failures.push("Vibration model did not identify critical damping");
   }
@@ -103,7 +103,7 @@ try {
   await page.locator("#dv-f").fill("0");
   await page.waitForFunction(() => document.querySelector("#dv-result")?.textContent.includes("magnification"));
   output = await page.locator("#dv-result").innerText();
-  const zeroFrequencyMatch = output.match(/Steady-state magnification M: ([0-9.]+)/);
+  const zeroFrequencyMatch = output.match(/Steady-state magnification\\s*M:\\s*([0-9.]+)/i);
   if (!zeroFrequencyMatch) {
     const values = await page.locator("#dv-m, #dv-k, #dv-c, #dv-f").evaluateAll(nodes => nodes.map(node => node.value));
     failures.push("Zero-frequency output label missing; result=" + output + "; inputs=" + JSON.stringify(values));
