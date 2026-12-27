@@ -54,6 +54,39 @@ function firecrawlSources(payload) {
   });
 }
 
+async function readLimitedText(response, maxBytes = 512_000) {
+  const declaredLength = response.headers.get("content-length");
+  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+    await response.body?.cancel();
+    throw new Error("Research provider response exceeded the size limit.");
+  }
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("Research provider response exceeded the size limit.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
 async function requestFirecrawl(query, fetchImpl, apiKey) {
   const headers = { Accept: "application/json", "Content-Type": "application/json" };
   if (typeof apiKey === "string" && apiKey.trim()) {
@@ -72,7 +105,7 @@ async function requestFirecrawl(query, fetchImpl, apiKey) {
     redirect: "error"
   });
   if (!response.ok) throw new Error("Web search provider returned HTTP " + response.status);
-  const payload = await response.json();
+  const payload = JSON.parse(await readLimitedText(response));
   if (payload?.success !== true) throw new Error("Web search provider returned an unsuccessful result.");
   return firecrawlSources(payload);
 }
@@ -156,8 +189,8 @@ export async function searchEngineeringSources(query, fetchImpl = fetch, firecra
 
   const [webResult, crossrefResult, arxivResult] = await Promise.allSettled([
     requestFirecrawl(safeQuery, fetchImpl, firecrawlApiKey),
-    requestText(fetchImpl, crossrefUrl, "application/json").then((response) => response.json()).then(crossrefSources),
-    requestText(fetchImpl, arxivUrl, "application/atom+xml, application/xml, text/xml").then((response) => response.text()).then(arxivSources)
+    requestText(fetchImpl, crossrefUrl, "application/json").then((body) => JSON.parse(body)).then(crossrefSources),
+    requestText(fetchImpl, arxivUrl, "application/atom+xml, application/xml, text/xml").then(arxivSources)
   ]);
 
   const results = [];
