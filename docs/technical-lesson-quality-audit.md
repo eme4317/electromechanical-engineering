@@ -340,3 +340,46 @@ The servo lesson's first Siemens operating-instructions link was an older 2019 S
 ### Servo regression assertion correction — exact manual link
 
 Website CI #1276 reached the dedicated servo browser test and failed only because the new Siemens manual assertion required exactly one occurrence of the official URL within the references section. The lesson intentionally links the same official PDF in two relevant reference areas, so the count expectation was invalid. The assertion now checks that the exact official Siemens PDF URL exists at least once anywhere in the lesson, rather than enforcing an arbitrary occurrence count. This is a test-only correction; the source manual link itself was already present. Full exact-head CI and Preview verification are required again.
+
+
+## Level 2 — Regenerative Braking and Energy Recovery
+
+**Focused review scope:** `regenerative-braking-energy-recovery.html`.
+
+### Defects found in the initial lesson review
+
+1. The simulator did not enforce the declared HTML minimum, maximum and step constraints. It accepted out-of-range and step-mismatched values, and blank fields could be interpreted as zero.
+2. The extended Afaan Oromoo technical notes had a `hidden` attribute and could remain hidden after the language toggle.
+3. The energy-flow diagram and method-comparison table were English-only; several newly added engineering tables also needed bilingual row content.
+4. Quiz feedback returned only a correct-answer letter or a generic “Correct” message rather than the engineering explanation.
+5. The lesson needed explicit learning outcomes/prerequisites, system-component selection guidance, structured virtual-lab cases, evidence-led troubleshooting and a project rubric.
+6. The original SVG labels became too small when scaled to narrow phone widths.
+
+### Changes prepared on the Step 4 review branch
+
+- Added bilingual learning outcomes and prerequisites.
+- Corrected simulator validation to enforce the actual input validity rules, including required values, min/max and step constraints. Invalid values now produce bilingual range guidance; valid values recalculate the estimate.
+- Added a narrow-screen vertical energy-flow diagram with readable text while retaining the wider SVG for larger screens.
+- Removed the hidden-state defect from the extended Afaan Oromoo notes and paired the key diagrams, comparison tables, design matrix, laboratory cases, troubleshooting cases, project criteria and reference descriptions with Oromo content.
+- Added a component-selection matrix covering motor/mechanics, regenerative converter/AFE, braking chopper/resistor, common DC bus/storage, independent brakes and protection.
+- Added four virtual-lab cases: rotating inertia at 65% recovery, a second inertia/speed point, a vehicle translation example and zero energy acceptance.
+- Added five evidence-led troubleshooting scenarios, with explicit instructions not to probe live DC buses, open enclosures, defeat thermal protection or work beneath suspended loads.
+- Added a concept mini-project with six assessment criteria totalling 100%; the project requires no purchases or physical wiring.
+- Replaced answer-letter-only quiz feedback with explanatory English and Afaan Oromoo reasoning.
+- Added authoritative manufacturer references from ABB and Siemens, plus IEC 61800-9-2:2023+AMD1:2025 and IEC 61800-9-1:2026. These IEC references concern energy-efficiency assessment/methodology; they are not presented as braking safety or installation instructions.
+
+### Independent calculation checks
+
+- J=0.8 kg·m² at 1,500 rpm: ω≈157.08 rad/s and Ekin≈9.87 kJ.
+- At 65% recovery: Erec≈6.42 kJ; over four seconds the average recovered power is ≈1.60 kW.
+- J=1.2 kg·m² at 1,000 rpm: Ekin≈6.58 kJ; at 70% recovery, Erec≈4.61 kJ.
+- Vehicle mass 1,200 kg at 20 m/s: Ekin=240 kJ; at 60% recovery, Erec=144 kJ.
+- At 0% energy acceptance, recovered electrical energy is zero even though mechanical kinetic energy remains to be managed by an approved braking path.
+
+All efficiency values are illustrative combined assumptions, not product guarantees. These calculations do not size a drive, resistor, battery, braking unit, mechanical brake or grid connection.
+
+### Automated acceptance status
+
+A dedicated Playwright regression, `tests/regenerative-braking-lesson.mjs`, has been added to the full website workflow. It checks simulator input bounds/step handling, independent numerical cases, bilingual visibility and feedback, diagram behaviour at 360/390/768/1,280 px, no horizontal overflow, component/lab/troubleshooting/project coverage, rubric total and reference links.
+
+**Status:** source improvements and the dedicated test are committed on the Step 4 review branch. The new exact-head full CI run, Cloudflare Pages Preview verification and mobile smoke are still required before this lesson's automated acceptance can be recorded. Qualified electrical/motor-drive engineering review, fluent Afaan Oromoo technical review, and independent real Android-device/accessibility review remain external release gates. No production release, merge or Worker activation is authorised.
