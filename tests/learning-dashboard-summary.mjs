@@ -33,13 +33,13 @@ try {
   await page.locator("#systemLanguageToggle").click();
   await page.waitForFunction(() => document.documentElement.lang === "om" && document.querySelector("#assessmentSummaryTitle")?.textContent.includes("Yaaliiwwan"));
   const oromoSummary = await summary.innerText();
-  if (!oromoSummary.includes("Yaaliiwwan dhiheenyaa 2") || !oromoSummary.includes("qabxii gaarii 90%")) failures.push("Assessment summary did not translate into Afaan Oromoo");
+  if (!oromoSummary.includes("Yaaliiwwan dhiheenyaa 3") || !oromoSummary.includes("qabxii gaarii 90%")) failures.push("Assessment summary did not translate into Afaan Oromoo");
   if (!oromoSummary.includes("Makaanikaa") || !oromoSummary.includes("Elektirikii")) failures.push("Assessment topics were not translated into Afaan Oromoo");
 
   await page.locator("#clearLearningProgress").click();
   const afterReset = await page.locator("#learningProgress").innerText();
   if (!afterReset.includes("0 / " + total + " barnoota xumurame")) failures.push("Reset progress did not clear lesson completion");
-  if (!afterReset.includes("Yaaliiwwan dhiheenyaa 2")) failures.push("Resetting lesson progress incorrectly deleted assessment history");
+  if (!afterReset.includes("Yaaliiwwan dhiheenyaa 3")) failures.push("Resetting lesson progress incorrectly deleted assessment history");
   const storedHistory = await page.evaluate(() => JSON.parse(localStorage.getItem("eme-assessment-history-v1") || "[]"));
   if (storedHistory.length !== 4) failures.push("Learning progress reset altered the separate assessment-history record");
 
