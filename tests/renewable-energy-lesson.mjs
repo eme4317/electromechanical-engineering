@@ -57,6 +57,9 @@ try {
   await page.locator("#re-language").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Renewable-energy lesson did not switch to Afaan Oromoo");
   if (!(await page.locator(".re-flow strong.om").first().isVisible()) || await page.locator(".re-flow strong.en").first().isVisible()) failures.push("Solar PV flow-stage labels did not switch correctly into Afaan Oromoo");
+  for (const id of ["design", "lab", "troubleshoot", "project"]) {
+    if (await page.locator("#" + id + " .om").count() === 0 || !(await page.locator("#" + id + " .om").first().isVisible()) || await page.locator("#" + id + " .en").first().isVisible()) failures.push(id + " section did not switch to Afaan Oromoo");
+  }
   await page.locator("#re-g").fill("1401");
   if (!(await page.locator("#re-output").innerText()).includes("Daangaa galtee hunda")) failures.push("PV estimator invalid-input guidance is missing in Afaan Oromoo");
 
