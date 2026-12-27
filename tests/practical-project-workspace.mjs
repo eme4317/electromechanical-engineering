@@ -25,6 +25,8 @@ try {
   if (await page.locator("#observationRows img").count()) failures.push("Observation label was rendered as executable HTML");
   if (!(await page.locator("#previewObservationTable").innerText()).includes("<img src=x onerror=alert(1)>")) failures.push("Observation label was not preserved as safe text in the report");
   if (!(await page.locator("#previewObjective").innerText()).includes("Verify Ohm's law")) failures.push("Report preview did not include the objective");
+  await page.locator("button.menu-toggle").click();
+  if (await page.locator("button.menu-toggle").getAttribute("aria-expanded") !== "true") failures.push("Mobile navigation did not open before language selection");
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Project workspace did not switch to Afaan Oromoo");
   if (!(await page.locator("#projectName").innerText()).includes("Qorannoo")) failures.push("Project title did not translate");
