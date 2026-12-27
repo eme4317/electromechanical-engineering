@@ -67,3 +67,18 @@ Expanded the randomized advanced assessment bank from 16 to 20 questions and bal
 
 ## Fifth virtual laboratory experiment: ideal transformer
 Added a fifth interactive experiment for the ideal single-phase transformer. Learners can vary primary voltage, primary turns, secondary turns and secondary load current; the model displays secondary voltage, ideal primary current, apparent power and turns ratio. The bilingual schematic, worked default case, assumptions and limitations are included. The browser regression checks step-down defaults, step-up operation, equal-turn ratio, ideal power balance, translated title and accessible diagram title. This is an ideal educational model only; it does not validate transformer ratings, insulation, temperature rise, protection or real-world suitability.
+
+
+## Guided eight-level pathways and learner dashboard
+
+Added an eight-level pathway view to the learning-system dashboard. Each level shows its curriculum focus, locally completed resource count, progress bar, next uncompleted lesson and a link to the full level curriculum. Recommendations are informational and do not lock content behind prerequisites. Progress is derived from the canonical learning registry and the existing browser-local completion record; it is not sent to a server. English and Afaan Oromoo labels and level summaries are provided. The browser regression checks all eight levels, registry-derived counts, recommendation advancement after completion, language switching and 360/390/768/1280 px layouts.
+
+## Remaining acceptance work (not yet complete)
+
+- Extend assessment coverage with additional reviewed questions and independent answer-key checks across the eight levels; the 20-question advanced bank and eight-question diagnostic are a foundation, not comprehensive coverage.
+- Complete practical project workspaces with structured project briefs, requirements, risk controls, calculation/evidence records, observations, conclusions and exportable reports. Existing practical-project and portfolio pages must be audited and connected rather than duplicated.
+- Audit the visual-media and virtual-lab catalogue against the curriculum so each major topic has accurate, accessible diagrams, plots, assumptions and meaningful exercises.
+- Conduct a lesson-by-lesson technical Afaan Oromoo review with a fluent human reviewer; automated bilingual markers do not establish translation quality.
+- Complete real Android-device, keyboard-only, screen-reader and contrast review. Automated Chromium checks cannot certify these.
+- Re-run all branch CI after the latest changes and inspect the actual preview deployment. Keep any Cloudflare Worker build issue separate from the Pages site; do not deploy the isolated Worker prototype as part of this step.
+- Step 4 remains a draft until all applicable acceptance items have evidence. No production merge or deployment is implied.
