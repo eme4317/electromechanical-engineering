@@ -117,7 +117,7 @@ function bearerToken(request) {
 async function readBoundedText(request, maxBytes) {
   const declaredLength = request.headers.get("content-length");
   if (declaredLength !== null) {
-    if (!/^\\d+$/.test(declaredLength)) return null;
+    if (!/^\d+$/.test(declaredLength)) return null;
     if (Number(declaredLength) > maxBytes) return null;
   }
   if (!request.body) return null;
