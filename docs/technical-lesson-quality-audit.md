@@ -383,3 +383,10 @@ All efficiency values are illustrative combined assumptions, not product guarant
 A dedicated Playwright regression, `tests/regenerative-braking-lesson.mjs`, has been added to the full website workflow. It checks simulator input bounds/step handling, independent numerical cases, bilingual visibility and feedback, diagram behaviour at 360/390/768/1,280 px, no horizontal overflow, component/lab/troubleshooting/project coverage, rubric total and reference links.
 
 **Status:** source improvements and the dedicated test are committed on the Step 4 review branch. The new exact-head full CI run, Cloudflare Pages Preview verification and mobile smoke are still required before this lesson's automated acceptance can be recorded. Qualified electrical/motor-drive engineering review, fluent Afaan Oromoo technical review, and independent real Android-device/accessibility review remain external release gates. No production release, merge or Worker activation is authorised.
+
+
+### Four-quadrant and model-scope clarification
+
+A further technical-content pass adds the torque–speed sign convention using P = Tω, explicitly identifying forward motoring (quadrant I), forward regenerative braking (II), reverse motoring (III) and reverse regenerative braking (IV). A separate bilingual comparison distinguishes regenerative energy return, dynamic/resistor dissipation and mechanical/friction braking. This prevents the lesson from implying that every drive that can brake can return energy to the supply.
+
+The interactive control is explicitly labelled as a **kinetic-energy estimator**, not a time-domain drive simulation. It does not calculate braking torque/current, instantaneous power, stopping time, DC-bus voltage, resistor temperature or mechanical-brake response. The dedicated regression now asserts all four quadrants, the three braking methods and this model boundary.
