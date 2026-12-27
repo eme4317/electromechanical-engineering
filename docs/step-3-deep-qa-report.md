@@ -10,13 +10,14 @@
 
 The repository-level audit was complete before this deeper pass. Deep Step 3 QA identified and corrected defects in the Practical Projects & Lab Reports workspace and the engineering calculators.
 
-### Practical Projects & Lab Reports — three confirmed defects corrected
+### Practical Projects & Lab Reports — four confirmed defects corrected
 
 1. **Nested interface destruction:** the language switch wrote `textContent` to bilingual parent elements containing nested controls/results. This could erase nested DOM and make the workspace unusable. Language text now updates only on leaf elements; nested controls and results remain intact.
 2. **Loss of learner work:** switching languages reset selected project/model values and could discard report work. The switch now snapshots and restores model inputs, author/date, report text and observation-entry fields; it retains the observation log and refreshes calculations and the report preview.
 3. **Timezone date error:** the default report date used UTC via `toISOString()`, which can show the wrong calendar date near a timezone boundary. It now uses the device's local calendar date.
+4. **Language-toggle accessibility state:** the lab workspace language control did not expose its selected state to assistive technology. It now updates `aria-pressed` (`true` for Afaan Oromoo, `false` for English), including when restoring the saved language preference.
 
-Regression coverage checks language switching in both directions with populated model inputs, report fields, saved observations and unsaved observation-entry fields; local-date initialization in a non-UTC browser context; project defaults, valid/invalid input boundaries and recalculated outputs; and links from the Learning Library and Projects directory.
+Regression coverage checks language switching in both directions with populated model inputs, report fields, saved observations and unsaved observation-entry fields; a deterministic non-UTC test frozen just after UTC midnight to force the previous local calendar date; accessible toggle state; project defaults, valid/invalid input boundaries and recalculated outputs; and links from the Learning Library and Projects directory.
 
 ### Engineering calculators — worked steps and bilingual state corrected
 
