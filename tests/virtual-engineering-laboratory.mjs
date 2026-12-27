@@ -34,7 +34,7 @@ try {
   }
 
   if (await page.locator("#syncSpeed").innerText() !== "1500 rpm" ||
-      await page.locator("#rotorSpeed").innerText() !== "1440 rpm") {
+      await page.locator("#rotorSpeed").innerText() !== "1440.0 rpm") {
     failures.push("Induction motor default speed/slip result is incorrect");
   }
   await setRange("poles", 6);
@@ -58,7 +58,7 @@ try {
   await setRange("pressure", 200);
   await setRange("area", 100);
   if (await page.locator("#hydForce").innerText() !== "200.00 kN" ||
-      await page.locator("#hydNewtons").innerText() !== "2,000,000 N") {
+      await page.locator("#hydNewtons").innerText() !== "200,000 N") {
     failures.push("Hydraulic cylinder upper-bound force result is incorrect");
   }
   await setRange("pressure", 1);
