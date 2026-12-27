@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build a free, mobile-first learning experience on top of the existing eight-level EME curriculum. Step 4 runs on its own branch while Step 3 deep QA continues independently.
+Build a free, mobile-first learning experience on top of the existing eight-level EME curriculum. Step 4 is built on the Step 3 deep-QA baseline. PR #9 remains separate and draft for review; its tested quality changes are integrated into the Step 4 branch to prevent regression and duplicate merge conflicts.
 
 ## Delivery principles
 
@@ -87,3 +87,20 @@ Added an eight-level pathway view to the learning-system dashboard. Each level s
 ## Expanded balanced assessment bank
 
 Expanded the bilingual bank from 20 to 32 questions, with eight questions per discipline. New coverage includes single-phase active power, induction-motor slip, parallel resistance, hydraulic pump power, shaft torsional shear stress, beam bending moment, linear transmitter scaling, ADC resolution, emergency-stop safety design, inherent availability, FMEA RPN and asset-specific vibration-trend response. Worked explanations state equations, units and key assumptions. The browser test now verifies 32 total questions, eight per discipline, existing Foundation filtering, numerical grading, worked feedback and responsive layouts. This remains a practice bank; it is not a formal qualification or certification examination.
+
+
+## Integrated baseline and current verification — 2026-12-27
+
+The current Step 4 branch combines the learner-progress work with the Step 3 quality fixes, the technical lesson audit, expanded Afaan Oromoo coverage, and cross-page language persistence. The integrated branch includes:
+
+- Step 3 safety, calculator, FEA, PLC, motor-starter, mechanical-calculation and virtual-lab regressions.
+- Step 4 guided pathways, progress, assessment history, 32-question assessment bank, practical project workspace and three-phase/transformer labs.
+- Independent technical calculation checks and expanded Afaan Oromoo/glossary coverage.
+- Shared language preference persistence across 15 page types, verified by a browser regression.
+- A combined CI workflow that checks the actual Cloudflare Pages branch Preview and all sitemap URLs.
+
+Latest Step 4 head: `7d9c831348dde09247204ba06d0702a741b0ecca`. Full website CI run [#1188](https://github.com/eme4317/electromechanical-engineering/actions/runs/52131054986) and AI Tutor security run #70 passed on that exact head. Cloudflare Pages Preview and the isolated Worker Preview report successful deployment. PR #10 remains a draft and unmerged; Production has not been changed.
+
+PR #9 remains a separate draft. Step 4 includes its QA changes as an integration parent, so do not merge the same Step 3 commits twice. If the user later approves integration, preserve the order and evidence for the Step 3 and Step 4 PRs and verify the final merge candidate again.
+
+Human acceptance remains outstanding: real Android-device testing, keyboard/screen-reader/contrast review, fluent Afaan Oromoo technical review, qualified engineering review of calculations and safety content, and confirmation of all Cloudflare bindings/secrets and 0 ETB billing safeguards. The AI Tutor must remain disabled until separately approved.
