@@ -1,6 +1,6 @@
 # EME AI Tutor visitor limiter
 
-A private Durable Object namespace for the Pages Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP pseudonym per 60 seconds. The raw IP is never stored. Pages uses HMAC-SHA-256 with the secret `AI_TUTOR_IP_HASH_SECRET` to derive the Durable Object name, preventing straightforward guessing of visitor IPs from an unkeyed hash.
+A private Durable Object namespace for the Pages Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP pseudonym per 60 seconds and a shared ceiling of 100 model-inference reservations per UTC calendar month across all visitors. The global budget uses the fixed Durable Object name `eme-ai-tutor-global-monthly-budget-v1`; visitor objects use HMAC-SHA-256 pseudonyms. The raw IP is never stored.
 
 ## Deploy
 
@@ -28,7 +28,8 @@ Add a Pages secret named `AI_TUTOR_IP_HASH_SECRET` containing at least 32 bytes 
 
 - Fixed window: 5 accepted requests per 60 seconds, per Cloudflare visitor IP.
 - NAT/shared networks share a quota; mobile carrier IP changes can affect continuity.
-- This is abuse friction, not user authentication or a guaranteed global spending cap.
-- Durable Object storage and requests have free allowances but can exceed free quotas; do not enable billing or upgrade. Keep the AI Tutor disabled unless the account's no-charge behavior is verified.
+- The shared monthly ceiling is a code-level inference cap, not a guaranteed global spending cap or an account billing lock. It limits successful inference reservations to 100 per UTC month; provider failures still consume a reservation by design.
+- The limiter Durable Object is called before inference and can itself incur usage. Durable Object storage and requests have free allowances but can exceed free quotas; do not enable billing or upgrade. Keep the AI Tutor disabled unless the account's no-charge behavior is verified.
+- The monthly ceiling does not cap static Pages requests, Durable Object requests made while checking the ceiling, or other Cloudflare products. Account-level billing verification and usage monitoring remain mandatory.
 - Structurally invalid requests are rejected before they consume quota. Valid requests are counted by the Durable Object before inference; rate-limited requests never reach Workers AI.
 - No raw IP, prompt, or conversation content is stored in the Durable Object. The HMAC secret is held as a Pages secret, not in source control.
