@@ -17,7 +17,7 @@ try {
   if (await page.locator("#sd-plot text").first().getAttribute("font-size") !== "20") failures.push("Servo response plot axis labels must remain legible at phone widths");
   if (!(await page.locator("#references h2.sd-en").innerText()).startsWith("11.")) failures.push("Servo references section must follow the numbered lesson sequence");
   if (!(await page.locator("#references h2.sd-om").innerText()).startsWith("11.")) failures.push("Servo references heading must use matching Afaan Oromoo numbering");
-  if (await page.locator('#references a[href*="109827474"]').count() !== 1) failures.push("Servo references must link the official 2024 S210 manual for S-1FK2/S-1FT2 motors");
+  if (await page.locator('a[href="https://support.industry.siemens.com/cs/attachments/109827474/S210_S-1FK2_S-1FT2_op_instr_0424_en-US.pdf"]').count() < 1) failures.push("Servo lesson must link the official 2024 S210 manual for S-1FK2/S-1FT2 motors");
   if (await page.locator(".sd-flow li").count() !== 4 || await page.locator(".sd-feedback").count() !== 1) failures.push("Servo functional diagram must show four forward stages and feedback");
   if (await page.locator("#illustrate table.sd-en tbody tr").count() !== 4 || await page.locator("#illustrate table.sd-om tbody tr").count() !== 4) failures.push("Servo current/speed/position/feedback comparison must be available in both languages");
 
