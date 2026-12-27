@@ -278,3 +278,15 @@ Source and automated-test changes are prepared on the Step 4 review branch. A fr
 ### Legacy regression alignment
 
 The first workflow run for the soft-starter changes passed the new dedicated soft-starter browser test and all newly added calculations, but exposed three stale expectations in the existing shared motor-starter test: it expected torque in N·m rather than the now-consistent percentage of rated torque, and expected the old generic invalid-input message. The lesson is now aligned to the 100% rated-torque assumption, the assessment heading numbering is corrected, and the legacy regression now checks the consistent percentage output and bounded-input error. A new exact-head full CI run is required.
+
+
+### Latest exact-head automated verification — soft-starter lesson, December 27, 2026
+
+- **Commit:** `ef7188e9f54495b1876a8e50fba42e0aacb7bef8`
+- **Website CI run #1262:** [successful](https://github.com/eme4317/electromechanical-engineering/actions/runs/52150372944)
+- **Exact commit Preview:** https://cddc7718.electromechanical-engineering.pages.dev
+- Dedicated soft-starter Playwright regression passed: responsive flow diagram at 360/390/768/1,280 px; input min/max/step rejection; correct 50% and 80% voltage estimates; bilingual section visibility and quiz explanations; four component-selection groups; four virtual-lab cases; five troubleshooting scenarios; six project rubric rows totaling 100%; and no-purchase supervised lab boundary.
+- Shared motor-starter regression passed, including soft-starter current/torque estimates, bounded-input errors, bilingual result preservation, star-delta current/torque checks and safety/interlock checks.
+- Full workflow passed: all syntax/browser/calculation checks, D1 and isolated Worker tests, local-link/ID/sitemap checks, bilingual-depth and eight-level curriculum audits, 99 sitemap URLs HTTP 200, exact-head Preview verification and mobile smoke against that Preview.
+
+**Status distinction:** source and automated acceptance for this lesson passed on the stated commit. Qualified motor-control engineering review, fluent Afaan Oromoo technical review and independent real-device visual review remain external release gates. This does not accept all Level 2 lessons or authorise Production release.
