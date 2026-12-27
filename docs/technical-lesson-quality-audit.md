@@ -290,3 +290,33 @@ The first workflow run for the soft-starter changes passed the new dedicated sof
 - Full workflow passed: all syntax/browser/calculation checks, D1 and isolated Worker tests, local-link/ID/sitemap checks, bilingual-depth and eight-level curriculum audits, 99 sitemap URLs HTTP 200, exact-head Preview verification and mobile smoke against that Preview.
 
 **Status distinction:** source and automated acceptance for this lesson passed on the stated commit. Qualified motor-control engineering review, fluent Afaan Oromoo technical review and independent real-device visual review remain external release gates. This does not accept all Level 2 lessons or authorise Production release.
+
+
+## Level 2 — Servo Drives and Precision Motion Control
+
+**Focused review scope:** `servo-drives-precision-motion-control.html` only.
+
+### Initial defects identified
+
+1. The interactive first-order position model checked only basic positive values, did not enforce declared min/max/step limits, accepted a blank elapsed-time field as zero, displayed English-only validation feedback and retained a stale response curve after invalid input.
+2. The 900-unit SVG diagram shrank to unreadable text on narrow phones and the flow labels were not bilingual.
+3. The extended technical Afaan Oromoo section had a hidden attribute, risking that it remained invisible after the language toggle.
+4. The lesson needed explicit outcomes/prerequisites, a complete component-selection/design matrix, a practical/virtual lab, evidence-led troubleshooting, project-based evaluation and current manufacturer/standards references.
+5. The four-question quiz showed only answer letters and did not explain the engineering reasoning.
+
+### Changes prepared
+
+- Replaced the wide SVG with a responsive four-stage functional flow and a separate encoder/resolver feedback callout, with bilingual labels and mobile vertical layout.
+- Added browser-validity checks and explicit ranges to the position simulator: command 1–3,600°, time constant 0.05–5 s and elapsed time 0–5 s. Invalid input now gives bilingual guidance and clears the old plotted curve.
+- Removed the hidden attribute from the extended Afaan Oromoo notes so the language toggle can reveal them.
+- Added bilingual learning outcomes/prerequisites, motor/drive/feedback/mechanics/safety selection criteria, a four-case virtual laboratory, optional no-purchase supervised extra-low-voltage lab extension, five evidence-led troubleshooting cases and a pick-and-place mini-project with a 100% rubric.
+- Added explanatory bilingual feedback to the four knowledge-check questions and references to Siemens SINAMICS S210 documentation and IEC 61800-5-2:2016+AMD1:2026.
+- Expanded independent calculations for first-order position response/error, acceleration torque, RMS torque, reflected inertia and 17-bit encoder resolution; added a dedicated Playwright browser regression.
+
+### Engineering assumptions and limitations
+
+The interactive position model is first-order and illustrative only. It omits current limits, inertia coupling, friction, backlash, resonance, sampling, nested-loop dynamics and safety functions. It is not a manufacturer servo model or a tuning/commissioning procedure. The worked acceleration torque of 6.28 N·m excludes process load, friction and transmission losses; motor selection must also check peak and RMS torque, speed range, thermal duty, DC-bus/regenerative energy and manufacturer torque-speed limits. Encoder counts per revolution are nominal resolution, not guaranteed machine positioning accuracy. STO is not electrical isolation.
+
+### Acceptance status
+
+Source and automated regression changes are prepared on the Step 4 review branch. A fresh exact-head full CI run, exact-head Cloudflare Preview and mobile smoke are required before automated acceptance can be recorded. Qualified motion-control engineering review, fluent Afaan Oromoo technical review and independent real Android-device visual review remain external release gates. No Production changes are authorized.
