@@ -96,6 +96,11 @@ try {
   if (clearedPath) failures.push("Invalid vibration input should clear the response curve");
 
   await page.locator("#dv-m").fill("5");
+  // Return to the English display before matching the English numeric output label.
+  await page.locator("[data-curriculum-language-toggle]").click();
+  if (await page.locator("html").getAttribute("lang") !== "en") {
+    failures.push("Dynamics lesson did not return to English before the zero-frequency numeric assertion");
+  }
   await page.locator("#dv-f").fill("0");
   output = await page.locator("#dv-result").innerText();
   close(Number(output.match(/Steady-state magnification M:\s*([\d.]+)/)?.[1]), 1, 0.002, "Zero-frequency magnification");
