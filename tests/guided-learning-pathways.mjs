@@ -71,6 +71,7 @@ try {
   if (await injectedCard.locator("h3 a").getAttribute("href") !== null) failures.push("Unsafe javascript: lesson URL was not rejected");
   if (await injectedCard.locator("h3 a").getAttribute("aria-disabled") !== "true") failures.push("Rejected lesson URL was not marked unavailable");
   if (await injectedCard.locator(".system-links a").last().getAttribute("href") !== null) failures.push("Unsafe javascript: next-step URL was not rejected");
+  await page.locator("#clearLearningProgress").click();
   const injectedLevel = await page.evaluate(() => window.EMELearningRegistry.lessons[0].level);
   const pathwayCard = page.locator('.guided-pathway-card[data-guided-level="' + injectedLevel + '"]');
   if (await pathwayCard.locator('a[href^="javascript:"], a[href^="data:"]').count() !== 0) failures.push("Unsafe pathway or curriculum URL was rendered as a clickable link");
