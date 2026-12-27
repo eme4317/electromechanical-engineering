@@ -17,6 +17,8 @@ try {
   if (await page.locator("#explain table").count() !== 2) failures.push("Explanation must include four-quadrant and braking-method comparison tables");
   if (await page.locator("#explain table").first().locator("tbody tr").count() !== 4) failures.push("Four-quadrant torque-speed table must cover all four quadrants");
   if (await page.locator("#explain table").nth(1).locator("tbody tr").count() !== 3) failures.push("Braking-method comparison must distinguish regenerative, resistor and mechanical braking");
+  if (!(await page.locator("#simulate").innerText()).includes("Equivalent inertia J")) failures.push("Simulator inertia label is missing");
+
   if (!(await page.locator("#simulate").innerText()).includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
   if (await page.locator("#lab table tbody tr").count() !== 4) failures.push("Virtual laboratory must contain four cases");
   if (await page.locator("#troubleshoot table tbody tr").count() !== 5) failures.push("Troubleshooting must contain five evidence-led cases");
