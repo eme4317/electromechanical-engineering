@@ -618,6 +618,11 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Practical project workspace has horizontal overflow at " + width + "px");
   }
+  await page.emulateTimezone("Pacific/Pago_Pago");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const expectedLocalDate = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); });
+  if (await page.locator("#reportDate").inputValue() !== expectedLocalDate) failures.push("Practical report default date did not use the device local calendar date");
+  await page.emulateTimezone("UTC");
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Learning Library does not expose Practical Projects & Lab Reports exactly once");
   await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });
