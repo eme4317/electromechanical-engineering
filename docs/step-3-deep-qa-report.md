@@ -47,6 +47,7 @@ The latest successful workflow completed:
 - D1 schema/constraint tests and isolated Worker authentication/profile API tests.
 - Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
 - Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
+- Curriculum PDF delivery check: valid PDF signature and `application/pdf` content type, opens in a new tab and does not force an attachment download.
 - The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `87aa18c6498bf5d3d62d64a90216ad315cc3fc27`.
 
 Additional audit output:
