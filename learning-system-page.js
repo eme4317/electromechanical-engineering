@@ -417,13 +417,24 @@ function init(){
   if(count)count.textContent=isOromo?"Tarreen barnootaa barbaadamu fe’amuu hin dandeenye.":"The searchable lesson index could not be loaded.";
   if(empty)empty.hidden=true;
  }
+ function escapeHtml(value){
+  return String(value==null?"":value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});
+ }
+ function safeLessonHref(value){
+  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\")||value.split("/").includes(".."))return null;
+  return /^[a-z0-9][a-z0-9._/-]*\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
+ }
+ function lessonHrefAttribute(value){
+  const href=safeLessonHref(value);
+  return href?'href="'+escapeHtml(href)+'"':'aria-disabled="true"';
+ }
  function render(){
   if(!registry){return;}
   const q=search.value.trim().toLowerCase();
   const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...item.prerequisites].filter(Boolean).join(" ").toLowerCase().includes(q)));
   lessonGrid.innerHTML=items.map(item=>{
    const level=registry.levels.find(x=>x.id===item.level);
-   const next=item.next.map(url=>'<a href="'+url+'">Next step ↗</a>').join("");
+   const next=item.next.map(url=>'<a '+lessonHrefAttribute(url)+'>Next step ↗</a>').join("");
    const title=language==="om"?(omTitles[item.title]||item.title):item.title;
    const note=language==="om"?(omNotes[item.title]||item.note):item.note;
    const kind=language==="om"?(kindOm[item.kind]||item.kind):item.kind;
@@ -436,7 +447,7 @@ function init(){
    const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
    const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
    const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">'+levelLabel+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div><p><button class="system-filter" type="button" data-progress-toggle="'+item.id+'" aria-pressed="'+String(completed.has(item.id))+'">'+(completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete"))+'</button></p></article>';
+   return '<article class="system-card"><span class="system-tag">'+escapeHtml(kind)+'</span> <span class="system-tag">'+escapeHtml(levelLabel+item.level)+'</span><h3><a '+lessonHrefAttribute(item.url)+'>'+escapeHtml(title)+'</a></h3><p>'+escapeHtml(note)+'</p><p class="system-meta"><strong>'+escapeHtml(topicLabel)+'</strong> '+escapeHtml(topic)+' · <strong>'+escapeHtml(pathLabel)+'</strong> '+escapeHtml(pathway)+'</p><p class="system-meta"><strong>'+escapeHtml(prerequisiteLabel)+'</strong> '+escapeHtml(prerequisites.join("; "))+'</p><div class="system-links"><a '+lessonHrefAttribute(level.url)+'>'+escapeHtml(contextLabel)+'</a>'+next.replaceAll("Next step ↗",escapeHtml(nextLabel))+'</div><p><button class="system-filter" type="button" data-progress-toggle="'+escapeHtml(item.id)+'" aria-pressed="'+String(completed.has(item.id))+'">'+(completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete"))+'</button></p></article>';
   }).join("");
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
