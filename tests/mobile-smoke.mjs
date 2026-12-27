@@ -342,10 +342,20 @@ try {
     }
   }
 
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  const curriculumPdfLink = page.locator('a[href="curriculum.pdf"]');
+  if (await curriculumPdfLink.count() !== 1 ||
+      await curriculumPdfLink.getAttribute("target") !== "_blank" ||
+      await curriculumPdfLink.getAttribute("download") !== null) {
+    failures.push("Curriculum PDF link is missing, not set to open in a new tab, or forces a download");
+  }
   const pdfResponse = await page.request.get(base + "/curriculum.pdf");
   const pdfBytes = await pdfResponse.body();
-  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" || !(pdfResponse.headers()["content-type"] || "").includes("application/pdf")) {
-    failures.push("Curriculum PDF is missing, inaccessible or has an invalid PDF signature");
+  const pdfDisposition = pdfResponse.headers()["content-disposition"] || "";
+  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" ||
+      !(pdfResponse.headers()["content-type"] || "").includes("application/pdf") ||
+      /attachment/i.test(pdfDisposition)) {
+    failures.push("Curriculum PDF is missing, inaccessible, invalid or served as a forced attachment");
   }
 
 
@@ -572,7 +582,68 @@ try {
   if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#observationRows").innerText()).includes("No observations")) failures.push("Practical report observation removal or empty state failed");
   await page.locator("#resetReport").click();
   if (await page.locator("#studentName").inputValue() !== "" || await page.locator("#objective").inputValue() !== "") failures.push("Practical report reset did not clear report fields");
-  await page.locator("#languageToggle").click();
+  // Validate report-state preservation on the PR preview and after merge on Production.
+  await page.locator("#projectSelect").selectOption("dc");
+    await page.locator("#inputA").fill("18");
+    await page.locator("#inputB").fill("9");
+    await page.locator("#studentName").fill("Language preservation test");
+    await page.locator("#reportDate").fill("2026-12-01");
+    await page.locator("#objective").fill("Preserve this objective.");
+    await page.locator("#method").fill("Preserve this method.");
+    await page.locator("#observations").fill("Preserve this discussion.");
+    await page.locator("#conclusion").fill("Preserve this conclusion.");
+    await page.locator("#obsLabel").fill("Preserved trial");
+    await page.locator("#obsValue").fill("2");
+    await page.locator("#obsUnit").fill("A");
+    await page.locator("#obsNote").fill("Simulated");
+    await page.locator("#addObservation").click();
+    await page.locator("#obsLabel").fill("Pending observation");
+    await page.locator("#obsValue").fill("3");
+    await page.locator("#obsUnit").fill("A");
+    await page.locator("#obsNote").fill("Not yet submitted");
+    await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "true") failures.push("Practical report language toggle did not expose its active Afaan Oromoo state");
+    if (await page.locator("#projectSelect").inputValue() !== "dc" ||
+        await page.locator("#inputA").inputValue() !== "18" ||
+        await page.locator("#inputB").inputValue() !== "9" ||
+        await page.locator("#modelPrimary").innerText() !== "2.00 A" ||
+        await page.locator("#studentName").inputValue() !== "Language preservation test" ||
+        await page.locator("#reportDate").inputValue() !== "2026-12-01" ||
+        await page.locator("#objective").inputValue() !== "Preserve this objective." ||
+        await page.locator("#method").inputValue() !== "Preserve this method." ||
+        await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
+        await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
+        (await page.locator("#previewObservationTable").innerText()).indexOf("Preserved trial") < 0 ||
+        await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
+      failures.push("Practical report language toggle did not preserve project inputs, report fields, saved observations, pending observation inputs and calculated preview");
+    }
+    await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "false") failures.push("Practical report language toggle did not expose its English inactive state");
+    if (await page.locator("html").getAttribute("lang") !== "en" ||
+        await page.locator("#projectSelect").inputValue() !== "dc" ||
+        await page.locator("#inputA").inputValue() !== "18" ||
+        await page.locator("#inputB").inputValue() !== "9" ||
+        await page.locator("#modelPrimary").innerText() !== "2.00 A" ||
+        await page.locator("#studentName").inputValue() !== "Language preservation test" ||
+        await page.locator("#reportDate").inputValue() !== "2026-12-01" ||
+        await page.locator("#objective").inputValue() !== "Preserve this objective." ||
+        await page.locator("#method").inputValue() !== "Preserve this method." ||
+        await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
+        await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
+        !(await page.locator("#previewObservationTable").innerText()).includes("Preserved trial") ||
+        await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
+      failures.push("Practical report did not preserve the complete project, report, saved-observation and pending-entry state when switching back to English");
+    }
+    await page.locator("#languageToggle").click();
+  
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Pirojektoota")) failures.push("Practical project Afaan Oromoo translation failed");
   await page.reload({ waitUntil: "domcontentloaded" });
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Practical project language preference did not persist");
@@ -582,6 +653,16 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Practical project workspace has horizontal overflow at " + width + "px");
   }
+  // Freeze UTC just after midnight while the browser is still on the previous local day.
+  // This deterministically catches accidental use of toISOString().slice(0, 10).
+  const timezoneContext = await browser.newContext({ timezoneId: "Pacific/Pago_Pago" });
+  const timezonePage = await timezoneContext.newPage();
+  await timezonePage.clock.install({ time: new Date("2026-12-27T00:30:00.000Z") });
+  await timezonePage.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "domcontentloaded" });
+  const expectedLocalDate = await timezonePage.evaluate(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); });
+  if (expectedLocalDate !== "2026-12-26") failures.push("Timezone regression fixture did not establish the expected previous local calendar day");
+  if (await timezonePage.locator("#reportDate").inputValue() !== "2026-12-26") failures.push("Practical report default date did not use the device local calendar date across a UTC date boundary");
+  await timezoneContext.close();
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Learning Library does not expose Practical Projects & Lab Reports exactly once");
   await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });

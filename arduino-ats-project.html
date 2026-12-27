@@ -811,6 +811,12 @@ a {overflow-wrap:anywhere}
     <li>Include emergency shutdown and appropriate fault handling.</li>
     <li>Isolate the supply, apply lockout/tagout and verify absence of voltage before maintenance.</li>
     <li>Practical installation and testing must be performed by qualified personnel under appropriate supervision.</li>
+    <li>Do not rely on Arduino software as the only protection against source overlap. Use an independent, correctly engineered hardware interlock so both source contactors cannot close together under a controller fault.</li>
+    <li>Select transfer equipment and contactors for the actual load, fault level, utilization category and required short-circuit coordination; verify manufacturer ratings.</li>
+    <li>Check for welded contacts and failed auxiliary feedback; a command to open is not proof that the power contacts are open.</li>
+    <li>Determine whether the neutral must be switched from the actual earthing arrangement and applicable standards; do not assume a universal neutral arrangement.</li>
+    <li>Do not parallel utility and generator sources unless a separately engineered synchronizing and protection system explicitly permits it.</li>
+    <li>Set transfer dead time and generator cooldown using equipment manufacturer instructions and the approved system design.</li>
   </ul>
 
   <ul class="om" hidden>
@@ -822,6 +828,12 @@ a {overflow-wrap:anywhere}
     <li>Dhaamsa yeroo balaa fi too'annoo dogoggoraa sirrii qabaadhu.</li>
     <li>Suphaa dura madda humnaa addaan kuti, lockout/tagout fayyadami, voolteejiin akka hin jirre mirkaneessi.</li>
     <li>Ijaarsi fi qorannoon qabatamaan ogeessota gahumsa qaban jalatti qofa raawwatamuu qabu.</li>
+    <li>Software Arduino qofti akka eegumsa madda humnaa walitti makuu ittisuutti hin amanamin. Dogoggora to'ataa keessatti illee kontaktooronni maddoota lamaan yeroo tokko akka hin cufamneef interlock hardware walaba fi sirriitti dizaayinii ta'e fayyadami.</li>
+    <li>Meeshaalee jijjiirraa fi kontaktoorii fe'umsaa dhugaa, sadarkaa dogoggora elektirikii, gosa itti fayyadama fi qindaa'ina short-circuit irratti hundaa'uun filadhu; madaallii oomishtaa mirkaneessi.</li>
+    <li>Kontaktoorii walitti maxxane (welded contacts) fi mallattoo deebii kufe adda baasi; ajajni banuu kennamuun kontaktoorii humnaa banameera jechuu miti.</li>
+    <li>Neutral jijjiiruun barbaachisaa ta'uu isaa qindaa'ina earthing dhugaa fi istaandaardii hojii irra jiruun murteessi; qindaa'ina neutral tokko qofa akka waliigalaatti hin fudhatin.</li>
+    <li>Yoo sirni synchronizing fi eegumsa addaa dizaayinii fi hayyama qabu hin jirre, madda utility fi generator walitti hin parallelin.</li>
+    <li>Yeroo dead-time jijjiirraa fi cooldown jeneraataraa qajeelfama oomishtaa fi dizaayinii sirna ragga'e irratti hundaa'uun murteessi.</li>
   </ul>
 </section>
 

@@ -31,6 +31,7 @@ jobs:
         run: |
           node --input-type=module --check < functions/api/ai-tutor.js
           node --test tests/ai-tutor-api.test.mjs
+          node --test tests/ai-tutor-limiter.test.mjs
 
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
@@ -47,6 +48,8 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/engineering-calculators.mjs
+          node tests/virtual-engineering-laboratory.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/assessment-history.mjs
@@ -55,6 +58,12 @@ jobs:
           node tests/practical-project-workspace.mjs
           node tests/three-phase-power-lab.mjs
           node tests/transformer-lesson.mjs
+          node tests/fea-bilingual-lesson.mjs
+          node tests/ats-safety-boundary.mjs
+          node tests/plc-conveyor-safety.mjs
+          node tests/mechanical-calculation-regressions.mjs
+          node tests/advanced-lesson-models.mjs
+          node tests/motor-starter-models.mjs
           python tests/visual-media-audit.py
 
       - name: Test D1 migration schema and constraints
@@ -219,14 +228,22 @@ jobs:
 
       - name: Verify published Cloudflare Pages deployment
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            PREVIEW_BRANCH=$(printf '%s' "$GITHUB_HEAD_REF" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g')
+            export EME_BASE_URL="https://${PREVIEW_BRANCH}.electromechanical-engineering.pages.dev"
+          else
+            export EME_BASE_URL="https://electromechanical-engineering.pages.dev"
+          fi
+          echo "Verifying published site: $EME_BASE_URL"
           python - <<'PY'
           import concurrent.futures
+          import os
           import time
           import urllib.request
           import urllib.parse
           import xml.etree.ElementTree as ET
 
-          base = "https://electromechanical-engineering.pages.dev"
+          base = os.environ.get("EME_BASE_URL", "https://electromechanical-engineering.pages.dev")
           markers = {
               "/electronics-engineering-foundations.html": "Fakkeenya 1 — Resistor LED daangessu",
               "/electronics-engineering-learning-path.html": "ADC resolution:",
@@ -327,4 +344,4 @@ jobs:
               raise SystemExit(f"{len(failures)} of {len(paths)} sitemap URLs failed live verification.")
           print(f"Cloudflare Pages live verification passed: {len(paths)} sitemap URLs returned HTTP 200 and all latest-content markers are present.")
           PY
-          BASE_URL=https://electromechanical-engineering.pages.dev node tests/mobile-smoke.mjs
+          BASE_URL="$EME_BASE_URL" node tests/mobile-smoke.mjs
