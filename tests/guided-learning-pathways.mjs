@@ -59,6 +59,8 @@ try {
     item.note = '<svg onload=alert(2)>untrusted note</svg>';
     item.url = 'javascript:alert(3)';
     item.next = ['javascript:alert(4)'];
+    const level = window.EMELearningRegistry.levels.find(entry => entry.id === item.level);
+    if (level) level.url = "javascript:alert(5)";
   });
   await page.locator("#systemSearch").fill("xss-check");
   const injectedCard = page.locator("#lessonGrid .system-card").filter({ hasText: "XSS-CHECK" }).first();
@@ -69,6 +71,9 @@ try {
   if (await injectedCard.locator("h3 a").getAttribute("href") !== null) failures.push("Unsafe javascript: lesson URL was not rejected");
   if (await injectedCard.locator("h3 a").getAttribute("aria-disabled") !== "true") failures.push("Rejected lesson URL was not marked unavailable");
   if (await injectedCard.locator(".system-links a").last().getAttribute("href") !== null) failures.push("Unsafe javascript: next-step URL was not rejected");
+  const pathwayCard = page.locator(".guided-pathway-card").first();
+  if (await pathwayCard.locator('a[href^="javascript:"], a[href^="data:"]').count() !== 0) failures.push("Unsafe pathway or curriculum URL was rendered as a clickable link");
+  if (await pathwayCard.locator('a[aria-disabled="true"]').count() < 2) failures.push("Rejected pathway and curriculum links were not marked unavailable");
   if (failures.length) {
     console.error("Guided learning pathway checks failed:");
     failures.forEach(item => console.error(" - " + item));
