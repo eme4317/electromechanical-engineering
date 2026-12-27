@@ -220,3 +220,8 @@ A further completeness review against `subject-learning-standard.html` found tha
 The technical calculation audit now asserts the design ratio and key virtual-lab values and checks that the new learning components remain present. The dedicated Playwright test also checks bilingual visibility of all four added sections. The full CI run for this updated content is still required.
 
 **External acceptance gates remain:** qualified electrical-engineering review of the grid-interconnection and protection content, fluent Afaan Oromoo technical review, and real-device visual verification. These cannot be certified by automated tests or by this assistant.
+
+
+### CI assertion correction
+
+The first full run after adding the 14-component learning material reached the technical calculation audit and failed on a case-sensitive test phrase: the lesson correctly used “technical report” in sentence case, while the test expected “Technical report”. The lesson content itself and the dedicated Playwright lesson test had passed. The assertion has been corrected to be case-insensitive, and independent arithmetic assertions now cover the reference and lower-irradiance virtual-lab cases plus the illustrative DC/AC ratio. The browser test also checks all four component groups, three laboratory cases, four troubleshooting scenarios and that project-rubric weights total 100%. A fresh exact-head CI run is required.
