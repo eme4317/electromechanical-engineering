@@ -120,6 +120,12 @@ assert.match(numerical, /E ≈ 5\[50\+120\+70\] = 1200 J/);
 assert.match(statistics, /u\(x̄\)=0\.158\/√5≈0\.071°C/);
 assert.match(statistics, /uᵣ\(P\)=√\[\(0\.2\/24\.0\)²\+\(0\.03\/2\.00\)²\]≈0\.0172/);
 assert.match(statistics, /u\(P\)≈48\.0×0\.0172≈0\.82 W/);
+const statisticsOromo = statistics.slice(statistics.indexOf('class="curriculum-om"'));
+assert.match(statisticsOromo, /uᵣ\(P\)=√\[\(0\.2\/24\)²\+\(0\.03\/2\)²\]≈0\.0172/);
+assert.match(statisticsOromo, /u\(P\)=48×0\.0172≈0\.82 W/);
+assert.doesNotMatch(statisticsOromo, /0\.0163|0\.78 W/, "Afaan Oromoo must not retain the superseded uncertainty result");
+const mechanicsOromo = mechanics.slice(mechanics.indexOf('class="curriculum-om"'));
+assert.match(mechanicsOromo, /Beam simply supported dheerina 4 m[\s\S]*?ulfaatina beam ofii tuffadhu/);
 assert.match(mechanics, /100 MPa/);
 assert.match(thermodynamics, /Q̇ = kAΔT\/L = 0\.8×10×15\/0\.20 = 600 W/);
 
