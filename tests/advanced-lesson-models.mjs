@@ -101,8 +101,14 @@ try {
     failures.push("Dynamics lesson should remain in English before the zero-frequency numeric assertion");
   }
   await page.locator("#dv-f").fill("0");
+  await page.waitForFunction(() => document.querySelector("#dv-result")?.textContent.includes("magnification"));
   output = await page.locator("#dv-result").innerText();
-  close(Number(output.match(/Steady-state magnification M:\s*([\d.]+)/)?.[1]), 1, 0.002, "Zero-frequency magnification");
+  const zeroFrequencyMatch = output.match(/Steady-state magnification M: ([0-9.]+)/);
+  if (!zeroFrequencyMatch) {
+    const values = await page.locator("#dv-m, #dv-k, #dv-c, #dv-f").evaluateAll(nodes => nodes.map(node => node.value));
+    failures.push("Zero-frequency output label missing; result=" + output + "; inputs=" + JSON.stringify(values));
+  }
+  close(Number(zeroFrequencyMatch?.[1]), 1, 0.002, "Zero-frequency magnification");
   const dynamicsBeforeLanguage = await page.locator("#dv-result").innerText();
   await page.locator("[data-curriculum-language-toggle]").click();
   if (await page.locator("html").getAttribute("lang") !== "om" ||
