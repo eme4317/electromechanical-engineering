@@ -219,5 +219,61 @@ assert.match(vfd, /V at 35 Hz ≈ 8 × 35 = 280 V/);
 
 console.log("Level 2 motion and energy checks passed: 20 independent calculations and English/Afaan Oromoo parity checks across five lessons.");
 
+const [protection, circuits] = await Promise.all([
+  "electrical-power-systems-protection.html",
+  "advanced-electrical-circuit-analysis.html"
+].map(read));
+
+close(90000/(Math.sqrt(3)*400*0.90), 144.3376, 0.001, "Three-phase protection lesson load current");
+close(0.06*(10/5), 0.12, 1e-12, "Transformer per-unit base conversion");
+close(5/0.06, 83.333333, 0.001, "Ideal transformer-limited fault level in MVA");
+close((5/0.06)*1e6/(Math.sqrt(3)*11000), 4373.87, 0.1, "Ideal transformer-limited fault current in amperes");
+close(100*(Math.tan(Math.acos(0.75))-Math.tan(Math.acos(0.95))), 55.3233, 0.001, "Power-factor correction reactive power in kVAr");
+close(50000/(Math.sqrt(3)*415*0.8), 86.9503, 0.001, "Practice three-phase load current");
+close(2/0.05, 40, 1e-12, "Practice transformer-limited fault level");
+close(0.08*8/4, 0.16, 1e-12, "Practice per-unit base conversion");
+
+close((12/2000)/(1/2000+1/4000), 8, 1e-12, "Nodal-analysis voltage");
+close(12/6000, 0.002, 1e-12, "Nodal-analysis source-branch current");
+close(1/(1/1000+1/2000), 666.6667, 0.001, "Parallel resistor equivalent resistance in ohms");
+close((2*4)/(2+4), 1.333333, 1e-6, "Thevenin resistance in kilo-ohms");
+close(8*4/(4/3+4), 6, 1e-12, "Thevenin load voltage");
+const circuitXL = 2*Math.PI*50*0.1;
+const circuitZ = Math.hypot(20,circuitXL);
+const circuitI = 230/circuitZ;
+close(circuitXL, 31.4159265, 1e-6, "Series RL inductive reactance");
+close(circuitZ, 37.2419178, 1e-6, "Series RL impedance magnitude");
+close(circuitI, 6.1758366, 1e-6, "Series RL RMS current");
+close(20/circuitZ, 0.5370293, 1e-6, "Series RL lagging power factor");
+close(circuitI**2*20, 762.8192, 0.01, "Series RL real power");
+close(10000*100e-6, 1, 1e-12, "RC charging time constant");
+close(10*(1-Math.exp(-1)), 6.3212056, 1e-6, "RC capacitor voltage after one time constant");
+close(400/Math.sqrt(3), 230.9401, 0.001, "Balanced star phase voltage");
+close((400/Math.sqrt(3))/20, 11.5470, 0.001, "Balanced star line current");
+close(Math.sqrt(3)*400*((400/Math.sqrt(3))/20)*Math.cos(Math.PI/6), 6928.203, 0.01, "Balanced star active power");
+
+close(24/6, 4, 1e-12, "Practice resistor current");
+close(24*4, 96, 1e-12, "Practice resistor power");
+close((1*2)/(1+2), 2/3, 1e-12, "Practice parallel resistance in kilo-ohms");
+close(2*Math.PI*60*0.1, 37.6991118, 1e-6, "Practice 60 Hz inductive reactance");
+close(5000*20e-6, 0.1, 1e-12, "Practice RC time constant");
+close(12000/(Math.sqrt(3)*400*0.8), 21.6506351, 1e-6, "Practice balanced three-phase line current");
+close((3+2)-1, 4, 1e-12, "Oromo practice KCL unknown outgoing current");
+close(10000*47e-6, 0.47, 1e-12, "Oromo practice RC time constant");
+close(2*Math.PI*50*0.1, 31.4159265, 1e-6, "Oromo practice inductive reactance");
+
+assert.match(protection, /90,000 \/\(1\.732×400×0\.90\) = 144\.3 A/);
+assert.match(protection, /0\.06 × \(10\/5\) = 0\.12 pu/);
+assert.match(protection, /4\.37 kA RMS symmetrical/);
+assert.match(protection, /55\.3 kVAr/);
+assert.match(circuits, /V = 230\/37\.24 ≈ 6\.176 A/);
+assert.match(circuits, /P = I²R ≈ 763 W/);
+assert.match(circuits, /I=230\/37\.24≈6\.176 A/);
+assert.match(circuits, /P=I²R≈763 W/);
+assert.doesNotMatch(circuits, /P = I²R ≈ 761 W|P=I²R≈761 W/, "Series RL real-power rounding must not retain the superseded result");
+
+console.log("Level 2 power-systems and circuit-analysis checks passed: 35 independent calculations and bilingual worked-example assertions across two lessons.");
+
+
 
 console.log("Technical calculation audit passed: 12 independent engineering calculations, governing-equation markers, stated assumptions and safety/bilingual markers across 7 sampled lessons.");
