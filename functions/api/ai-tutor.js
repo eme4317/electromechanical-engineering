@@ -221,7 +221,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   // Research is explicitly opt-in until its source quality, limits and cost controls pass review.
-  // The current free providers return scholarly discovery metadata and abstracts, not general web pages.
+  // Free-tier web and scholarly providers supply bounded page excerpts and research metadata.
   let researchSources = [];
   if (env.AI_TUTOR_RESEARCH_ENABLED === "true") {
     try {
@@ -266,11 +266,15 @@ export async function onRequestPost({ request, env }) {
         ? result.choices[0].message.content
         : "";
 
-    if (!answer.trim()) {
+    const validCitationIds = new Set(researchSources.map((source) => source.id));
+    const groundedAnswer = answer.trim().replace(/\[R(\d+)\]/g, (citation, number) =>
+      validCitationIds.has("R" + number) ? citation : ""
+    );
+    if (!groundedAnswer.trim()) {
       return reply({ error: "The tutor could not produce an answer. Please try again." }, 502);
     }
 
-    return reply({ answer: answer.trim(), sources: researchSources.map(({ id, provider, title, url, authors, year, publication, abstract, content }) => ({ id, provider, title, url, authors, year, publication, abstract })) }, 200);
+    return reply({ answer: groundedAnswer, sources: researchSources.map(({ id, provider, title, url, authors, year, publication, abstract }) => ({ id, provider, title, url, authors, year, publication, abstract })) }, 200);
   } catch {
     return reply({ error: "The AI service is temporarily unavailable. Please try again later." }, 503);
   }
