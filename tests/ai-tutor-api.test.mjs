@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const researchSource = await readFile(new URL("../functions/_lib/ai-tutor-research.js", import.meta.url), "utf8");
 const apiSource = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
-const source = apiSource.replace(/^import \\{ searchEngineeringSources \\} from "\\.\\.\\/_lib\\/ai-tutor-research\\.js";\\r?\\n\\r?\\n/, researchSource + "\\n\\n");
+const source = apiSource.replace(/^import \{ searchEngineeringSources \} from "\.\.\/_lib\/ai-tutor-research\.js";\r?\n\r?\n/, researchSource + "\n\n");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const { onRequestPost, onRequestOptions } = await import(moduleUrl);
 const origin = "https://electromechanical-engineering.pages.dev";
