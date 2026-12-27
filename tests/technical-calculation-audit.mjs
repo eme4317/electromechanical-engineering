@@ -91,7 +91,7 @@ close(5 * (100 / 2 + 120 + 140 / 2), 1200, 1e-9, "Trapezoidal energy estimate");
 close(Math.sqrt(((24.8-25)**2+(25-25)**2+(25.1-25)**2+(24.9-25)**2+(25.2-25)**2)/4), Math.sqrt(0.025), 1e-12, "Sample standard deviation");
 close(Math.sqrt(0.025) / Math.sqrt(5), 0.07071, 0.00001, "Standard uncertainty of mean");
 close(0.2/24, 0.0083333333, 1e-9, "Voltage relative uncertainty input");
-close(Math.sqrt((0.2/24)**2+(0.03/2)**2)*48, 0.782, 0.002, "DC power standard uncertainty");
+close(Math.sqrt((0.2/24)**2+(0.03/2)**2)*48, 0.82365, 0.001, "DC power standard uncertainty");
 close(6000/2, 3000, 1e-9, "Simply supported central point-load reaction");
 close(20000/(200e-6), 100e6, 1e-6, "Axial stress");
 close(20000*1.5/(200e-6*200e9), 0.00075, 1e-12, "Axial elastic extension");
@@ -118,6 +118,8 @@ assert.match(calculus, /T\(t\)=T∞\+\(T₀−T∞\)e\^\(−t\/τ\)/);
 assert.match(linear, /Power factor=cosφ≈0\.691 lagging/);
 assert.match(numerical, /E ≈ 5\[50\+120\+70\] = 1200 J/);
 assert.match(statistics, /u\(x̄\)=0\.158\/√5≈0\.071°C/);
+assert.match(statistics, /uᵣ\(P\)=√\[\(0\.2\/24\.0\)²\+\(0\.03\/2\.00\)²\]≈0\.0172/);
+assert.match(statistics, /u\(P\)≈48\.0×0\.0172≈0\.82 W/);
 assert.match(mechanics, /100 MPa/);
 assert.match(thermodynamics, /Q̇ = kAΔT\/L = 0\.8×10×15\/0\.20 = 600 W/);
 
