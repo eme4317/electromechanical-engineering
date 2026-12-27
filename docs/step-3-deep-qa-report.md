@@ -16,7 +16,7 @@ The repository-level audit was complete before this deeper pass. Deep Step 3 QA 
 2. **Loss of learner work:** switching languages reset selected project/model values and could discard report work. The switch now snapshots and restores model inputs, author/date, report text and observation-entry fields; it retains the observation log and refreshes calculations and the report preview.
 3. **Timezone date error:** the default report date used UTC via `toISOString()`, which can show the wrong calendar date near a timezone boundary. It now uses the device's local calendar date.
 
-Regression coverage checks language switching with populated model inputs, report fields and observations; local-date initialization in a non-UTC browser context; project defaults, valid/invalid input boundaries and recalculated outputs; and links from the Learning Library and Projects directory.
+Regression coverage checks language switching in both directions with populated model inputs, report fields, saved observations and unsaved observation-entry fields; local-date initialization in a non-UTC browser context; project defaults, valid/invalid input boundaries and recalculated outputs; and links from the Learning Library and Projects directory.
 
 ### Engineering calculators — worked steps and bilingual state corrected
 
@@ -36,7 +36,7 @@ Regression coverage checks language switching with populated model inputs, repor
 
 The latest successful workflow completed:
 - JavaScript syntax, AI Tutor and inline-script checks.
-- Responsive browser/interaction tests, including the lab-report preservation and local-date regressions.
+- Responsive browser/interaction tests, including bidirectional lab-report preservation of saved and unsaved observation data and the non-UTC local-date regression.
 - Four engineering calculator worked-example, bilingual-state and invalid-input tests.
 - Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
 - Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
