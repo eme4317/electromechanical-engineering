@@ -9,6 +9,7 @@ try {
   await page.goto(base + "/advanced-engineering-assessment.html", { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.removeItem("eme-assessment-history-v1"));
   await page.reload({ waitUntil: "networkidle" });
+  if (!(await page.locator("body").innerText()).includes("Question answers are not saved in your history.")) failures.push("English history privacy explanation is missing");
   if (!(await page.locator("#historySummary").innerText()).includes("No completed attempts")) {
     failures.push("Empty assessment history state did not render");
   }
@@ -22,11 +23,14 @@ try {
     failures.push("Completed attempt was not recorded with its best score");
   }
   if (await page.locator("#historyList li").count() !== 1) failures.push("History should contain one completed attempt");
+  const savedHistory = await page.evaluate(() => JSON.parse(localStorage.getItem("eme-assessment-history-v1") || "[]"));
+  if (savedHistory.length !== 1 || Object.prototype.hasOwnProperty.call(savedHistory[0] || {}, "answers")) failures.push("Assessment history should store attempt metadata, not question answers");
   await page.reload({ waitUntil: "networkidle" });
   if (await page.locator("#historyList li").count() !== 1) failures.push("Attempt history did not persist after reload");
   if (!(await page.locator("#historyList").innerText()).includes("Electrical")) failures.push("Saved attempt topic was not retained");
   await page.locator("#languageToggle").click();
   await page.waitForFunction(() => document.documentElement.lang === "om" && document.querySelector("#historySummary")?.textContent.includes("Yaalii dhiheenyaa"));
+  if (!(await page.locator("body").innerText()).includes("Deebiiwwan gaaffii seenaa keessatti hin kuufaman.")) failures.push("Afaan Oromoo history privacy explanation is missing");
   if (await page.locator("#historyList li").count() !== 1) failures.push("Language switching duplicated a graded attempt");
   if (!(await page.locator("#historySummary").innerText()).includes("Yaalii dhiheenyaa")) failures.push("Assessment history summary did not follow the selected language");
   await page.locator("#languageToggle").click();
