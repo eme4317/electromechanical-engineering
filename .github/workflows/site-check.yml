@@ -318,7 +318,7 @@ jobs:
 
           print("Verifying published site: " + base)
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
-              env_file.write("EME_BASE_URL=" + base + "\\n")
+              env_file.write("EME_BASE_URL=" + base + "\n")
           markers = {
               "/electronics-engineering-foundations.html": "Fakkeenya 1 — Resistor LED daangessu",
               "/electronics-engineering-learning-path.html": "ADC resolution:",
