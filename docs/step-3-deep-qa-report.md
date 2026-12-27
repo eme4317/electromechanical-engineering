@@ -152,3 +152,12 @@ This section supersedes earlier head, workflow-run and Preview references above.
 - The isolated `eme-ai-tutor-limiter` Worker Preview reports deployed: https://52117470-eme-ai-tutor-limiter.oolmaakeessan-a99.workers.dev/
 - PR #9 remains draft and unmerged. These are Preview deployments only; no Production merge or deployment is authorized.
 - Real Android-device, human accessibility, fluent Afaan Oromoo technical and qualified engineering reviews remain outstanding.
+
+
+## Latest branch-tip verification — 2026-12-27
+The latest Step 3 application-code head remains `127c0443d9d812e48dd34118078926c667f9b0dc`; subsequent commits refreshed documentation and CI verification only. The current Step 3 branch tip is `62b4d4a57fd735f843f4cae820412985aa5c9e01`.
+
+- Full website CI [run #1209](https://github.com/eme4317/electromechanical-engineering/actions/runs/52133671794) passed on the exact current branch tip.
+- The workflow matched the Cloudflare Pages deployment comment to the exact PR head, verified 99 sitemap URLs returned HTTP 200, confirmed all configured content markers, and passed mobile smoke against the same commit-specific Preview: https://e66ca1cc.electromechanical-engineering.pages.dev/
+- Workflow logs contain no GitHub Actions Node.js deprecation, `punycode`, or Git default-branch initialization warnings.
+- PR #9 remains open, draft and unmerged. No Production Pages or Worker deployment is authorized.
