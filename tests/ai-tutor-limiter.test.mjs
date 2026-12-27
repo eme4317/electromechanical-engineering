@@ -26,6 +26,14 @@ async function check(limiter) {
   }));
 }
 
+async function reserveMonthly(limiter) {
+  return limiter.fetch(new Request("https://limiter.internal/budget", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "reserve-monthly-inference" })
+  }));
+}
+
 function withTime(now, callback) {
   const originalNow = Date.now;
   Date.now = () => now;
@@ -33,6 +41,53 @@ function withTime(now, callback) {
     .then(callback)
     .finally(() => { Date.now = originalNow; });
 }
+
+test("enforces a global monthly inference ceiling and resets only at the next UTC month", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(Date.UTC(2026, 11, 27, 12), async () => {
+    for (let i = 0; i < 100; i++) {
+      const response = await reserveMonthly(limiter);
+      assert.equal(response.status, 200);
+      assert.equal((await response.json()).allowed, true);
+    }
+    const blocked = await reserveMonthly(limiter);
+    assert.equal(blocked.status, 429);
+    assert.equal((await blocked.json()).reason, "monthly-budget-exhausted");
+    assert.ok(Number(blocked.headers.get("retry-after")) > 0);
+    assert.deepEqual(values.get("monthly-budget"), { month: "2026-12", count: 100 });
+  });
+  await withTime(Date.UTC(2027, 0, 1, 0, 0), async () => {
+    const nextMonth = await reserveMonthly(limiter);
+    assert.equal(nextMonth.status, 200);
+    assert.deepEqual(values.get("monthly-budget"), { month: "2027-01", count: 1 });
+  });
+});
+
+test("serializes concurrent monthly reservations so the global ceiling cannot be exceeded", async () => {
+  const values = new Map([["monthly-budget", { month: "2026-12", count: 99 }]]);
+  let queue = Promise.resolve();
+  const storage = {
+    get: async (key) => values.get(key),
+    put: async (key, value) => values.set(key, structuredClone(value)),
+    delete: async (key) => values.delete(key),
+    setAlarm: async () => {}
+  };
+  const ctx = {
+    storage,
+    blockConcurrencyWhile(callback) {
+      const result = queue.then(callback);
+      queue = result.catch(() => {});
+      return result;
+    }
+  };
+  const limiter = new VisitorRateLimiter(ctx, {});
+  await withTime(Date.UTC(2026, 11, 27, 12), async () => {
+    const responses = await Promise.all(Array.from({ length: 20 }, () => reserveMonthly(limiter)));
+    assert.equal(responses.filter(response => response.status === 200).length, 1);
+    assert.equal(responses.filter(response => response.status === 429).length, 19);
+    assert.deepEqual(values.get("monthly-budget"), { month: "2026-12", count: 100 });
+  });
+});
 
 test("allows five requests and rejects the sixth within one fixed window", async () => {
   const { limiter, values, alarms } = makeLimiter();
