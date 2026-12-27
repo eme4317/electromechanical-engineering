@@ -32,7 +32,7 @@ test("retrieves and normalizes Crossref metadata and arXiv abstracts", async () 
   assert.equal(results.length, 2);
   assert.equal(results[0].id, "R1");
   assert.equal(results[0].provider, "Crossref");
-  assert.equal(results[0].url, "https://doi.org/10.1234%2Fexample.1");
+  assert.equal(results[0].url, "https://doi.org/10.1234/example.1");
   assert.match(results[0].abstract, /Motor vibration analysis/);
   assert.equal(results[0].year, 2025);
   assert.equal(results[1].provider, "arXiv");
@@ -74,7 +74,7 @@ test("rejects unsafe provider URLs and ignores malformed records", async () => {
     return new Response("<feed><entry><id>http://example.com/not-https</id><title>Unsafe arxiv</title></entry></feed>");
   });
   assert.equal(results.length, 1);
-  assert.equal(results[0].url, "https://doi.org/10.5555%2Fgood");
+  assert.equal(results[0].url, "https://doi.org/10.5555/good");
 });
 
 test("returns no results for an empty query and does not make requests", async () => {
