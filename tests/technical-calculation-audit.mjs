@@ -173,6 +173,16 @@ close(pvDc, 8.184, 1e-12, "PV DC output estimate in kW");
 close(pvDc*0.98, 8.02032, 1e-9, "PV AC output after inverter efficiency");
 assert.match(renewable, /Pdc ≈ 11 × 0\.8 × 0\.93 = 8\.184 kW/);
 assert.match(renewable, /Pac ≈ 8\.184 × 0\.98 = 8\.02 kW/);
+assert.match(renewable, /id="outcomes"/);
+assert.match(renewable, /Learning outcomes and prerequisites/);
+assert.match(renewable, /After this lesson, you should be able to:/);
+assert.match(renewable, /x\.validity\.valid/);
+assert.match(renewable, /Number\.isInteger\(n\)/);
+assert.match(renewable, /n>50000/);
+assert.match(renewable, /w>2000/);
+assert.match(renewable, /g>1400/);
+assert.match(renewable, /t>100/);
+assert.match(renewable, /gamma< -0\.01/);
 
 close(0.60*90, 54, 1e-12, "Soft-starter reduced-voltage current estimate");
 close(0.60**2*100, 36, 1e-12, "Soft-starter reduced-voltage torque percentage");
