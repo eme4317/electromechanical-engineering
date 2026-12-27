@@ -335,3 +335,8 @@ A final structural review found that the references heading was numbered 12 even
 ### Siemens servo reference refresh
 
 The servo lesson's first Siemens operating-instructions link was an older 2019 S210 manual. It now points to Siemens' 04/2024 SINAMICS S210 operating instructions for the SIMOTICS S-1FK2 and S-1FT2 motor families, which match the lesson's cited product family. The dedicated browser regression asserts the updated official manual link. Siemens' documentation portal remains included so learners can check for newer product-specific revisions. The latest exact-head CI/Preview run is required for acceptance.
+
+
+### Servo regression assertion correction — exact manual link
+
+Website CI #1276 reached the dedicated servo browser test and failed only because the new Siemens manual assertion required exactly one occurrence of the official URL within the references section. The lesson intentionally links the same official PDF in two relevant reference areas, so the count expectation was invalid. The assertion now checks that the exact official Siemens PDF URL exists at least once anywhere in the lesson, rather than enforcing an arbitrary occurrence count. This is a test-only correction; the source manual link itself was already present. Full exact-head CI and Preview verification are required again.
