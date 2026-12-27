@@ -132,3 +132,10 @@ No real electrical/mechanical build, energization, commissioning or safety certi
 - PR #7 (technical lesson audit) and PR #8 (Oromo lesson expansion) are separate and remain unmerged.
 - No paid service, subscription or physical engineering test was used for these corrections.
 - Do not claim the full platform is technically certified, fully translated, physically tested or fully accessible based only on automated checks.
+
+
+## Additional advanced interactive lesson regression coverage
+
+A further QA pass added `tests/advanced-lesson-models.mjs` and wired it into the main browser-check workflow. It independently recomputes the advanced AC series-RL lesson's live reactance, impedance, current, lagging power factor and real power for both default and changed inputs. It also verifies the four-question quiz's complete-answer gate and keyed score, then exercises the dynamics/vibration model's natural frequency, damping ratio, underdamped/critical/overdamped classifications, zero-mass rejection, graph clearing, zero-frequency magnification and bilingual result preservation. Both lessons are checked at 360, 390, 768 and 1280 CSS-pixel viewport widths.
+
+These are browser regression checks against the educational models and their stated idealised assumptions. They do not constitute independent validation of every derivation in either lesson, professional engineering review, physical measurement, or device testing on a real Android handset. The new test is pending a full CI run on the resulting commit; no production deployment or merge is authorised by this QA change.
