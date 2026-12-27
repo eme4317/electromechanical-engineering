@@ -58,6 +58,7 @@ try {
   if (!(await page.locator("#powerResult").innerText()).includes("PF 0.01 hanga 1")) {
     failures.push("Invalid calculator result did not update in Afaan Oromoo");
   }
+  await page.locator("#language").click();
 
   await page.locator("#torqueSpeed").fill("0");
   await page.locator("#torqueButton").click();
