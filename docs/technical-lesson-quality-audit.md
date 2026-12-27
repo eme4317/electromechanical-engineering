@@ -330,3 +330,8 @@ The interactive response plot's axis labels were also enlarged and the chart cap
 ### Servo lesson heading-sequence correction
 
 A final structural review found that the references heading was numbered 12 even though the preceding numbered lesson sections end at 10 and no section 11 exists. Both English and Afaan Oromoo references headings are now numbered 11, and the dedicated servo browser regression asserts that both language headings retain the corrected sequence. The latest full exact-head workflow must pass before this correction is accepted.
+
+
+### Siemens servo reference refresh
+
+The servo lesson's first Siemens operating-instructions link was an older 2019 S210 manual. It now points to Siemens' 04/2024 SINAMICS S210 operating instructions for the SIMOTICS S-1FK2 and S-1FT2 motor families, which match the lesson's cited product family. The dedicated browser regression asserts the updated official manual link. Siemens' documentation portal remains included so learners can check for newer product-specific revisions. The latest exact-head CI/Preview run is required for acceptance.
