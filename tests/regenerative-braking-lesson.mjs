@@ -14,6 +14,10 @@ try {
   let output = await page.locator("#rb-out").innerText();
   if (!output.includes("9.87 kJ") || !output.includes("6.91 kJ")) failures.push("Default simulator must show 9.87 kJ initial and 6.91 kJ recovered");
   if (await page.locator("#design table tbody tr").count() !== 5) failures.push("Component-selection matrix must cover five system groups");
+  if (await page.locator("#explain table").count() !== 2) failures.push("Explanation must include four-quadrant and braking-method comparison tables");
+  if (await page.locator("#explain table").first().locator("tbody tr").count() !== 4) failures.push("Four-quadrant torque-speed table must cover all four quadrants");
+  if (await page.locator("#explain table").nth(1).locator("tbody tr").count() !== 3) failures.push("Braking-method comparison must distinguish regenerative, resistor and mechanical braking");
+  if (!(await page.locator("#simulate").innerText()).includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
   if (await page.locator("#lab table tbody tr").count() !== 4) failures.push("Virtual laboratory must contain four cases");
   if (await page.locator("#troubleshoot table tbody tr").count() !== 5) failures.push("Troubleshooting must contain five evidence-led cases");
   if (await page.locator("#project table tbody tr").count() !== 6) failures.push("Project rubric must contain six criteria");
