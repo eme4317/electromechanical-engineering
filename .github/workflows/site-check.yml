@@ -31,6 +31,7 @@ jobs:
         run: |
           node --input-type=module --check < functions/api/ai-tutor.js
           node --test tests/ai-tutor-api.test.mjs
+          node --test tests/ai-tutor-limiter.test.mjs
 
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
