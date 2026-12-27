@@ -22,6 +22,7 @@ try {
   }
 
   const safety = await page.locator("#safety").innerText();
+  const safetyText = await page.locator("#safety").innerText();
   for (const phrase of [
     "Do not connect a PLC output directly to a motor",
     "machine risk assessment",
@@ -30,7 +31,7 @@ try {
     "lockout/tagout",
     "Never defeat guards or safety devices"
   ]) {
-    if (!(await page.locator("#safety").evaluate(el => el.innerText.toLowerCase().includes(phrase.toLowerCase())))) {
+    if (!safetyText.toLowerCase().includes(phrase.toLowerCase())) {
       failures.push("PLC safety boundary missing: " + phrase);
     }
   }
