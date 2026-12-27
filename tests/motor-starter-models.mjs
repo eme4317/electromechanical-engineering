@@ -11,15 +11,15 @@ try {
   if (!response || !response.ok()) throw new Error("Soft-starter lesson did not load");
 
   const initial = await page.locator("#ss-result").innerText();
-  if (!initial.includes("54.0 A") || !initial.includes("36.0 N·m")) failures.push("Soft-starter default worked estimate is incorrect");
+  if (!initial.includes("54.0 A") || !initial.includes("36.0%")) failures.push("Soft-starter default worked estimate is incorrect");
   await page.locator("#ss-v").fill("80");
   const at80 = await page.locator("#ss-result").innerText();
-  if (!at80.includes("72.0 A") || !at80.includes("64.0 N·m")) failures.push("Soft-starter 80% voltage estimate did not calculate I proportional to V and T proportional to V squared");
+  if (!at80.includes("72.0 A") || !at80.includes("64.0%")) failures.push("Soft-starter 80% voltage estimate did not calculate I proportional to V and T proportional to V squared");
   await page.locator("#ss-v").fill("10");
   if (!(await page.locator("#ss-result").innerText()).includes("20–100%")) failures.push("Soft-starter model did not reject voltage below its stated range");
   await page.locator("#ss-v").fill("60");
   await page.locator("#ss-i").fill("0");
-  if (!(await page.locator("#ss-result").innerText()).includes("Enter valid values")) failures.push("Soft-starter model did not reject zero DOL reference current");
+  if (!(await page.locator("#ss-result").innerText()).includes("Check ranges")) failures.push("Soft-starter model did not reject zero DOL reference current");
   await page.locator("#ss-i").fill("90");
   await page.locator("#ss-language").click();
   if (await page.locator("html").getAttribute("lang") !== "om" ||
