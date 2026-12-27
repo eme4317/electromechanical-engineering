@@ -48,6 +48,7 @@ jobs:
           sleep 2
           node tests/mobile-smoke.mjs
           node tests/engineering-calculators.mjs
+          node tests/virtual-engineering-laboratory.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
