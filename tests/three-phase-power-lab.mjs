@@ -49,8 +49,8 @@ try {
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Three-phase model did not switch to Afaan Oromoo");
   if (!(await page.locator("#threePhaseTitle").innerText()).includes("madaalawaa")) failures.push("Three-phase lesson title did not translate");
-  if (!(await page.locator("#powerTriangleTitle").evaluate(el => el.textContent)).includes("Roga humnaa"))
-  if (!(await page.locator("#transformerTitle").innerText()).includes("Transformer yaad-rimee")) failures.push("Transformer title did not translate"); failures.push("Power-triangle accessible title did not translate");
+  if (!(await page.locator("#powerTriangleTitle").evaluate(el => el.textContent)).includes("Roga humnaa")) failures.push("Power-triangle accessible title did not translate");
+  if (!(await page.locator("#transformerTitle").innerText()).includes("Transformer yaad-rimee")) failures.push("Transformer title did not translate");
   if (!(await page.locator("#reactivePower").innerText()).includes("kVAr")) failures.push("Reactive power unit disappeared after language change");
 
   for (const width of [360, 390, 768, 1280]) {
