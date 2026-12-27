@@ -56,7 +56,7 @@ function firecrawlSources(payload) {
 
 async function readLimitedText(response, maxBytes = 512_000) {
   const declaredLength = response.headers.get("content-length");
-  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+  if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
     await response.body?.cancel();
     throw new Error("Research provider response exceeded the size limit.");
   }
@@ -169,7 +169,7 @@ async function requestText(fetchImpl, url, accept) {
     redirect: "error"
   });
   if (!response.ok) throw new Error("Research provider returned HTTP " + response.status);
-  return response;
+  return readLimitedText(response);
 }
 
 /**
