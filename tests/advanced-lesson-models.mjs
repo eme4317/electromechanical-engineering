@@ -103,7 +103,7 @@ try {
   await page.locator("#dv-f").fill("0");
   await page.waitForFunction(() => document.querySelector("#dv-result")?.textContent.includes("magnification"));
   output = await page.locator("#dv-result").innerText();
-  const zeroFrequencyMatch = output.match(/Steady-state magnification\\s*M:\\s*([0-9.]+)/i);
+  const zeroFrequencyMatch = output.match(/Steady-state magnification\s*M:\s*([0-9.]+)/i);
   if (!zeroFrequencyMatch) {
     const values = await page.locator("#dv-m, #dv-k, #dv-c, #dv-f").evaluateAll(nodes => nodes.map(node => node.value));
     failures.push("Zero-frequency output label missing; result=" + output + "; inputs=" + JSON.stringify(values));
