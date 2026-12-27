@@ -444,7 +444,7 @@ test("opt-in web and scholarly research are passed as untrusted context and retu
   assert.equal(searchCalls, 3);
   assert.equal(body.sources.length, 2);
   assert.equal(body.sources[0].id, "R1");
-  assert.equal(body.sources[0].provider, "Firecrawl web search");
+  assert.equal(body.sources[0].provider, "Firecrawl web search");\n  assert.match(body.answer, /\\[R1\\]/);
   assert.equal(body.sources[0].url, "https://engineering.example.org/motor-vibration");
   assert.equal(body.sources[1].provider, "Crossref");
   assert.equal(body.sources[1].url, "https://doi.org/10.1234/motor-study");
@@ -457,7 +457,7 @@ test("opt-in web and scholarly research are passed as untrusted context and retu
 
 test("research is disabled by default and the tutor response has an empty source list", async () => {
   let searchCalls = 0;
-  const env = enabledEnv(async () => ({ response: "An induction motor converts electrical energy into mechanical energy." }));
+  const env = enabledEnv(async () => ({ response: "An induction motor converts electrical energy into mechanical energy [R99]." }));
   env.AI_TUTOR_RESEARCH_FETCH = async () => { searchCalls++; throw new Error("should not run"); };
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain induction motors." }] }),
@@ -466,6 +466,7 @@ test("research is disabled by default and the tutor response has an empty source
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.deepEqual(body.sources, []);
+  assert.doesNotMatch(body.answer, /\\[R99\\]/);
   assert.equal(searchCalls, 0);
 });
 
