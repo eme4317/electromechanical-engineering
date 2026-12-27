@@ -8,10 +8,10 @@ try {
   page.on("pageerror", error => failures.push("Page error: " + error.message));
   await page.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "networkidle" });
   if (!(await page.locator("#modelPrimary").innerText()).includes("2.00 A")) failures.push("DC project default current is incorrect");
-  if (!(await page.locator("#modelSecondary").innerText()).includes("24.0 W")) failures.push("DC project default resistor power is incorrect");
+  if (!(await page.locator("#modelSecondary").innerText()).includes("24.00 W")) failures.push("DC project default resistor power is incorrect: " + await page.locator("#modelSecondary").innerText());
   await page.locator("#inputA").fill("24");
   if (!(await page.locator("#modelPrimary").innerText()).includes("4.00 A")) failures.push("DC model did not recalculate current after input change");
-  if (!(await page.locator("#modelSecondary").innerText()).includes("96.0 W")) failures.push("DC model did not recalculate resistor power after input change");
+  if (!(await page.locator("#modelSecondary").innerText()).includes("96.00 W")) failures.push("DC model did not recalculate resistor power after input change: " + await page.locator("#modelSecondary").innerText());
   await page.locator("#studentName").fill("Learner test");
   await page.locator("#objective").fill("Verify Ohm's law and resistor power.");
   await page.locator("#method").fill("Changed the supply voltage while holding resistance constant.");
@@ -35,7 +35,7 @@ try {
   if (!(await page.locator("#modelPrimary").innerText()).includes("1500.0 rpm")) failures.push("Motor synchronous-speed calculation is incorrect");
   if (!(await page.locator("#modelSecondary").innerText()).includes("1440.0 rpm")) failures.push("Motor rotor-speed calculation is incorrect");
   await page.locator("#projectSelect").selectOption("hyd");
-  if (!(await page.locator("#modelPrimary").innerText()).includes("100.00 kN")) failures.push("Hydraulic cylinder force calculation is incorrect");
+  if (!(await page.locator("#modelPrimary").innerText()).includes("100.00 kN")) failures.push("Hydraulic cylinder force calculation is incorrect: " + await page.locator("#modelPrimary").innerText() + " / " + await page.locator("#modelSecondary").innerText());
   await page.locator("#resetReport").click();
   if (!(await page.locator("#previewObjective").innerText()).includes("Hin galfamne")) failures.push("Report reset did not clear the objective");
   if (await page.locator("#observationRows tr").count() !== 1) failures.push("Report reset did not clear observation rows");
