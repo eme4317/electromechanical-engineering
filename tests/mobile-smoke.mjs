@@ -638,11 +638,15 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Practical project workspace has horizontal overflow at " + width + "px");
   }
+  // Freeze UTC just after midnight while the browser is still on the previous local day.
+  // This deterministically catches accidental use of toISOString().slice(0, 10).
   const timezoneContext = await browser.newContext({ timezoneId: "Pacific/Pago_Pago" });
   const timezonePage = await timezoneContext.newPage();
+  await timezonePage.clock.install({ time: new Date("2026-12-27T00:30:00.000Z") });
   await timezonePage.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "domcontentloaded" });
   const expectedLocalDate = await timezonePage.evaluate(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); });
-  if (await timezonePage.locator("#reportDate").inputValue() !== expectedLocalDate) failures.push("Practical report default date did not use the device local calendar date");
+  if (expectedLocalDate !== "2026-12-26") failures.push("Timezone regression fixture did not establish the expected previous local calendar day");
+  if (await timezonePage.locator("#reportDate").inputValue() !== "2026-12-26") failures.push("Practical report default date did not use the device local calendar date across a UTC date boundary");
   await timezoneContext.close();
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Learning Library does not expose Practical Projects & Lab Reports exactly once");
