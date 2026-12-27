@@ -7,7 +7,11 @@ try {
   page.on("pageerror", e => failures.push("Page error: " + e.message));
   await page.goto(base + "/advanced-engineering-assessment.html", { waitUntil: "networkidle" });
   if (!(await page.title()).includes("Advanced Engineering Assessments")) failures.push("Missing advanced assessment title");
-  if (!(await page.locator("#bankCount").innerText()).includes("20")) failures.push("Question bank count is not 16");
+  if (!(await page.locator("#bankCount").innerText()).includes("20")) failures.push("Question bank count is not 20");
+  for (const topic of ["Electrical", "Mechanical", "Automation", "Maintenance"]) {
+    await page.locator("#topic").selectOption(topic);
+    if (!(await page.locator("#bankCount").innerText()).includes("5 questions available")) failures.push(topic + " topic should have five questions");
+  }
   await page.locator("#topic").selectOption("Electrical");
   await page.locator("#difficulty").selectOption("Foundation");
   if (!(await page.locator("#bankCount").innerText()).includes("1")) failures.push("Topic/difficulty filters did not narrow bank to one question");
