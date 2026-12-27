@@ -55,9 +55,13 @@ export class VisitorRateLimiter {
   }
 
   async alarm() {
-    // Serialize cleanup with fetch so an expiry alarm cannot delete a newer window.
+    // Serialize cleanup with fetch and preserve counters for the current or a newer window.
     await this.ctx.blockConcurrencyWhile(async () => {
-      await this.ctx.storage.delete("rate");
+      const stored = await this.ctx.storage.get("rate");
+      const currentWindow = Math.floor(Date.now() / WINDOW_MS);
+      if (!stored || !Number.isInteger(stored.window) || stored.window < currentWindow) {
+        await this.ctx.storage.delete("rate");
+      }
     });
   }
 }
