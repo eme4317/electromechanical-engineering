@@ -1,8 +1,10 @@
+const FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/search";
 const CROSSREF_ENDPOINT = "https://api.crossref.org/works";
 const ARXIV_ENDPOINT = "https://export.arxiv.org/api/query";
 const MAX_QUERY_CHARS = 180;
 const MAX_RESULTS_PER_PROVIDER = 3;
 const MAX_ABSTRACT_CHARS = 1800;
+const MAX_WEB_CONTENT_CHARS = 2200;
 
 function cleanText(value, limit = MAX_ABSTRACT_CHARS) {
   return String(value ?? "")
@@ -24,6 +26,55 @@ function safeHttpUrl(value) {
   } catch {
     return null;
   }
+}
+
+function firecrawlSources(payload) {
+  const records = Array.isArray(payload?.data)
+    ? payload.data
+    : Array.isArray(payload?.data?.web)
+      ? payload.data.web
+      : [];
+  return records.slice(0, MAX_RESULTS_PER_PROVIDER).flatMap((item) => {
+    const title = cleanText(item?.title, 240);
+    const url = safeHttpUrl(item?.url);
+    if (!title || !url) return [];
+    let domain = "";
+    try { domain = new URL(url).hostname; } catch {}
+    const content = cleanText(item?.markdown || item?.description || item?.snippet, MAX_WEB_CONTENT_CHARS);
+    return [{
+      provider: "Firecrawl web search",
+      title,
+      url,
+      authors: [],
+      year: null,
+      publication: domain,
+      abstract: "",
+      content
+    }];
+  });
+}
+
+async function requestFirecrawl(query, fetchImpl, apiKey) {
+  const headers = { Accept: "application/json", "Content-Type": "application/json" };
+  if (typeof apiKey === "string" && apiKey.trim()) {
+    headers.Authorization = "Bearer " + apiKey.trim();
+  }
+  const response = await fetchImpl(FIRECRAWL_ENDPOINT, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      query,
+      limit: MAX_RESULTS_PER_PROVIDER,
+      sources: ["web"],
+      scrapeOptions: { formats: ["markdown"], onlyMainContent: true }
+    }),
+    signal: AbortSignal.timeout(12_000),
+    redirect: "error"
+  });
+  if (!response.ok) throw new Error("Web search provider returned HTTP " + response.status);
+  const payload = await response.json();
+  if (payload?.success !== true) throw new Error("Web search provider returned an unsuccessful result.");
+  return firecrawlSources(payload);
 }
 
 function crossrefSources(payload) {
@@ -92,7 +143,7 @@ async function requestText(fetchImpl, url, accept) {
  * Searches free scholarly metadata sources. These results are discovery aids,
  * not proof of peer review or technical correctness.
  */
-export async function searchEngineeringSources(query, fetchImpl = fetch) {
+export async function searchEngineeringSources(query, fetchImpl = fetch, firecrawlApiKey = "") {
   const safeQuery = cleanText(query, MAX_QUERY_CHARS);
   if (!safeQuery) return [];
 
@@ -103,12 +154,14 @@ export async function searchEngineeringSources(query, fetchImpl = fetch) {
     encodeURIComponent(safeQuery) + "&start=0&max_results=" + MAX_RESULTS_PER_PROVIDER +
     "&sortBy=relevance&sortOrder=descending";
 
-  const [crossrefResult, arxivResult] = await Promise.allSettled([
+  const [webResult, crossrefResult, arxivResult] = await Promise.allSettled([
+    requestFirecrawl(safeQuery, fetchImpl, firecrawlApiKey),
     requestText(fetchImpl, crossrefUrl, "application/json").then((response) => response.json()).then(crossrefSources),
     requestText(fetchImpl, arxivUrl, "application/atom+xml, application/xml, text/xml").then((response) => response.text()).then(arxivSources)
   ]);
 
   const results = [];
+  if (webResult.status === "fulfilled") results.push(...webResult.value);
   if (crossrefResult.status === "fulfilled") results.push(...crossrefResult.value);
   if (arxivResult.status === "fulfilled") results.push(...arxivResult.value);
 
