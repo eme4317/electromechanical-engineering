@@ -58,6 +58,7 @@ English remains the default language and Afaan Oromoo is optional.
 - Language switching preserves the selected project, model inputs, author/date, report text and observation-entry fields.
 - Existing observations remain in the observation log and report preview.
 - The calculated result is recomputed after language switching.
+- Nested interface elements are protected from being removed by a parent translation update.
 - Report-date initialization uses the visitor's local calendar date.
 - A browser regression scenario has been added to `tests/mobile-smoke.mjs`.
 
