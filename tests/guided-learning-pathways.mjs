@@ -14,6 +14,9 @@ try {
   await page.goto(base + "/learning-system.html", { waitUntil: "networkidle" });
   const cards = page.locator(".guided-pathway-card");
   await page.waitForSelector(".guided-pathway-card[data-guided-level='8']");
+  if (await page.locator("#lessonGrid .system-card h3 a[href]").count() === 0) {
+    failures.push("Valid .html lesson URLs were not retained by the safe lesson-link validator");
+  }
   if (await cards.count() !== 8) failures.push("Expected one guided pathway card for each of the eight curriculum levels");
   const levelTwo = page.locator(".guided-pathway-card[data-guided-level='2']");
   const expectedLevelTwo = await page.evaluate(() => {
