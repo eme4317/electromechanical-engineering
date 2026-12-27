@@ -67,7 +67,10 @@ English remains the default language and Afaan Oromoo is optional.
 - [x] Source correction committed to the isolated QA branch.
 - [x] Regression scenario added to the existing Playwright smoke test.
 - [x] Cloudflare Pages preview deployment reported successful for commit `38d6c35`.
-- [ ] GitHub Actions workflow for commit `38d6c35848e1df67fa446f8627ea2920a072fdc2` — queued at the time of this report; no passing result claimed.
+- [x] Latest local browser regression suite passed, including the new lab-report language-preservation test.
+- [x] D1 schema, isolated Worker API, local links/page IDs/sitemap, bilingual depth and curriculum checks passed in the latest workflow attempt.
+- [x] Production live-site check confirmed all 99 sitemap URLs returned HTTP 200 and all latest-content markers were present.
+- [ ] The first complete run failed only because its final browser smoke test targeted unchanged production while asserting the unmerged PR's new behavior. The workflow is now being corrected to target the Cloudflare branch preview for pull requests and production for main; a new full run is required to verify this routing.
 - [ ] Independent browser interaction check against the deployed preview — not completed.
 - [ ] Production branch and production deployment — unchanged by this draft PR.
 
