@@ -12,6 +12,9 @@ try {
   const initial = await page.locator("#sd-output").innerText();
   if (!initial.includes("77.82°") || !initial.includes("12.18°")) failures.push("Servo first-order default position/error estimate is incorrect");
   if (!(await page.locator("#sd-curve").getAttribute("d"))) failures.push("Servo response plot is empty for valid default inputs");
+  const plotStyle = await page.locator("#sd-plot").getAttribute("style");
+  if (!plotStyle || !plotStyle.includes("max-width:640px")) failures.push("Servo response plot must stay compact and readable on mobile");
+  if (await page.locator("#sd-plot text").first().getAttribute("font-size") !== "20") failures.push("Servo response plot axis labels must remain legible at phone widths");
   if (await page.locator(".sd-flow li").count() !== 4 || await page.locator(".sd-feedback").count() !== 1) failures.push("Servo functional diagram must show four forward stages and feedback");
 
   for (const width of [360, 390, 768, 1280]) {
