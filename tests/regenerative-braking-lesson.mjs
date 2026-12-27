@@ -24,10 +24,12 @@ try {
   if (await page.locator("#explain table").nth(1).locator("tbody tr").count() !== 3) failures.push("Braking-method comparison must distinguish regenerative, resistor and mechanical braking");
   if (!(await page.locator("#simulate").innerText()).includes("Equivalent inertia J")) failures.push("Simulator inertia label is missing");
 
-  const simulatorText = (await page.locator("#simulate").textContent()).replace(/\\s+/g, " ").trim();
-  if (!simulatorText.includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
-  if (simulatorText.includes("Simulate it") || simulatorText.includes("Interactive deceleration energy estimator")) failures.push("Simulator heading must describe an energy estimator, not a deceleration simulation");
-  if (!simulatorText.includes("Estimate it") || !simulatorText.includes("Interactive kinetic-energy estimator")) failures.push("Simulator heading must positively identify the kinetic-energy estimator");
+  const simulatorStage = (await page.locator("#simulate .rb-k").textContent()) || "";
+  const simulatorHeading = (await page.locator("#simulate h2.rb-en").textContent()) || "";
+  const simulatorLimitations = (await page.locator("#simulate .rb-warning.rb-en").textContent()) || "";
+  if (!simulatorLimitations.includes("not a time-domain drive simulation")) failures.push("Simulator limitations must clearly state that it is an energy estimator only");
+  if (simulatorStage.includes("Simulate it") || simulatorHeading.includes("Interactive deceleration energy estimator")) failures.push("Simulator heading must describe an energy estimator, not a deceleration simulation");
+  if (!simulatorStage.includes("Estimate it") || !simulatorHeading.includes("Interactive kinetic-energy estimator")) failures.push("Simulator heading must positively identify the kinetic-energy estimator");
   if (await page.locator("#lab table tbody tr").count() !== 4) failures.push("Virtual laboratory must contain four cases");
   if (await page.locator("#troubleshoot table tbody tr").count() !== 5) failures.push("Troubleshooting must contain five evidence-led cases");
   if (await page.locator("#project table tbody tr").count() !== 6) failures.push("Project rubric must contain six criteria");

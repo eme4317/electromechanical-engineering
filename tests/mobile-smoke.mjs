@@ -221,6 +221,15 @@ try {
   }
 
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const noJsPage = await noJsContext.newPage();
+  const noJsResponse = await noJsPage.goto(base + "/", { waitUntil: "domcontentloaded" });
+  if (!noJsResponse || !noJsResponse.ok()) failures.push("Homepage did not load without JavaScript");
+  if (await noJsPage.locator("#lessonGrid .lesson-card").count() !== 6 ||
+      !(await noJsPage.locator("#lessonGrid").isVisible())) {
+    failures.push("Homepage featured lessons must be present and visible in the static HTML without JavaScript");
+  }
+  await noJsContext.close();
   const homepageLessonCards = page.locator("#lessonGrid .lesson-card");
   if (await homepageLessonCards.count() !== 6) failures.push("Homepage must show six static featured lesson cards; found " + await homepageLessonCards.count());
   if (!(await page.locator("#lessonGrid").isVisible()) || !(await page.locator(".search-area").isVisible()) || !(await page.locator(".topic-filters").isVisible())) {
