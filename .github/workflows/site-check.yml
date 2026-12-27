@@ -54,6 +54,7 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/ai-tutor-research-ui.mjs
           node tests/language-persistence.mjs
           node tests/engineering-calculators.mjs
           node tests/renewable-energy-lesson.mjs
