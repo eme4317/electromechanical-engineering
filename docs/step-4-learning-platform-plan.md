@@ -55,3 +55,7 @@ A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` failed on t
 ## Next vertical slice: unified learner dashboard
 
 Extend the existing Learning System progress panel with a read-only summary of recent assessment attempts, best score and topic/difficulty metadata. Read only the browser-local assessment-history key, validate stored records, render learner-supplied values as text, preserve English-default/Afaan Oromoo-optional behavior, and keep lesson-progress reset independent from assessment-history clearing. Add automated coverage for invalid records, privacy boundaries, safe rendering, language changes, persistence and responsive widths.
+
+## Next interactive laboratory slice
+
+Added a fourth virtual laboratory experiment for balanced three-phase power. The model calculates apparent power, active power, reactive-power magnitude and power-factor angle from line-to-line RMS voltage, line RMS current and power factor. Its explicit assumptions are balanced sinusoidal load, displacement power factor and a lagging load; harmonics, unbalance, losses and leading-load sign are excluded. The experiment includes a labelled power triangle, bilingual controls, a worked default case and a safety boundary. Automated regression independently recomputes P, Q and S and checks unity power factor and mobile/desktop widths.
