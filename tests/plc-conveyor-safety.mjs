@@ -22,7 +22,7 @@ try {
   }
 
   const safety = await page.locator("#safety").innerText();
-  const safetyText = await page.locator("#safety").innerText();
+  const safetyText = await page.locator("#safety").textContent();
   for (const phrase of [
     "Do not connect a PLC output directly to a motor",
     "machine risk assessment",
