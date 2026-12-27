@@ -232,3 +232,14 @@ The first full run after adding the 14-component learning material reached the t
 The virtual lab remains fully usable without equipment. An optional physical extension now applies only if an approved, pre-wired extra-low-voltage PV training rig is already available; the instructor operates it and learners record displayed values. The lesson explicitly prohibits learner wiring changes, opening enclosures, shorting modules or connecting to utility mains. No purchase is required. The dedicated browser test checks that the no-purchase virtual fallback and supervised-only boundary remain present.
 
 **Automated verification baseline:** full website CI run #1255 passed on exact head `c966ed52e5a02d41672ac64826af8a0a1ee25bcd`, including the dedicated renewable-energy browser test, 12 independent calculation checks across seven sampled lessons, all responsive/browser regression scripts, 99 live sitemap URLs returning HTTP 200, and exact-head Preview mobile smoke. The optional physical-lab wording added after that run requires a new exact-head CI/Preview pass before it is considered verified.
+
+
+### Latest exact-head automated verification — December 27, 2026
+
+- **Commit:** `900cc79607fbad9c721aa5fbad9d9978ff2d23e8`
+- **Website CI run #1256:** [successful](https://github.com/eme4317/electromechanical-engineering/actions/runs/52149025472)
+- **Exact commit Preview:** https://6c182623.electromechanical-engineering.pages.dev
+- Dedicated renewable-energy browser regression passed, including diagram direction and readability at 360/390/768/1,280 px, input-boundary rejection, valid PV recalculation, bilingual assessment feedback, component-selection rows, three virtual-lab cases, four troubleshooting scenarios, project rubric total, and the no-purchase supervised-lab boundary.
+- The full workflow passed, including 99 sitemap URLs returning HTTP 200 and mobile smoke against the exact Preview.
+
+**Status distinction:** the source and automated acceptance gates for this lesson passed on the stated commit. The lesson is not certified or production-released: qualified electrical-engineering review, fluent Afaan Oromoo technical review and independent real-device visual review remain external release gates. PR #10 remains draft/open and unmerged; Production, Worker and AI Tutor have not been activated.
