@@ -70,7 +70,9 @@ English remains the default language and Afaan Oromoo is optional.
 - [x] Latest local browser regression suite passed, including the new lab-report language-preservation test.
 - [x] D1 schema, isolated Worker API, local links/page IDs/sitemap, bilingual depth and curriculum checks passed in the latest workflow attempt.
 - [x] Production live-site check confirmed all 99 sitemap URLs returned HTTP 200 and all latest-content markers were present.
-- [ ] The first complete run failed only because its final browser smoke test targeted unchanged production while asserting the unmerged PR's new behavior. The workflow is now being corrected to target the Cloudflare branch preview for pull requests and production for main; a new full run is required to verify this routing.
+- [x] The first complete run exposed a workflow-targeting issue: the final browser smoke test targeted unchanged production while asserting the unmerged PR's new behavior. The workflow now targets the Cloudflare branch preview for pull requests and production for main.
+- [x] The corrected full workflow passed on commit `94e88966eafb13d9c2085afe1d17cd2d375e4a03`: https://github.com/eme4317/electromechanical-engineering/actions/runs/52068273964.
+- [x] Cloudflare Pages preview deployment succeeded for that commit. The PR-preview live check passed all 99 sitemap URLs, latest-content markers and the full browser smoke suite.
 - [ ] Independent browser interaction check against the deployed preview — not completed.
 - [ ] Production branch and production deployment — unchanged by this draft PR.
 
@@ -100,3 +102,8 @@ Preview deployment:
 - PR #7 (technical lesson audit) and PR #8 (Oromo lesson expansion) are separate draft pull requests and remain unmerged.
 - No paid service, subscription, AI inference, or physical engineering test is required for this QA correction.
 - Do not claim the entire educational platform is technically certified, fully translated, physically tested or fully accessible based only on automated checks.
+
+
+## Separate Cloudflare Workers build warning
+
+The Cloudflare check named `Workers Builds: eme-ai-tutor-limiter` reports failure on PR #9. This is not part of the successful `validate-site` workflow or the Pages preview deployment. The same Worker-build check also failed on the production `main` commit `1d603912e3117b8be7ea4ef79e1d3764a6bc66b8` and on the earlier successful site-check PR commit `45b43bb4243cc23f4be40b69c08bf5f24be5c487`; it is therefore a pre-existing independent warning, not evidence that this lab-report change broke the Worker. It should be investigated separately before any claim that all Cloudflare services build cleanly.
