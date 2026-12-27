@@ -325,3 +325,8 @@ Source and automated regression changes are prepared on the Step 4 review branch
 ### Servo plot readability correction
 
 The interactive response plot's axis labels were also enlarged and the chart capped at a 640 px width so labels remain legible when the SVG scales down on a phone. The dedicated servo browser regression now asserts the chart width cap and larger axis-label size. This final visual correction requires the same fresh exact-head CI and Preview verification as the other servo changes.
+
+
+### Servo lesson heading-sequence correction
+
+A final structural review found that the references heading was numbered 12 even though the preceding numbered lesson sections end at 10 and no section 11 exists. Both English and Afaan Oromoo references headings are now numbered 11, and the dedicated servo browser regression asserts that both language headings retain the corrected sequence. The latest full exact-head workflow must pass before this correction is accepted.
