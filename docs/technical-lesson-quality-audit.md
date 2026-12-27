@@ -273,3 +273,8 @@ The estimator remains a teaching approximation: current is assumed proportional 
 ### Acceptance status
 
 Source and automated-test changes are prepared on the Step 4 review branch. A fresh exact-head CI run, exact-head Cloudflare Preview verification and mobile smoke are required before this lesson's automated acceptance can be recorded. Qualified motor-control engineering review, fluent Afaan Oromoo technical review and real Android-device review remain external release gates. No Production changes are authorized.
+
+
+### Legacy regression alignment
+
+The first workflow run for the soft-starter changes passed the new dedicated soft-starter browser test and all newly added calculations, but exposed three stale expectations in the existing shared motor-starter test: it expected torque in N·m rather than the now-consistent percentage of rated torque, and expected the old generic invalid-input message. The lesson is now aligned to the 100% rated-torque assumption, the assessment heading numbering is corrected, and the legacy regression now checks the consistent percentage output and bounded-input error. A new exact-head full CI run is required.
