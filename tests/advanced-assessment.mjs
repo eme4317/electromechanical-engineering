@@ -7,7 +7,7 @@ try {
   page.on("pageerror", e => failures.push("Page error: " + e.message));
   await page.goto(base + "/advanced-engineering-assessment.html", { waitUntil: "networkidle" });
   if (!(await page.title()).includes("Advanced Engineering Assessments")) failures.push("Missing advanced assessment title");
-  if (!(await page.locator("#bankCount").innerText()).includes("16")) failures.push("Question bank count is not 16");
+  if (!(await page.locator("#bankCount").innerText()).includes("20")) failures.push("Question bank count is not 16");
   await page.locator("#topic").selectOption("Electrical");
   await page.locator("#difficulty").selectOption("Foundation");
   if (!(await page.locator("#bankCount").innerText()).includes("1")) failures.push("Topic/difficulty filters did not narrow bank to one question");
@@ -41,5 +41,5 @@ try {
     console.error("Advanced assessment checks failed:");
     failures.forEach(x => console.error(" - " + x));
     process.exitCode = 1;
-  } else console.log("Advanced assessment checks passed: 16-question bank, topic/difficulty filters, numeric grading, worked feedback, Oromo toggle, new attempts and four viewport widths.");
+  } else console.log("Advanced assessment checks passed: 20-question bank, topic/difficulty filters, numeric grading, worked feedback, Oromo toggle, new attempts and four viewport widths.");
 } finally { await browser.close(); }

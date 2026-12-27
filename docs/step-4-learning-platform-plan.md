@@ -59,3 +59,7 @@ Extend the existing Learning System progress panel with a read-only summary of r
 ## Next interactive laboratory slice
 
 Added a fourth virtual laboratory experiment for balanced three-phase power. The model calculates apparent power, active power, reactive-power magnitude and power-factor angle from line-to-line RMS voltage, line RMS current and power factor. Its explicit assumptions are balanced sinusoidal load, displacement power factor and a lagging load; harmonics, unbalance, losses and leading-load sign are excluded. The experiment includes a labelled power triangle, bilingual controls, a worked default case and a safety boundary. Automated regression independently recomputes P, Q and S and checks unity power factor and mobile/desktop widths.
+
+## Assessment bank expansion
+
+Expanded the randomized advanced assessment bank from 16 to 20 questions, adding one reviewed calculation or concept item for each discipline: Electrical, Mechanical, Automation and Maintenance. The new items cover balanced three-phase apparent power, ideal hydraulic cylinder force, normally-open digital contacts and MTTR. English and Afaan Oromoo question/feedback text is supplied, with independent worked calculations or unambiguous answer reasoning. The browser regression now expects 20 available questions while preserving the one-question Electrical/Foundation filter check and randomized eight-question attempt.
