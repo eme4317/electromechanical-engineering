@@ -9,7 +9,7 @@ try {
   await page.goto(base + "/advanced-engineering-assessment.html", { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.removeItem("eme-assessment-history-v1"));
   await page.reload({ waitUntil: "networkidle" });
-  if (!(await page.locator("body").innerText()).includes("Question answers are not saved.")) failures.push("English history privacy explanation is missing");
+  if (!(await page.locator("body").innerText()).includes("question answers are not saved.")) failures.push("English history privacy explanation is missing");
   if (!(await page.locator("#historySummary").innerText()).includes("No completed attempts")) {
     failures.push("Empty assessment history state did not render");
   }
