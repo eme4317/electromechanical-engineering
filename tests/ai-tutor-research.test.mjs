@@ -14,6 +14,9 @@ test("retrieves and normalizes Crossref metadata and arXiv abstracts", async () 
   const calls = [];
   const fetchMock = async (url, options) => {
     calls.push({ url: String(url), options });
+    if (String(url).startsWith("https://api.firecrawl.dev/")) {
+      return Response.json({ success: true, data: [{ title: "Motor maintenance guide", url: "https://example.org/motor-maintenance", markdown: "Inspect vibration trends and bearing condition." }] });
+    }
     if (String(url).startsWith("https://api.crossref.org/")) {
       return jsonResponse({ message: { items: [{
         DOI: "10.1234/example.1",
@@ -28,16 +31,16 @@ test("retrieves and normalizes Crossref metadata and arXiv abstracts", async () 
   };
 
   const results = await searchEngineeringSources("induction motor predictive maintenance", fetchMock);
-  assert.equal(calls.length, 2);
-  assert.equal(results.length, 2);
+  assert.equal(calls.length, 3);
+  assert.equal(results.length, 3);
   assert.equal(results[0].id, "R1");
-  assert.equal(results[0].provider, "Crossref");
-  assert.equal(results[0].url, "https://doi.org/10.1234/example.1");
-  assert.match(results[0].abstract, /Motor vibration analysis/);
-  assert.equal(results[0].year, 2025);
-  assert.equal(results[1].provider, "arXiv");
-  assert.equal(results[1].url, "https://arxiv.org/abs/2501.01234");
-  assert.match(results[1].abstract, /Condition monitoring/);
+  assert.equal(results[0].provider, "Firecrawl web search");\n  assert.match(results[0].content, /Inspect vibration trends/);\n  assert.equal(results[1].provider, "Crossref");
+  assert.equal(results[1].url, "https://doi.org/10.1234/example.1");
+  assert.match(results[1].abstract, /Motor vibration analysis/);
+  assert.equal(results[1].year, 2025);
+  assert.equal(results[2].provider, "arXiv");
+  assert.equal(results[2].url, "https://arxiv.org/abs/2501.01234");
+  assert.match(results[2].abstract, /Condition monitoring/);
 });
 
 test("limits the query length and safely encodes provider search URLs", async () => {
@@ -46,17 +49,19 @@ test("limits the query length and safely encodes provider search URLs", async ()
     urls.push(String(url));
     return String(url).startsWith("https://api.crossref.org/")
       ? jsonResponse({ message: { items: [] } })
-      : new Response("<feed></feed>");
+      : String(url).startsWith("https://api.firecrawl.dev/")
+        ? Response.json({ success: true, data: [] })
+        : new Response("<feed></feed>");
   };
   await searchEngineeringSources("motor & drive <script>" + "x".repeat(500), fetchMock);
-  assert.equal(urls.length, 2);
+  assert.equal(urls.length, 3);
   assert.ok(urls.every((url) => !url.includes("<script>")));
   assert.ok(urls.every((url) => url.length < 1500));
 });
 
 test("returns partial results when one scholarly provider is unavailable", async () => {
   const results = await searchEngineeringSources("electrical machine design", async (url) => {
-    if (String(url).startsWith("https://api.crossref.org/")) throw new Error("provider unavailable");
+    if (String(url).startsWith("https://api.crossref.org/") || String(url).startsWith("https://api.firecrawl.dev/")) throw new Error("provider unavailable");
     return new Response("<feed><entry><id>https://arxiv.org/abs/2501.00001</id><title>Electrical machine design study</title><published>2025-01-01</published><summary>Design study abstract.</summary></entry></feed>");
   });
   assert.equal(results.length, 1);
@@ -65,16 +70,21 @@ test("returns partial results when one scholarly provider is unavailable", async
 
 test("rejects unsafe provider URLs and ignores malformed records", async () => {
   const results = await searchEngineeringSources("engineering safety", async (url) => {
+    if (String(url).startsWith("https://api.firecrawl.dev/")) {
+      return Response.json({ success: true, data: [
+        { title: "Unsafe link", url: "javascript:alert(1)", markdown: "bad" },
+        { title: "Safe web result", url: "https://engineering.example.org/safe", markdown: "A safe technical excerpt." }
+      ] });
+    }
     if (String(url).startsWith("https://api.crossref.org/")) {
       return jsonResponse({ message: { items: [
-        { DOI: "javascript:alert(1)", URL: "javascript:alert(1)", title: ["Unsafe result"] },
-        { DOI: "10.5555/good", title: ["Safe research result"] }
+        { DOI: "javascript:alert(1)", URL: "javascript:alert(1)", title: ["Unsafe result"] }
       ] } });
     }
     return new Response("<feed><entry><id>http://example.com/not-https</id><title>Unsafe arxiv</title></entry></feed>");
   });
   assert.equal(results.length, 1);
-  assert.equal(results[0].url, "https://doi.org/10.5555/good");
+  assert.equal(results[0].url, "https://engineering.example.org/safe");
 });
 
 test("returns no results for an empty query and does not make requests", async () => {
@@ -86,12 +96,17 @@ test("returns no results for an empty query and does not make requests", async (
 
 test("caps provider results and de-duplicates identical URLs", async () => {
   const results = await searchEngineeringSources("electromechanical engineering", async (url) => {
+    if (String(url).startsWith("https://api.firecrawl.dev/")) {
+      return Response.json({ success: true, data: Array.from({ length: 3 }, (_, i) => ({
+        title: "Web result " + i, url: "https://web.example.org/" + i, markdown: "Web excerpt " + i
+      })) });
+    }
     if (String(url).startsWith("https://api.crossref.org/")) {
       return jsonResponse({ message: { items: Array.from({ length: 8 }, (_, i) => ({
         DOI: "10.9999/item" + i, title: ["Research " + i]
       })) } });
     }
-    return new Response("<feed></feed>");
+    return new Response("<feed><entry><id>https://arxiv.org/abs/2501.00001</id><title>Arxiv research</title><summary>Abstract</summary></entry></feed>");
   });
   assert.equal(results.length, 3);
   assert.ok(results.length <= 5);
