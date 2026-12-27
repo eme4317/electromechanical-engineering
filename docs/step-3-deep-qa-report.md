@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-27  
 **Repository:** `eme4317/electromechanical-engineering`  
-**Production branch baseline:** `1d603912e3117b8be7ea4ef79e1d3764a6bc66b8`  
+**Production branch baseline:** `b12204b290ba54b1d13922f972fa1696d08df6ab`  
 **QA branch:** `quality/step-3-deep-qa`  
 **Draft pull request:** https://github.com/eme4317/electromechanical-engineering/pull/9
 
@@ -27,48 +27,28 @@ Regression coverage checks language switching in both directions with populated 
 - Empty, valid and invalid result states are handled separately so a language change does not replace an error message with the empty-result placeholder.
 - Regression tests cover all four numerical outputs, substitutions, invalid power factor, zero shaft speed/frequency, bilingual result preservation and four viewport widths.
 
-## Last completed full automated verification — passed on the previous code head
+## Latest full automated verification — passed on the current QA head
 
-- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52087476006
-- Commit tested: `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52127590731
+- Commit tested: `4747aa073d44c2cbc016468ba8f314eb8b0666eb`
 - Result: **success**
-- This is historical evidence for the previous PR head, not a pass for the newer timezone-test corrections. The deterministic timezone and bidirectional state assertions were added afterward and require a fresh complete workflow run.
-- Cloudflare Pages branch preview deployment: **success**
-  https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
+- All workflow steps completed successfully: JavaScript syntax; AI Tutor API tests; inline scripts; responsive browser and interaction checks; D1 migration schema/constraints; isolated Worker authentication/profile API; local links, IDs and sitemap; bilingual depth; eight-level curriculum audit; published Pages Preview verification; and final checkout.
+- Cloudflare Pages Preview deployment: **success**
+  https://d0bb83ee.electromechanical-engineering.pages.dev/
+- Cloudflare Worker Preview for `eme-ai-tutor-limiter`: **deployed**
+  https://2d8cab43-eme-ai-tutor-limiter.oolmaakeessan-a99.workers.dev/
+- The QA branch is now synchronized with `main`: zero commits behind, 96 commits ahead; PR #9 is mergeable but remains a draft and unmerged.
+- This verifies the current QA branch and its Preview only. It does not authorize or imply a Production merge/deployment.
 
-The latest successful workflow completed:
-- JavaScript syntax, AI Tutor and inline-script checks.
-- Responsive browser/interaction tests, including the original lab-report language-switch and local-date checks. The deterministic UTC/local-midnight fixture and expanded round-trip assertions were added after this historical run and are awaiting fresh verification.
-- Four engineering calculator worked-example, bilingual-state and invalid-input tests.
-- Virtual laboratory model tests: DC circuit, induction motor speed/slip, hydraulic force, edge cases, bilingual state preservation and four viewport widths.
-- Motor-starter regression tests: soft-starter current/torque estimates and validation, bilingual result preservation, star-delta current/torque comparison, interlock/safety markers and four viewport widths.
-- Finite Element Analysis bilingual lesson regression: expanded Oromo technical sections, language-toggle/accessibility state and four viewport widths.
-- ATS safety-boundary regression: source qualification, break-before-make, feedback/fault handling, independent interlock requirements, welded-contact warning, no-paralleling limitation, bilingual safety content and four viewport widths.
-- PLC conveyor safety regression: stop/emergency-stop boundary, fault and restart cases, bilingual safety guidance, lockout/tagout and responsive widths. It detected and led to correction of a previously nonfunctional language button.
-- Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
-- Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
-- Transformer lesson tests: bilingual content, diagrams, accessibility labels, responsive layout, interactive calculations, assessment and language persistence.
-- D1 schema/constraint tests and isolated Worker authentication/profile API tests.
-- Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
-- Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
-- Curriculum PDF delivery check: valid PDF signature and `application/pdf` content type, opens in a new tab and does not force an attachment download.
-- The mobile smoke suite reported 12 tested pages and four viewport widths. The complete workflow, including the published PR-preview check, finished with **success** on commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The deterministic timezone fixture, expanded round-trip assertions and accessible lab-report toggle-state test were added after that historical result and are not covered by it.
+### Separate Cloudflare Workers build status
 
-Additional audit output:
-- **99/99** public pages contain paired English/Afaan Oromoo source markers.
-- The curriculum audit passed for all **8 levels** and **72 linked lesson entries**.
-- The approximate page-level translation-depth report found extractable Oromo text on all 99 pages and no page below its 25% text-volume review threshold. This is a structural approximation, not human proof that every technical paragraph is fully translated.
+The current Step 3 QA branch's `eme-ai-tutor-limiter` Worker Preview build for commit `4747aa0` is **deployed**, with an isolated Preview URL:
 
-An earlier production-branch check also confirmed all 99 sitemap URLs returned HTTP 200 and latest-content markers were present. The latest full workflow above tests the PR preview for the unmerged changes; it does not imply that PR #9 is already in Production.
+https://2d8cab43-eme-ai-tutor-limiter.oolmaakeessan-a99.workers.dev/
 
-### Separate Cloudflare Workers Build warnings
+This is separate from the Pages Preview and from Production. Earlier Worker build failures were recorded for older QA/main commits (`608c5f0` and the then-current `main` build). Their private Cloudflare logs were not accessible through the connected GitHub access, so their historical root causes remain undocumented. The successful current QA Preview build does not establish the health of the Production Worker or clear any historical Production build warning.
 
-The Cloudflare Pages deployment and the GitHub `validate-site` workflow are separate checks from Cloudflare Workers Builds. Pages preview verification passed on the QA branch, but the Cloudflare dashboard reports these separate Worker build failures:
-
-- `eme-ai-tutor-limiter` failed on the current QA branch check (build [a025d3f2-64b3-4173-ae06-882883348d29](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/eme-ai-tutor-limiter/production/builds/a025d3f2-64b3-4173-ae06-882883348d29)) and on the current production `main` commit check (build [9fed8894-eab6-4e4b-bdaa-2040c32be3c7](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/eme-ai-tutor-limiter/production/builds/9fed8894-eab6-4e4b-bdaa-2040c32be3c7)).
-- `electromechanical-engineering` also has a failed Worker build check on production `main` (build [4212b9a4-f855-4c94-9bef-1012d9248445](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/electromechanical-engineering/production/builds/4212b9a4-f855-4c94-9bef-1012d9248445)).
-
-The repository's isolated Worker prototype is named `eme-learning-api-prototype` and its README explicitly describes it as undeployed. Available evidence does not establish that this prototype is either failed dashboard service or explain the build failures. Private Cloudflare build logs were not accessible through the connected GitHub access, so the root causes remain unresolved. Do not dismiss these failures, deploy the prototype, or treat successful Pages checks as proof that the separate Workers builds are healthy.
+The repository's isolated Worker prototype is named `eme-learning-api-prototype` and its README explicitly describes it as undeployed. Available evidence does not establish that this prototype is either failed dashboard service or explain the older build failures. Do not dismiss those failures, deploy the prototype, or treat successful Pages checks as proof that every separate Workers service is healthy.
 
 ## Curriculum, lessons and learning tools sampled
 
@@ -149,10 +129,14 @@ These are browser regression checks against the educational models and their sta
 
 ## Final Step 3 head verification — 2026-12-27
 
-The last full successful PR workflow recorded for Step 3 is [run 52087476006](https://github.com/eme4317/electromechanical-engineering/actions/runs/52087476006), which tested commit `10947c43defa2f9d8f7a4de94bb4b97f09e8527f`. The report previously referenced run 52081752771 while its associated PR snapshot already pointed at a different head; that reference was ambiguous and has been replaced with the commit-specific successful run. The current QA branch has since advanced with deterministic timezone and round-trip language-state test improvements; those newer changes remain pending a fresh complete run.
+The latest Step 3 QA head is `4747aa073d44c2cbc016468ba8f314eb8b0666eb`. It includes a merge commit that brings the latest `main` security baseline into the QA branch while preserving the QA branch's isolated Durable Object Preview binding. The AI Tutor page's privacy disclosure was aligned with the current service behavior. PR #9 now targets base commit `b12204b290ba54b1d13922f972fa1696d08df6ab`, is zero commits behind `main`, and is mergeable; it remains a draft and unmerged.
 
-The PR currently contains 16 changed files and includes more than the lab-report language-preservation correction: engineering calculators, ATS safety-boundary content/tests, PLC conveyor safety content/tests, the FEA structural-simulation lesson/tests, mechanical calculation regressions, motor-starter models, virtual-laboratory tests, mobile smoke coverage and workflow/QA documentation. The earlier executive description of this PR as a focused lab-report correction should therefore not be read as a complete inventory of its scope.
+The latest full successful PR workflow is run [52127590731](https://github.com/eme4317/electromechanical-engineering/actions/runs/52127590731), testing the exact head `4747aa073d44c2cbc016468ba8f314eb8b0666eb). All workflow steps passed, including the latest deterministic timezone and bidirectional state-preservation regressions, browser suite, D1 schema, isolated Worker API, local links/sitemap, bilingual depth, eight-level curriculum and published Pages Preview verification.
 
-The separate Cloudflare Workers build integration remains a distinct unresolved infrastructure warning. A passing GitHub Actions workflow or Pages preview does not establish that either separate Workers service is deployed or healthy. No Worker deployment, PR merge or production deployment is authorized by this report.
+The Cloudflare Pages Preview for this head deployed successfully at https://d0bb83ee.electromechanical-engineering.pages.dev/. The `eme-ai-tutor-limiter` Worker Preview build also reports deployed at https://2d8cab43-eme-ai-tutor-limiter.oolmaakeessan-a99.workers.dev/. The Pages Preview and Worker Preview are not Production.
 
-Manual Android-device testing, human accessibility review, and qualified engineering/language review remain outstanding as listed above.
+The PR's 18 changed files include the practical lab-report workspace, engineering calculators, ATS safety-boundary content/tests, PLC conveyor safety content/tests, FEA bilingual lesson/tests, mechanical calculation regressions, motor-starter models, virtual-laboratory tests, workflow/QA documentation and Worker Preview configuration. The earlier executive description of this PR as a focused lab-report correction should therefore not be read as a complete inventory of its scope.
+
+Manual Android-device testing, human accessibility review, fluent Afaan Oromoo technical review, qualified engineering review and real-world supervised hardware validation remain outstanding. The platform is not technically certified, fully translated, physically tested or fully accessible based on automated checks alone.
+
+No PR merge or Production deployment is authorized by this QA work. Keep the AI Tutor disabled until its Preview/Production bindings, secrets, cost safeguards and activation approval are independently verified.
