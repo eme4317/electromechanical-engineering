@@ -467,7 +467,7 @@ test("research is disabled by default and the tutor response has an empty source
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.deepEqual(body.sources, []);
-  assert.doesNotMatch(body.answer, /\\[R99\\]/);
+  assert.doesNotMatch(body.answer, /\[R99\]/);
   assert.equal(searchCalls, 0);
 });
 
