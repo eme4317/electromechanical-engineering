@@ -8,72 +8,86 @@
 
 ## Executive result
 
-The repository-level audit was complete before this deeper pass. The deeper Step 3 QA identified and corrected three related defects in Practical Projects & Lab Reports:
+The repository-level audit was complete before this deeper pass. Deep Step 3 QA identified and corrected defects in the Practical Projects & Lab Reports workspace and the engineering calculators.
 
-1. **Nested interface destruction:** the language switch wrote `textContent` to every bilingual element, including parent elements containing nested controls/results. This could erase nested DOM and make the workspace disappear or become unusable. Language text is now updated only on leaf elements, preserving nested controls and output elements.
-2. **Loss of learner work:** switching languages reset selected project/model values and could discard report inputs. The switch now snapshots and restores project inputs, author/date, report text and observation-entry fields; it retains the observation log and refreshes calculations and the report preview.
-3. **Timezone date error:** the default report date previously used UTC via `toISOString()`, which can display the wrong calendar date for a visitor near a timezone boundary. It now uses the device's local calendar date.
+### Practical Projects & Lab Reports — three confirmed defects corrected
 
-A Playwright regression test exercises the language switch with populated project inputs, report fields and observations. It also checks the default report date under a non-UTC timezone.
+1. **Nested interface destruction:** the language switch wrote `textContent` to bilingual parent elements containing nested controls/results. This could erase nested DOM and make the workspace unusable. Language text now updates only on leaf elements; nested controls and results remain intact.
+2. **Loss of learner work:** switching languages reset selected project/model values and could discard report work. The switch now snapshots and restores model inputs, author/date, report text and observation-entry fields; it retains the observation log and refreshes calculations and the report preview.
+3. **Timezone date error:** the default report date used UTC via `toISOString()`, which can show the wrong calendar date near a timezone boundary. It now uses the device's local calendar date.
 
-## Automated verification evidence
+Regression coverage checks language switching with populated model inputs, report fields and observations; local-date initialization in a non-UTC browser context; project defaults, valid/invalid input boundaries and recalculated outputs; and links from the Learning Library and Projects directory.
 
-Latest completed full workflow at the time of this report:
-- Run: https://github.com/eme4317/electromechanical-engineering/actions/runs/52068273964
-- Commit tested: `94e88966eafb13d9c2085afe1d17cd2d375e4a03`
+### Engineering calculators — worked steps and bilingual state corrected
+
+- The four calculators now show the numeric substitution as well as the formula and answer: three-phase real power, motor full-load current estimate, shaft torque and synchronous speed.
+- The three-phase power substitution explicitly converts watts to kilowatts.
+- Calculated results are preserved and re-rendered when switching English/Afaan Oromoo.
+- Empty, valid and invalid result states are handled separately so a language change does not replace an error message with the empty-result placeholder.
+- Regression tests cover all four numerical outputs, substitutions, invalid power factor, zero shaft speed/frequency, bilingual result preservation and four viewport widths.
+
+## Latest automated verification — passed
+
+- Workflow: https://github.com/eme4317/electromechanical-engineering/actions/runs/52069427996
+- Commit tested: `8c160b77a1b221b94cb0e8ec3d33e94d93522c26`
 - Result: **success**
-- Cloudflare Pages branch preview deployed successfully:
+- Cloudflare Pages branch preview deployment: **success**
   https://quality-step-3-deep-qa.electromechanical-engineering.pages.dev/
 
-The successful workflow completed:
-- JavaScript syntax validation.
-- EME AI Tutor function and test checks.
-- Inline script validation across HTML pages.
-- Responsive browser and interaction checks, including the lab-report language-preservation regression.
-- D1 migration schema and constraint tests.
-- Isolated Worker authentication/profile API tests.
-- Local link, duplicate page-ID and sitemap validation.
-- Bilingual coverage/depth reporting.
-- Eight-level curriculum audit.
-- Published-site verification against the PR branch preview, including all sitemap URLs and latest-content markers.
+The latest successful workflow completed:
+- JavaScript syntax, AI Tutor and inline-script checks.
+- Responsive browser/interaction tests, including the lab-report preservation and local-date regressions.
+- Four engineering calculator worked-example, bilingual-state and invalid-input tests.
+- Four interactive visual-media models, equations, language toggle, animation pause and reduced-motion checks.
+- Advanced assessment tests: 16-question bank, topic/difficulty filters, numerical grading, worked feedback, Oromo toggle, new attempts and responsive widths.
+- Transformer lesson tests: bilingual content, diagrams, accessibility labels, responsive layout, interactive calculations, assessment and language persistence.
+- D1 schema/constraint tests and isolated Worker authentication/profile API tests.
+- Local links, page IDs, sitemap, bilingual coverage/depth and eight-level curriculum audits.
+- Published PR-preview verification: all **99 sitemap URLs returned HTTP 200**, with all latest-content markers present.
+- The mobile smoke suite reported 12 tested pages and four viewport widths.
 
-Earlier run `52067973972` verified the production website: all **99 sitemap URLs returned HTTP 200**, and all latest-content markers were present. Its final smoke test failed because it tried to assert an unmerged PR feature on unchanged production. The workflow was corrected to test the PR preview for pull requests and production for main; the latest full run `52068273964` then passed.
+Additional audit output:
+- **99/99** public pages contain paired English/Afaan Oromoo source markers.
+- The curriculum audit passed for all **8 levels** and **72 linked lesson entries**.
+- The approximate page-level translation-depth report found extractable Oromo text on all 99 pages and no page below its 25% text-volume review threshold. This is a structural approximation, not human proof that every technical paragraph is fully translated.
 
-### Cloudflare build warning
+An earlier production-branch check also confirmed all 99 sitemap URLs returned HTTP 200 and latest-content markers were present. The latest full workflow above tests the PR preview for the unmerged changes; it does not imply that PR #9 is already in Production.
 
-Cloudflare Pages preview deployment succeeded. A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` remains failed on the QA branch; the same Worker Build check was also failed on the production `main` commit during this audit. This is a pre-existing separate Cloudflare service/build issue, not a failure of the Pages deployment or the successful `validate-site` workflow. Its private dashboard build logs were not accessible through this review, so the root cause is not asserted here.
+### Separate Cloudflare Workers Build warning
+
+The Cloudflare Pages preview and the `validate-site` workflow passed. A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` remains failed on the QA branch; the same service check was also failed on the production `main` commit during this audit. This is a pre-existing, separate Cloudflare service/build issue, not a failure of the Pages deployment or the successful site-validation workflow. Its private dashboard build logs were not accessible here, so its root cause is not asserted.
 
 ## Curriculum, lessons and learning tools sampled
 
-The repository contains an eight-level engineering curriculum, 72 linked lesson entries and 99 public sitemap URLs. Automated checks validate curriculum structure, source-level bilingual markers, local links, IDs, sitemap consistency and selected content markers. These are valuable safeguards but do not certify the technical correctness of every lesson.
+The repository contains an eight-level engineering curriculum, 72 linked lesson entries and 99 public sitemap URLs. Automated checks validate curriculum structure, source-level bilingual markers, local links, IDs, sitemap consistency and selected content markers. These safeguards do not certify the technical correctness of every lesson.
 
-Representative lesson topics sampled previously:
+Representative lesson topics sampled:
 - Circuit analysis, electrical power and energy, motors and protection.
 - Shaft design, pumps/compressors, thermodynamics and FEA.
 - Instrumentation, PID/control, embedded systems and industrial automation.
 - Condition monitoring, reliability, industrial safety and engineering practice.
 
-Several worked calculations were independently checked and found plausible/correct within their stated assumptions. Examples include a DC nodal analysis, pump hydraulic/shaft power, shaft von Mises sizing and a simple FEA tie-bar calculation. This remains a sample, not a page-by-page engineering certification.
+Several worked calculations were independently checked and found plausible/correct within their stated assumptions, including DC nodal analysis, pump hydraulic/shaft power, shaft von Mises sizing and a simple FEA tie-bar calculation. All 16 questions in the Advanced Assessment bank were also reviewed; their numerical answers and explanations are consistent with the stated assumptions. This is still not a full lesson-by-lesson engineering certification.
 
 ## Learning tools sampled
 
-- **Virtual laboratory:** three introductory models (DC circuit, induction motor speed/slip, hydraulic force). Sample outputs and equations were checked. The models are educational and not physical commissioning tools.
-- **Calculators:** three-phase real power, motor current estimate, torque and synchronous speed. Governing equations and basic validation were checked. More worked substitutions, explicit assumptions and edge-case tests remain worthwhile.
+- **Virtual laboratory:** three introductory models (DC circuit, induction motor speed/slip and hydraulic force). Sample outputs and equations were checked. These are educational models, not physical commissioning tools.
+- **Engineering calculators:** all four core calculators now have automated worked-substitution, invalid-input, bilingual-state and responsive tests. Further calculators and more specialist edge cases can be added later.
 - **Assessment Centre:** 14 questions with progress, submission gating, scoring, explanations and reset.
-- **Advanced Assessment:** 16 randomized questions across electrical, mechanical, automation and maintenance topics, with difficulty levels, numerical grading and feedback. The bank is small for a complete learning platform.
-- **Lab-report builder:** model calculations, observation logging, report preview and print/save workflow were sampled. The three defects above were addressed in the QA branch.
+- **Advanced Assessment:** 16 randomized questions across electrical, mechanical, automation and maintenance topics, with difficulty levels, numerical grading and feedback. Its question bank remains small for a complete learning platform.
+- **Lab-report builder:** model calculations, observation logging, report preview and print/save workflow are covered by new automated regression tests.
 
 ## Bilingual quality
 
-English remains the default language; Afaan Oromoo is optional. Automated checks confirm structural language markers and report translation depth, but they cannot verify technical terminology, naturalness or completeness. Some lessons have substantial paired bilingual explanations; some advanced lessons still provide only a short Oromo summary while detailed technical content remains in English. PR #8 is a separate Oromo-content expansion and remains unmerged.
+English remains the default language; Afaan Oromoo is optional. Automated checks confirm paired language markers on all 99 public pages and extractable Oromo text. They cannot verify technical terminology, naturalness or completeness. Some sampled lessons have substantial paired bilingual explanations; some advanced lessons still provide only a short Oromo summary while detailed technical content remains in English.
 
-Human review by a fluent Afaan Oromoo speaker with electromechanical subject knowledge is still required before claiming the translations are fully reviewed.
+PR #8 is a separate Oromo-content expansion and remains unmerged. Human review by a fluent Afaan Oromoo speaker with electromechanical subject knowledge is still required before claiming translations are fully reviewed.
 
 ## Visual media and accessibility
 
-The existing visual-media audit checks four interactive SVG models, accessible SVG titles/descriptions, control labels, bilingual markers, governing equations, reduced-motion support and user-initiated video links. Other page-level automated checks inspect image alt text, IDs, metadata and responsive overflow.
+The existing visual-media audit checks four interactive SVG models, accessible SVG titles/descriptions, control labels, bilingual markers, governing equations, reduced-motion support and user-initiated video links. The broader browser suite checks selected viewport widths, image alt text, IDs, metadata and horizontal overflow.
 
-A human visual review is still required for technical accuracy, diagram labels, units, readability on small screens, color contrast, attribution and whether every visual actually supports the lesson.
+Human visual review is still required for technical accuracy, diagram labels, units, readability on small screens, color contrast, attribution and whether every visual supports the lesson.
 
 ## Projects and safety
 
@@ -85,21 +99,21 @@ No real electrical/mechanical build, energization, commissioning or safety certi
 
 | Area | Status | Remaining evidence |
 |---|---|---|
-| Lab-report language preservation | Automated regression passed in latest full workflow | Manual exploratory testing on additional browsers/devices |
-| Local report date | Local-date implementation; non-UTC regression added | Latest workflow result for the newly added timezone test |
-| Engineering technical accuracy | Representative sampling only | Broader lesson-by-lesson independent calculation and qualified review |
-| Afaan Oromoo | Structurally checked; partially expanded | Human language/technical review and missing detailed translations |
-| Diagrams and learning media | Automated audit plus samples | Human review of technical correctness, labels, units, legibility and attribution |
+| Lab-report language preservation | Automated regression passed | Manual exploratory testing on additional browsers/devices |
+| Local report date | Non-UTC browser-context regression passed | Additional device/browser testing |
+| Four engineering calculators | Worked examples, invalid inputs, bilingual state and responsive tests passed | More specialist formulas and professional review of assumptions |
+| Engineering technical accuracy | Representative lesson sampling and 16 assessment answers reviewed | Broader lesson-by-lesson independent calculations and qualified review |
+| Afaan Oromoo | 99/99 paired source markers; partial content expansion | Human language/technical review and missing detailed translations |
+| Diagrams and learning media | Automated visual audit and four-model browser checks passed | Human review of technical correctness, labels, units, legibility and attribution |
 | Project safety | Selected project pages sampled | Qualified professional review; supervised physical validation where appropriate |
 | Virtual lab | Three basic models checked | More models, boundary/invalid-input and precision testing |
-| Calculators | Core formulas checked | Worked substitutions, assumptions, units, rounding and edge cases |
-| Assessments | Browser checks passed; small question banks | Full answer-key audit, broader question banks and progress/history checks |
+| Assessments | Automated checks passed; question bank still small | Broader question banks and progress/history checks |
 | Android/accessibility | Automated responsive checks passed at selected widths | Real Android-device, keyboard, screen-reader, contrast and touch-target testing |
-| Published website | Automated branch-preview and prior production HTTP checks passed | Independent manual navigation, PDF viewing, language switching and accessibility checks |
+| Published website | Automated PR-preview verification and prior production HTTP checks passed | Independent manual navigation, PDF viewing, language switching and accessibility checks |
 
 ## Release and safety boundaries
 
-- PR #9 is a draft and remains unmerged; production has not been changed by this QA branch.
+- PR #9 is a draft and remains unmerged; Production has not been changed by this QA branch.
 - PR #7 (technical lesson audit) and PR #8 (Oromo lesson expansion) are separate and remain unmerged.
 - No paid service, subscription or physical engineering test was used for these corrections.
 - Do not claim the full platform is technically certified, fully translated, physically tested or fully accessible based only on automated checks.
