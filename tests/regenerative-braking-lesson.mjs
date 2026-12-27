@@ -12,6 +12,11 @@ try {
   const sections = ["outcomes", "explain", "illustrate", "calculate", "design", "simulate", "lab", "apply", "assess", "troubleshoot", "project", "references"];
   for (const id of sections) if (await page.locator("#" + id).count() !== 1) failures.push("Missing or duplicate lesson section: " + id);
   let output = await page.locator("#rb-out").innerText();
+  if (await page.locator("#rb-e").inputValue() !== "70") failures.push("Default recovery efficiency must match the displayed 6.91 kJ estimate");
+  const heroEnglish = await page.locator("header .rb-en").allTextContents();
+  const heroOromo = await page.locator("header .rb-om").allTextContents();
+  if (heroEnglish.join(" ").toLowerCase().includes("simulate a deceleration")) failures.push("Hero must not describe the kinetic-energy estimator as a deceleration simulation");
+  if (heroOromo.join(" ").toLowerCase().includes("simuleessi")) failures.push("Afaan Oromoo hero must not describe the estimator as a deceleration simulation");
   if (!output.includes("9.87 kJ") || !output.includes("6.91 kJ")) failures.push("Default simulator must show 9.87 kJ initial and 6.91 kJ recovered");
   if (await page.locator("#design table tbody tr").count() !== 5) failures.push("Component-selection matrix must cover five system groups");
   if (await page.locator("#explain table").count() !== 2) failures.push("Explanation must include four-quadrant and braking-method comparison tables");
