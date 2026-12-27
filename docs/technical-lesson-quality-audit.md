@@ -108,3 +108,17 @@ All six detailed Level 1 lessons contain at least one explanatory inline SVG fig
 - Obtain qualified engineering review and fluent Afaan Oromoo review before Level 1 can be accepted.
 
 **Release status:** Level 1 audit remains in progress. These changes are on the Step 4 review branch only. No merge to `main`, Production deployment, Worker change or AI Tutor activation was made.
+
+
+### Level 1 bilingual worked-example parity — second pass
+
+A paired review of the English and Afaan Oromoo worked examples found one additional consequential translation-parity defect after the first CI run:
+
+- **Statistics, Example B:** the English answer had been corrected to relative uncertainty 0.0172 and absolute uncertainty 0.82 W, but the Afaan Oromoo worked example still contained the superseded values 0.0163 and 0.78 W. The Oromo calculation is now corrected to match the independent propagation calculation.
+- **Mechanics, Example A:** the Afaan Oromoo beam example did not state the simply-supported boundary condition and beam-self-weight exclusion that underpin the equal 3 kN reactions. These assumptions are now explicit in the Oromo example as well as the practice question.
+
+The automated technical-calculation test now checks both language sections for the corrected uncertainty values, rejects the old Oromo values, and requires the beam assumptions in the Oromo worked example.
+
+A further paired review compared all visible English and Afaan Oromoo worked-example calculations and practice answer keys in the six Level 1 lessons. This review found the above mismatches; it does not replace full independent translation review or verification of every lesson activity, diagram and calculator.
+
+**Release status:** this second-pass correction changes the Step 4 review branch after the previously successful CI run. A new full CI run and exact-head Cloudflare Preview verification are required before this updated state can be considered verified.
