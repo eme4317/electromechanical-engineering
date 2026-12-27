@@ -20,6 +20,14 @@ NAV_ONLY = {
     "index.html", "learning-system.html", "learning-library.html",
     "advanced-electromechanical-roadmap.html", "subject-learning-standard.html",
 }
+LEVEL1_LESSONS = [
+    "engineering-calculus-electromechanical.html",
+    "linear-algebra-complex-numbers-engineering.html",
+    "numerical-methods-engineering-computation.html",
+    "engineering-statistics-measurement-uncertainty.html",
+    "engineering-mechanics-materials-foundations.html",
+    "thermodynamics-heat-transfer-foundations.html",
+]
 errors = []
 
 class CurriculumParser(HTMLParser):
@@ -101,6 +109,37 @@ for index, filename in enumerate(LEVELS, start=1):
     if len(lesson_links) < 3:
         errors.append(f"{filename}: expected at least three linked detailed lessons; found {len(lesson_links)}")
     lesson_total += len(lesson_links)
+
+# Detailed Level 1 lessons need their own quality gate; overview presence alone
+# must not be mistaken for technical completeness or bilingual parity.
+for filename in LEVEL1_LESSONS:
+    path = ROOT / filename
+    if not path.exists():
+        errors.append(f"Missing detailed Level 1 lesson: {filename}")
+        continue
+    source, _, visible = parse_page(path)
+    if 'class="curriculum-om"' not in source:
+        errors.append(f"{filename}: missing a separate Afaan Oromoo lesson section")
+    if source.count('class="references"') < 2:
+        errors.append(f"{filename}: missing bilingual references/further-study sections")
+    if len(re.findall(r'<a\\b[^>]*href="https?://', source, re.I)) < 2:
+        errors.append(f"{filename}: fewer than two external learning references")
+    if not re.search(r'<figure\\b', source, re.I):
+        errors.append(f"{filename}: missing an explanatory figure")
+    if not re.search(r'<svg\\b[^>]*role="img"[^>]*aria-labelledby=', source, re.I):
+        errors.append(f"{filename}: SVG illustration is missing accessible image semantics")
+
+level1_overview = ROOT / LEVELS[0]
+if level1_overview.exists():
+    overview_source = level1_overview.read_text(encoding="utf-8")
+    if "detailed technical explanations, equations and exercises are currently in English" in overview_source:
+        errors.append("Level 1 overview contains an outdated statement about Oromo lesson coverage")
+
+mechanics_path = ROOT / "engineering-mechanics-materials-foundations.html"
+if mechanics_path.exists():
+    mechanics_source = mechanics_path.read_text(encoding="utf-8")
+    if "simply supported" not in mechanics_source.lower() or "Beam simply supported" not in mechanics_source:
+        errors.append("Level 1 mechanics reaction practice does not state its simply-supported beam assumptions")
 
 standard_path = ROOT / "subject-learning-standard.html"
 if not standard_path.exists():
