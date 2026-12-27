@@ -11,7 +11,7 @@ try {
 
   await page.locator("#powerButton").click();
   if (!(await page.locator("#powerResult").innerText()).includes("5.889 kW") ||
-      !(await page.locator("#powerResult").innerText()).includes("P = √3 × 400 V × 10 A × 0.85")) {
+      !(await page.locator("#powerResult").innerText()).includes("P = √3 × 400 V × 10 A × 0.85 ÷ 1000")) {
     failures.push("Three-phase power calculator result or worked substitution is incorrect");
   }
 
@@ -56,7 +56,7 @@ try {
   }
   await page.locator("#language").click();
   if (!(await page.locator("#powerResult").innerText()).includes("PF 0.01 hanga 1")) {
-    failures.push("Invalid calculator result did not update in Afaan Oromoo");
+    failures.push("Invalid calculator result did not update in Afaan Oromoo: " + await page.locator("#powerResult").innerText());
   }
   await page.locator("#language").click();
 
