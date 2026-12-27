@@ -417,42 +417,76 @@ function init(){
   if(count)count.textContent=isOromo?"Tarreen barnootaa barbaadamu fe’amuu hin dandeenye.":"The searchable lesson index could not be loaded.";
   if(empty)empty.hidden=true;
  }
- function escapeHtml(value){
-  return String(value==null?"":value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});
- }
  function safeLessonHref(value){
-  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\")||value.split("/").includes(".."))return null;
-  return /^[a-z0-9][a-z0-9._/-]*\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
+  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\\\")||value.split("/").includes(".."))return null;
+  return /^[a-z0-9][a-z0-9._/-]*\\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
  }
- function lessonHrefAttribute(value){
+ function createLessonLink(label,value){
+  const link=document.createElement("a");
+  link.textContent=String(label==null?"":label);
   const href=safeLessonHref(value);
-  return href?'href="'+escapeHtml(href)+'"':'aria-disabled="true"';
+  if(href){link.setAttribute("href",href);}
+  else{link.setAttribute("aria-disabled","true");link.setAttribute("tabindex","-1");}
+  return link;
+ }
+ function appendMetaLine(card,label,value,pathLabel,pathway){
+  const line=document.createElement("p");
+  line.className="system-meta";
+  const strong=document.createElement("strong");strong.textContent=label;
+  line.append(strong,document.createTextNode(" "+String(value==null?"":value)+" · "));
+  const second=document.createElement("strong");second.textContent=pathLabel;
+  line.append(second,document.createTextNode(" "+String(pathway==null?"":pathway)));
+  card.appendChild(line);
  }
  function render(){
-  if(!registry){return;}
+  if(!registry||!Array.isArray(registry.lessons)||!Array.isArray(registry.levels))return;
   const q=search.value.trim().toLowerCase();
-  const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...item.prerequisites].filter(Boolean).join(" ").toLowerCase().includes(q)));
-  lessonGrid.innerHTML=items.map(item=>{
-   const level=registry.levels.find(x=>x.id===item.level);
-   const next=item.next.map(url=>'<a '+lessonHrefAttribute(url)+'>Next step ↗</a>').join("");
-   const title=language==="om"?(omTitles[item.title]||item.title):item.title;
-   const note=language==="om"?(omNotes[item.title]||item.note):item.note;
-   const kind=language==="om"?(kindOm[item.kind]||item.kind):item.kind;
-   const topic=language==="om"?(topicOm[item.topic]||item.topic):item.topic;
-   const pathway=language==="om"?(pathOm[item.path]||item.path):item.path;
-   const prerequisites=language==="om"?item.prerequisites.map(function(value){return omTitles[value]||value;}):item.prerequisites;
-   const levelLabel=language==="om"?"Sadarkaa ":"Level ";
-   const topicLabel=language==="om"?"Mata-duree:":"Topic:";
-   const pathLabel=language==="om"?"Daandii:":"Pathway:";
-   const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
-   const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
-   const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+escapeHtml(kind)+'</span> <span class="system-tag">'+escapeHtml(levelLabel+item.level)+'</span><h3><a '+lessonHrefAttribute(item.url)+'>'+escapeHtml(title)+'</a></h3><p>'+escapeHtml(note)+'</p><p class="system-meta"><strong>'+escapeHtml(topicLabel)+'</strong> '+escapeHtml(topic)+' · <strong>'+escapeHtml(pathLabel)+'</strong> '+escapeHtml(pathway)+'</p><p class="system-meta"><strong>'+escapeHtml(prerequisiteLabel)+'</strong> '+escapeHtml(prerequisites.join("; "))+'</p><div class="system-links"><a '+lessonHrefAttribute(level.url)+'>'+escapeHtml(contextLabel)+'</a>'+next.replaceAll("Next step ↗",escapeHtml(nextLabel))+'</div><p><button class="system-filter" type="button" data-progress-toggle="'+escapeHtml(item.id)+'" aria-pressed="'+String(completed.has(item.id))+'">'+(completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete"))+'</button></p></article>';
-  }).join("");
+  const items=registry.lessons.filter(item=>{
+   if(!item||typeof item!=="object")return false;
+   const prerequisites=Array.isArray(item.prerequisites)?item.prerequisites:[];
+   const searchable=[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...prerequisites].filter(value=>typeof value==="string").join(" ").toLowerCase();
+   return(active==="all"||String(item.level)===active)&&(!q||searchable.includes(q));
+  });
+  lessonGrid.replaceChildren();
+  items.forEach(item=>{
+   const level=registry.levels.find(entry=>entry&&entry.id===item.level);
+   const card=document.createElement("article");card.className="system-card";
+   const kind=document.createElement("span");kind.className="system-tag";
+   kind.textContent=language==="om"?(omTitles[item.kind]||kindOm[item.kind]||item.kind||""):(item.kind||"");
+   const levelTag=document.createElement("span");levelTag.className="system-tag";
+   levelTag.textContent=(language==="om"?"Sadarkaa ":"Level ")+String(item.level==null?"":item.level);
+   card.append(kind,document.createTextNode(" "),levelTag);
+   const heading=document.createElement("h3");
+   const title=language==="om"?(omTitles[item.title]||item.title):(item.title||"");
+   heading.appendChild(createLessonLink(title,item.url));card.appendChild(heading);
+   const note=document.createElement("p");
+   note.textContent=language==="om"?(omNotes[item.title]||item.note||""):(item.note||"");
+   card.appendChild(note);
+   const topic=language==="om"?(topicOm[item.topic]||item.topic):(item.topic||"");
+   const pathway=language==="om"?(pathOm[item.path]||item.path):(item.path||"");
+   appendMetaLine(card,language==="om"?"Mata-duree:":"Topic:",topic,language==="om"?"Daandii:":"Pathway:",pathway);
+   const prereqLine=document.createElement("p");prereqLine.className="system-meta";
+   const prereqLabel=document.createElement("strong");prereqLabel.textContent=language==="om"?"Beekumsa duraa:":"Prerequisites:";
+   const prereqs=Array.isArray(item.prerequisites)?item.prerequisites:[];
+   const translated=language==="om"?prereqs.map(value=>omTitles[value]||value):prereqs;
+   prereqLine.append(prereqLabel,document.createTextNode(" "+translated.filter(value=>typeof value==="string").join("; ")));
+   card.appendChild(prereqLine);
+   const links=document.createElement("div");links.className="system-links";
+   links.appendChild(createLessonLink(language==="om"?"Haala sagantaa →":"Curriculum context →",level&&level.url));
+   const nextItems=Array.isArray(item.next)?item.next:[];
+   nextItems.forEach(url=>links.appendChild(createLessonLink(language==="om"?"Tarkaanfii itti aanu →":"Next step ↗",url)));
+   card.appendChild(links);
+   const actionLine=document.createElement("p");
+   const toggle=document.createElement("button");toggle.type="button";toggle.className="system-filter";
+   toggle.dataset.progressToggle=String(item.id==null?"":item.id);
+   toggle.setAttribute("aria-pressed",String(completed.has(item.id)));
+   toggle.textContent=completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete");
+   actionLine.appendChild(toggle);card.appendChild(actionLine);
+   lessonGrid.appendChild(card);
+  });
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
   if(count){count.dataset.enText=shown;count.dataset.omText=shownOm;count.textContent=language==="en"?shown:shownOm;}
-  // Do not show an empty-result warning until a visitor has searched or filtered.
   if(empty)empty.hidden=!(q||active!=="all")||items.length!==0;
   renderProgress();
  }
