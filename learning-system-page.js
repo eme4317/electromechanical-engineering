@@ -306,10 +306,7 @@ function init(){
     nextLabel.className="system-meta";
     nextLabel.textContent=isOm?"Barnoota itti aanu:":"Suggested next lesson:";
     article.appendChild(nextLabel);
-    const link=document.createElement("a");
-    link.href=next.url;
-    link.textContent=isOm?(omTitles[next.title]||next.title):next.title;
-    article.appendChild(link);
+    article.appendChild(createLessonLink(isOm?(omTitles[next.title]||next.title):next.title,next.url));
     if(next.prerequisites&&next.prerequisites.length){
      const prerequisites=document.createElement("p");
      prerequisites.className="system-meta";
@@ -322,10 +319,7 @@ function init(){
     complete.textContent=isOm?"Maddoonni sadarkaa kanaa hundi xumuramaniiru.":"All listed resources in this level are complete.";
     article.appendChild(complete);
    }
-   const levelLink=document.createElement("a");
-   levelLink.href=level.url;
-   levelLink.textContent=isOm?"Bal'ina sadarkaa ilaali →":"Explore level curriculum →";
-   article.appendChild(levelLink);
+   article.appendChild(createLessonLink(isOm?"Bal'ina sadarkaa ilaali →":"Explore level curriculum →",level.url));
    grid.appendChild(article);
   });
   section.appendChild(grid);
