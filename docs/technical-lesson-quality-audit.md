@@ -205,3 +205,18 @@ Source changes and regression assertions have been prepared on the Step 4 review
 A subsequent phone-readability review found that the original 940-unit-wide SVG was scaled to a width of roughly 300 CSS pixels on a small phone, making its embedded labels too small to read. The wide SVG has been replaced with a semantic five-stage flow diagram: horizontal on wider screens and vertical on narrow screens, with bilingual stage labels and a separate monitoring/control stage. The workflow now runs `tests/renewable-energy-lesson.mjs`, which checks the layout at 360, 390, 768 and 1,280 px, diagram text size and direction, horizontal overflow, estimator boundary rejection and valid recalculation, plus bilingual assessment explanations.
 
 **Current acceptance state:** the previous exact-head run passed for commit `75dbcbf`, but it predates this responsive diagram and dedicated browser-test addition. The updated head must pass a fresh full CI run and exact-head Preview checks before this lesson can be accepted.
+
+
+### Alignment with the 14-component subject standard
+
+A further completeness review against `subject-learning-standard.html` found that the original six-stage lesson needed more explicit treatment of design and component selection, practical activity, troubleshooting and project-based evaluation. The lesson now adds:
+
+- A preliminary design-basis checklist, an illustrative DC/AC ratio calculation and a component-selection data matrix for modules, inverters, conductors/protection, earthing, surge protection and metering. It deliberately avoids prescribing final equipment ratings without verified site data and manufacturer limits.
+- A software-only virtual laboratory with three independently calculated operating cases: 11.00/10.78 kW, 8.184/8.02 kW and 5.907/5.79 kW (DC/AC).
+- A troubleshooting exercise that requires evidence review and safe escalation rather than live-equipment intervention.
+- A mini-project feasibility assignment with defined deliverables and a 100% assessment rubric.
+- Paired English/Afaan Oromoo versions of the new design, lab, troubleshooting and project material.
+
+The technical calculation audit now asserts the design ratio and key virtual-lab values and checks that the new learning components remain present. The dedicated Playwright test also checks bilingual visibility of all four added sections. The full CI run for this updated content is still required.
+
+**External acceptance gates remain:** qualified electrical-engineering review of the grid-interconnection and protection content, fluent Afaan Oromoo technical review, and real-device visual verification. These cannot be certified by automated tests or by this assistant.
