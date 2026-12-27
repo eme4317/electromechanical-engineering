@@ -1,5 +1,15 @@
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 5;
+const MAX_MONTHLY_INFERENCES = 100;
+
+function currentUtcMonth(now) {
+  return new Date(now).toISOString().slice(0, 7);
+}
+
+function secondsUntilNextUtcMonth(now) {
+  const date = new Date(now);
+  return Math.max(1, Math.ceil((Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1) - now) / 1000));
+}
 
 export class VisitorRateLimiter {
   constructor(ctx, env) {
@@ -19,6 +29,9 @@ export class VisitorRateLimiter {
       return Response.json({ error: "Invalid request." }, { status: 400 });
     }
 
+    if (input?.action === "reserve-monthly-inference") {
+      return this.reserveMonthlyInference();
+    }
     if (input?.action !== "check") {
       return Response.json({ error: "Invalid request." }, { status: 400 });
     }
@@ -42,7 +55,6 @@ export class VisitorRateLimiter {
 
       state.count += 1;
       await this.ctx.storage.put("rate", state);
-      // One alarm per active window is enough; avoid an extra SQLite write per request.
       if (isNewWindow) {
         await this.ctx.storage.setAlarm((currentWindow + 2) * WINDOW_MS);
       }
@@ -54,8 +66,36 @@ export class VisitorRateLimiter {
     });
   }
 
+  async reserveMonthlyInference() {
+    return this.ctx.blockConcurrencyWhile(async () => {
+      const now = Date.now();
+      const month = currentUtcMonth(now);
+      const stored = await this.ctx.storage.get("monthly-budget");
+      const state = stored?.month === month
+        ? stored
+        : { month, count: 0 };
+
+      if (!Number.isInteger(state.count) || state.count < 0) {
+        return Response.json({ allowed: false, error: "Budget state is invalid." }, { status: 503 });
+      }
+      if (state.count >= MAX_MONTHLY_INFERENCES) {
+        const retryAfter = secondsUntilNextUtcMonth(now);
+        return Response.json(
+          { allowed: false, retryAfter, reason: "monthly-budget-exhausted" },
+          { status: 429, headers: { "retry-after": String(retryAfter), "cache-control": "no-store" } }
+        );
+      }
+
+      state.count += 1;
+      await this.ctx.storage.put("monthly-budget", state);
+      return Response.json(
+        { allowed: true, remaining: MAX_MONTHLY_INFERENCES - state.count },
+        { headers: { "cache-control": "no-store" } }
+      );
+    });
+  }
+
   async alarm() {
-    // Serialize cleanup with fetch and preserve counters for the current or a newer window.
     await this.ctx.blockConcurrencyWhile(async () => {
       const stored = await this.ctx.storage.get("rate");
       const currentWindow = Math.floor(Date.now() / WINDOW_MS);
