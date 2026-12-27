@@ -26,7 +26,7 @@ try {
   if (await page.locator("#historyList li").count() !== 1) failures.push("Attempt history did not persist after reload");
   if (!(await page.locator("#historyList").innerText()).includes("Electrical")) failures.push("Saved attempt topic was not retained");
   await page.locator("#languageToggle").click();
-  await page.waitForFunction(() => document.documentElement.lang === "om");
+  await page.waitForFunction(() => document.documentElement.lang === "om" && document.querySelector("#historySummary")?.textContent.includes("Yaalii dhiheenyaa"));
   if (await page.locator("#historyList li").count() !== 1) failures.push("Language switching duplicated a graded attempt");
   if (!(await page.locator("#historySummary").innerText()).includes("Yaalii dhiheenyaa")) failures.push("Assessment history summary did not follow the selected language");
   await page.locator("#languageToggle").click();
