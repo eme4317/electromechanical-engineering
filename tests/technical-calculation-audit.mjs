@@ -78,7 +78,7 @@ const [calculus, linear, numerical, statistics, mechanics, thermodynamics] = awa
 // Level 1: independently recalculate representative worked examples and answer-key values.
 close(0.015 * 8 * 60, 7.2, 1e-12, "Flow integration to volume");
 close(2 * 4 + 0.25 * 4 ** 2, 12, 1e-12, "Integrated current to charge");
-close(80 - 60 * Math.exp(-1), 57.9289, 0.001, "First-order thermal response at one time constant");
+close(80 - 60 * Math.exp(-1), 57.9272335297, 1e-9, "First-order thermal response at one time constant");
 close(Math.hypot(500 * Math.cos(Math.PI / 6), 500 * Math.sin(Math.PI / 6)), 500, 1e-9, "Vector components reconstruct force");
 const xl = 2 * Math.PI * 50 * 0.1;
 const zmag = Math.hypot(30, xl);
