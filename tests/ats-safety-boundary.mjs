@@ -38,7 +38,11 @@ try {
   for (const phrase of [
     "DANGER", "circuit breakers", "isolated voltage-sensing",
     "electrical and mechanical contactor interlocking",
-    "lockout/tagout", "qualified personnel"
+    "lockout/tagout", "qualified personnel",
+    "Do not rely on Arduino software as the only protection",
+    "independent, correctly engineered hardware interlock",
+    "welded contacts", "neutral must be switched",
+    "Do not parallel utility and generator sources"
   ]) {
     if (!safetyText.toLowerCase().includes(phrase.toLowerCase())) {
       failures.push("ATS safety boundary is missing: " + phrase);
