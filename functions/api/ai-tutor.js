@@ -5,6 +5,33 @@ const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 3_000;
 const MAX_OUTPUT_TOKENS = 450;
 
+function allowedOriginFor(env) {
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
+  if (branch && branch !== "main") {
+    const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
+    try {
+      const parsed = new URL(deploymentUrl);
+      if (parsed.protocol === "https:" &&
+          parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
+          parsed.origin === deploymentUrl) {
+        return parsed.origin;
+      }
+    } catch {
+      // A Preview without a valid Cloudflare deployment URL must fail closed.
+    }
+    return null;
+  }
+  return SITE_ORIGIN;
+}
+
+function environmentEnabled(env) {
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
+  const environmentFlag = branch === "main"
+    ? env?.AI_TUTOR_PRODUCTION_ENABLED
+    : env?.AI_TUTOR_PREVIEW_ENABLED;
+  return env?.AI_TUTOR_ENABLED === "true" && environmentFlag === "true";
+}
+
 function json(data, status, origin = SITE_ORIGIN) {
   return new Response(JSON.stringify(data), {
     status,
@@ -18,13 +45,61 @@ function json(data, status, origin = SITE_ORIGIN) {
   });
 }
 
-export async function onRequestOptions({ request }) {
+async function readLimitedJson(request) {
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null) {
+    if (!/^\d+$/.test(declaredLength)) {
+      return { error: "The request size is invalid.", status: 400 };
+    }
+    if (Number(declaredLength) > MAX_BODY_BYTES) {
+      return { error: "Your message is too large.", status: 413 };
+    }
+  }
+
+  if (!request.body) return { error: "The request body is empty.", status: 400 };
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return { error: "Your message is too large.", status: 413 };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { error: "The request could not be read. Please try again.", status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return { payload: JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) };
+  } catch {
+    return { error: "Send valid UTF-8 JSON.", status: 400 };
+  }
+}
+
+export async function onRequestOptions({ request, env }) {
+  const allowedOrigin = allowedOriginFor(env);
   const origin = request.headers.get("Origin");
-  if (origin !== SITE_ORIGIN) return new Response(null, { status: 403 });
+  if (origin !== allowedOrigin) return new Response(null, { status: 403 });
   return new Response(null, {
     status: 204,
     headers: {
-      "access-control-allow-origin": SITE_ORIGIN,
+      "access-control-allow-origin": allowedOrigin,
       "access-control-allow-methods": "POST, OPTIONS",
       "access-control-allow-headers": "Content-Type",
       "access-control-max-age": "600",
@@ -34,54 +109,113 @@ export async function onRequestOptions({ request }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const allowedOrigin = allowedOriginFor(env);
+  const reply = (data, status) => json(data, status, allowedOrigin);
   const origin = request.headers.get("Origin");
-  if (origin !== SITE_ORIGIN) return json({ error: "This endpoint only accepts requests from the EME website." }, 403);
+  if (origin !== allowedOrigin) return reply({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
-  if (env.AI_TUTOR_ENABLED !== "true" || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
-    return json({
-      error: "The EME AI Tutor is not enabled yet. Its AI Gateway rate limit and usage protections must be configured first."
+  // Keep the service closed unless both explicit enablement and the Gateway are configured.
+  if (!environmentEnabled(env) || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
+    return reply({
+      error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
     }, 503);
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
-    return json({ error: "Send a JSON request." }, 415);
+  if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
+    return reply({ error: "Send a JSON request." }, 415);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > MAX_BODY_BYTES) return json({ error: "Your message is too large." }, 413);
-
-  let payload;
-  try {
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
-      return json({ error: "Your message is too large." }, 413);
-    }
-    payload = JSON.parse(raw);
-  } catch {
-    return json({ error: "The request could not be read. Please try again." }, 400);
-  }
+  const parsed = await readLimitedJson(request);
+  if (parsed.error) return reply({ error: parsed.error }, parsed.status);
+  const payload = parsed.payload;
 
   if (!Array.isArray(payload?.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES) {
-    return json({ error: "Please send up to eight recent messages." }, 400);
+    return reply({ error: "Please send up to eight recent messages." }, 400);
   }
 
   const messages = [];
-  for (const item of payload.messages) {
-    if (!item || !["user", "assistant"].includes(item.role) ||
+  for (let index = 0; index < payload.messages.length; index++) {
+    const item = payload.messages[index];
+    const expectedRole = index % 2 === 0 ? "user" : "assistant";
+    if (!item || item.role !== expectedRole ||
         typeof item.content !== "string" ||
         item.content.trim().length < 1 ||
         item.content.length > MAX_MESSAGE_CHARS) {
-      return json({ error: "One of the messages is invalid or too long." }, 400);
+      return reply({ error: "Messages must alternate between user and assistant, start with a user message, and stay within the length limit." }, 400);
     }
     messages.push({ role: item.role, content: item.content.trim() });
   }
 
   if (messages[messages.length - 1].role !== "user") {
-    return json({ error: "Your latest message must be a question." }, 400);
+    return reply({ error: "Your latest message must be a question." }, 400);
+  }
+
+  // Per-visitor protection must be available before any model inference.
+  // Cloudflare sets CF-Connecting-IP at its edge; never trust a client-supplied identity.
+  if (!env.AI_TUTOR_LIMITER || typeof env.AI_TUTOR_LIMITER.idFromName !== "function") {
+    return reply({ error: "The tutor's visitor protection is not connected yet." }, 503);
+  }
+  const visitorIp = request.headers.get("cf-connecting-ip");
+  const hashSecret = env.AI_TUTOR_IP_HASH_SECRET;
+  if (!visitorIp || typeof hashSecret !== "string" || hashSecret.length < 32) {
+    return reply({ error: "Visitor verification is temporarily unavailable." }, 503);
+  }
+  let visitorKey;
+  try {
+    const hmacKey = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(hashSecret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"]
+    );
+    const digest = await crypto.subtle.sign("HMAC", hmacKey, new TextEncoder().encode(visitorIp));
+    visitorKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return reply({ error: "Visitor verification is temporarily unavailable." }, 503);
+  }
+  try {
+    const limiterId = env.AI_TUTOR_LIMITER.idFromName(visitorKey);
+    const limiter = env.AI_TUTOR_LIMITER.get(limiterId);
+    const limitResponse = await limiter.fetch("https://ai-tutor-limiter.internal/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "check" })
+    });
+    if (limitResponse.status === 429) {
+      const retryAfter = limitResponse.headers.get("retry-after") || "60";
+      return new Response(JSON.stringify({ error: "You have reached the tutor request limit. Please try again shortly." }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": allowedOrigin,
+          "vary": "Origin",
+          "retry-after": retryAfter,
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!limitResponse.ok) {
+      return reply({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
+
+    // Fail closed: a successful HTTP status alone does not prove the visitor was allowed.
+    let limitResult;
+    try {
+      limitResult = await limitResponse.json();
+    } catch {
+      return reply({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
+    if (limitResult?.allowed !== true) {
+      return reply({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
+    }
+  } catch {
+    return reply({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
   }
 
   if (!env.AI || typeof env.AI.run !== "function") {
-    return json({ error: "The AI service is not connected. Please try again later." }, 503);
+    return reply({ error: "The AI service is not connected. Please try again later." }, 503);
   }
 
   const systemMessage = {
@@ -113,11 +247,11 @@ export async function onRequestPost({ request, env }) {
         : "";
 
     if (!answer.trim()) {
-      return json({ error: "The tutor could not produce an answer. Please try again." }, 502);
+      return reply({ error: "The tutor could not produce an answer. Please try again." }, 502);
     }
 
-    return json({ answer: answer.trim() }, 200);
+    return reply({ answer: answer.trim() }, 200);
   } catch {
-    return json({ error: "The AI service is temporarily unavailable. Please try again later." }, 503);
+    return reply({ error: "The AI service is temporarily unavailable. Please try again later." }, 503);
   }
 }
