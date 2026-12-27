@@ -572,10 +572,8 @@ try {
   if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#observationRows").innerText()).includes("No observations")) failures.push("Practical report observation removal or empty state failed");
   await page.locator("#resetReport").click();
   if (await page.locator("#studentName").inputValue() !== "" || await page.locator("#objective").inputValue() !== "") failures.push("Practical report reset did not clear report fields");
-  if (base !== "https://electromechanical-engineering.pages.dev") {
-    // Exercise the new preservation fix locally/against the PR preview. Production
-    // must not be expected to contain an unmerged change.
-    await page.locator("#projectSelect").selectOption("dc");
+  // Validate report-state preservation on the PR preview and after merge on Production.
+  await page.locator("#projectSelect").selectOption("dc");
     await page.locator("#inputA").fill("18");
     await page.locator("#inputB").fill("9");
     await page.locator("#studentName").fill("Language preservation test");
@@ -621,10 +619,6 @@ try {
     }
     await page.locator("#languageToggle").click();
   
-  } else {
-    // Keep the production language-toggle smoke check without asserting an unmerged fix.
-    await page.locator("#languageToggle").click();
-  }
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Pirojektoota")) failures.push("Practical project Afaan Oromoo translation failed");
   await page.reload({ waitUntil: "domcontentloaded" });
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Practical project language preference did not persist");
