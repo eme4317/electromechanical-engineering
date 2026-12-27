@@ -597,7 +597,7 @@ try {
       await page.locator("#method").inputValue() !== "Preserve this method." ||
       await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
       await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
-      await page.locator("#observationRows").innerText().indexOf("Preserved trial") < 0 ||
+      await page.locator("#previewObservationTable").innerText().indexOf("Preserved trial") < 0 ||
       await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
     failures.push("Practical report language toggle did not preserve project inputs, report fields, observations and calculated preview");
   }
