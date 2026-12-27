@@ -12,7 +12,7 @@ try {
   await page.locator("#languageBtn").waitFor({ state: "visible" });
 
   const sequence = await page.locator("#sequence").innerText();
-  for (const phrase of ["ESTOP_OK", "RUN_MEMORY", "NOT END_SENSOR", "safety circuit or safety controller"]) {
+  for (const phrase of ["ESTOP_OK", "RUN_MEMORY", "NOT END_SENSOR", "safety circuit or safety controller", "ordinary PLC software"]) {
     if (!sequence.toLowerCase().includes(phrase.toLowerCase())) failures.push("PLC sequence/safety explanation missing: " + phrase);
   }
 
@@ -26,8 +26,7 @@ try {
   for (const phrase of [
     "Do not connect a PLC output directly to a motor",
     "machine risk assessment",
-    "safety relay or a safety controller",
-    "ordinary PLC software",
+    "safety relay or safety controller",
     "lockout/tagout",
     "Never defeat guards or safety devices"
   ]) {
