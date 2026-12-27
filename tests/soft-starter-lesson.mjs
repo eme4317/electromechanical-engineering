@@ -55,7 +55,7 @@ try {
     if (await page.locator("#" + id + " .om").count() === 0 || !(await page.locator("#" + id + " .om").first().isVisible()) || await page.locator("#" + id + " .en").first().isVisible()) failures.push(id + " section did not switch into Afaan Oromoo");
   }
   const labText = await page.locator("#lab").innerText();
-  if (!labText.includes("No purchase is required")) failures.push("Soft-starter lab must have a zero-purchase supervised-only boundary");
+  if (!labText.includes("Bittaa hin barbaachisu")) failures.push("Soft-starter lab must have a zero-purchase supervised-only boundary");
   if (await page.locator("#design .ss-table.en tbody tr").count() !== 4) failures.push("Soft-starter selection matrix must cover four component groups");
   if (await page.locator("#lab .ss-table.en tbody tr").count() !== 4) failures.push("Soft-starter virtual lab must include four voltage cases");
   if (await page.locator("#troubleshoot .ss-table.en tbody tr").count() !== 5) failures.push("Soft-starter troubleshooting must include five evidence-led scenarios");
@@ -69,7 +69,7 @@ try {
   await page.locator("#ss-check").click();
   if (!(await page.locator("#ss-score").innerText()).includes("5 / 5")) failures.push("Soft-starter quiz did not grade five correct answers");
   if (!(await page.locator("#sf2").innerText()).includes("0.50²")) failures.push("Afaan Oromoo quiz must explain the voltage-squared torque law");
-  if (!(await page.locator("#sf4").innerText()).includes("thyristors")) failures.push("Afaan Oromoo quiz must explain the bypass contactor function");
+  if (!(await page.locator("#sf4").innerText()).includes("thyristor")) failures.push("Afaan Oromoo quiz must explain the bypass contactor function");
 
   await page.locator("#ss-language").click();
   await page.locator('input[name="sq2"][value="a"]').check();
