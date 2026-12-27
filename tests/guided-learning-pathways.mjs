@@ -50,12 +50,26 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Horizontal overflow at " + width + "px");
   }
+  await page.evaluate(() => {
+    const item = window.EMELearningRegistry.lessons[0];
+    item.title = '<img src=x onerror=alert(1)> XSS-CHECK';
+    item.note = '<svg onload=alert(2)>untrusted note</svg>';
+    item.url = 'javascript:alert(3)';
+    item.next = ['javascript:alert(4)'];
+  });
+  await page.locator("#systemSearch").fill("xss-check");
+  const injectedCard = page.locator("#lessonGrid .system-card").filter({ hasText: "XSS-CHECK" }).first();
+  if (await injectedCard.count() !== 1) failures.push("Malicious registry fixture did not render for the security regression");
+  if (await page.locator("#lessonGrid img, #lessonGrid svg").count() !== 0) failures.push("Lesson registry text created executable HTML elements");
+  if (await injectedCard.locator("h3 a").getAttribute("href") !== null) failures.push("Unsafe javascript: lesson URL was not rejected");
+  if (await injectedCard.locator("h3 a").getAttribute("aria-disabled") !== "true") failures.push("Rejected lesson URL was not marked unavailable");
+  if (await injectedCard.locator(".system-links a").last().getAttribute("href") !== null) failures.push("Unsafe javascript: next-step URL was not rejected");
   if (failures.length) {
     console.error("Guided learning pathway checks failed:");
     failures.forEach(item => console.error(" - " + item));
     process.exitCode = 1;
   } else {
-    console.log("Guided learning pathway checks passed: eight levels, registry-based progress, next-lesson recommendations, completion updates, bilingual labels and four viewport widths.");
+    console.log("Guided learning pathway checks passed: eight levels, registry-based progress, next-lesson recommendations, completion updates, bilingual labels, registry HTML/link injection rejection and four viewport widths.");
   }
 } finally {
   await browser.close();
