@@ -25,6 +25,11 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   if (await page.locator("#historyList li").count() !== 1) failures.push("Attempt history did not persist after reload");
   if (!(await page.locator("#historyList").innerText()).includes("Electrical")) failures.push("Saved attempt topic was not retained");
+  await page.locator("#languageToggle").click();
+  await page.waitForFunction(() => document.documentElement.lang === "om");
+  if (await page.locator("#historyList li").count() !== 1) failures.push("Language switching duplicated a graded attempt");
+  await page.locator("#languageToggle").click();
+  await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.locator("#clearHistory").click();
   if (await page.locator("#historyList li").count() !== 0) failures.push("Clear history did not empty the list");
   if (!(await page.locator("#clearHistory").isDisabled())) failures.push("Clear history should be disabled when empty");
