@@ -2,7 +2,8 @@ const FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/search";
 const CROSSREF_ENDPOINT = "https://api.crossref.org/works";
 const ARXIV_ENDPOINT = "https://export.arxiv.org/api/query";
 const MAX_QUERY_CHARS = 180;
-// Limit web retrieval to three pages: Firecrawl search plus page scraping stays within its free-credit model.\nconst MAX_RESULTS_PER_PROVIDER = 3;
+// Limit web retrieval to three pages: Firecrawl search plus page scraping stays within its free-credit model.
+const MAX_RESULTS_PER_PROVIDER = 3;
 const MAX_ABSTRACT_CHARS = 1800;
 const MAX_WEB_CONTENT_CHARS = 2200;
 
@@ -173,8 +174,8 @@ async function requestText(fetchImpl, url, accept) {
 }
 
 /**
- * Searches free scholarly metadata sources. These results are discovery aids,
- * not proof of peer review or technical correctness.
+ * Searches the public web plus free scholarly metadata sources. Results are
+ * discovery aids, not proof of peer review or technical correctness.
  */
 export async function searchEngineeringSources(query, fetchImpl = fetch, firecrawlApiKey = "") {
   const safeQuery = cleanText(query, MAX_QUERY_CHARS);
