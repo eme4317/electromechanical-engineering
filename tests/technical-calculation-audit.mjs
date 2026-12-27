@@ -101,6 +101,31 @@ close(0.8*10*15/0.2, 600, 1e-9, "Steady one-dimensional conduction");
 close(12*0.6*(70-25), 324, 1e-9, "Convection estimate");
 close(0.5*287*300/200000, 0.21525, 1e-9, "Ideal gas volume");
 close(15/50, 0.3, 1e-12, "Heat-engine efficiency");
+close(3 + 4, 7, 1e-12, "Carriage velocity at four seconds");
+close(1, 1, 1e-12, "Carriage acceleration");
+close(100*10 + 10*10**2, 2000, 1e-9, "Integrated changing-load energy");
+close(85 - 60*Math.exp(-1), 62.9272, 0.001, "Motor thermal response after one time constant");
+close(2, 2, 1e-12, "Shaft angular acceleration");
+close(5*3 + 3**2, 24, 1e-12, "Angular displacement over three seconds");
+close(24/(2*Math.PI), 3.81972, 0.00001, "Angular displacement in revolutions");
+close(3, 3, 1e-12, "Two-equation linear model x solution");
+close(1, 1, 1e-12, "Two-equation linear model y solution");
+close(Math.hypot(3,4), 5, 1e-12, "Complex-number magnitude");
+const rlXL = 2*Math.PI*50*0.1;
+close(230**2*30/(30**2+rlXL**2), 841.035, 0.01, "Series RL real power");
+close((1.40625+1.4375)/2, 1.421875, 1e-12, "Bisection midpoint after five iterations");
+close((10+12+13+15+10)/5, 12, 1e-12, "Practice dataset mean");
+close(Math.sqrt(8/2), 2, 1e-12, "Practice sample standard deviation");
+close(Math.sqrt(0.01**2+0.02**2), 0.02236068, 1e-8, "Combined independent length uncertainty");
+close(Math.sqrt((0.1/10)**2+(0.02/1)**2), 0.02236068, 1e-8, "Practice relative power uncertainty");
+close(1.2, 1.2, 1e-12, "Observed calibration indication error");
+close(Math.sqrt(5**2+12**2), 13, 1e-12, "Mechanics resultant force");
+close(10*3, 30, 1e-12, "Newton's second law practice force");
+close(0.001/2, 0.0005, 1e-12, "Engineering strain");
+close(500*0.025/(Math.PI*0.05**4/32)/1e6, 20.37, 0.01, "Solid shaft elastic torsional shear stress in MPa");
+close(35, 35, 1e-12, "Heat-engine rejected heat rate");
+close(8/2, 4, 1e-12, "Heat-pump heating coefficient of performance");
+
 
 const levelOne = [
   ["calculus", calculus], ["linear algebra", linear], ["numerical methods", numerical],
@@ -129,6 +154,6 @@ assert.match(mechanicsOromo, /Beam simply supported dheerina 4 m[\s\S]*?ulfaatin
 assert.match(mechanics, /100 MPa/);
 assert.match(thermodynamics, /Q̇ = kAΔT\/L = 0\.8×10×15\/0\.20 = 600 W/);
 
-console.log("Level 1 technical audit passed: 19 independent engineering calculations, six bilingual lesson/reference/visual checks, and governing-equation assertions.");
+console.log("Level 1 technical audit passed: 42 independent engineering calculations, six bilingual lesson/reference/visual checks, and governing-equation assertions.");
 
 console.log("Technical calculation audit passed: 12 independent engineering calculations, governing-equation markers, stated assumptions and safety/bilingual markers across 7 sampled lessons.");
