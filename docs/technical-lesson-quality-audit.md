@@ -243,3 +243,33 @@ The virtual lab remains fully usable without equipment. An optional physical ext
 - The full workflow passed, including 99 sitemap URLs returning HTTP 200 and mobile smoke against the exact Preview.
 
 **Status distinction:** the source and automated acceptance gates for this lesson passed on the stated commit. The lesson is not certified or production-released: qualified electrical-engineering review, fluent Afaan Oromoo technical review and independent real-device visual review remain external release gates. PR #10 remains draft/open and unmerged; Production, Worker and AI Tutor have not been activated.
+
+
+## Level 2 — Soft Starters for Three-Phase Induction Motors
+
+**Focused review scope:** `soft-starters-three-phase-motors.html` only.
+
+### Initial defects identified
+
+1. The interactive estimator checked basic positivity but did not enforce the HTML min/max/step constraints, so typed values outside the declared ranges could be accepted.
+2. The worked example expressed DOL torque as a percentage of a reference, while the interactive model labelled its input/output in N·m. The two representations were inconsistent.
+3. The 920-unit SVG diagram scaled its labels too small on narrow phones and did not clearly depict the bypass contactor as a device in the power path.
+4. The lesson lacked explicit learning outcomes/prerequisites, component-selection/design criteria, a practical/virtual lab, troubleshooting exercises, project evaluation and technical references.
+5. Quiz feedback returned only the answer letter, not an explanation.
+
+### Changes prepared
+
+- Added input validity and explicit bounds: voltage fraction 20–100%, DOL current 1–2,000 A, and DOL starting torque 1–500% of rated torque. The model now uses consistent percentage units and returns current in amperes and torque as a percentage of rated torque.
+- Replaced the wide SVG with a bilingual, five-stage responsive functional diagram and distinct control-unit/bypass-contactors notes. The bypass note states that bypass does not replace short-circuit or overload protection.
+- Added bilingual outcomes and prerequisites; a motor/load/starter/protection selection matrix; four-case virtual lab; optional no-purchase supervised extra-low-voltage lab extension; evidence-led troubleshooting; and a mini-project with a 100% rubric.
+- Added explanatory bilingual feedback for all five knowledge-check questions.
+- Added manufacturer/standards references: ABB Softstarter Handbook and selector, Schneider Electric ATS480 user manual, and IEC 60947-4-2:2020+AMD1:2024.
+- Expanded independent calculations across 40%, 60%, 80% and 100% voltage ratios and added a dedicated Playwright browser test covering responsive layout, invalid/valid inputs, bilingual switching, explanations, lab/design/troubleshooting/project completeness and rubric totals.
+
+### Engineering assumptions and limitations
+
+The estimator remains a teaching approximation: current is assumed proportional to the applied voltage fraction and starting torque proportional to its square, under a simplified constant-impedance assumption. Real soft-starter phase-angle control produces non-sinusoidal current and behaviour that depends on the motor equivalent circuit, firing strategy, load torque-speed curve, acceleration, thermal duty and model-specific limits. The model is not a product selector or a commissioning tool. Exact starter sizing, utilization category, short-circuit coordination and protective-device ratings must be taken from the selected manufacturer's current data and applicable standards.
+
+### Acceptance status
+
+Source and automated-test changes are prepared on the Step 4 review branch. A fresh exact-head CI run, exact-head Cloudflare Preview verification and mobile smoke are required before this lesson's automated acceptance can be recorded. Qualified motor-control engineering review, fluent Afaan Oromoo technical review and real Android-device review remain external release gates. No Production changes are authorized.
