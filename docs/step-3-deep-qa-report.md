@@ -59,9 +59,14 @@ Additional audit output:
 
 An earlier production-branch check also confirmed all 99 sitemap URLs returned HTTP 200 and latest-content markers were present. The latest full workflow above tests the PR preview for the unmerged changes; it does not imply that PR #9 is already in Production.
 
-### Separate Cloudflare Workers Build warning
+### Separate Cloudflare Workers Build warnings
 
-The Cloudflare Pages preview and the `validate-site` workflow passed. A separate Cloudflare Workers Build check for `eme-ai-tutor-limiter` remains failed on the QA branch; the same service check was also failed on the production `main` commit during this audit. This is a separate service check from the Pages deployment and the successful `validate-site` workflow. The check is also failed against the production `main` commit, while the Pages preview and site-validation job pass. The repository's isolated Worker prototype is named `eme-learning-api-prototype`, whereas the failed dashboard check identifies `eme-ai-tutor-limiter`; the available evidence does not establish that these are the same deployment or explain the failure. Its private dashboard build logs were not accessible here, so the root cause remains unresolved and must not be dismissed.
+The Cloudflare Pages deployment and the GitHub `validate-site` workflow are separate checks from Cloudflare Workers Builds. Pages preview verification passed on the QA branch, but the Cloudflare dashboard reports these separate Worker build failures:
+
+- `eme-ai-tutor-limiter` failed on the current QA branch check (build [e78918c0-65db-4d9b-9b8d-1024d50c8802](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/eme-ai-tutor-limiter/production/builds/e78918c0-65db-4d9b-9b8d-1024d50c8802)) and on the current production `main` commit check (build [9fed8894-eab6-4e4b-bdaa-2040c32be3c7](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/eme-ai-tutor-limiter/production/builds/9fed8894-eab6-4e4b-bdaa-2040c32be3c7)).
+- `electromechanical-engineering` also has a failed Worker build check on production `main` (build [4212b9a4-f855-4c94-9bef-1012d9248445](https://dash.cloudflare.com/a9937b3f00a10c6b9d343b36bdd1e589/workers/services/view/electromechanical-engineering/production/builds/4212b9a4-f855-4c94-9bef-1012d9248445)).
+
+The repository's isolated Worker prototype is named `eme-learning-api-prototype` and its README explicitly describes it as undeployed. Available evidence does not establish that this prototype is either failed dashboard service or explain the build failures. Private Cloudflare build logs were not accessible through the connected GitHub access, so the root causes remain unresolved. Do not dismiss these failures, deploy the prototype, or treat successful Pages checks as proof that the separate Workers builds are healthy.
 
 ## Curriculum, lessons and learning tools sampled
 
