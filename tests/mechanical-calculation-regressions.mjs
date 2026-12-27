@@ -41,7 +41,7 @@ try {
   const shaftResponse = await page.goto(base + "/mechanical-shaft-design-bending-torsion-fatigue.html", { waitUntil: "domcontentloaded" });
   if (!shaftResponse?.ok()) throw new Error("Shaft design lesson did not load");
   const result = page.locator("#ms-out");
-  await page.waitForFunction(() => document.querySelector("#ms-out")?.innerText.includes("43.2"));
+  await page.waitForFunction(() => document.querySelector("#ms-out")?.innerText.includes("43.18"));
   let resultText = await result.innerText();
   close(Number(resultText.match(/minimum:\s*([\d.]+)/i)?.[1]), 43.2, 0.1, "Shaft combined-load default diameter");
 
