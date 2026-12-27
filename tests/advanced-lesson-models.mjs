@@ -96,10 +96,9 @@ try {
   if (clearedPath) failures.push("Invalid vibration input should clear the response curve");
 
   await page.locator("#dv-m").fill("5");
-  // Return to the English display before matching the English numeric output label.
-  await page.locator("[data-curriculum-language-toggle]").click();
+  // The dynamics page starts in English; keep its controls visible for the numeric assertion.
   if (await page.locator("html").getAttribute("lang") !== "en") {
-    failures.push("Dynamics lesson did not return to English before the zero-frequency numeric assertion");
+    failures.push("Dynamics lesson should remain in English before the zero-frequency numeric assertion");
   }
   await page.locator("#dv-f").fill("0");
   output = await page.locator("#dv-result").innerText();
