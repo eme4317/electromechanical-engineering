@@ -67,3 +67,44 @@ The motor lesson's balanced three-phase worked example originally rounded its in
 ## Release boundary
 
 This audit report and its calculation test are isolated on the review branch. No files on `main` were changed, no pull request was merged, and no Production deployment or Cloudflare setting was changed. A passing automated check is evidence for the specific assertions tested, not a general engineering approval.
+
+
+## Level 1 detailed lesson audit — first review pass
+
+**Review scope:** the six detailed Level 1 lessons linked from `level-1-engineering-foundations.html`:
+
+- `engineering-calculus-electromechanical.html`
+- `linear-algebra-complex-numbers-engineering.html`
+- `numerical-methods-engineering-computation.html`
+- `engineering-statistics-measurement-uncertainty.html`
+- `engineering-mechanics-materials-foundations.html`
+- `thermodynamics-heat-transfer-foundations.html`
+
+### Confirmed corrections on the Step 4 review branch
+
+1. **Electrical-power uncertainty — calculation defect corrected.** For independent inputs (P=VI), (V=24.0\,V\) with (u(V)=0.2\,V\), and (I=2.00\,A\) with (u(I)=0.03\,A\), the propagated relative standard uncertainty is approximately 0.0172, not 0.0163. The absolute standard uncertainty is approximately 0.82 W, not 0.78 W. The lesson answer and automated regression assertion now use the corrected values.
+2. **Mechanics exercise — missing boundary conditions corrected.** The Afaan Oromoo beam-reaction question now explicitly states a simply supported 4 m beam, a central 6 kN point load, and neglect of beam self-weight. These assumptions are required for the stated 3 kN vertical reactions.
+3. **Level 1 language-status statement corrected.** The overview previously claimed that detailed technical explanations, equations and exercises were only in English. The six detailed lessons actually contain separate English and Afaan Oromoo technical sections; the overview now accurately describes this while retaining the requirement for independent fluent-language and technical-equivalence review.
+4. **References added.** Each of the six detailed lessons now includes English and Afaan Oromoo further-reading sections linking to relevant OpenStax, NIST or MIT OpenCourseWare resources. Links were opened and checked during this review.
+5. **Automated curriculum gate strengthened.** `tests/curriculum-audit.py` now checks all six detailed Level 1 lessons for separate Oromo sections, bilingual references, external sources, explanatory figures with accessible SVG semantics, and the outdated language-status statement.
+6. **Independent calculation regression expanded.** `tests/technical-calculation-audit.mjs` now recalculates representative examples in calculus, phasors, numerical methods, statistics, mechanics and thermodynamics, and asserts the corrected electrical-power uncertainty.
+
+### Calculations independently rechecked in this pass
+
+Representative worked examples and answer-key values were recalculated, including: flow integration to volume; current integration to charge; first-order thermal response; vector components; series-RL reactance, impedance, current and power factor; bisection interval width; trapezoidal energy; sample standard deviation and uncertainty of the mean; propagated DC power uncertainty; simply supported beam reactions; axial stress and elastic extension; shaft torque; sensible heat; steady conduction; convection; ideal-gas volume; and heat-engine efficiency.
+
+No other arithmetic discrepancy was identified in these sampled examples. This is a sampled check, not proof that every equation or every lesson has been verified.
+
+### Visual and bilingual observations
+
+All six detailed Level 1 lessons contain at least one explanatory inline SVG figure with an accessible title/description relationship. The bilingual pages use a separate Afaan Oromoo section, not a simple word-presence marker. However, the use of standard English technical terms and symbols is not itself evidence of poor translation; the remaining acceptance requirement is review by a fluent Afaan Oromoo technical reviewer for accuracy, naturalness and parity of warnings, assumptions and worked solutions.
+
+### Remaining Level 1 acceptance work
+
+- Verify every equation, worked example, answer key and interactive model—not only the representative samples in the automated calculation test.
+- Review the six lessons against the EME 14-component subject standard and add any missing learning components.
+- Check the actual SVGs and calculators visually at phone, tablet and desktop widths; automated markup checks cannot confirm diagram clarity.
+- Independently validate engineering claims and safety statements against appropriate standards and equipment documentation. The cited learning resources are references, not a substitute for applicable IEC/ISO/Ethiopian requirements or manufacturer data.
+- Obtain qualified engineering review and fluent Afaan Oromoo review before Level 1 can be accepted.
+
+**Release status:** Level 1 audit remains in progress. These changes are on the Step 4 review branch only. No merge to `main`, Production deployment, Worker change or AI Tutor activation was made.
