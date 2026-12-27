@@ -111,7 +111,7 @@ for (const [name, source] of levelOne) {
   assert.match(source, /class="curriculum-om"/, name + " should have a separate Oromo lesson");
   assert.ok((source.match(/class="references"/g) || []).length >= 2, name + " should provide references in both languages");
   assert.ok((source.match(/<a\b[^>]*href="https?:\/\//g) || []).length >= 2, name + " should cite at least two external learning sources");
-  assert.match(source, /<figure[\s\\S]*?<svg[\s\\S]*?role="img"[\s\\S]*?aria-labelledby=/, name + " should contain an accessible explanatory SVG");
+  assert.match(source, /<figure[\s\S]*?<svg[\s\S]*?role="img"[\s\S]*?aria-labelledby=/, name + " should contain an accessible explanatory SVG");
 }
 assert.match(mechanics, /Beam simply supported dheerina 4 m/);
 assert.match(calculus, /T\(t\)=T∞\+\(T₀−T∞\)e\^\(−t\/τ\)/);
