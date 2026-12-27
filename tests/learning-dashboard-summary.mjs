@@ -30,7 +30,10 @@ try {
   if (!summaryText.includes("<img src=x onerror=alert(1)>")) failures.push("Untrusted topic text was not preserved as literal text");
   if (await summary.locator('a[href="advanced-engineering-assessment.html"]').count() !== 1) failures.push("Dashboard link to advanced assessments is missing");
 
+  await page.locator("#systemMenuToggle").click();
+  if (await page.locator("#systemMenuToggle").getAttribute("aria-expanded") !== "true") failures.push("Mobile learning-system navigation did not open");
   await page.locator("#systemLanguageToggle").click();
+  await page.keyboard.press("Escape");
   await page.waitForFunction(() => document.documentElement.lang === "om" && document.querySelector("#assessmentSummaryTitle")?.textContent.includes("Yaaliiwwan"));
   const oromoSummary = await summary.innerText();
   if (!oromoSummary.includes("Yaaliiwwan dhiheenyaa 3") || !oromoSummary.includes("qabxii gaarii 90%")) failures.push("Assessment summary did not translate into Afaan Oromoo");
