@@ -177,3 +177,24 @@ The technical-calculation audit now includes 32 additional independent calculati
 
 
 The same RL discrepancy was also present in the interactive calculator's static initial values. Those defaults are now aligned with the live calculation model: (|Z|=37.24\,Ω), (I=6.18\,A), and (P=762.8\,W). Regression assertions cover the worked examples and the visible default outputs so the page does not display contradictory results before the learner moves a slider.
+
+
+## Level 2 — Renewable Energy Systems and Grid Integration
+
+**Focused review scope:** `renewable-energy-systems-grid-integration.html` only.
+
+### Corrections and improvements on the Step 4 review branch
+
+1. Added explicit bilingual learning outcomes and prerequisite knowledge, covering PV/inverter/grid operation, irradiance and temperature effects, simplified DC/AC output calculations, and grid-protection boundaries.
+2. Hardened the interactive PV estimator so browser input validity and explicit bounds are checked: whole-number module count (1–50,000), module rating (1–2,000 W), irradiance (0–1,400 W/m²), cell temperature (−40–100°C), power coefficient (−1–0 %/°C), and inverter efficiency (1–100%). This prevents typed values outside the declared input ranges from silently producing an apparently valid estimate.
+3. Improved invalid-input feedback in both languages to state the accepted ranges.
+4. Added bilingual explanatory feedback for all five knowledge-check questions so the learner receives the underlying engineering reason, not only a correct-answer letter.
+5. Extended `tests/technical-calculation-audit.mjs` to assert the existing independent PV calculation (11 kWp STC; temperature factor 0.93; 8.184 kW DC; 8.02032 kW AC) and the new learning-outcome, range-validation and bilingual explanation safeguards.
+
+### Engineering assumptions and limits retained
+
+The worked estimate remains an explicitly simplified maximum-power estimate at stated irradiance and cell temperature. It assumes uniform conditions and excludes shading, mismatch, wiring and soiling losses; it is not an annual-yield model or equipment-sizing method. The three-phase current calculation is an operating-point estimate only, not a cable, breaker, inverter or grid-interconnection rating. The lesson continues to require approved design, utility approval and qualified professional work for real grid-connected installations.
+
+### Acceptance status
+
+Source changes and regression assertions have been prepared on the Step 4 review branch. The lesson is **not yet accepted**: a fresh CI run on the exact updated head, exact-head Cloudflare Preview verification, visual checks at responsive widths, independent technical review, and fluent Afaan Oromoo technical review remain required. No merge to `main`, Production deployment, Worker activation or AI Tutor activation is authorised.
