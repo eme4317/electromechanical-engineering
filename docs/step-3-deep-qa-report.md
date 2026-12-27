@@ -91,7 +91,9 @@ Human visual review is still required for technical accuracy, diagram labels, un
 
 ## Projects and safety
 
-Project pages sampled include ATS, DOL motor starter, PLC conveyor and centrifugal-pump performance. They include diagrams, operating logic, test scenarios and safety boundaries. Simulations and illustrative data must not be presented as real test evidence.
+Project pages sampled include Arduino ATS, DOL motor starter, star-delta starter, soft starter, PLC conveyor logic/design and centrifugal-pump performance. They include diagrams, operating logic, test scenarios and safety boundaries. Simulations and illustrative data must not be presented as real test evidence.
+
+The additional soft-starter sample uses the expected first-order relationships Istart≈k·IDOL and Tstart≈k²·TDOL, explicitly noting their limits and load-dependent nonlinear behaviour. The star-delta material identifies the six-terminal / motor voltage requirements, electrical and mechanical interlocking, overload and short-circuit protection, and the hazard of simultaneous star/delta closure. The PLC conveyor design distinguishes normal PLC control from independent safety-rated functions and states that ordinary PLC logic must not replace emergency-stop or other certified safety functions.
 
 No real electrical/mechanical build, energization, commissioning or safety certification was performed. Safety-critical projects still require qualified review of isolation, interlocks, protection, ratings, applicable standards, risk controls and supervised test procedures.
 
