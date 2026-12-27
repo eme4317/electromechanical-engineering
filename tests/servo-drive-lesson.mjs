@@ -15,6 +15,8 @@ try {
   const plotStyle = await page.locator("#sd-plot").getAttribute("style");
   if (!plotStyle || !plotStyle.includes("max-width:640px")) failures.push("Servo response plot must stay compact and readable on mobile");
   if (await page.locator("#sd-plot text").first().getAttribute("font-size") !== "20") failures.push("Servo response plot axis labels must remain legible at phone widths");
+  if (!(await page.locator("#references h2.sd-en").innerText()).startsWith("11.")) failures.push("Servo references section must follow the numbered lesson sequence");
+  if (!(await page.locator("#references h2.sd-om").innerText()).startsWith("11.")) failures.push("Servo references heading must use matching Afaan Oromoo numbering");
   if (await page.locator(".sd-flow li").count() !== 4 || await page.locator(".sd-feedback").count() !== 1) failures.push("Servo functional diagram must show four forward stages and feedback");
   if (await page.locator("#illustrate table.sd-en tbody tr").count() !== 4 || await page.locator("#illustrate table.sd-om tbody tr").count() !== 4) failures.push("Servo current/speed/position/feedback comparison must be available in both languages");
 
