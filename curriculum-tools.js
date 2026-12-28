@@ -48,7 +48,7 @@
       if([l,s,rl,rs].some(Number.isNaN)||[l,s,rl,rs].some(x=>!Number.isInteger(x)||x<1||x>5)){
         result=om?"Lakkoofsa 1 hanga 5 guutuu galchi.":"Enter whole-number ratings from 1 to 5.";
       }else{
-        result=(om?"Risk score jalqabaa: ":"Initial risk score: ")+(l*s)+" · "+(om?"Residual score: ":"Residual risk score: ")+(rl*rs)+". "+(om?"Matrix site hojii irra jiru hordofi.":"Interpret using the approved site risk matrix; scores alone do not authorise work.");
+        result=(om?"Risk score jalqabaa: ":"Initial risk score: ")+(l*s)+" · "+(om?"Risk score hafaa: ":"Residual risk score: ")+(rl*rs)+". "+(om?"Matrix site hojii irra jiru hordofi.":"Interpret using the approved site risk matrix; scores alone do not authorise work.");
       }
     }else if(type==="research"){
       var raw=n("values"),arr=raw.split(",").map(function(x){return Number(x.trim());});
