@@ -112,15 +112,15 @@
       var mag=Math.hypot(re,im)/windowSum*(k===0||k===N/2?1:2);
       bins.push({f:k*fs/N,a:mag});
     }
-    function plotSvg(points,kind,maxX,maxY,label){
+    function plotSvg(points,kind,maxX,minY,maxY,label){
       var W=640,H=190,L=42,R=12,T=12,B=30,pw=W-L-R,ph=H-T-B;
-      var path=points.map(function(p,i){return (i?"L":"M")+(L+p.x/maxX*pw).toFixed(2)+" "+(T+ph-(p.y/maxY)*ph).toFixed(2);}).join(" ");
+      var path=points.map(function(p,i){return (i?"L":"M")+(L+p.x/maxX*pw).toFixed(2)+" "+(T+ph-((p.y-minY)/(maxY-minY))*ph).toFixed(2);}).join(" ");
       var axes='<path d="M'+L+' '+T+'V'+(T+ph)+'H'+(L+pw)+'" fill="none" stroke="#557080" stroke-width="1.5"/>';
       var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+axes+'<path d="'+path+'" fill="none" stroke="#087b83" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="'+L+'" y="'+(H-7)+'" font-size="11" fill="currentColor">0</text><text x="'+(L+pw)+'" y="'+(H-7)+'" text-anchor="end" font-size="11" fill="currentColor">'+maxX.toFixed(1)+'</text><text x="8" y="15" font-size="11" fill="currentColor">'+kind+'</text></svg>';
       return svg;
     }
     var maxAmp=Math.max.apply(null,samples.map(function(p){return Math.abs(p.y);}))||1;
-    wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,maxAmp*1.08,"Synthetic vibration waveform in time domain");
+    wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,-maxAmp*1.08,maxAmp*1.08,"Synthetic vibration waveform in time domain");
     var maxMag=Math.max.apply(null,bins.map(function(p){return p.a;}))||1;
     var bars=bins.map(function(p){return {x:p.f,y:p.a};});
     spectrum.innerHTML=plotSvg(bars,"Magnitude",nyquist,maxMag*1.12,"One-sided FFT magnitude spectrum of synthetic vibration signal");
