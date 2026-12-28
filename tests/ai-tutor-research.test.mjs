@@ -160,8 +160,11 @@ test("oversized external provider responses are rejected without blocking other 
 
 test("privacy policy accurately discloses AI Tutor conversation and all optional research processors in both languages", async () => {
   const privacy = await readFile(new URL("../privacy.html", import.meta.url), "utf8");
-  const english = privacy.match(/<h2>5\\. AI Tutor and External Research<\\/h2>([\\s\\S]*?)<\\/section>/)?.[1] || "";
-  const oromo = privacy.match(/<h2>5\\. Gargaaraa AI fi Qorannoo Alaa<\\/h2>([\\s\\S]*?)<\\/section>/)?.[1] || "";
+  const englishStart = privacy.indexOf("<h2>5. AI Tutor and External Research</h2>");
+  const oromoStart = privacy.indexOf("<h2>5. Gargaaraa AI fi Qorannoo Alaa</h2>");
+  assert.ok(englishStart >= 0 && oromoStart >= 0, "Both language sections must exist");
+  const english = privacy.slice(englishStart, privacy.indexOf("</section>", englishStart));
+  const oromo = privacy.slice(oromoStart, privacy.indexOf("</section>", oromoStart));
   for (const provider of ["Cloudflare Workers AI", "Firecrawl", "Crossref", "arXiv"]) {
     assert.ok(english.includes(provider), "English policy must disclose " + provider);
   }
