@@ -6,7 +6,7 @@ const cases = [
   { path: "reliability-engineering-fmea-root-cause-analysis.html", type: "reliability", expected: ["81.87%", "99.01%"], omExpected: ["Availability yeroo dhaabbataa"] },
   { path: "industrial-condition-monitoring-predictive-maintenance.html", type: "condition", expected: ["24.500 Hz", "49.000 Hz"], omExpected: ["Saffisa naanna"] },
   { path: "industrial-asset-management-lifecycle-engineering.html", type: "asset", expected: ["35300.00"], omExpected: ["Baasi waliigalaa"] },
-  { path: "industrial-safety-risk-assessment-permit-to-work.html", type: "safety", expected: ["20", "10"], omExpected: ["Risk score jalqabaa", "Residual score"] },
+  { path: "industrial-safety-risk-assessment-permit-to-work.html", type: "safety", expected: ["20", "10"], omExpected: ["Risk score jalqabaa", "Risk score hafaa"] },
   { path: "engineering-research-methodology-experimental-design.html", type: "research", expected: ["10.1000", "0.1581"], omExpected: ["Giddugaleessa", "SD sample"] },
   { path: "engineering-innovation-product-development.html", type: "product", expected: ["Option A: 44", "Option B: 44"], omExpected: ["Filannoo A: 44", "Filannoo B: 44"] },
   { path: "advanced-electromechanical-research-capstone.html", type: "capstone", expected: ["75.0%"], omExpected: ["Uwwisa requirement mirkanaa"] },
