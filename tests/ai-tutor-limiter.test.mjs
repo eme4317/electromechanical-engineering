@@ -7,7 +7,7 @@ function makeLimiter() {
   const alarms = [];
   const storage = {
     kv: {
-      get: (key) => values.get(key),
+      get: (key) => values.has(key) ? structuredClone(values.get(key)) : undefined,
       put: (key, value) => values.set(key, structuredClone(value)),
       delete: (key) => values.delete(key)
     },
@@ -69,7 +69,7 @@ test("atomically enforces the monthly ceiling under concurrent requests using SQ
   const values = new Map([["monthly-budget", { month: "2026-12", count: 99 }]]);
   const storage = {
     kv: {
-      get: (key) => values.get(key),
+      get: (key) => values.has(key) ? structuredClone(values.get(key)) : undefined,
       put: (key, value) => values.set(key, structuredClone(value)),
       delete: (key) => values.delete(key)
     },
@@ -208,7 +208,7 @@ test("atomically enforces the five-request visitor limit under concurrent reques
   const values = new Map();
   const storage = {
     kv: {
-      get: (key) => values.get(key),
+      get: (key) => values.has(key) ? structuredClone(values.get(key)) : undefined,
       put: (key, value) => values.set(key, structuredClone(value)),
       delete: (key) => values.delete(key)
     },
