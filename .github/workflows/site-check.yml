@@ -57,6 +57,7 @@ jobs:
           node tests/ai-tutor-research-ui.mjs
           node tests/language-persistence.mjs
           node tests/engineering-calculators.mjs
+          node tests/curriculum-tools.mjs
           node tests/renewable-energy-lesson.mjs
           node tests/soft-starter-lesson.mjs
           node tests/servo-drive-lesson.mjs
