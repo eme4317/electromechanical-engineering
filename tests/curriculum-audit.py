@@ -126,7 +126,7 @@ for filename in LEVEL1_LESSONS:
         errors.append(f"{filename}: fewer than two external learning references")
     if not re.search(r'<figure\b', source, re.I):
         errors.append(f"{filename}: missing an explanatory figure")
-    if not re.search(r'<svg\b[^>]*role="img"[^>]*aria-labelledby=', source, re.I):
+        if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', source, re.I):
         errors.append(f"{filename}: SVG illustration is missing accessible image semantics")
 
 level1_overview = ROOT / LEVELS[0]
@@ -210,9 +210,9 @@ for filename in (
     path = ROOT / filename
     if path.exists():
         source = path.read_text(encoding="utf-8")
-        if not re.search(r'<svg\\b[^>]*role=["\\']img["\\'][^>]*aria-labelledby=', source, re.I):
+        if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', source, re.I):
             errors.append(f"{filename}: missing an accessible labelled engineering diagram")
-        if not re.search(r'<title\\b', source, re.I) or not re.search(r'<desc\\b', source, re.I):
+        if not re.search(r'<title\b', source, re.I) or not re.search(r'<desc\b', source, re.I):
             errors.append(f"{filename}: diagram needs both an SVG title and description")
 
 ethics_path = ROOT / "professional-engineering-practice-ethics-standards.html"
