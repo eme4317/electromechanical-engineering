@@ -19,7 +19,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "preview") => (
   AI_TUTOR_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
   AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
-  AI_GATEWAY_ID: "eme-ai-gateway",
+  AI_GATEWAY_ID: "eme-tutor",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
   AI: { run }
@@ -351,7 +351,7 @@ test("routes a valid model request through the configured AI Gateway with output
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, "Voltage is the electrical potential difference between two points.");
   assert.equal(captured[0], "@cf/zai-org/glm-4.7-flash");
-  assert.equal(captured[2].gateway.id, "eme-ai-gateway");
+  assert.equal(captured[2].gateway.id, "eme-tutor");
   assert.equal(captured[1].max_completion_tokens, 450);
   assert.equal(captured[1].messages[0].role, "system");
 });
@@ -415,7 +415,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
-    AI_GATEWAY_ID: "eme-ai-gateway",
+    AI_GATEWAY_ID: "eme-tutor",
     AI_TUTOR_LIMITER: limiter,
     AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
     AI: { run: async () => {
