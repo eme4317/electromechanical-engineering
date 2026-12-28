@@ -6,13 +6,15 @@ function makeLimiter() {
   const values = new Map();
   const alarms = [];
   const storage = {
-    get: async (key) => values.get(key),
-    put: async (key, value) => values.set(key, structuredClone(value)),
-    delete: async (key) => values.delete(key),
+    kv: {
+      get: (key) => values.get(key),
+      put: (key, value) => values.set(key, structuredClone(value)),
+      delete: (key) => values.delete(key)
+    },
     setAlarm: async (time) => alarms.push(time)
   };
   return {
-    limiter: new VisitorRateLimiter({ storage, blockConcurrencyWhile: (callback) => callback() }, {}),
+    limiter: new VisitorRateLimiter({ storage }, {}),
     values,
     alarms
   };
@@ -63,29 +65,64 @@ test("enforces a global monthly inference ceiling and resets only at the next UT
   });
 });
 
-test("serializes concurrent monthly reservations so the global ceiling cannot be exceeded", async () => {
+test("atomically enforces the monthly ceiling under concurrent requests using SQLite synchronous KV", async () => {
   const values = new Map([["monthly-budget", { month: "2026-12", count: 99 }]]);
-  let queue = Promise.resolve();
   const storage = {
-    get: async (key) => values.get(key),
-    put: async (key, value) => values.set(key, structuredClone(value)),
-    delete: async (key) => values.delete(key),
+    kv: {
+      get: (key) => values.get(key),
+      put: (key, value) => values.set(key, structuredClone(value)),
+      delete: (key) => values.delete(key)
+    },
     setAlarm: async () => {}
   };
-  const ctx = {
-    storage,
-    blockConcurrencyWhile(callback) {
-      const result = queue.then(callback);
-      queue = result.catch(() => {});
-      return result;
-    }
-  };
-  const limiter = new VisitorRateLimiter(ctx, {});
+  const limiter = new VisitorRateLimiter({ storage }, {});
   await withTime(Date.UTC(2026, 11, 27, 12), async () => {
     const responses = await Promise.all(Array.from({ length: 20 }, () => reserveMonthly(limiter)));
     assert.equal(responses.filter(response => response.status === 200).length, 1);
     assert.equal(responses.filter(response => response.status === 429).length, 19);
     assert.deepEqual(values.get("monthly-budget"), { month: "2026-12", count: 100 });
+  });
+});
+
+test("fails closed for malformed or future visitor-rate state without overwriting it", async () => {
+  const currentWindow = Math.floor(Date.UTC(2026, 11, 27, 12) / 60_000);
+  const malformed = [
+    { window: currentWindow, count: "5" },
+    { window: currentWindow, count: -1 },
+    { window: currentWindow, count: 6 },
+    { window: "invalid", count: 1 },
+    { window: currentWindow + 1, count: 0 }
+  ];
+
+  await withTime(Date.UTC(2026, 11, 27, 12), async () => {
+    for (const state of malformed) {
+      const { limiter, values } = makeLimiter();
+      values.set("rate", structuredClone(state));
+      const response = await check(limiter);
+      assert.equal(response.status, 503);
+      assert.deepEqual(values.get("rate"), state);
+    }
+  });
+});
+
+test("fails closed for malformed, excessive, or future monthly budget state", async () => {
+  const malformed = [
+    { month: "2026-12", count: "100" },
+    { month: "2026-12", count: -1 },
+    { month: "2026-12", count: 101 },
+    { month: "not-a-month", count: 0 },
+    { month: "2026-13", count: 0 },
+    { month: "2027-01", count: 0 }
+  ];
+
+  await withTime(Date.UTC(2026, 11, 27, 12), async () => {
+    for (const state of malformed) {
+      const { limiter, values } = makeLimiter();
+      values.set("monthly-budget", structuredClone(state));
+      const response = await reserveMonthly(limiter);
+      assert.equal(response.status, 503);
+      assert.deepEqual(values.get("monthly-budget"), state);
+    }
   });
 });
 
@@ -153,24 +190,17 @@ test("a stale cleanup alarm preserves a newer window counter and its five-reques
   });
 });
 
-test("serializes concurrent requests so no more than five are accepted", async () => {
+test("atomically enforces the five-request visitor limit under concurrent requests using SQLite synchronous KV", async () => {
   const values = new Map();
-  let queue = Promise.resolve();
   const storage = {
-    get: async (key) => values.get(key),
-    put: async (key, value) => values.set(key, structuredClone(value)),
-    delete: async (key) => values.delete(key),
+    kv: {
+      get: (key) => values.get(key),
+      put: (key, value) => values.set(key, structuredClone(value)),
+      delete: (key) => values.delete(key)
+    },
     setAlarm: async () => {}
   };
-  const ctx = {
-    storage,
-    blockConcurrencyWhile(callback) {
-      const result = queue.then(callback);
-      queue = result.catch(() => {});
-      return result;
-    }
-  };
-  const limiter = new VisitorRateLimiter(ctx, {});
+  const limiter = new VisitorRateLimiter({ storage }, {});
   const responses = await Promise.all(Array.from({ length: 30 }, () => check(limiter)));
   const accepted = responses.filter(response => response.status === 200);
   const rejected = responses.filter(response => response.status === 429);
