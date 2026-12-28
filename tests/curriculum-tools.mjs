@@ -58,6 +58,33 @@ try {
       failures.push(item.path + ": language toggle did not return to English");
     }
 
+    if (item.type === "condition") {
+      const lab = page.locator("[data-vibration-lab]");
+      if (await lab.count() !== 1) failures.push(item.path + ": expected one synthetic vibration lab");
+      else {
+        await lab.locator("[data-vibration-run]").click();
+        if (!(await lab.locator("[data-vibration-waveform] svg").count()) ||
+            !(await lab.locator("[data-vibration-spectrum] svg").count()) ||
+            !(await lab.locator("[data-vibration-summary]").innerText()).includes("24.50 Hz") ||
+            !(await lab.locator("[data-vibration-summary]").innerText()).includes("49.00 Hz") ||
+            !(await lab.locator("[data-vibration-summary]").innerText()).includes("Nyquist = 128.0 Hz") ||
+            !(await lab.locator("[data-vibration-summary]").innerText()).includes("Δf = 0.500 Hz")) {
+          failures.push(item.path + ": synthetic waveform/FFT calculation or sampling metadata incorrect");
+        }
+        await lab.locator("[data-vibration-rpm]").fill("0");
+        await lab.locator("[data-vibration-run]").click();
+        if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("positive RPM")) {
+          failures.push(item.path + ": vibration lab accepted zero RPM");
+        }
+        await lab.locator("[data-vibration-rpm]").fill("1470");
+        await lab.locator("[data-vibration-rate]").selectOption("128");
+        await lab.locator("[data-vibration-run]").click();
+        if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("Nyquist")) {
+          failures.push(item.path + ": vibration lab failed to warn when 2× component reaches/exceeds Nyquist");
+        }
+      }
+    }
+
     if (item.type === "maintenance") {
       await english.locator('[data-field="scheduled"]').fill("0");
       await english.locator("[data-calc-run]").click();
