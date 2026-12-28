@@ -11,8 +11,11 @@ const ALLOWED_PREVIEW_BRANCH = "feature/step-4-learning-progress";
 
 function allowedOriginFor(env) {
   const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
+  // Production has one fixed origin. Never infer it from a request header.
+  if (branch === "main") return SITE_ORIGIN;
+
   // Preview bindings are shared by every Preview branch in a Pages project.
-  // Restrict the Tutor to its reviewed Step 4 branch; deny main and all other branches.
+  // Restrict the Tutor to its reviewed Step 4 branch; deny every other branch.
   if (branch !== ALLOWED_PREVIEW_BRANCH) return null;
 
   const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
@@ -31,9 +34,9 @@ function allowedOriginFor(env) {
 
 function environmentEnabled(env) {
   const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
-  return branch === ALLOWED_PREVIEW_BRANCH &&
-    env?.AI_TUTOR_ENABLED === "true" &&
-    env?.AI_TUTOR_PREVIEW_ENABLED === "true";
+  if (env?.AI_TUTOR_ENABLED !== "true") return false;
+  if (branch === "main") return env?.AI_TUTOR_PRODUCTION_ENABLED === "true";
+  return branch === ALLOWED_PREVIEW_BRANCH && env?.AI_TUTOR_PREVIEW_ENABLED === "true";
 }
 
 function json(data, status, origin = SITE_ORIGIN) {
