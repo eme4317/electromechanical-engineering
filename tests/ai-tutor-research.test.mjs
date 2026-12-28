@@ -173,6 +173,6 @@ test("privacy policy accurately discloses AI Tutor conversation and all optional
   }
   assert.match(english, /up to seven earlier messages/i);
   assert.match(oromo, /torba duraa ol hin taane/i);
-  assert.match(english, /only your latest question/i);
-  assert.match(oromo, /gaaffiin dhumaa qofti/i);
+  assert.match(english, /only your latest\\s+question/i);
+  assert.match(oromo, /gaaffiin dhumaa\\s+qofti/i);
 });
