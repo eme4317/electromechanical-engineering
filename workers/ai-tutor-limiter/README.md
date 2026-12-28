@@ -4,6 +4,12 @@ This Worker provides the Durable Object class used by the Pages AI Tutor Functio
 
 The Worker class is SQLite-backed. Request-path counter updates use the synchronous `ctx.storage.kv` API so each read/validate/update sequence completes atomically without holding a global event lock across asynchronous storage operations. Invalid or future-dated stored state fails closed and is not silently reset.
 
+## Cloudflare Worker Previews
+
+The main `wrangler.jsonc` also defines a `previews.durable_objects.bindings` entry for `VISITOR_LIMITER`. This is required by the Workers Builds Preview command (`npx wrangler preview`). Because the binding refers to the class defined in this same Worker and does not set `script_name`, Cloudflare provisions a separate Durable Object namespace and storage for each Worker Preview. The Preview does not reuse the Production namespace. Keep the class and SQLite migration at the top level, and keep the Preview binding in the `previews` block.
+
+This branch-scoped Worker Preview is distinct from the dedicated `eme-ai-tutor-limiter-preview` Worker below. The dedicated Worker is intended for the Pages project's Preview environment binding; the `previews` block above is for Cloudflare Workers Builds branch previews. Neither path should bind to the Production namespace.
+
 ## Separate Production and Preview Workers
 
 **Never bind Pages Preview to the Production Durable Object namespace.** A Pages Preview environment must use a separately deployed Worker and therefore a separate Durable Object namespace.
