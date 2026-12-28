@@ -156,3 +156,20 @@ test("oversized external provider responses are rejected without blocking other 
   assert.equal(results.length, 1);
   assert.equal(results[0].provider, "Crossref");
 });
+
+
+test("privacy policy accurately discloses AI Tutor conversation and all optional research processors in both languages", async () => {
+  const privacy = await readFile(new URL("../privacy.html", import.meta.url), "utf8");
+  const english = privacy.match(/<h2>5\\. AI Tutor and External Research<\\/h2>([\\s\\S]*?)<\\/section>/)?.[1] || "";
+  const oromo = privacy.match(/<h2>5\\. Gargaaraa AI fi Qorannoo Alaa<\\/h2>([\\s\\S]*?)<\\/section>/)?.[1] || "";
+  for (const provider of ["Cloudflare Workers AI", "Firecrawl", "Crossref", "arXiv"]) {
+    assert.ok(english.includes(provider), "English policy must disclose " + provider);
+  }
+  for (const provider of ["Cloudflare Workers AI", "Firecrawl", "Crossref", "arXiv"]) {
+    assert.ok(oromo.includes(provider), "Afaan Oromoo policy must disclose " + provider);
+  }
+  assert.match(english, /up to seven earlier messages/i);
+  assert.match(oromo, /torba duraa ol hin taane/i);
+  assert.match(english, /only your latest question/i);
+  assert.match(oromo, /gaaffiin dhumaa qofti/i);
+});
