@@ -202,6 +202,19 @@ for filename, required_asset in (
         errors.append(f"{filename}: missing expected accessible learning graphic")
 
 
+
+for filename in (
+    "industrial-maintenance-engineering-work-management.html",
+    "industrial-safety-risk-assessment-permit-to-work.html",
+):
+    path = ROOT / filename
+    if path.exists():
+        source = path.read_text(encoding="utf-8")
+        if not re.search(r'<svg\\b[^>]*role=["\\']img["\\'][^>]*aria-labelledby=', source, re.I):
+            errors.append(f"{filename}: missing an accessible labelled engineering diagram")
+        if not re.search(r'<title\\b', source, re.I) or not re.search(r'<desc\\b', source, re.I):
+            errors.append(f"{filename}: diagram needs both an SVG title and description")
+
 ethics_path = ROOT / "professional-engineering-practice-ethics-standards.html"
 if ethics_path.exists():
     ethics_source = ethics_path.read_text(encoding="utf-8")
