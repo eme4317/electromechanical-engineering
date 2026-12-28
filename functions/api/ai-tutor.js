@@ -161,14 +161,17 @@ export async function onRequestPost({ request, env }) {
   }
   const visitorIp = request.headers.get("cf-connecting-ip");
   const hashSecret = env.AI_TUTOR_IP_HASH_SECRET;
-  if (!visitorIp || typeof hashSecret !== "string" || hashSecret.length < 32) {
+  const hashSecretBytes = typeof hashSecret === "string"
+    ? new TextEncoder().encode(hashSecret)
+    : null;
+  if (!visitorIp || !hashSecretBytes || hashSecretBytes.byteLength < 32) {
     return reply({ error: "Visitor verification is temporarily unavailable." }, 503);
   }
   let visitorKey;
   try {
     const hmacKey = await crypto.subtle.importKey(
       "raw",
-      new TextEncoder().encode(hashSecret),
+      hashSecretBytes,
       { name: "HMAC", hash: "SHA-256" },
       false,
       ["sign"]
