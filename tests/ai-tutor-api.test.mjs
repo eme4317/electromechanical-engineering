@@ -145,7 +145,7 @@ test("rejects an oversized streamed body even without a declared content length"
   });
   const request = new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+    headers: { Origin: previewOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
     body,
     duplex: "half"
   });
@@ -181,7 +181,7 @@ test("rejects malformed JSON and invalid UTF-8 without invoking the model", asyn
   const invalidUtf8 = await onRequestPost({
     request: new Request(origin + "/api/ai-tutor", {
       method: "POST",
-      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      headers: { Origin: previewOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
       body,
       duplex: "half"
     }),
@@ -292,7 +292,7 @@ test("does not call inference if Cloudflare visitor IP is unavailable", async ()
   let calls = 0;
   const request = new Request(origin + "/api/ai-tutor", {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/json" },
+    headers: { Origin: previewOrigin, "Content-Type": "application/json" },
     body: JSON.stringify({ messages: [{ role: "user", content: "Explain voltage." }] })
   });
   const response = await onRequestPost({ request, env: enabledEnv(async () => { calls++; }) });
