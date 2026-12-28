@@ -1,0 +1,79 @@
+import { chromium } from "playwright";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173";
+const cases = [
+  { path: "industrial-maintenance-engineering-work-management.html", type: "maintenance", expected: ["85.0%", "60.0%"] },
+  { path: "reliability-engineering-fmea-root-cause-analysis.html", type: "reliability", expected: ["81.87%", "99.01%"] },
+  { path: "industrial-condition-monitoring-predictive-maintenance.html", type: "condition", expected: ["24.500 Hz", "49.000 Hz"] },
+  { path: "industrial-asset-management-lifecycle-engineering.html", type: "asset", expected: ["35300.00"] },
+  { path: "industrial-safety-risk-assessment-permit-to-work.html", type: "safety", expected: ["20", "10"] },
+  { path: "engineering-research-methodology-experimental-design.html", type: "research", expected: ["10.1000", "0.1581"] },
+  { path: "engineering-innovation-product-development.html", type: "product", expected: ["Option A: 44", "Option B: 44"] },
+  { path: "advanced-electromechanical-research-capstone.html", type: "capstone", expected: ["75.0%"] },
+];
+
+const failures = [];
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.on("pageerror", error => failures.push("Browser JavaScript error: " + error.message));
+
+  for (const item of cases) {
+    const response = await page.goto(base + "/" + item.path, { waitUntil: "domcontentloaded" });
+    if (!response || !response.ok()) {
+      failures.push(item.path + ": page did not load");
+      continue;
+    }
+
+    const english = page.locator('.curriculum-english [data-calculator="' + item.type + '"]');
+    if (await english.count() !== 1) {
+      failures.push(item.path + ": expected one English " + item.type + " calculator");
+      continue;
+    }
+
+    await english.locator("[data-calc-run]").click();
+    const result = await english.locator("[data-calc-output]").innerText();
+    for (const expected of item.expected) {
+      if (!result.includes(expected)) failures.push(item.path + ": missing expected result " + expected + " in " + result);
+    }
+
+    await page.locator("[data-curriculum-language-toggle]").click();
+    if (await page.locator("html").getAttribute("lang") !== "om") {
+      failures.push(item.path + ": language toggle did not switch to Afaan Oromoo");
+    }
+    const oromo = page.locator('.curriculum-om [data-calculator="' + item.type + '"]');
+    if (await oromo.count() !== 1 || !(await oromo.isVisible())) {
+      failures.push(item.path + ": Afaan Oromoo calculator is missing or hidden");
+    } else {
+      await oromo.locator("[data-calc-run]").click();
+      const omResult = await oromo.locator("[data-calc-output]").innerText();
+      if (!omResult || omResult.includes("Results will appear")) failures.push(item.path + ": Afaan Oromoo calculator did not produce a result");
+    }
+
+    await page.locator("[data-curriculum-language-toggle]").click();
+    if (await page.locator("html").getAttribute("lang") !== "en") {
+      failures.push(item.path + ": language toggle did not return to English");
+    }
+
+    for (const width of [360, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await page.evaluate(() => ({
+        width: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth
+      }));
+      if (dimensions.documentWidth > dimensions.width + 2) {
+        failures.push(item.path + ": horizontal overflow at " + width + "px");
+      }
+    }
+  }
+
+  if (failures.length) {
+    console.error("Curriculum calculator checks failed:");
+    failures.forEach(failure => console.error(" - " + failure));
+    process.exitCode = 1;
+  } else {
+    console.log("Curriculum calculator checks passed: eight calculators, bilingual execution and four viewport widths per page.");
+  }
+} finally {
+  await browser.close();
+}
