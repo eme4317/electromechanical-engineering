@@ -201,6 +201,15 @@ for filename, required_asset in (
     if path.exists() and required_asset not in path.read_text(encoding="utf-8"):
         errors.append(f"{filename}: missing expected accessible learning graphic")
 
+
+ethics_path = ROOT / "professional-engineering-practice-ethics-standards.html"
+if ethics_path.exists():
+    ethics_source = ethics_path.read_text(encoding="utf-8")
+    if "ISO 9001:2026" not in ethics_source or "https://www.iso.org/standard/9001" not in ethics_source:
+        errors.append("Professional practice lesson must link to the current ISO 9001:2026 edition")
+    if "https://www.iso.org/standard/62085.html" in ethics_source:
+        errors.append("Professional practice lesson still links to withdrawn ISO 9001:2015")
+
 if errors:
     print("EME curriculum audit failed:")
     for error in errors:
