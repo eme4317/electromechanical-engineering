@@ -65,7 +65,7 @@
         <label for="question" id="questionLabel" data-en="Your engineering question" data-om="Gaaffii injinariingii kee">Your engineering question</label>
         <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
         <div class="composer-row">
-          <p class="hint" id="privacyHint">When you press Send, your question and recent chat messages go to the AI service. If external research is enabled, your latest question is also sent to a web-search provider. Do not enter personal or sensitive information.</p>
+          <p class="hint" id="privacyHint">When you press Send, your question and recent chat messages go to Cloudflare Workers AI. If external research is enabled, your latest question is also sent to Firecrawl, Crossref and arXiv to retrieve public web and scholarly information. Do not enter personal or sensitive information.</p>
           <button id="sendButton" type="submit">Send</button>
         </div>
       </form>
@@ -92,7 +92,7 @@
           home:"← Gara EME deebi'i",language:"English",status:"Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.",
           welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
           label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
-          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara tajaajila AI ergu. Yoo qorannoon alaa hojii irra jiraate, gaaffiin kee inni dhumaa gara tajaajila barbaacha marsariitiis ni ergama. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
+          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara Cloudflare Workers AI ergu. Yoo qorannoon alaa hojii irra jiraate, gaaffiin kee inni dhumaa odeeffannoo marsariitii fi qorannoo uummataaf banaa argachuuf gara Firecrawl, Crossref fi arXiv ni ergama. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
           send:"Ergi",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
           you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
         }
