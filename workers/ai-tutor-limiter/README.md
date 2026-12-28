@@ -64,6 +64,8 @@ Inference requires `AI_TUTOR_ENABLED=true` plus the appropriate environment-spec
 ## Behavior, cost limits, and operational boundaries
 
 - Fixed window: 5 accepted requests per 60 seconds per visitor IP pseudonym.
+- AI Gateway currently has a separate fixed limit of 5 requests per 60 seconds, uniformly applied to all requests through that gateway. This is a shared gateway-wide throttle, not a per-visitor limit, and may throttle all learners collectively.
+- A request-count limit is not a dollar spending cap. Verify an actual AI Gateway spend-limit policy and account-level Workers/Durable Objects spend safeguards before authorizing inference.
 - Shared code-level inference reservation ceiling: 100 per UTC month.
 - NAT/shared networks share a visitor quota; mobile carrier IP changes can affect continuity.
 - The monthly ceiling is not a guaranteed spending cap or an account billing lock. Provider failures still consume a reservation by design.
