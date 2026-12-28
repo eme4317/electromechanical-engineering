@@ -268,12 +268,12 @@ footer a {
   <section class="hero">
     <div class="en">
       <h1>Privacy Policy</h1>
-      <p>How we handle information when you visit our website.</p><p><small>Last reviewed: 27 December 2026</small></p>
+      <p>How we handle information when you visit our website.</p><p><small>Last reviewed: 28 December 2026</small></p>
     </div>
 
     <div class="om" hidden>
       <h1>Imaammata Iccitii</h1>
-      <p>Yeroo marsariitii keenya daawwattan odeeffannoo akkamitti akka qabnu.</p><p><small>Guyyaa dhuma irratti ilaalame: 27 Mudde 2026</small></p>
+      <p>Yeroo marsariitii keenya daawwattan odeeffannoo akkamitti akka qabnu.</p><p><small>Guyyaa dhuma irratti ilaalame: 28 Mudde 2026</small></p>
     </div>
   </section>
 
@@ -380,13 +380,21 @@ footer a {
     <section class="content">
       <h2>5. AI Tutor and External Research</h2>
       <p>
-        When the EME AI Tutor's external research feature is enabled, the
-        latest question you submit may be sent to EME's AI service and to
-        Firecrawl, an external web-search and page-retrieval provider, to find
-        relevant public web information. Only the latest question is sent to
-        the search provider; your earlier chat messages are not sent to it.
-        Relevant page excerpts may be processed by the AI service to prepare
-        an answer, and source links are shown with the response.
+        Whenever you submit a message to the EME AI Tutor, your current
+        question and up to seven earlier messages from the current conversation
+        may be sent to Cloudflare Workers AI through EME's AI service to
+        generate a response. The Tutor page keeps recent chat temporarily in
+        page memory while you use it; it does not save the conversation in
+        browser storage or an EME learner account. The usage limiter stores
+        request counters, not message content.
+      </p>
+      <p>
+        If the optional external research feature is enabled, only your latest
+        question is also sent to Firecrawl (web search and page retrieval),
+        Crossref (scholarly publication metadata) and arXiv (preprint search
+        and abstract metadata). Earlier chat messages are not sent to those
+        research providers. Relevant web excerpts and scholarly metadata may
+        be passed to Cloudflare Workers AI as context for the answer.
       </p>
       <p>
         Do not submit personal, confidential or sensitive information,
@@ -394,8 +402,8 @@ footer a {
         External websites and AI-generated explanations may be inaccurate.
         Review the cited sources and verify safety-critical engineering
         information with authoritative references and qualified instructors.
-        Firecrawl and Cloudflare process requests under their own service
-        terms and privacy policies.
+        Cloudflare, Firecrawl, Crossref and arXiv process requests under their
+        respective service terms and privacy policies.
       </p>
     </section>
 
@@ -492,15 +500,15 @@ footer a {
         qindeessuu danda'u.
       </p>
       <p>
-        Amma checkout ykn karaa kaffaltii hin jiru; EME marsariitii kanaan
-        ykn account dhuunfaatiin kaffaltii hin fudhatu. EME gara fuulduraatti
-        oomisha barnootaa kaffaltii qabu ykn miseensummaa seeraan dhiyeessuu
-        yoo danda'e, akkasumas dhaabbanni kaffaltii mijataan account isaa yoo
-        raggaasise, checkout jalqabuu dura maqaan dhaabbatichaa fi imaammanni
-        iccitii isaa as irratti ni ibsama. EME lakkoofsa kaardii, PIN, jecha
-        icciitii ykn koodii yeroo tokkoof chat irratti akka ergitan hin gaafatu.
-        Odeeffannoon kaffaltii gara fuulduraa karaa checkout dhaabbatichaa
-        isa sirrii qofaan galchamuu qaba.
+        EME oomisha, gatii ETB sirrii fi haala ajajaa maamilaa waliin erga
+        mirkaneessee booda linkii kaffaltii QR CBE'n keessummeeffamu ajaja
+        murtaa'eef kennuu danda'a. Kaffaltiin tajaajila CBE isa ofii irratti
+        raawwatama; maamiltoonni imaammata iccitii fi haala kaffaltii CBE
+        achitti ilaaluu qabu. EME lakkoofsa kaardii, PIN, jecha icciitii ykn
+        koodii yeroo tokkoof hin walitti qabu; odeeffannoo kana chat irratti
+        akka ergitanis hin gaafatu. EME seensa kennuu dura kaffaltii CBE
+        waliin harkaan mirkaneessa. Odeeffannoo kaffaltii qofa karaa CBE isa
+        sirrii ta'een galchaa.
       </p>
     </section>
 
@@ -561,22 +569,31 @@ footer a {
     <section class="content">
       <h2>5. Gargaaraa AI fi Qorannoo Alaa</h2>
       <p>
-        Yeroo amala qorannoo alaa Gargaaraa AI EME hojii irra oolu, gaaffiin
-        isin dhiyeessitan inni dhumaa tajaajila AI EME fi Firecrawl, tajaajila
-        alaa barbaacha marsariitii fi fuula dubbisuu, bira ergamee odeeffannoo
-        ummataaf banaa ta'e barbaaduu danda'a. Gaaffiin dhumaa qofa gara
-        tajaajila barbaachaatti ergama; ergaawwan haasawaa duraanii hin ergaman.
-        Kutaan fuula barbaachisaa ta'e deebii qopheessuuf tajaajila AI'n
-        qoratamuu danda'a; hidhaan madda deebii waliin ni mul'ata.
+        Yeroo ergaa tokko Gargaaraa AI EMEtti ergitan, gaaffiin ammaa fi
+        ergaawwan haasawaa torba duraa ol hin taane deebii qopheessuuf karaa
+        tajaajila AI EME gara Cloudflare Workers AItti ergamuu danda'u.
+        Fuulli Tutor ergaawwan haasawaa yeroo itti fayyadamtan qofa yaadannoo
+        fuula biraawzaraa keessatti yeroo muraasaaf tursa; browser storage ykn
+        account barataa EME keessatti hin kuusu. Kuusaan daangaa fayyadamaa
+        lakkoofsa gaaffii qofa tursa; qabiyyee ergaa hin kuusu.
+      </p>
+      <p>
+        Amalli qorannoo alaa filannoo yoo hojii irra oole, gaaffiin dhumaa
+        qofti Firecrawl (barbaacha marsariitii fi fuula dubbisuu), Crossref
+        (odeeffannoo maxxansa qorannoo) fi arXiv (barbaacha qorannoo
+        dursee-maxxanfamee fi cuunfaa isaa) bira ergama. Ergaawwan haasawaa
+        duraanii gara tajaajiloota qorannoo kanaatti hin ergaman. Kutaan
+        marsariitii fi odeeffannoon qorannoo argaman deebii qopheessuuf
+        Cloudflare Workers AItti akka odeeffannoo deeggarsaatti darbuu danda'u.
       </p>
       <p>
         Odeeffannoo dhuunfaa, iccitii, jecha darbii, furtuu seensaa ykn
         odeeffannoo baankii Gargaaraa AItti hin galchinaa. Marsariitiiwwan alaa
         fi ibsi AI dogoggora qabaachuu danda'u. Maddoota eeraman ilaalaa;
         odeeffannoo nageenya injinariingii irratti murteessaa ta'e madda
-        aangoo qabu fi barsiisota gahumsa qabaniin mirkaneessaa. Firecrawl fi
-        Cloudflare gaaffiiwwan imaammata tajaajilaa fi iccitii isaanii jalatti
-        qindeessu.
+        aangoo qabu fi barsiisota gahumsa qabaniin mirkaneessaa. Cloudflare,
+        Firecrawl, Crossref fi arXiv gaaffiiwwan imaammata tajaajilaa fi
+        iccitii isaanii jalatti qindeessu.
       </p>
     </section>
 
