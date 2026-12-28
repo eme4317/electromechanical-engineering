@@ -18,14 +18,4 @@
       "new_sqlite_classes": ["VisitorRateLimiter"]
     }
   ],
-  "previews": {
-    "durable_objects": {
-      "bindings": [
-        {
-          "name": "VISITOR_LIMITER",
-          "class_name": "VisitorRateLimiter"
-        }
-      ]
-    }
-  }
 }
