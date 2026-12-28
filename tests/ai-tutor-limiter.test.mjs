@@ -164,6 +164,20 @@ test("alarm removes expired visitor counter state", async () => {
   });
 });
 
+test("alarm preserves malformed visitor state instead of silently resetting the rate limit", async () => {
+  const { limiter, values } = makeLimiter();
+  const malformed = { window: 1, count: "corrupted" };
+  values.set("rate", structuredClone(malformed));
+
+  await withTime(180_000, async () => {
+    await limiter.alarm();
+    assert.deepEqual(values.get("rate"), malformed);
+    const response = await check(limiter);
+    assert.equal(response.status, 503);
+    assert.deepEqual(values.get("rate"), malformed);
+  });
+});
+
 test("a stale cleanup alarm preserves a newer window counter and its five-request limit", async () => {
   const { limiter, values } = makeLimiter();
   await withTime(60_000, async () => {
