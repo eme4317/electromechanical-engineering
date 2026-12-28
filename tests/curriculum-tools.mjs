@@ -53,6 +53,11 @@ try {
       }
     }
 
+    await page.locator("[data-curriculum-language-toggle]").click();
+    if (await page.locator("html").getAttribute("lang") !== "en") {
+      failures.push(item.path + ": language toggle did not return to English");
+    }
+
     if (item.type === "maintenance") {
       await english.locator('[data-field="scheduled"]').fill("0");
       await english.locator("[data-calc-run]").click();
@@ -66,11 +71,6 @@ try {
       if (!(await english.locator("[data-calc-output]").innerText()).includes("Enter at least two finite numeric measurements")) {
         failures.push(item.path + ": calculator accepted an empty measurement field");
       }
-    }
-
-    await page.locator("[data-curriculum-language-toggle]").click();
-    if (await page.locator("html").getAttribute("lang") !== "en") {
-      failures.push(item.path + ": language toggle did not return to English");
     }
 
     for (const width of [360, 390, 768, 1280]) {
