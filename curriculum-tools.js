@@ -80,7 +80,60 @@
     var panel=button.closest("[data-calculator]");
     if(panel)calculate(panel);
   });
+  function renderVibrationLab(panel){
+    var rpmInput=panel.querySelector("[data-vibration-rpm]");
+    var rateInput=panel.querySelector("[data-vibration-rate]");
+    var summary=panel.querySelector("[data-vibration-summary]");
+    var wave=panel.querySelector("[data-vibration-waveform]");
+    var spectrum=panel.querySelector("[data-vibration-spectrum]");
+    var om=!!panel.closest(".curriculum-om");
+    var rpm=Number(rpmInput.value),fs=Number(rateInput.value),N=512,f1=rpm/60,f2=2*f1,nyquist=fs/2;
+    if(!Number.isFinite(rpm)||rpm<=0||rpm>100000){
+      summary.textContent=om?"RPM 1 hanga 100000 gidduutti galchi.":"Enter an RPM value from 1 to 100000.";
+      wave.replaceChildren();spectrum.replaceChildren();return;
+    }
+    if(!Number.isFinite(fs)||fs<=0||f2>=nyquist){
+      summary.textContent=om?"2× frequency Nyquist (sample rate/2) keessaa ol jira. Sample rate olkaasi.":"The 2× component is at or above Nyquist (sample rate/2). Choose a higher sample rate.";
+      wave.replaceChildren();spectrum.replaceChildren();return;
+    }
+    var samples=[],windowSum=0;
+    for(var i=0;i<N;i++){
+      var w=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+      samples.push({t:i/fs,y:(Math.sin(2*Math.PI*f1*i/fs)+0.35*Math.sin(2*Math.PI*f2*i/fs))*w,w:w});
+      windowSum+=w;
+    }
+    var bins=[];
+    for(var k=0;k<=N/2;k++){
+      var re=0,im=0;
+      for(var n=0;n<N;n++){
+        var angle=2*Math.PI*k*n/N;
+        re+=samples[n].y*Math.cos(angle);im-=samples[n].y*Math.sin(angle);
+      }
+      var mag=Math.hypot(re,im)/windowSum*(k===0||k===N/2?1:2);
+      bins.push({f:k*fs/N,a:mag});
+    }
+    function plotSvg(points,kind,maxX,maxY,label){
+      var W=640,H=190,L=42,R=12,T=12,B=30,pw=W-L-R,ph=H-T-B;
+      var path=points.map(function(p,i){return (i?"L":"M")+(L+p.x/maxX*pw).toFixed(2)+" "+(T+ph-(p.y/maxY)*ph).toFixed(2);}).join(" ");
+      var axes='<path d="M'+L+' '+T+'V'+(T+ph)+'H'+(L+pw)+'" fill="none" stroke="#557080" stroke-width="1.5"/>';
+      var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+axes+'<path d="'+path+'" fill="none" stroke="#087b83" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="'+L+'" y="'+(H-7)+'" font-size="11" fill="currentColor">0</text><text x="'+(L+pw)+'" y="'+(H-7)+'" text-anchor="end" font-size="11" fill="currentColor">'+maxX.toFixed(1)+'</text><text x="8" y="15" font-size="11" fill="currentColor">'+kind+'</text></svg>';
+      return svg;
+    }
+    var maxAmp=Math.max.apply(null,samples.map(function(p){return Math.abs(p.y);}))||1;
+    wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,maxAmp*1.08,"Synthetic vibration waveform in time domain");
+    var maxMag=Math.max.apply(null,bins.map(function(p){return p.a;}))||1;
+    var bars=bins.map(function(p){return {x:p.f,y:p.a};});
+    spectrum.innerHTML=plotSvg(bars,"Magnitude",nyquist,maxMag*1.12,"One-sided FFT magnitude spectrum of synthetic vibration signal");
+    var resolution=fs/N;
+    summary.textContent=(om?"1× = ":"1× = ")+f1.toFixed(2)+" Hz · 2× = "+f2.toFixed(2)+" Hz · "+(om?"Nyquist = ":"Nyquist = ")+nyquist.toFixed(1)+" Hz · Δf = "+resolution.toFixed(3)+" Hz · "+N+" samples ("+(N/fs).toFixed(2)+" s).";
+  }
+  document.addEventListener("click",function(event){
+    var button=event.target.closest("[data-vibration-run]");
+    if(!button)return;
+    var panel=button.closest("[data-vibration-lab]");
+    if(panel)renderVibrationLab(panel);
+  });
   var style=document.createElement("style");
-  style.textContent=".eme-calc{margin:20px 0;padding:18px;border:1px solid #cbdce5;border-radius:14px;background:#f7fafc}.eme-calc h3{margin-top:0}.eme-calc .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.eme-calc label{display:block;font-weight:650;font-size:.95rem}.eme-calc input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #91a9b8;border-radius:8px;background:white;color:#102d45;font:inherit}.eme-calc button{margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#087b83;color:white;font-weight:700;cursor:pointer}.eme-calc [data-calc-output]{min-height:1.5em;font-weight:700;margin-bottom:0}.eme-calc small{display:block;margin-top:8px;color:#405765}@media(max-width:600px){.eme-calc{padding:14px}}";
+  style.textContent=".vibration-lab{margin:22px 0;padding:18px;border:1px solid #cbdce5;border-radius:14px;background:#fff}.vibration-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.vibration-lab label{display:block;font-weight:650}.vibration-lab input,.vibration-lab select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #91a9b8;border-radius:8px;background:white;color:#102d45;font:inherit}.vibration-lab button{margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#087b83;color:white;font-weight:700;cursor:pointer}.vibration-lab [data-vibration-summary]{font-weight:700}.vibration-plot{margin:12px 0;padding:10px;border:1px solid #d8e4e9;border-radius:9px;overflow:hidden}.vibration-plot h4{margin:0 0 6px}.vibration-plot svg{display:block;width:100%;height:auto;max-height:220px}.vibration-note{font-size:.92rem}.eme-calc{margin:20px 0;padding:18px;border:1px solid #cbdce5;border-radius:14px;background:#f7fafc}.eme-calc h3{margin-top:0}.eme-calc .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.eme-calc label{display:block;font-weight:650;font-size:.95rem}.eme-calc input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #91a9b8;border-radius:8px;background:white;color:#102d45;font:inherit}.eme-calc button{margin-top:14px;padding:10px 16px;border:0;border-radius:8px;background:#087b83;color:white;font-weight:700;cursor:pointer}.eme-calc [data-calc-output]{min-height:1.5em;font-weight:700;margin-bottom:0}.eme-calc small{display:block;margin-top:8px;color:#405765}@media(max-width:600px){.eme-calc{padding:14px}}";
   document.head.appendChild(style);
 })();
