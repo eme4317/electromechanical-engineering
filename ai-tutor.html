@@ -152,7 +152,9 @@
         const reply=document.createElement("div");reply.className="message assistant";reply.textContent=lang==="en"?"Connecting to the tutor…":"Gargaaraa waliin wal qunnamaa jira…";$("messages").append(reply);
         $("messages").scrollTop=$("messages").scrollHeight;
         try{
-          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-8)})});
+          const recentMessages=history.slice(-8);
+          if(recentMessages[0]?.role!=="user")recentMessages.shift();
+          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:recentMessages})});
           const data=await response.json();
           if(!response.ok)throw new Error(data.error||copy[lang].error);
           if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
