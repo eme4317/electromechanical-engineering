@@ -73,10 +73,10 @@ try {
         }
         await lab.locator("[data-vibration-rpm]").fill("0");
         await lab.locator("[data-vibration-run]").click();
-        if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("positive RPM")) {
+        if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("RPM value from 1 to 100000")) {
           failures.push(item.path + ": vibration lab accepted zero RPM");
         }
-        await lab.locator("[data-vibration-rpm]").fill("1470");
+        await lab.locator("[data-vibration-rpm]").fill("2000");
         await lab.locator("[data-vibration-rate]").selectOption("128");
         await lab.locator("[data-vibration-run]").click();
         if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("Nyquist")) {
