@@ -23,25 +23,25 @@
       if([scheduled,completed,planned,total].some(Number.isNaN)||scheduled<=0||total<=0||completed<0||planned<0||completed>scheduled||planned>total){
         result=om?"Galmee sirrii galchi: scheduled fi total > 0; completed ≤ scheduled; planned ≤ total.":"Enter valid values: scheduled and total > 0; completed ≤ scheduled; planned ≤ total.";
       }else{
-        result=(om?"Schedule compliance: ":"Schedule compliance: ")+(completed/scheduled*100).toFixed(1)+"% · "+(om?"Planned-work ratio: ":"Planned-work ratio: ")+(planned/total*100).toFixed(1)+"%.";
+        result=(om?"Sagantaa irratti xumurame: ":"Schedule compliance: ")+(completed/scheduled*100).toFixed(1)+"% · "+(om?"Hojii karoorfame keessaa qooda: ":"Planned-work ratio: ")+(planned/total*100).toFixed(1)+"%.";
       }
     }else if(type==="reliability"){
       var mtbf=v("mtbf"),mttr=v("mttr"),mission=v("mission");
       if([mtbf,mttr,mission].some(Number.isNaN)||mtbf<=0||mttr<0||mission<0){
         result=om?"MTBF > 0; MTTR fi mission time ≥ 0 galchi.":"Enter MTBF > 0; MTTR and mission time ≥ 0.";
       }else{
-        result="R(t) = "+(Math.exp(-mission/mtbf)*100).toFixed(2)+"% · "+(om?"Availability tilmaamaa: ":"Steady-state availability: ")+(mtbf/(mtbf+mttr)*100).toFixed(2)+"%.";
+        result="R(t) = "+(Math.exp(-mission/mtbf)*100).toFixed(2)+"% · "+(om?"Availability yeroo dhaabbataa: ":"Steady-state availability: ")+(mtbf/(mtbf+mttr)*100).toFixed(2)+"%.";
       }
     }else if(type==="condition"){
       var rpm=v("rpm");
       if(Number.isNaN(rpm)||rpm<=0)result=om?"RPM positive ta'e galchi.":"Enter a positive RPM value.";
-      else result=(om?"1× running frequency: ":"1× running frequency: ")+(rpm/60).toFixed(3)+" Hz · 2×: "+(rpm/30).toFixed(3)+" Hz.";
+      else result=(om?"Saffisa naanna'uu 1×: ":"1× running frequency: ")+(rpm/60).toFixed(3)+" Hz · 2×: "+(rpm/30).toFixed(3)+" Hz.";
     }else if(type==="asset"){
       var capex=v("capex"),energy=v("energy"),maint=v("maint"),years=v("years"),residual=v("residual");
       if([capex,energy,maint,years,residual].some(Number.isNaN)||[capex,energy,maint,residual].some(x=>x<0)||years<=0){
         result=om?"Gatii hundi ≥ 0; waggaa > 0 galchi.":"Enter non-negative costs and a study period greater than zero.";
       }else{
-        result=(om?"Total cost (undiscounted): ":"Undiscounted total cost of ownership: ")+(capex+years*(energy+maint)-residual).toFixed(2)+" · "+(om?"Gatii maallaqaa galchiteen.":"in the currency units entered.");
+        result=(om?"Baasi waliigalaa (discount malee): ":"Undiscounted total cost of ownership: ")+(capex+years*(energy+maint)-residual).toFixed(2)+" · "+(om?"Gatii maallaqaa galchiteen.":"in the currency units entered.");
       }
     }else if(type==="safety"){
       var l=v("likelihood"),s=v("severity"),rl=v("residual-likelihood"),rs=v("residual-severity");
@@ -56,7 +56,7 @@
       else{
         var mean=arr.reduce(function(a,b){return a+b;},0)/arr.length;
         var variance=arr.reduce(function(a,b){return a+Math.pow(b-mean,2);},0)/(arr.length-1);
-        result="n = "+arr.length+" · "+(om?"Mean: ":"Mean: ")+mean.toFixed(4)+" · "+(om?"Sample SD: ":"Sample SD: ")+Math.sqrt(variance).toFixed(4);
+        result="n = "+arr.length+" · "+(om?"Giddugaleessa: ":"Mean: ")+mean.toFixed(4)+" · "+(om?"SD sample: ":"Sample SD: ")+Math.sqrt(variance).toFixed(4);
       }
     }else if(type==="product"){
       var weights=[v("w1"),v("w2"),v("w3")],a=[v("a1"),v("a2"),v("a3")],b=[v("b1"),v("b2"),v("b3")];
@@ -64,13 +64,13 @@
         result=om?"Weight fi score hunda 1 hanga 5 guutuu ta'uu qabu.":"Enter whole-number weights and scores from 1 to 5.";
       }else{
         var sa=weights.reduce(function(t,w,i){return t+w*a[i];},0),sb=weights.reduce(function(t,w,i){return t+w*b[i];},0);
-        result="Option A: "+sa+" · Option B: "+sb+" · "+(om?"Qabxii qofa; risk fi requirement dabalataan ilaali.":"Scores only: also review risks, requirements and evidence.");
+        result=(om?"Filannoo A: ":"Option A: ")+sa+" · "+(om?"Filannoo B: ":"Option B: ")+sb+" · "+(om?"Qabxii qofa; risk fi requirement dabalataan ilaali.":"Scores only: also review risks, requirements and evidence.");
       }
     }else if(type==="capstone"){
       var required=v("required"),verified=v("verified");
       if([required,verified].some(Number.isNaN)||!Number.isInteger(required)||!Number.isInteger(verified)||required<=0||verified<0||verified>required){
         result=om?"Requirement guutuu > 0; verified 0 hanga guutuu galchi.":"Enter whole-number requirements > 0 and verified from 0 to total.";
-      }else result=(om?"Coverage: ":"Verified requirement coverage: ")+(verified/required*100).toFixed(1)+"% ("+verified+"/"+required+").";
+      }else result=(om?"Uwwisa requirement mirkanaa'e: ":"Verified requirement coverage: ")+(verified/required*100).toFixed(1)+"% ("+verified+"/"+required+").";
     }
     output(panel,result);
   }
