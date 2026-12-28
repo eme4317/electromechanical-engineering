@@ -7,31 +7,33 @@ const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 3_000;
 const MAX_OUTPUT_TOKENS = 450;
 
+const ALLOWED_PREVIEW_BRANCH = "feature/step-4-learning-progress";
+
 function allowedOriginFor(env) {
   const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
-  if (branch && branch !== "main") {
-    const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
-    try {
-      const parsed = new URL(deploymentUrl);
-      if (parsed.protocol === "https:" &&
-          parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
-          parsed.origin === deploymentUrl) {
-        return parsed.origin;
-      }
-    } catch {
-      // A Preview without a valid Cloudflare deployment URL must fail closed.
+  // Preview bindings are shared by every Preview branch in a Pages project.
+  // Restrict the Tutor to its reviewed Step 4 branch; deny main and all other branches.
+  if (branch !== ALLOWED_PREVIEW_BRANCH) return null;
+
+  const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
+  try {
+    const parsed = new URL(deploymentUrl);
+    if (parsed.protocol === "https:" &&
+        parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
+        parsed.origin === deploymentUrl) {
+      return parsed.origin;
     }
-    return null;
+  } catch {
+    // A Preview without a valid Cloudflare deployment URL must fail closed.
   }
-  return SITE_ORIGIN;
+  return null;
 }
 
 function environmentEnabled(env) {
-  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
-  const environmentFlag = branch === "main"
-    ? env?.AI_TUTOR_PRODUCTION_ENABLED
-    : env?.AI_TUTOR_PREVIEW_ENABLED;
-  return env?.AI_TUTOR_ENABLED === "true" && environmentFlag === "true";
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
+  return branch === ALLOWED_PREVIEW_BRANCH &&
+    env?.AI_TUTOR_ENABLED === "true" &&
+    env?.AI_TUTOR_PREVIEW_ENABLED === "true";
 }
 
 function json(data, status, origin = SITE_ORIGIN) {
