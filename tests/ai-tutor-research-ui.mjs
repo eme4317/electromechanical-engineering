@@ -38,6 +38,16 @@ try {
   });
   });
   await page.goto(base + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
+  const englishPrivacy = await page.locator("#privacyHint").innerText();
+  for (const provider of ["Firecrawl", "Crossref", "arXiv"]) {
+    if (!englishPrivacy.includes(provider)) failures.push("English Tutor privacy hint must disclose " + provider);
+  }
+  await page.locator("#languageButton").click();
+  const oromoPrivacy = await page.locator("#privacyHint").innerText();
+  for (const provider of ["Firecrawl", "Crossref", "arXiv"]) {
+    if (!oromoPrivacy.includes(provider)) failures.push("Afaan Oromoo Tutor privacy hint must disclose " + provider);
+  }
+  await page.locator("#languageButton").click();
   await page.locator("#question").fill("Explain vibration-based motor fault diagnosis.");
   await page.locator("#sendButton").click();
   await page.locator(".research-sources").waitFor({ state: "visible", timeout: 5000 });
