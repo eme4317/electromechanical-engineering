@@ -2,11 +2,18 @@ import { chromium } from "playwright";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const failures = [];
+const capturedMessages = [];
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on("pageerror", error => failures.push("Browser error: " + error.message));
-  await page.route("**/api/ai-tutor", route => route.fulfill({
+  await page.route("**/api/ai-tutor", route => {
+    try {
+      capturedMessages.push(JSON.parse(route.request().postData() || "{}").messages);
+    } catch {
+      capturedMessages.push(null);
+    }
+    return route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify({
@@ -28,7 +35,8 @@ try {
         }
       ]
     })
-  }));
+  });
+  });
   await page.goto(base + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
   await page.locator("#question").fill("Explain vibration-based motor fault diagnosis.");
   await page.locator("#sendButton").click();
@@ -48,6 +56,29 @@ try {
   if (rendered.links[0]?.href !== "https://doi.org/10.1234/motor-study") failures.push("Research reference URL changed unexpectedly.");
   if (!rendered.links[0]?.rel.includes("noopener") || !rendered.links[0]?.rel.includes("noreferrer")) failures.push("External source links must use noopener noreferrer.");
   if (rendered.links[0]?.target !== "_blank") failures.push("Research references should open separately.");
+
+  // Exercise enough turns to cross the eight-message rolling-history boundary.
+  for (let turn = 2; turn <= 5; turn++) {
+    await page.locator("#question").fill("Follow-up engineering question " + turn + ".");
+    await page.locator("#sendButton").click();
+    await page.waitForFunction(
+      expected => document.querySelectorAll(".research-sources").length === expected,
+      turn
+    );
+  }
+  if (capturedMessages.length !== 5) failures.push("The chat did not send all five follow-up requests.");
+  for (const [index, messages] of capturedMessages.entries()) {
+    if (!Array.isArray(messages) || messages.length < 1 || messages.length > 8) {
+      failures.push("Turn " + (index + 1) + " sent an invalid message count.");
+      continue;
+    }
+    if (messages[0]?.role !== "user" || messages[messages.length - 1]?.role !== "user") {
+      failures.push("Turn " + (index + 1) + " must start and end with a user message.");
+    }
+    if (messages.some((message, i) => message?.role !== (i % 2 === 0 ? "user" : "assistant"))) {
+      failures.push("Turn " + (index + 1) + " sent non-alternating chat history.");
+    }
+  }
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
