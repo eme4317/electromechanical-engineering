@@ -554,3 +554,42 @@ test("research provider failure does not falsely claim a web search or block the
   assert.match(captured[0].content, /No external research records were retrieved/);
   assert.equal(captured.some((message) => message.content.includes("External scholarly research records")), false);
 });
+
+
+test("enforces the HMAC secret minimum by UTF-8 byte length", async () => {
+  let inferenceCalls = 0;
+  let limiterCalls = 0;
+  const limiter = {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => {
+      limiterCalls++;
+      return Response.json({ allowed: true });
+    } })
+  };
+
+  const tooShortEnv = enabledEnv(async () => {
+    inferenceCalls++;
+    return { response: "This must not run." };
+  }, limiter);
+  tooShortEnv.AI_TUTOR_IP_HASH_SECRET = "é".repeat(15); // 30 UTF-8 bytes.
+  const tooShort = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: tooShortEnv
+  });
+  assert.equal(tooShort.status, 503);
+  assert.equal(limiterCalls, 0);
+  assert.equal(inferenceCalls, 0);
+
+  const validEnv = enabledEnv(async () => {
+    inferenceCalls++;
+    return { response: "Voltage is electrical potential difference." };
+  }, limiter);
+  validEnv.AI_TUTOR_IP_HASH_SECRET = "é".repeat(16); // 32 UTF-8 bytes, 16 UTF-16 code units.
+  const valid = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: validEnv
+  });
+  assert.equal(valid.status, 200);
+  assert.equal(limiterCalls, 2, "visitor and monthly budget limits must both be checked");
+  assert.equal(inferenceCalls, 1);
+});
