@@ -20,7 +20,7 @@
     var result="";
     if(type==="maintenance"){
       var scheduled=v("scheduled"),completed=v("completed"),planned=v("planned"),total=v("total");
-      if([scheduled,completed,planned,total].some(Number.isNaN)||scheduled<=0||total<=0||completed<0||planned<0||completed>scheduled||planned>total){
+      if([scheduled,completed,planned,total].some(Number.isNaN)||scheduled<=0||total<=0||completed<0||planned<0||completed>scheduled||planned>total||!Number.isInteger(scheduled)||!Number.isInteger(completed)){
         result=om?"Galmee sirrii galchi: scheduled fi total > 0; completed ≤ scheduled; planned ≤ total.":"Enter valid values: scheduled and total > 0; completed ≤ scheduled; planned ≤ total.";
       }else{
         result=(om?"Sagantaa irratti xumurame: ":"Schedule compliance: ")+(completed/scheduled*100).toFixed(1)+"% · "+(om?"Hojii karoorfame keessaa qooda: ":"Planned-work ratio: ")+(planned/total*100).toFixed(1)+"%.";
@@ -51,7 +51,7 @@
         result=(om?"Risk score jalqabaa: ":"Initial risk score: ")+(l*s)+" · "+(om?"Risk score hafaa: ":"Residual risk score: ")+(rl*rs)+". "+(om?"Matrix site hojii irra jiru hordofi.":"Interpret using the approved site risk matrix; scores alone do not authorise work.");
       }
     }else if(type==="research"){
-      var raw=n("values"),arr=raw.split(",").map(function(x){return Number(x.trim());});
+      var raw=n("values"),arr=raw.split(",").map(function(x){return x.trim()===""?NaN:Number(x.trim());});
       if(!raw||arr.length<2||arr.some(function(x){return !Number.isFinite(x);}))result=om?"Safartuu lakkoofsaa lamaa ol comma'n addaan baasi.":"Enter at least two finite numeric measurements separated by commas.";
       else{
         var mean=arr.reduce(function(a,b){return a+b;},0)/arr.length;
