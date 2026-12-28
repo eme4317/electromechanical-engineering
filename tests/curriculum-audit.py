@@ -195,7 +195,7 @@ for filename in LEVEL7_LESSONS + LEVEL8_LESSONS:
 
 for filename, required_asset in (
     ("industrial-condition-monitoring-predictive-maintenance.html", "images/maintenance-condition-monitoring.svg"),
-    ("engineering-research-methodology-experimental-design.html", '<svg viewBox="0 0 960 180"'),
+    ("engineering-research-methodology-experimental-design.html", '<svg viewBox="0 0 960 260"'),
 ):
     path = ROOT / filename
     if path.exists() and required_asset not in path.read_text(encoding="utf-8"):
