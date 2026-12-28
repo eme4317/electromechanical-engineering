@@ -1,6 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { VisitorRateLimiter } from "../workers/ai-tutor-limiter/src/index.js";
+
+const productionWorkerConfig = JSON.parse(await readFile(
+  new URL("../workers/ai-tutor-limiter/wrangler.jsonc", import.meta.url),
+  "utf8"
+));
+const previewWorkerConfig = JSON.parse(await readFile(
+  new URL("../workers/ai-tutor-limiter/wrangler.preview.jsonc", import.meta.url),
+  "utf8"
+));
+
+test("Pages Preview and Production use distinct SQLite limiter Worker configurations", () => {
+  assert.equal(productionWorkerConfig.name, "eme-ai-tutor-limiter");
+  assert.equal(previewWorkerConfig.name, "eme-ai-tutor-limiter-preview");
+  assert.notEqual(productionWorkerConfig.name, previewWorkerConfig.name);
+  assert.equal(productionWorkerConfig.workers_dev, false);
+  assert.equal(previewWorkerConfig.workers_dev, false);
+  assert.equal(productionWorkerConfig.main, previewWorkerConfig.main);
+  assert.equal(productionWorkerConfig.durable_objects.bindings[0].class_name, "VisitorRateLimiter");
+  assert.equal(previewWorkerConfig.durable_objects.bindings[0].class_name, "VisitorRateLimiter");
+  assert.ok(productionWorkerConfig.migrations.some(migration =>
+    migration.new_sqlite_classes?.includes("VisitorRateLimiter")
+  ));
+  assert.ok(previewWorkerConfig.migrations.some(migration =>
+    migration.new_sqlite_classes?.includes("VisitorRateLimiter")
+  ));
+  assert.equal(Object.hasOwn(productionWorkerConfig, "previews"), false);
+  assert.equal(Object.hasOwn(previewWorkerConfig, "previews"), false);
+});
 
 function makeLimiter() {
   const values = new Map();
