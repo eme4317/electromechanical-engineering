@@ -244,7 +244,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
  groupedCards.forEach(card=>{const target=library.querySelector('[data-collection="'+card.dataset.discipline+'"] .grid');if(target)target.append(card)});
  sourceSections.forEach(section=>{section.hidden=true});
  const toolbar=document.querySelector('.discipline-tools');if(toolbar)toolbar.insertAdjacentElement('afterend',library);
- const help=document.createElement('p');help.className='group-note';help.innerHTML='<strong>Need a topic?</strong> <a href="contact.html">Ask EME to add a learning resource / Barnoota haaraa gaafadhu</a>.';
+ const help=document.createElement('p');help.className='group-note';help.innerHTML='<strong class="en">Need a topic?</strong><strong class="om" hidden>Mata duree barbaaddaa?</strong> <a href="contact.html"><span class="en">Ask EME to add a learning resource</span><span class="om" hidden>EME irraa madda barnootaa haaraa gaafadhu</span></a>.';
  library.insertAdjacentElement('afterend',help);
 
  function filter(){
@@ -260,7 +260,7 @@ footer{background:#071729;color:#dce6ee;padding:22px 0}footer a{color:var(--mint
   });
   count.textContent=lang==='en'?(q||active!=='all'?n+' matching resources':'Showing all '+n+' resources'):(q||active!=='all'?'Maddaalee walsiman: '+n:'Maddaalee hunda: '+n);
  }
- function setLanguage(next){lang=next;try{localStorage.setItem('eme-language',next)}catch(error){}document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.querySelectorAll('[data-discipline-label]').forEach(label=>{const pair=names[label.parentElement.dataset.discipline];label.textContent=pair[next==='en'?0:1]});document.documentElement.lang=next;toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
+ function setLanguage(next){lang=next;try{localStorage.setItem('eme-language',next)}catch(error){}document.querySelectorAll('.en').forEach(e=>e.hidden=next!=='en');document.querySelectorAll('.om').forEach(e=>e.hidden=next!=='om');document.querySelectorAll('[data-discipline-label]').forEach(label=>{const pair=names[label.parentElement.dataset.discipline];label.textContent=pair[next==='en'?0:1]});input.placeholder=next==='en'?'Search: motors, bearings, PLC, pumps…':'Barbaadi: mootora, bearing, PLC, paampii…';input.setAttribute('aria-label',next==='en'?'Search all learning resources':'Maddaalee barnootaa hunda barbaadi');document.documentElement.lang=next;document.title=next==='en'?'EME Learning Library | Tutorials, Notes & Practice':'Kuusaa Barnootaa EME | Barnootaa fi Shaakala';toggle.textContent=next==='en'?'Afaan Oromoo':'English';filter()}
  filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.disciplineFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filter()}));
  input.addEventListener('input',filter);
  clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
