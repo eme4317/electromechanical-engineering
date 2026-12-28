@@ -13,8 +13,8 @@ const allowedLimiter = {
   get: () => ({ fetch: async () => Response.json({ allowed: true }) })
 };
 const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
-const enabledEnv = (run, limiter = allowedLimiter, environment = "production") => ({
-  CF_PAGES_BRANCH: environment === "preview" ? "security/ai-tutor-visitor-limiter" : "main",
+const enabledEnv = (run, limiter = allowedLimiter, environment = "preview") => ({
+  CF_PAGES_BRANCH: environment === "preview" ? "feature/step-4-learning-progress" : "main",
   CF_PAGES_URL: previewOrigin,
   AI_TUTOR_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
@@ -25,7 +25,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   AI: { run }
 });
 
-function makeRequest(body, requestOrigin = origin) {
+function makeRequest(body, requestOrigin = previewOrigin) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
     headers: { Origin: requestOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
@@ -33,7 +33,7 @@ function makeRequest(body, requestOrigin = origin) {
   });
 }
 
-function makeRawRequest(raw, headers = {}, requestOrigin = origin) {
+function makeRawRequest(raw, headers = {}, requestOrigin = previewOrigin) {
   return new Request(origin + "/api/ai-tutor", {
     method: "POST",
     headers: { Origin: requestOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
@@ -41,11 +41,17 @@ function makeRawRequest(raw, headers = {}, requestOrigin = origin) {
   });
 }
 
-test("AI Tutor stays disabled unless the enable flag and protected gateway are configured", async () => {
+test("AI Tutor stays disabled unless the Preview enable flag and protected gateway are configured", async () => {
   let calls = 0;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
-    env: { AI: { run: async () => { calls++; return { response: "unsafe test" }; } } }
+    env: {
+      CF_PAGES_BRANCH: "feature/step-4-learning-progress",
+      CF_PAGES_URL: previewOrigin,
+      AI_TUTOR_ENABLED: "false",
+      AI_TUTOR_PREVIEW_ENABLED: "true",
+      AI: { run: async () => { calls++; return { response: "unsafe test" }; } }
+    }
   });
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
@@ -62,23 +68,44 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
   assert.equal(calls, 0);
 });
 
-test("preflight permits the exact production origin or current Preview deployment URL", async () => {
-  const allowedProduction = await onRequestOptions({
+test("preflight permits only the exact approved Step 4 Preview deployment", async () => {
+  const deniedProduction = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: origin } }),
-    env: {}
+    env: { CF_PAGES_BRANCH: "main" }
   });
   const allowedPreview = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
-    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/step-4-learning-progress", CF_PAGES_URL: previewOrigin }
   });
   const denied = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: "https://example.com" } }),
-    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/step-4-learning-progress", CF_PAGES_URL: previewOrigin }
   });
-  assert.equal(allowedProduction.status, 204);
+  assert.equal(deniedProduction.status, 403);
   assert.equal(allowedPreview.status, 204);
   assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
   assert.equal(denied.status, 403);
+});
+
+test("denies Production and every non-approved Preview branch even when all enable flags are true", async () => {
+  let calls = 0;
+  for (const [branch, requestOrigin] of [
+    ["main", origin],
+    ["feature/another-preview", previewOrigin],
+    ["security/ai-tutor-visitor-limiter", previewOrigin]
+  ]) {
+    const response = await onRequestPost({
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, requestOrigin),
+      env: {
+        ...enabledEnv(async () => { calls++; }),
+        CF_PAGES_BRANCH: branch,
+        AI_TUTOR_PRODUCTION_ENABLED: "true",
+        AI_TUTOR_PREVIEW_ENABLED: "true"
+      }
+    });
+    assert.equal(response.status, 403, branch + " must be denied");
+  }
+  assert.equal(calls, 0);
 });
 
 test("Preview inference uses only its exact current deployment origin", async () => {
@@ -384,7 +411,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     } })
   };
   const env = {
-    CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter",
+    CF_PAGES_BRANCH: "feature/step-4-learning-progress",
     CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
