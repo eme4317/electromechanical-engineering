@@ -154,6 +154,53 @@ else:
     if "Technical report and presentation" not in standard_text:
         errors.append("Subject standard is missing its technical reporting component")
 
+
+# Level 7 and Level 8 detailed lessons need practical resources, not only text.
+LEVEL7_LESSONS = [
+    "industrial-maintenance-engineering-work-management.html",
+    "reliability-engineering-fmea-root-cause-analysis.html",
+    "industrial-condition-monitoring-predictive-maintenance.html",
+    "industrial-asset-management-lifecycle-engineering.html",
+    "industrial-safety-risk-assessment-permit-to-work.html",
+]
+LEVEL8_LESSONS = [
+    "level-8-research-professional-practice.html",
+    "engineering-research-methodology-experimental-design.html",
+    "engineering-innovation-product-development.html",
+    "professional-engineering-practice-ethics-standards.html",
+    "advanced-electromechanical-research-capstone.html",
+]
+CALCULATOR_LESSONS = set(LEVEL7_LESSONS + [
+    "engineering-research-methodology-experimental-design.html",
+    "engineering-innovation-product-development.html",
+    "advanced-electromechanical-research-capstone.html",
+])
+for filename in LEVEL7_LESSONS + LEVEL8_LESSONS:
+    path = ROOT / filename
+    if not path.exists():
+        errors.append(f"Missing Level 7/8 detailed lesson: {filename}")
+        continue
+    source, _, visible = parse_page(path)
+    if 'class="curriculum-om"' not in source:
+        errors.append(f"{filename}: missing separate Afaan Oromoo lesson content")
+    if len(re.findall(r'<a\\b[^>]*href="https?://', source, re.I)) < 2:
+        errors.append(f"{filename}: needs at least two external technical learning references")
+    if not re.search(r"laboratory|laaboraatorii|practical|studio|capstone", visible, re.I):
+        errors.append(f"{filename}: missing a practical laboratory, studio or capstone activity")
+    if filename in CALCULATOR_LESSONS:
+        if source.count("data-calculator=") != 2:
+            errors.append(f"{filename}: expected English and Afaan Oromoo interactive calculators")
+        if "curriculum-tools.js" not in source:
+            errors.append(f"{filename}: shared calculator script is not loaded")
+
+for filename, required_asset in (
+    ("industrial-condition-monitoring-predictive-maintenance.html", "images/maintenance-condition-monitoring.svg"),
+    ("engineering-research-methodology-experimental-design.html", '<svg viewBox="0 0 960 180"'),
+):
+    path = ROOT / filename
+    if path.exists() and required_asset not in path.read_text(encoding="utf-8"):
+        errors.append(f"{filename}: missing expected accessible learning graphic")
+
 if errors:
     print("EME curriculum audit failed:")
     for error in errors:
