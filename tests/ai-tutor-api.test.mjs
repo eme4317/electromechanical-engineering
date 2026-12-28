@@ -68,8 +68,8 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
   assert.equal(calls, 0);
 });
 
-test("preflight permits only the exact approved Step 4 Preview deployment", async () => {
-  const deniedProduction = await onRequestOptions({
+test("preflight permits only the exact Production and approved Step 4 Preview origins", async () => {
+  const allowedProduction = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: origin } }),
     env: { CF_PAGES_BRANCH: "main" }
   });
@@ -77,25 +77,57 @@ test("preflight permits only the exact approved Step 4 Preview deployment", asyn
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
     env: { CF_PAGES_BRANCH: "feature/step-4-learning-progress", CF_PAGES_URL: previewOrigin }
   });
+  const wrongProductionOrigin = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: previewOrigin } }),
+    env: { CF_PAGES_BRANCH: "main" }
+  });
   const denied = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: "https://example.com" } }),
     env: { CF_PAGES_BRANCH: "feature/step-4-learning-progress", CF_PAGES_URL: previewOrigin }
   });
-  assert.equal(deniedProduction.status, 403);
+  assert.equal(allowedProduction.status, 204);
+  assert.equal(allowedProduction.headers.get("access-control-allow-origin"), origin);
   assert.equal(allowedPreview.status, 204);
   assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
+  assert.equal(wrongProductionOrigin.status, 403);
   assert.equal(denied.status, 403);
 });
 
-test("denies Production and every non-approved Preview branch even when all enable flags are true", async () => {
+test("Production inference requires the main branch, master enable flag, and exact Production origin", async () => {
   let calls = 0;
-  for (const [branch, requestOrigin] of [
-    ["main", origin],
-    ["feature/another-preview", previewOrigin],
-    ["security/ai-tutor-visitor-limiter", previewOrigin]
-  ]) {
+  const productionEnv = enabledEnv(async () => {
+    calls++;
+    return { response: "Voltage is electric potential difference." };
+  }, allowedLimiter, "production");
+
+  const disabled = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
+    env: { ...productionEnv, AI_TUTOR_PRODUCTION_ENABLED: "false" }
+  });
+  assert.equal(disabled.status, 503);
+  assert.equal(calls, 0);
+
+  const wrongOrigin = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
+    env: productionEnv
+  });
+  assert.equal(wrongOrigin.status, 403);
+  assert.equal(calls, 0);
+
+  const enabled = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
+    env: productionEnv
+  });
+  assert.equal(enabled.status, 200);
+  assert.equal(enabled.headers.get("access-control-allow-origin"), origin);
+  assert.equal(calls, 1);
+});
+
+test("denies every non-approved Preview branch even when all enable flags are true", async () => {
+  let calls = 0;
+  for (const branch of ["feature/another-preview", "security/ai-tutor-visitor-limiter"]) {
     const response = await onRequestPost({
-      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, requestOrigin),
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
       env: {
         ...enabledEnv(async () => { calls++; }),
         CF_PAGES_BRANCH: branch,
