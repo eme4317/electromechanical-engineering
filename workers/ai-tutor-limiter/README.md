@@ -1,35 +1,67 @@
-# EME AI Tutor visitor limiter
+# EME AI Tutor Durable Object limiter
 
-A private Durable Object namespace for the Pages Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP pseudonym per 60 seconds and a shared ceiling of 100 model-inference reservations per UTC calendar month across all visitors. The global budget uses the fixed Durable Object name `eme-ai-tutor-global-monthly-budget-v1`; visitor objects use HMAC-SHA-256 pseudonyms. The raw IP is never stored.
+This Worker provides the Durable Object class used by the Pages AI Tutor Function. It enforces a fixed-window limit of 5 accepted requests per visitor IP pseudonym per 60 seconds and a shared ceiling of 100 model-inference reservations per UTC calendar month. The global budget uses the fixed Durable Object name `eme-ai-tutor-global-monthly-budget-v1`; visitor objects use HMAC-SHA-256 pseudonyms. The raw IP is never stored.
 
-## Deploy
+The Worker class is SQLite-backed. Request-path counter updates use the synchronous `ctx.storage.kv` API so each read/validate/update sequence completes atomically without holding a global event lock across asynchronous storage operations. Invalid or future-dated stored state fails closed and is not silently reset.
+
+## Separate Production and Preview Workers
+
+**Never bind Pages Preview to the Production Durable Object namespace.** A Pages Preview environment must use a separately deployed Worker and therefore a separate Durable Object namespace.
+
+| Environment | Wrangler config | Worker name | Pages binding |
+|---|---|---|---|
+| Production | `wrangler.jsonc` | `eme-ai-tutor-limiter` | `AI_TUTOR_LIMITER` → `VisitorRateLimiter` from the Production Worker |
+| Preview | `wrangler.preview.jsonc` | `eme-ai-tutor-limiter-preview` | `AI_TUTOR_LIMITER` → `VisitorRateLimiter` from the Preview Worker |
+
+The two Wrangler configurations declare independent SQLite-backed Durable Object classes. Do not replace the Preview binding with the Production Worker, even temporarily. A Worker Preview deployment is not a substitute for the dedicated Pages Preview Worker binding.
+
+## Deploy commands — do not run as part of routine Preview setup
 
 From this directory, with Wrangler authenticated to the EME Cloudflare account:
 
+Preview Worker only:
+
 ```sh
-npx wrangler deploy
+npx wrangler deploy --config wrangler.preview.jsonc
 ```
 
-The Worker has `workers_dev = false`; it does not expose a public workers.dev URL. Its Durable Object namespace is then available to bind to the Pages project.
+Production Worker — separate release only, requiring explicit Production authorization:
 
-## Bind to Pages
+```sh
+npx wrangler deploy --config wrangler.jsonc
+```
 
-In Cloudflare Dashboard → Workers & Pages → Pages → `electromechanical-engineering` → Settings → Bindings → Add → Durable Object:
+Do not deploy the Production configuration while preparing or testing Preview. The Preview Worker must be deployed and its distinct namespace ID verified before the Pages Preview binding is configured.
 
-- Variable name: `AI_TUTOR_LIMITER`
-- Durable Object namespace: `VisitorRateLimiter` from Worker `eme-ai-tutor-limiter`
-- Configure it for Production (and Preview if desired).
+## Bind each Pages environment separately
 
-The Pages Function derives the exact origin separately for each deployment: Production accepts only `https://electromechanical-engineering.pages.dev`; a Preview accepts only its Cloudflare-injected `CF_PAGES_URL` (validated as an HTTPS URL on this project's `*.electromechanical-engineering.pages.dev` host). No shared origin variable is needed. Inference also has two explicit gates: the global `AI_TUTOR_ENABLED=true` switch plus `AI_TUTOR_PREVIEW_ENABLED=true` for Preview, or `AI_TUTOR_PRODUCTION_ENABLED=true` for Production. Keep both environment-specific flags unset until each release is separately approved.
+In Cloudflare Dashboard → Workers & Pages → Pages → `electromechanical-engineering` → Settings → Bindings → Durable Object:
 
-Add a Pages secret named `AI_TUTOR_IP_HASH_SECRET` containing at least 32 bytes of randomly generated secret material. Generate it with a trusted password manager; never commit it to Git or paste it into source code. Configure it for the same environments as the binding. Redeploy Pages after adding the binding and secret. Do not set `AI_TUTOR_ENABLED=true`, `AI_TUTOR_PREVIEW_ENABLED=true`, or `AI_TUTOR_PRODUCTION_ENABLED=true` as part of this setup. The API deliberately fails closed if the binding or secret is missing. Rotating this secret changes visitor identifiers and resets their rate-limit identity.
+- **Production environment only:** variable name `AI_TUTOR_LIMITER`; select class `VisitorRateLimiter` from Worker `eme-ai-tutor-limiter`.
+- **Preview environment only:** variable name `AI_TUTOR_LIMITER`; select class `VisitorRateLimiter` from Worker `eme-ai-tutor-limiter-preview`.
 
-## Behavior and limitations
+After configuration, independently verify the namespace IDs. They must be different. Do not use a single shared binding for both environments.
 
-- Fixed window: 5 accepted requests per 60 seconds, per Cloudflare visitor IP.
-- NAT/shared networks share a quota; mobile carrier IP changes can affect continuity.
-- The shared monthly ceiling is a code-level inference cap, not a guaranteed global spending cap or an account billing lock. It limits successful inference reservations to 100 per UTC month; provider failures still consume a reservation by design.
-- The limiter Durable Object is called before inference and can itself incur usage. Durable Object storage and requests have free allowances but can exceed free quotas; do not enable billing or upgrade. Keep the AI Tutor disabled unless the account's no-charge behavior is verified.
-- The monthly ceiling does not cap static Pages requests, Durable Object requests made while checking the ceiling, or other Cloudflare products. Account-level billing verification and usage monitoring remain mandatory.
-- Structurally invalid requests are rejected before they consume quota. Valid requests are counted by the Durable Object before inference; rate-limited requests never reach Workers AI.
-- No raw IP, prompt, or conversation content is stored in the Durable Object. The HMAC secret is held as a Pages secret, not in source control.
+The Pages Function derives the exact origin separately for each deployment: Production accepts only `https://electromechanical-engineering.pages.dev`; a Preview accepts only its Cloudflare-injected `CF_PAGES_URL`, validated as an HTTPS URL on this project's `*.electromechanical-engineering.pages.dev` host.
+
+## Pages secrets and activation gates
+
+The Pages Function—not the limiter Worker—uses `AI_TUTOR_IP_HASH_SECRET`. Configure it as a Pages secret in each environment, using separate randomly generated values for Preview and Production so visitor pseudonyms cannot be correlated across environments. Keep secret values out of Git, chat, screenshots, and source code.
+
+Inference requires `AI_TUTOR_ENABLED=true` plus the appropriate environment-specific flag:
+
+- Preview: `AI_TUTOR_PREVIEW_ENABLED=true`
+- Production: `AI_TUTOR_PRODUCTION_ENABLED=true`
+
+**Keep all three flags unset or false during setup and testing.** Do not enable inference as part of deploying the Preview Worker, creating bindings, or setting secrets. The API deliberately fails closed when required protections are missing. No AI inference test is authorized by this setup guide.
+
+## Behavior, cost limits, and operational boundaries
+
+- Fixed window: 5 accepted requests per 60 seconds per visitor IP pseudonym.
+- Shared code-level inference reservation ceiling: 100 per UTC month.
+- NAT/shared networks share a visitor quota; mobile carrier IP changes can affect continuity.
+- The monthly ceiling is not a guaranteed spending cap or an account billing lock. Provider failures still consume a reservation by design.
+- Limiter Durable Object requests and storage can themselves incur usage. Free-tier allowances are finite; do not upgrade or enable paid billing. Verify account usage and no-charge behavior before any inference authorization.
+- The monthly ceiling does not cap static Pages requests, Durable Object requests used to check the ceiling, or other Cloudflare products.
+- Structurally invalid requests are rejected before quota consumption. Valid requests reserve visitor and monthly quota before inference; rejected requests do not reach Workers AI.
+- No raw IP, prompt, or conversation content is stored in the Durable Object.
