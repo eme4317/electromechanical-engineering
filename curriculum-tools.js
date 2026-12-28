@@ -123,7 +123,7 @@
     wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,-maxAmp*1.08,maxAmp*1.08,"Synthetic vibration waveform in time domain");
     var maxMag=Math.max.apply(null,bins.map(function(p){return p.a;}))||1;
     var bars=bins.map(function(p){return {x:p.f,y:p.a};});
-    spectrum.innerHTML=plotSvg(bars,"Magnitude",nyquist,maxMag*1.12,"One-sided FFT magnitude spectrum of synthetic vibration signal");
+    spectrum.innerHTML=plotSvg(bars,"Magnitude",nyquist,0,maxMag*1.12,"One-sided FFT magnitude spectrum of synthetic vibration signal");
     var resolution=fs/N;
     summary.textContent=(om?"1× = ":"1× = ")+f1.toFixed(2)+" Hz · 2× = "+f2.toFixed(2)+" Hz · "+(om?"Nyquist = ":"Nyquist = ")+nyquist.toFixed(1)+" Hz · Δf = "+resolution.toFixed(3)+" Hz · "+N+" samples ("+(N/fs).toFixed(2)+" s).";
   }
