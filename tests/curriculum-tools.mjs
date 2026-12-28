@@ -53,6 +53,21 @@ try {
       }
     }
 
+    if (item.type === "maintenance") {
+      await english.locator('[data-field="scheduled"]').fill("0");
+      await english.locator("[data-calc-run]").click();
+      if (!(await english.locator("[data-calc-output]").innerText()).includes("Enter valid values")) {
+        failures.push(item.path + ": calculator accepted a zero scheduled-work count");
+      }
+    }
+    if (item.type === "research") {
+      await english.locator('[data-field="values"]').fill("10.1, 10.2,");
+      await english.locator("[data-calc-run]").click();
+      if (!(await english.locator("[data-calc-output]").innerText()).includes("Enter at least two finite numeric measurements")) {
+        failures.push(item.path + ": calculator accepted an empty measurement field");
+      }
+    }
+
     await page.locator("[data-curriculum-language-toggle]").click();
     if (await page.locator("html").getAttribute("lang") !== "en") {
       failures.push(item.path + ": language toggle did not return to English");
