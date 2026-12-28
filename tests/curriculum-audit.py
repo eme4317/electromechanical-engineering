@@ -183,7 +183,7 @@ for filename in LEVEL7_LESSONS + LEVEL8_LESSONS:
     source, _, visible = parse_page(path)
     if 'class="curriculum-om"' not in source:
         errors.append(f"{filename}: missing separate Afaan Oromoo lesson content")
-    if len(re.findall(r'<a\\b[^>]*href="https?://', source, re.I)) < 2:
+    if len(re.findall(r'<a\b[^>]*href="https?://', source, re.I)) < 2:
         errors.append(f"{filename}: needs at least two external technical learning references")
     if not re.search(r"laboratory|laaboraatorii|practical|studio|capstone", visible, re.I):
         errors.append(f"{filename}: missing a practical laboratory, studio or capstone activity")
