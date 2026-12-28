@@ -53,7 +53,6 @@ export class VisitorRateLimiter {
 
     // This class is explicitly SQLite-backed. Its synchronous KV operations
     // execute atomically without yielding the Durable Object event loop.
-    // Do not wrap normal requests in blockConcurrencyWhile().
     const storage = this.ctx.storage.kv;
     const now = Date.now();
     const currentWindow = Math.floor(now / WINDOW_MS);
