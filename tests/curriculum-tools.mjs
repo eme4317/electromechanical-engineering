@@ -59,7 +59,7 @@ try {
     }
 
     if (item.type === "condition") {
-      const lab = page.locator("[data-vibration-lab]");
+      const lab = page.locator(".curriculum-english [data-vibration-lab]");
       if (await lab.count() !== 1) failures.push(item.path + ": expected one synthetic vibration lab");
       else {
         await lab.locator("[data-vibration-run]").click();
