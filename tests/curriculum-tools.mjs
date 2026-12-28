@@ -2,14 +2,14 @@ import { chromium } from "playwright";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const cases = [
-  { path: "industrial-maintenance-engineering-work-management.html", type: "maintenance", expected: ["85.0%", "60.0%"] },
-  { path: "reliability-engineering-fmea-root-cause-analysis.html", type: "reliability", expected: ["81.87%", "99.01%"] },
-  { path: "industrial-condition-monitoring-predictive-maintenance.html", type: "condition", expected: ["24.500 Hz", "49.000 Hz"] },
-  { path: "industrial-asset-management-lifecycle-engineering.html", type: "asset", expected: ["35300.00"] },
-  { path: "industrial-safety-risk-assessment-permit-to-work.html", type: "safety", expected: ["20", "10"] },
-  { path: "engineering-research-methodology-experimental-design.html", type: "research", expected: ["10.1000", "0.1581"] },
-  { path: "engineering-innovation-product-development.html", type: "product", expected: ["Option A: 44", "Option B: 44"] },
-  { path: "advanced-electromechanical-research-capstone.html", type: "capstone", expected: ["75.0%"] },
+  { path: "industrial-maintenance-engineering-work-management.html", type: "maintenance", expected: ["85.0%", "60.0%"], omExpected: ["Sagantaa irratti xumurame", "Hojii karoorfame"] },
+  { path: "reliability-engineering-fmea-root-cause-analysis.html", type: "reliability", expected: ["81.87%", "99.01%"], omExpected: ["Availability yeroo dhaabbataa"] },
+  { path: "industrial-condition-monitoring-predictive-maintenance.html", type: "condition", expected: ["24.500 Hz", "49.000 Hz"], omExpected: ["Saffisa naanna"] },
+  { path: "industrial-asset-management-lifecycle-engineering.html", type: "asset", expected: ["35300.00"], omExpected: ["Baasi waliigalaa"] },
+  { path: "industrial-safety-risk-assessment-permit-to-work.html", type: "safety", expected: ["20", "10"], omExpected: ["Risk score jalqabaa", "Residual score"] },
+  { path: "engineering-research-methodology-experimental-design.html", type: "research", expected: ["10.1000", "0.1581"], omExpected: ["Giddugaleessa", "SD sample"] },
+  { path: "engineering-innovation-product-development.html", type: "product", expected: ["Option A: 44", "Option B: 44"], omExpected: ["Filannoo A: 44", "Filannoo B: 44"] },
+  { path: "advanced-electromechanical-research-capstone.html", type: "capstone", expected: ["75.0%"], omExpected: ["Uwwisa requirement mirkanaa"] },
 ];
 
 const failures = [];
@@ -48,6 +48,9 @@ try {
       await oromo.locator("[data-calc-run]").click();
       const omResult = await oromo.locator("[data-calc-output]").innerText();
       if (!omResult || omResult.includes("Results will appear")) failures.push(item.path + ": Afaan Oromoo calculator did not produce a result");
+      for (const expected of item.omExpected || []) {
+        if (!omResult.includes(expected)) failures.push(item.path + ": missing Afaan Oromoo result label " + expected + " in " + omResult);
+      }
     }
 
     await page.locator("[data-curriculum-language-toggle]").click();
