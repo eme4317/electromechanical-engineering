@@ -27,7 +27,10 @@ test("Pages Preview and Production use distinct SQLite limiter Worker configurat
   assert.ok(previewWorkerConfig.migrations.some(migration =>
     migration.new_sqlite_classes?.includes("VisitorRateLimiter")
   ));
-  assert.equal(Object.hasOwn(productionWorkerConfig, "previews"), false);
+  assert.equal(productionWorkerConfig.previews.durable_objects.bindings[0].name, "VISITOR_LIMITER");
+  assert.equal(productionWorkerConfig.previews.durable_objects.bindings[0].class_name, "VisitorRateLimiter");
+  assert.equal(Object.hasOwn(productionWorkerConfig.previews.durable_objects.bindings[0], "script_name"), false);
+  assert.equal(Object.hasOwn(productionWorkerConfig.previews.durable_objects.bindings[0], "namespace_id"), false);
   assert.equal(Object.hasOwn(previewWorkerConfig, "previews"), false);
 });
 
