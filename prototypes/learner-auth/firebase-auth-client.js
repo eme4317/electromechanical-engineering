@@ -4,7 +4,7 @@
  */
 import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-  browserSessionPersistence, createUserWithEmailAndPassword, getAuth, getIdToken,
+  browserLocalPersistence, createUserWithEmailAndPassword, getAuth, getIdToken,
   onAuthStateChanged, reload, sendEmailVerification,
   sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword,
   signInWithPopup, signOut, GoogleAuthProvider,
@@ -62,7 +62,7 @@ export async function initializeEmEAuth() {
       const existing = getApps().find((app) => app.name === APP_NAME);
       const app = existing || initializeApp(FIREBASE_CONFIG, APP_NAME);
       const auth = getAuth(app);
-      await setPersistence(auth, browserSessionPersistence);
+      await setPersistence(auth, browserLocalPersistence);
       authInstance = auth;
       return auth;
     })().catch((error) => {
