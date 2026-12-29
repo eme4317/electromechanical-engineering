@@ -21,6 +21,7 @@ const FIREBASE_CONFIG = Object.freeze({
 });
 
 let authInitialization;
+let authInstance;
 
 function authError(code, message) {
   const error = new Error(message);
@@ -36,7 +37,8 @@ const SAFE_ERROR_MESSAGES = Object.freeze({
   "auth/user-disabled": "This account is disabled. Contact EME support.",
   "auth/too-many-requests": "Too many attempts. Wait a while and try again.",
   "auth/network-request-failed": "Network connection failed. Check your connection and try again.",
-  "auth/popup-blocked": "The sign-in window was blocked. Allow redirects and try again.",
+  "auth/popup-blocked": "The sign-in window was blocked. Allow pop-ups for this site and try again.",
+  "auth/not-initialized": "EME sign-in is still loading. Wait a moment and try again.",
   "auth/operation-not-allowed": "This sign-in method is not enabled for EME.",
   "auth/unauthorized-domain": "This website domain is not authorized for EME sign-in.",
   "auth/requires-recent-login": "Sign in again before repeating this sensitive action.",
@@ -61,6 +63,7 @@ export async function initializeEmEAuth() {
       const app = existing || initializeApp(FIREBASE_CONFIG, APP_NAME);
       const auth = getAuth(app);
       await setPersistence(auth, browserSessionPersistence);
+      authInstance = auth;
       return auth;
     })().catch((error) => {
       authInitialization = undefined;
@@ -95,15 +98,19 @@ export async function signInWithEmailPassword(email, password) {
   }
 }
 
-/** Use popup sign-in because this site is hosted on Cloudflare Pages, not Firebase Hosting. */
-export async function signInWithGooglePopup() {
-  try {
-    const auth = await initializeEmEAuth();
-    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
-    return credential.user;
-  } catch (error) {
-    throw toSafeAuthError(error);
+/**
+ * Call initializeEmEAuth() during page startup before enabling the Google button.
+ * Starting signInWithPopup synchronously in the click handler preserves browser
+ * user activation, which is important on mobile browsers.
+ */
+export function signInWithGooglePopup() {
+  if (!authInstance) {
+    return Promise.reject(authError("auth/not-initialized", "EME sign-in is still loading."));
   }
+  // Do not await initialization here: popup creation must begin in the user gesture.
+  return signInWithPopup(authInstance, new GoogleAuthProvider())
+    .then((credential) => credential.user)
+    .catch((error) => { throw toSafeAuthError(error); });
 }
 
 export async function resendVerificationEmail() {
