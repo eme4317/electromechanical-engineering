@@ -213,7 +213,8 @@ jobs:
       - name: Audit eight-level engineering curriculum
         run: python tests/curriculum-audit.py
 
-      - name: Verify published Cloudflare Pages deployment
+      - name: Verify published Cloudflare Pages deployment (main branch only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           python - <<'PY'
           import concurrent.futures
