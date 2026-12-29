@@ -224,6 +224,7 @@ jobs:
           base = "https://electromechanical-engineering.pages.dev"
           markers = {
               "/electronics-engineering-foundations.html": "Fakkeenya 1 — Resistor LED daangessu",
+              "/motors-basics.html": "motorInterpretationOm",
               "/electronics-engineering-learning-path.html": "ADC resolution:",
               "/industrial-communication-networks.html": "industrial-network-architecture.svg",
               "/embedded-systems-microcontrollers.html": "embedded-system-architecture.svg",
