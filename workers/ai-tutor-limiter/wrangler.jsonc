@@ -15,7 +15,19 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["VisitorRateLimiter"]
+      "new_sqlite_classes": [
+        "VisitorRateLimiter"
+      ]
     }
-  ]
+  ],
+  "previews": {
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "VISITOR_LIMITER",
+          "class_name": "VisitorRateLimiter"
+        }
+      ]
+    }
+  }
 }
