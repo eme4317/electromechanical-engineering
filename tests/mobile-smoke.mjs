@@ -307,18 +307,29 @@ try {
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
     if (file === "industrial-condition-monitoring-predictive-maintenance.html") {
       const localizedImage = page.locator(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
-      let localizedImageLoaded = false;
-      if (await localizedImage.count() === 1 && await localizedImage.isVisible()) {
-        try {
-          await localizedImage.scrollIntoViewIfNeeded();
-          await localizedImage.evaluate(el => el.decode());
-          localizedImageLoaded = await localizedImage.evaluate(el => el.complete && el.naturalWidth > 0);
-        } catch {
-          localizedImageLoaded = false;
-        }
+      const imageResponse = await page.request.get(base + "/images/maintenance-condition-monitoring-om.svg");
+      if (!imageResponse.ok()) {
+        failures.push(file + " localized Oromo SVG returned HTTP " + imageResponse.status());
       }
-      if (!localizedImageLoaded) {
-        failures.push(file + " did not load its localized Afaan Oromoo condition-monitoring graphic after scrolling it into view");
+      let imageState = null;
+      if (await localizedImage.count() === 1 && await localizedImage.isVisible()) {
+        await localizedImage.evaluate(el => { el.loading = "eager"; });
+        await localizedImage.scrollIntoViewIfNeeded();
+        try {
+          await page.waitForFunction(() => {
+            const image = document.querySelector(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
+            return image && image.complete && image.naturalWidth > 0;
+          }, undefined, { timeout: 5000 });
+        } catch {}
+        imageState = await localizedImage.evaluate(el => ({
+          complete: el.complete,
+          naturalWidth: el.naturalWidth,
+          currentSrc: el.currentSrc,
+          loading: el.loading
+        }));
+      }
+      if (!imageState || !imageState.complete || imageState.naturalWidth < 1) {
+        failures.push(file + " localized Afaan Oromoo image did not load: " + JSON.stringify(imageState));
       }
       const runVibration = page.locator(".curriculum-om [data-vibration-run]");
       if (await runVibration.count() !== 1) failures.push(file + " Oromo vibration simulator control is missing");
