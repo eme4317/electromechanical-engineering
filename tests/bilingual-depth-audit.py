@@ -21,7 +21,7 @@ class TextAudit(HTMLParser):
             self.skip += 1
         classes = set((attrs.get("class") or "").lower().split())
         inherited = self.stack[-1][1] if self.stack else False
-        is_om = inherited or any(name == "om" or name.endswith("-om") for name in classes)
+        is_om = inherited or any(name == "om" or name.startswith("om-") or name.endswith("-om") for name in classes)
         if attrs.get("data-en"):
             self.en.append(attrs["data-en"])
         if attrs.get("data-om"):
