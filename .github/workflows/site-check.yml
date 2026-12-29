@@ -27,6 +27,7 @@ jobs:
             node --check "$file"
           done
           node --check prototypes/learner-auth/firebase-auth-client.js
+          node --check prototypes/learner-auth/test-harness.js
 
       - name: Validate EME AI Tutor Function and tests
         run: |
