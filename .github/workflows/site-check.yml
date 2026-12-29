@@ -71,6 +71,7 @@ jobs:
           node tests/assessment-history.mjs
           node tests/learning-dashboard-summary.mjs
           node tests/guided-learning-pathways.mjs
+          node tests/industrial-automation-learning-path.mjs
           node tests/practical-project-workspace.mjs
           node tests/three-phase-power-lab.mjs
           node tests/transformer-lesson.mjs
@@ -371,6 +372,7 @@ jobs:
               "/computational-fluid-dynamics-electromechanical.html": "Re≈6667",
               "/thermal-engineering-simulation-heat-transfer.html": "Biot number Bi=hLc/k",
               "/learning-system.html": "Ibsi → Fakkii → Shallaggi → Simuleessi → Hojii irra oolchi → Madaali",
+              "/industrial-automation-engineering-learning-path.html": "Industrial Automation Engineering Learning Path",
               "/advanced-electromechanical-roadmap.html": "Sadarkaa 8: Qorannoo, Kalaqa fi Hojii Ogummaa",
               "/electrical-motors-transformers-guide.html": "s=(1500−1440)/1500=0.04; slip=4%",
               "/regenerative-braking-energy-recovery.html": "Ekin=½Jω²≈0.5×0.8×157.08²≈9.87 kJ",
