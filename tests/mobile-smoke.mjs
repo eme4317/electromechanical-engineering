@@ -285,6 +285,15 @@ try {
     "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
     "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
+  const level1DiagramCounts = {
+    "level-1-engineering-foundations.html": 1,
+    "engineering-calculus-electromechanical.html": 1,
+    "linear-algebra-complex-numbers-engineering.html": 1,
+    "numerical-methods-engineering-computation.html": 1,
+    "engineering-statistics-measurement-uncertainty.html": 1,
+    "engineering-mechanics-materials-foundations.html": 2,
+    "thermodynamics-heat-transfer-foundations.html": 1
+  };
   const level7DiagramCounts = {
     "level-7-maintenance-reliability.html": 1,
     "industrial-maintenance-engineering-work-management.html": 1,
@@ -319,6 +328,22 @@ try {
       (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
        Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
+    if (Object.prototype.hasOwnProperty.call(level1DiagramCounts, file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < level1DiagramCounts[file]) failures.push(file + " Oromo accessible diagram count is below the required minimum");
+    }
+    if (file === "level-1-engineering-foundations.html") {
+      for (const href of [
+        "engineering-calculus-electromechanical.html",
+        "linear-algebra-complex-numbers-engineering.html",
+        "numerical-methods-engineering-computation.html",
+        "engineering-statistics-measurement-uncertainty.html",
+        "engineering-mechanics-materials-foundations.html",
+        "thermodynamics-heat-transfer-foundations.html"
+      ]) {
+        if (await page.locator(".curriculum-om a[href='" + href + "']").count() !== 1) failures.push(file + " Oromo section is missing lesson link " + href);
+      }
+    }
     if (Object.prototype.hasOwnProperty.call(level7DiagramCounts, file)) {
       const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
       if (await diagrams.count() < level7DiagramCounts[file]) failures.push(file + " Oromo accessible diagram count is below the required minimum");

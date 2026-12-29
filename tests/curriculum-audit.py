@@ -126,12 +126,35 @@ for filename in LEVEL1_LESSONS:
         errors.append(f"{filename}: fewer than two external learning references")
     if not re.search(r'<figure\b', source, re.I):
         errors.append(f"{filename}: missing an explanatory figure")
-    if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', source, re.I):
-        errors.append(f"{filename}: SVG illustration is missing accessible image semantics")
+    om_start = source.find('class="curriculum-om"')
+    om_source = source[om_start:] if om_start >= 0 else ""
+    minimum_om_svgs = 2 if filename == "engineering-mechanics-materials-foundations.html" else 1
+    if len(re.findall(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', om_source, re.I)) < minimum_om_svgs:
+        errors.append(f"{filename}: Afaan Oromoo section needs at least {minimum_om_svgs} accessible engineering diagrams")
+    if not re.search(r'<figure\b', om_source, re.I):
+        errors.append(f"{filename}: Afaan Oromoo section is missing its explanatory figure")
 
 level1_overview = ROOT / LEVELS[0]
 if level1_overview.exists():
     overview_source = level1_overview.read_text(encoding="utf-8")
+    level1_om_start = overview_source.find('class="curriculum-om"')
+    level1_om = overview_source[level1_om_start:] if level1_om_start >= 0 else ""
+    level1_en = overview_source[:level1_om_start] if level1_om_start >= 0 else overview_source
+    for href in LEVEL1_LESSONS:
+        if href not in level1_om:
+            errors.append(f"Level 1 overview Oromo section is missing lesson link: {href}")
+    if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', level1_om, re.I):
+        errors.append("Level 1 overview Oromo section is missing its accessible knowledge-map diagram")
+    def level1_word_count(fragment):
+        plain = re.sub(r"<[^>]+>", " ", fragment)
+        return len(re.findall(r"[A-Za-z0-9À-ž]+", plain))
+    en_words = level1_word_count(level1_en)
+    om_words = level1_word_count(level1_om)
+    if en_words and om_words / en_words < 0.45:
+        errors.append(f"Level 1 overview Oromo content is below 45% of English word volume ({om_words}/{en_words})")
+    if "detailed technical explanations, equations and exercises are currently in English" in overview_source:
+        errors.append("Level 1 overview contains an outdated statement about Oromo lesson coverage")
+
     if "detailed technical explanations, equations and exercises are currently in English" in overview_source:
         errors.append("Level 1 overview contains an outdated statement about Oromo lesson coverage")
 
