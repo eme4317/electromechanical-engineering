@@ -221,6 +221,38 @@ try {
   }
 
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const noJsPage = await noJsContext.newPage();
+  const noJsResponse = await noJsPage.goto(base + "/", { waitUntil: "domcontentloaded" });
+  if (!noJsResponse || !noJsResponse.ok()) failures.push("Homepage did not load without JavaScript");
+  if (await noJsPage.locator("#lessonGrid .lesson-card").count() !== 6 ||
+      !(await noJsPage.locator("#lessonGrid").isVisible())) {
+    failures.push("Homepage featured lessons must be present and visible in the static HTML without JavaScript");
+  }
+  await noJsContext.close();
+  const homepageLessonCards = page.locator("#lessonGrid .lesson-card");
+  if (await homepageLessonCards.count() !== 6) failures.push("Homepage must show six static featured lesson cards; found " + await homepageLessonCards.count());
+  if (!(await page.locator("#lessonGrid").isVisible()) || !(await page.locator(".search-area").isVisible()) || !(await page.locator(".topic-filters").isVisible())) {
+    failures.push("Homepage lesson cards, search and subject filters must be visible without JavaScript-generated content");
+  }
+  for (const href of ["motors-basics.html","three-phase-transformers.html","electrical-power-energy.html","pumps-compressors-fluid-systems.html","plc-conveyor-automation-design.html","bearings-guide.html"]) {
+    if (await page.locator('#lessonGrid .lesson-card a[href="' + href + '"]').count() !== 1) failures.push("Homepage featured lesson is missing or duplicated: " + href);
+  }
+  await page.locator('.topic-filter[data-filter="mechanical"]').click();
+  if (await page.locator("#lessonGrid .lesson-card:visible").count() !== 1) failures.push("Homepage Mechanical filter did not isolate the mechanical featured lesson");
+  await page.locator('.topic-filter[data-filter="all"]').click();
+  await page.locator("#lessonSearch").fill("transformer");
+  if (await page.locator("#lessonGrid .lesson-card:visible").count() !== 1 || !(await page.locator("#lessonGrid .lesson-card:visible h3").innerText()).includes("Transformers")) {
+    failures.push("Homepage lesson search did not find the transformer lesson");
+  }
+  await page.locator("#clearLessonSearch").click();
+  await page.locator("#language").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" ||
+      !(await page.locator('#lessonGrid .lesson-card a[href="motors-basics.html"]').innerText()).includes("bani")) {
+    failures.push("Homepage featured lesson cards did not translate into Afaan Oromoo");
+  }
+  await page.locator("#language").click();
+  if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Homepage featured lesson language did not return to English");
   const homepageLanguageButtons = await page.locator("header button").filter({ hasText: /Afaan Oromoo|English/i }).count();
   if (homepageLanguageButtons !== 1) failures.push("Homepage should show exactly one language switcher, found " + homepageLanguageButtons);
   await page.evaluate(() => localStorage.removeItem("eme-language"));
@@ -253,6 +285,29 @@ try {
     "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
     "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
+  const level1DiagramCounts = {
+    "level-1-engineering-foundations.html": 1,
+    "engineering-calculus-electromechanical.html": 1,
+    "linear-algebra-complex-numbers-engineering.html": 1,
+    "numerical-methods-engineering-computation.html": 1,
+    "engineering-statistics-measurement-uncertainty.html": 1,
+    "engineering-mechanics-materials-foundations.html": 2,
+    "thermodynamics-heat-transfer-foundations.html": 1
+  };
+  const level7DiagramCounts = {
+    "level-7-maintenance-reliability.html": 1,
+    "industrial-maintenance-engineering-work-management.html": 1,
+    "reliability-engineering-fmea-root-cause-analysis.html": 3,
+    "industrial-asset-management-lifecycle-engineering.html": 2,
+    "industrial-safety-risk-assessment-permit-to-work.html": 1
+  };
+  const level8VisualPages = new Set([
+    "level-8-research-professional-practice.html",
+    "engineering-research-methodology-experimental-design.html",
+    "engineering-innovation-product-development.html",
+    "professional-engineering-practice-ethics-standards.html",
+    "advanced-electromechanical-research-capstone.html"
+  ]);
   for (const file of bilingualSummaryPages) {
     await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
@@ -273,6 +328,92 @@ try {
       (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
        Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
+    if (Object.prototype.hasOwnProperty.call(level1DiagramCounts, file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < level1DiagramCounts[file]) failures.push(file + " Oromo accessible diagram count is below the required minimum");
+    }
+    if (file === "level-1-engineering-foundations.html") {
+      for (const href of [
+        "engineering-calculus-electromechanical.html",
+        "linear-algebra-complex-numbers-engineering.html",
+        "numerical-methods-engineering-computation.html",
+        "engineering-statistics-measurement-uncertainty.html",
+        "engineering-mechanics-materials-foundations.html",
+        "thermodynamics-heat-transfer-foundations.html"
+      ]) {
+        if (await page.locator(".curriculum-om a[href='" + href + "']").count() !== 1) failures.push(file + " Oromo section is missing lesson link " + href);
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(level7DiagramCounts, file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < level7DiagramCounts[file]) failures.push(file + " Oromo accessible diagram count is below the required minimum");
+    }
+    if (file === "level-7-maintenance-reliability.html") {
+      for (const href of [
+        "industrial-maintenance-engineering-work-management.html",
+        "reliability-engineering-fmea-root-cause-analysis.html",
+        "industrial-condition-monitoring-predictive-maintenance.html",
+        "industrial-asset-management-lifecycle-engineering.html",
+        "industrial-safety-risk-assessment-permit-to-work.html"
+      ]) {
+        if (await page.locator(".curriculum-om a[href='" + href + "']").count() !== 1) failures.push(file + " Oromo section is missing lesson link " + href);
+      }
+    }
+    if (level8VisualPages.has(file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < 1 || !(await diagrams.first().isVisible())) {
+        failures.push(file + " Oromo engineering learning diagram is missing or hidden");
+      }
+    }
+    if (file === "industrial-condition-monitoring-predictive-maintenance.html") {
+      const localizedImage = page.locator(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
+      const imageResponse = await page.request.get(base + "/images/maintenance-condition-monitoring-om.svg");
+      if (!imageResponse.ok()) {
+        failures.push(file + " localized Oromo SVG returned HTTP " + imageResponse.status());
+      }
+      let imageState = null;
+      if (await localizedImage.count() === 1 && await localizedImage.isVisible()) {
+        await localizedImage.evaluate(el => { el.loading = "eager"; });
+        await localizedImage.scrollIntoViewIfNeeded();
+        try {
+          await page.waitForFunction(() => {
+            const image = document.querySelector(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
+            return image && image.complete && image.naturalWidth > 0;
+          }, undefined, { timeout: 5000 });
+        } catch {}
+        imageState = await localizedImage.evaluate(el => ({
+          complete: el.complete,
+          naturalWidth: el.naturalWidth,
+          currentSrc: el.currentSrc,
+          loading: el.loading
+        }));
+      }
+      if (!imageState || !imageState.complete || imageState.naturalWidth < 1) {
+        failures.push(file + " localized Afaan Oromoo image did not load: " + JSON.stringify(imageState));
+      }
+      const runVibration = page.locator(".curriculum-om [data-vibration-run]");
+      if (await runVibration.count() !== 1) failures.push(file + " Oromo vibration simulator control is missing");
+      else {
+        await runVibration.click();
+        const waveform = page.locator(".curriculum-om [data-vibration-waveform] svg");
+        const label = await waveform.getAttribute("aria-label");
+        if (!label || !label.includes("Unwindowed")) failures.push(file + " Preview waveform is not labelled as the raw time-domain signal");
+      }
+    }
+    if (file === "reliability-engineering-fmea-root-cause-analysis.html" &&
+        await page.locator(".curriculum-om svg[role='img']").count() < 2) {
+      failures.push(file + " Oromo series/parallel diagrams are missing");
+    }
+    if (file === "industrial-asset-management-lifecycle-engineering.html") {
+      const lifecycle = page.locator(".curriculum-om svg[aria-labelledby='asset-lifecycle-om-title asset-lifecycle-om-desc']");
+      if (await lifecycle.count() !== 1 || !(await lifecycle.isVisible())) failures.push(file + " Oromo lifecycle diagram is missing or hidden");
+    }
+    if (file === "industrial-safety-risk-assessment-permit-to-work.html") {
+      const safetyOromo = await page.locator(".curriculum-om").innerText();
+      if (!safetyOromo.includes("prove–test–prove") || !safetyOromo.includes("lock dhuunfaa isaa")) {
+        failures.push(file + " Oromo LOTO guidance is missing instrument verification or personal-lock ownership");
+      }
+    }
   }
 
   const checks = [
@@ -342,10 +483,20 @@ try {
     }
   }
 
+  await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
+  const curriculumPdfLink = page.locator('a[href="curriculum.pdf"]');
+  if (await curriculumPdfLink.count() !== 1 ||
+      await curriculumPdfLink.getAttribute("target") !== "_blank" ||
+      await curriculumPdfLink.getAttribute("download") !== null) {
+    failures.push("Curriculum PDF link is missing, not set to open in a new tab, or forces a download");
+  }
   const pdfResponse = await page.request.get(base + "/curriculum.pdf");
   const pdfBytes = await pdfResponse.body();
-  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" || !(pdfResponse.headers()["content-type"] || "").includes("application/pdf")) {
-    failures.push("Curriculum PDF is missing, inaccessible or has an invalid PDF signature");
+  const pdfDisposition = pdfResponse.headers()["content-disposition"] || "";
+  if (!pdfResponse.ok() || pdfBytes.subarray(0, 5).toString() !== "%PDF-" ||
+      !(pdfResponse.headers()["content-type"] || "").includes("application/pdf") ||
+      /attachment/i.test(pdfDisposition)) {
+    failures.push("Curriculum PDF is missing, inaccessible, invalid or served as a forced attachment");
   }
 
 
@@ -572,7 +723,68 @@ try {
   if (await page.locator("#observationRows tr").count() !== 1 || !(await page.locator("#observationRows").innerText()).includes("No observations")) failures.push("Practical report observation removal or empty state failed");
   await page.locator("#resetReport").click();
   if (await page.locator("#studentName").inputValue() !== "" || await page.locator("#objective").inputValue() !== "") failures.push("Practical report reset did not clear report fields");
-  await page.locator("#languageToggle").click();
+  // Validate report-state preservation on the PR preview and after merge on Production.
+  await page.locator("#projectSelect").selectOption("dc");
+    await page.locator("#inputA").fill("18");
+    await page.locator("#inputB").fill("9");
+    await page.locator("#studentName").fill("Language preservation test");
+    await page.locator("#reportDate").fill("2026-12-01");
+    await page.locator("#objective").fill("Preserve this objective.");
+    await page.locator("#method").fill("Preserve this method.");
+    await page.locator("#observations").fill("Preserve this discussion.");
+    await page.locator("#conclusion").fill("Preserve this conclusion.");
+    await page.locator("#obsLabel").fill("Preserved trial");
+    await page.locator("#obsValue").fill("2");
+    await page.locator("#obsUnit").fill("A");
+    await page.locator("#obsNote").fill("Simulated");
+    await page.locator("#addObservation").click();
+    await page.locator("#obsLabel").fill("Pending observation");
+    await page.locator("#obsValue").fill("3");
+    await page.locator("#obsUnit").fill("A");
+    await page.locator("#obsNote").fill("Not yet submitted");
+    await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "true") failures.push("Practical report language toggle did not expose its active Afaan Oromoo state");
+    if (await page.locator("#projectSelect").inputValue() !== "dc" ||
+        await page.locator("#inputA").inputValue() !== "18" ||
+        await page.locator("#inputB").inputValue() !== "9" ||
+        await page.locator("#modelPrimary").innerText() !== "2.00 A" ||
+        await page.locator("#studentName").inputValue() !== "Language preservation test" ||
+        await page.locator("#reportDate").inputValue() !== "2026-12-01" ||
+        await page.locator("#objective").inputValue() !== "Preserve this objective." ||
+        await page.locator("#method").inputValue() !== "Preserve this method." ||
+        await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
+        await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
+        (await page.locator("#previewObservationTable").innerText()).indexOf("Preserved trial") < 0 ||
+        await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
+      failures.push("Practical report language toggle did not preserve project inputs, report fields, saved observations, pending observation inputs and calculated preview");
+    }
+    await page.locator("#languageToggle").click();
+    if (await page.locator("#languageToggle").getAttribute("aria-pressed") !== "false") failures.push("Practical report language toggle did not expose its English inactive state");
+    if (await page.locator("html").getAttribute("lang") !== "en" ||
+        await page.locator("#projectSelect").inputValue() !== "dc" ||
+        await page.locator("#inputA").inputValue() !== "18" ||
+        await page.locator("#inputB").inputValue() !== "9" ||
+        await page.locator("#modelPrimary").innerText() !== "2.00 A" ||
+        await page.locator("#studentName").inputValue() !== "Language preservation test" ||
+        await page.locator("#reportDate").inputValue() !== "2026-12-01" ||
+        await page.locator("#objective").inputValue() !== "Preserve this objective." ||
+        await page.locator("#method").inputValue() !== "Preserve this method." ||
+        await page.locator("#observations").inputValue() !== "Preserve this discussion." ||
+        await page.locator("#conclusion").inputValue() !== "Preserve this conclusion." ||
+        await page.locator("#obsLabel").inputValue() !== "Pending observation" ||
+        await page.locator("#obsValue").inputValue() !== "3" ||
+        await page.locator("#obsUnit").inputValue() !== "A" ||
+        await page.locator("#obsNote").inputValue() !== "Not yet submitted" ||
+        !(await page.locator("#previewObservationTable").innerText()).includes("Preserved trial") ||
+        await page.locator("#previewObjective").innerText() !== "Preserve this objective.") {
+      failures.push("Practical report did not preserve the complete project, report, saved-observation and pending-entry state when switching back to English");
+    }
+    await page.locator("#languageToggle").click();
+  
   if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator("h1").innerText()).includes("Pirojektoota")) failures.push("Practical project Afaan Oromoo translation failed");
   await page.reload({ waitUntil: "domcontentloaded" });
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Practical project language preference did not persist");
@@ -582,6 +794,16 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Practical project workspace has horizontal overflow at " + width + "px");
   }
+  // Freeze UTC just after midnight while the browser is still on the previous local day.
+  // This deterministically catches accidental use of toISOString().slice(0, 10).
+  const timezoneContext = await browser.newContext({ timezoneId: "Pacific/Pago_Pago" });
+  const timezonePage = await timezoneContext.newPage();
+  await timezonePage.clock.install({ time: new Date("2026-12-27T00:30:00.000Z") });
+  await timezonePage.goto(base + "/practical-projects-lab-reports.html", { waitUntil: "domcontentloaded" });
+  const expectedLocalDate = await timezonePage.evaluate(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); });
+  if (expectedLocalDate !== "2026-12-26") failures.push("Timezone regression fixture did not establish the expected previous local calendar day");
+  if (await timezonePage.locator("#reportDate").inputValue() !== "2026-12-26") failures.push("Practical report default date did not use the device local calendar date across a UTC date boundary");
+  await timezoneContext.close();
   await page.goto(base + "/learning-library.html", { waitUntil: "domcontentloaded" });
   if (await page.locator('a[href="practical-projects-lab-reports.html"]').count() !== 1) failures.push("Learning Library does not expose Practical Projects & Lab Reports exactly once");
   await page.goto(base + "/projects.html", { waitUntil: "domcontentloaded" });
@@ -681,7 +903,10 @@ try {
     failures.forEach(item => console.error(" - " + item));
     process.exitCode = 1;
   } else {
-    console.log("EME browser checks passed: 12 pages, four viewport widths, mobile navigation, bilingual curriculum and interactive models.");
+    const normalizePath = path => path.startsWith("/") ? path : "/" + path;
+    const uniquePublicPageCount = new Set(allPublicPages.map(normalizePath)).size;
+    const priorityPageCount = new Set([...paths, ...bilingualSummaryPages].map(normalizePath)).size;
+    console.log(`EME browser checks passed: ${uniquePublicPageCount} sitemap pages at 360px, ${paths.length} primary pages at four viewport widths, ${priorityPageCount} priority pages with bilingual checks, plus interactive models, navigation and PDF verification.`);
   }
 } finally {
   await browser.close();

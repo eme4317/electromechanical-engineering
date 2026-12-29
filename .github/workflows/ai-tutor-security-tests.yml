@@ -14,12 +14,16 @@ permissions:
 jobs:
   ai-tutor-tests:
     runs-on: ubuntu-latest
+    env:
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: init.defaultBranch
+      GIT_CONFIG_VALUE_0: main
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: Run AI Tutor API and limiter tests
-        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-limiter.test.mjs
+        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-research.test.mjs tests/ai-tutor-limiter.test.mjs

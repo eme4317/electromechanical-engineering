@@ -93,10 +93,32 @@ MOTOR_RUN = RUN_REQUEST</pre>
 <p class="en">Do not connect a PLC output directly to a motor unless it is specifically rated for that load. Use correctly selected protection and a motor starter or VFD interface. Isolate and verify absence of voltage before wiring. Physical commissioning must be performed by a competent person under appropriate supervision.</p>
 <p class="om" hidden>Output PLC kallattiin motoritti hin hidhiin yoo load sanaaf addatti hin madaalamne. Eegumsa sirrii fi motor starter yookaan VFD fayyadami. Wiring dura madda anniisaa addaan kuti; voltage dhabamuu mirkaneessi. Qorannoo maashinii qaamaan nama gahumsa qabuun to'annoo sirrii jalatti raawwatamuu qaba.</p>
 <div class="note"><strong>Important:</strong> This page is an educational example, not wiring instructions or a substitute for a machine risk assessment, electrical standards or manufacturer documentation.</div>
+<p class="en"><strong>Additional machine-safety requirements:</strong> The emergency-stop function, guard interlocks and other safety functions must be selected from a documented machine risk assessment and implemented with appropriately rated safety components (such as a safety relay or safety controller where required). A standard PLC program and ordinary input/output modules are not, by themselves, a safety-rated emergency-stop system. Prevent unexpected restart after power restoration or fault reset. Before maintenance or clearing a jam, isolate all hazardous energy, apply lockout/tagout and verify the safe state. Never defeat guards or safety devices.</p>
+<p class="om" hidden><strong>Ulaagaalee dabalataa nageenya maashinii:</strong> Emergency-stop, interlock eegumsaa fi hojiiwwan nageenyaa biroo madaallii balaa maashinii galmaa'e irratti hundaa'uun filatamuu; bakka barbaachisutti meeshaalee nageenyaa sadarkaa sirrii qaban (fakkeenyaaf safety relay ykn safety controller) fayyadamuun hojiirra ooluu qabu. Sagantaan PLC idilee fi input/output idilee qofti sirna emergency-stop sadarkaa nageenyaa qabu miti. Erga humni deebi'ee ykn dogoggorri reset ta'ee booda maashiniin ofumaan akka hin kaane ittisi. Suphaa ykn waan danqame baasuu dura anniisaa balaa qabu hunda addaan kuti, lockout/tagout raawwadhu, haala nageenyaa mirkaneessi. Eegumsa ykn meeshaa nageenyaa matumaa hin hambisin.</p>
 </section>
 <p><a class="btn" href="industrial-automation.html">Read Industrial Automation Tutorial</a></p>
 </main>
 <footer><div class="inner"><strong>EME | Electromechanical</strong><p>Learn · Build · Maintain</p><a href="index.html">Home</a> · <a href="contact.html">Contact</a></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.getElementById("languageBtn");
+  if (!button) return;
+  function syncLanguageButton() {
+    const isOromo = document.documentElement.lang === "om";
+    button.textContent = isOromo ? "English" : "Afaan Oromoo";
+    button.setAttribute("aria-label", isOromo ? "Switch to English" : "Switch to Afaan Oromoo");
+    button.setAttribute("aria-pressed", String(isOromo));
+  }
+  button.addEventListener("click", function () {
+    const nextLanguage = document.documentElement.lang === "om" ? "en" : "om";
+    document.documentElement.lang = nextLanguage;
+    try { localStorage.setItem("eme-language", nextLanguage); } catch (error) {}
+    syncLanguageButton();
+  });
+  syncLanguageButton();
+});
+</script>
+
 <script src="tutorial-ui.js" defer></script>
   <script src="site-footer.js" defer></script>
 </body></html>

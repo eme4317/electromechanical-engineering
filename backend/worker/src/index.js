@@ -114,19 +114,63 @@ function bearerToken(request) {
   return match ? match[1] : null;
 }
 
-async function readProfileBody(request) {
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > MAX_PROFILE_BODY_BYTES) return null;
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > MAX_PROFILE_BODY_BYTES) return null;
+async function readBoundedText(request, maxBytes) {
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null) {
+    if (!/^\d+$/.test(declaredLength)) return null;
+    if (Number(declaredLength) > maxBytes) return null;
+  }
+  if (!request.body) return null;
 
-  let body;
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
   try {
-    body = JSON.parse(raw);
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   } catch {
     return null;
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+}
+
+async function readJsonObject(request, maxBytes = MAX_PROFILE_BODY_BYTES) {
+  const contentType = request.headers.get("content-type") || "";
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) return null;
+  const raw = await readBoundedText(request, maxBytes);
+  if (raw === null) return null;
+  try {
+    const body = JSON.parse(raw);
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+async function readProfileBody(request) {
+  const body = await readJsonObject(request, MAX_PROFILE_BODY_BYTES);
+  if (!body) return null;
 
   const allowedKeys = new Set(["display_name", "preferred_language"]);
   if (Object.keys(body).some((key) => !allowedKeys.has(key))) return null;
@@ -137,19 +181,6 @@ async function readProfileBody(request) {
   if (!["en", "om"].includes(language)) return null;
 
   return { displayName: displayName.trim(), language };
-}
-
-async function readJsonObject(request, maxBytes = MAX_PROFILE_BODY_BYTES) {
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > maxBytes) return null;
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > maxBytes) return null;
-  try {
-    const body = JSON.parse(raw);
-    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
-  } catch {
-    return null;
-  }
 }
 
 function validResourceKey(value) {

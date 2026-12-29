@@ -173,16 +173,177 @@ function init(){
  progressPanel.style.margin="1rem 0";
  lessonGrid.parentNode.insertBefore(progressPanel,lessonGrid);
  function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(Array.from(completed)));}catch(error){}}
+ function readAssessmentHistory(){
+  try{
+   const saved=JSON.parse(localStorage.getItem("eme-assessment-history-v1")||"[]");
+   if(!Array.isArray(saved))return [];
+   return saved.filter(function(item){
+    const date=item&&typeof item.date==="string"?new Date(item.date):null;
+    return item&&date&&!Number.isNaN(date.getTime())&&Number.isFinite(item.score)&&Number.isFinite(item.total)&&item.total>0&&item.score>=0&&item.score<=item.total&&Number.isFinite(item.percent)&&item.percent===Math.round(item.score/item.total*100)&&typeof item.topic==="string"&&typeof item.difficulty==="string";
+   }).slice(0,10);
+  }catch(error){return [];}
+ }
+ function renderAssessmentSummary(isOm){
+  const section=document.createElement("section");
+  section.className="assessment-summary";
+  section.setAttribute("aria-labelledby","assessmentSummaryTitle");
+  const heading=document.createElement("h4");
+  heading.id="assessmentSummaryTitle";
+  heading.textContent=isOm?"Yaaliiwwan madaallii dhiheenyaa":"Recent assessment attempts";
+  section.appendChild(heading);
+  const attempts=readAssessmentHistory();
+  const overview=document.createElement("p");
+  overview.setAttribute("aria-live","polite");
+  let list=null;
+  if(!attempts.length){
+   overview.textContent=isOm?"Yaaliin madaallii hin jiru. Shaakala madaallii jalqabi.":"No assessment attempts yet. Start a practice assessment.";
+  }else{
+   const best=Math.max.apply(null,attempts.map(function(item){return item.percent;}));
+   overview.textContent=isOm?"Yaaliiwwan dhiheenyaa "+attempts.length+" · qabxii gaarii "+best+"%":attempts.length+" recent attempts · best score "+best+"%";
+   list=document.createElement("ul");
+   const topicOmLabels={Electrical:"Elektirikii",Mechanical:"Makaanikaa",Automation:"Automation",Maintenance:"Suphaa"};
+   const difficultyOmLabels={Foundation:"Bu'uura",Intermediate:"Giddugaleessa",Advanced:"Ol'aanaa"};
+   attempts.slice(0,3).forEach(function(item){
+    const li=document.createElement("li");
+    const date=new Date(item.date);
+    const dateLabel=date.toLocaleDateString();
+    const topic=isOm?(topicOmLabels[item.topic]||item.topic):item.topic;
+    const difficulty=isOm?(difficultyOmLabels[item.difficulty]||item.difficulty):item.difficulty;
+    li.textContent=dateLabel+" — "+item.score+"/"+item.total+" ("+item.percent+"%) · "+topic+" · "+difficulty;
+    list.appendChild(li);
+   });
+  }
+  section.appendChild(overview);
+  if(list)section.appendChild(list);
+  const link=document.createElement("a");
+  link.href="advanced-engineering-assessment.html";
+  link.textContent=isOm?"Madaallii sadarkaa olaanaa bani →":"Open advanced assessments →";
+  section.appendChild(link);
+  const privacy=document.createElement("p");
+  privacy.className="system-meta";
+  privacy.textContent=isOm?"Cuunfaan kun meeshaa kana irratti qofa kuufama; deebiiwwan gaaffii hin kuufaman.":"This summary uses attempt metadata saved on this device only; question answers are not stored.";
+  section.appendChild(privacy);
+  progressPanel.appendChild(section);
+ }
+
+ function renderGuidedPathways(isOm){
+  const section=document.createElement("section");
+  section.className="guided-pathways";
+  section.setAttribute("aria-labelledby","guidedPathwaysTitle");
+  const heading=document.createElement("h4");
+  heading.id="guidedPathwaysTitle";
+  heading.textContent=isOm?"Daandiiwwan barnootaa saddeettan":"Your eight guided learning pathways";
+  section.appendChild(heading);
+  const intro=document.createElement("p");
+  intro.className="system-meta";
+  intro.textContent=isOm
+   ?"Sadarkaa tokko filadhu, barnoota hin xumuramne itti aanu hordofi. Kun yaada barnootaa kenna; daangaa ykn hayyama hin uumu."
+   :"Choose a curriculum level, then continue with its next uncompleted resource. These are recommendations, not locked prerequisites.";
+  section.appendChild(intro);
+  const grid=document.createElement("div");
+  grid.className="guided-pathway-grid";
+  const levelTitlesOm={
+   1:"Bu'uura Saayinsii Injinariingii fi Herregaa",
+   2:"Injinariingii Elektirikii Sadarkaa Ol'aanaa",
+   3:"Injinariingii Makaanikaa Sadarkaa Ol'aanaa",
+   4:"Elektirooniksii, Safartuu fi To'annoo",
+   5:"Automation Warshaa, Roobootiksii fi Embedded Systems",
+   6:"Dizaayinii Elektromekaanikaa fi Simuleeshinii",
+   7:"Hojii Warshaa, Suphaa fi Amanamummaa",
+   8:"Qorannoo, Kalaqa fi Hojii Ogummaa"
+  };
+  const levelFocusOm={
+   1:"Herrega, fiiziksii, meeshaalee, thermodynamics, dhangala'oo fi shallaggii kompiitaraa.",
+   2:"Sarkiyuutii, maashinoota, tiraansfoormaroota, sirna humnaa, drive fi eegumsa.",
+   3:"Makaaniksii, qaamolee maashinii, sirnoota ho'aa-dhangala'oo fi oomisha.",
+   4:"Elektirooniksii, sensaroota, safartuu, moodeelii fi to'annoo deebii.",
+   5:"PLC, HMI, networkii, roobootiksii, embedded control fi walitti makuu.",
+   6:"CAD, FEA, thermal/CFD, co-simulation, fooyyessa dizaayinii fi digital twins.",
+   7:"Tarsiimoo suphaa, hordoffii haala meeshaa, FMEA, nageenyaa fi umurii qabeenyaa.",
+   8:"Mala qorannoo, kalaqa, ragaa teeknikaa, naamusa fi hojii ogummaa."
+  };
+  const prerequisiteOm={
+   "Engineering foundations":"Bu'uura injinariingii",
+   "AC circuits and phasors":"Sarkiyuutii AC fi phasors",
+   "Motor fundamentals":"Bu'uura mootaraa",
+   "Basic electrical quantities":"Safartuuwwan elektirikii bu'uuraa",
+   "Electrical safety":"Nageenya elektirikii",
+   "Control fundamentals":"Bu'uura to'annoo",
+   "Algebra and trigonometry":"Algebra fi trigonometry",
+   "Calculus and basic programming":"Calculus fi programming bu'uuraa",
+   "Mathematics and physics":"Herrega fi fiiziksii",
+   "Fluid mechanics":"Makaaniksii dhangala'oo",
+   "Fluid mechanics and pressure":"Makaaniksii dhangala'oo fi dhiibbaa",
+   "Thermodynamics and heat transfer":"Thermodynamics fi daddarbinsa ho'aa",
+   "Mechanics and materials":"Makaaniksii fi meeshaalee",
+   "Measurement science and basic electronics":"Saayinsii safartuu fi elektirooniksii bu'uuraa"
+  };
+  registry.levels.forEach(function(level){
+   const items=registry.lessons.filter(function(item){return item.level===level.id;});
+   const done=items.filter(function(item){return completed.has(item.id);}).length;
+   const total=items.length;
+   const next=items.find(function(item){return !completed.has(item.id);});
+   const article=document.createElement("article");
+   article.className="guided-pathway-card";
+   article.dataset.guidedLevel=String(level.id);
+   const title=document.createElement("h5");
+   title.textContent=(isOm?"Sadarkaa ":"Level ")+level.id+" · "+(isOm?(levelTitlesOm[level.id]||level.title):level.title);
+   article.appendChild(title);
+   const summary=document.createElement("p");
+   summary.className="system-meta";
+   summary.textContent=isOm?done+" / "+total+" madda xumurame":done+" of "+total+" resources completed";
+   article.appendChild(summary);
+   const progress=document.createElement("progress");
+   progress.max=Math.max(total,1);
+   progress.value=done;
+   progress.setAttribute("aria-label",isOm?"Adeemsa sadarkaa "+level.id:"Level "+level.id+" completion");
+   article.appendChild(progress);
+   const focus=document.createElement("p");
+   focus.textContent=isOm?(levelFocusOm[level.id]||level.focus||""):(level.focus||"");
+   article.appendChild(focus);
+   if(next){
+    const nextLabel=document.createElement("p");
+    nextLabel.className="system-meta";
+    nextLabel.textContent=isOm?"Barnoota itti aanu:":"Suggested next lesson:";
+    article.appendChild(nextLabel);
+    article.appendChild(createLessonLink(isOm?(omTitles[next.title]||next.title):next.title,next.url));
+    if(next.prerequisites&&next.prerequisites.length){
+     const prerequisites=document.createElement("p");
+     prerequisites.className="system-meta";
+     prerequisites.textContent=(isOm?"Beekumsa duraa: ":"Prerequisites: ")+(isOm?next.prerequisites.map(function(value){return prerequisiteOm[value]||value;}):next.prerequisites).join("; ");
+     article.appendChild(prerequisites);
+    }
+   }else{
+    const complete=document.createElement("p");
+    complete.className="system-pathway-complete";
+    complete.textContent=isOm?"Maddoonni sadarkaa kanaa hundi xumuramaniiru.":"All listed resources in this level are complete.";
+    article.appendChild(complete);
+   }
+   article.appendChild(createLessonLink(isOm?"Bal'ina sadarkaa ilaali →":"Explore level curriculum →",level.url));
+   grid.appendChild(article);
+  });
+  section.appendChild(grid);
+  const privacy=document.createElement("p");
+  privacy.className="system-meta";
+  privacy.textContent=isOm
+   ?"Adeemsi kun browser kana irratti qofa kuufama; meeshaa biraatti hin wal-simsiisu."
+   :"Pathway progress is stored in this browser only and is not synced across devices.";
+  section.appendChild(privacy);
+  progressPanel.appendChild(section);
+ }
  function renderProgress(){
   if(!registry)return;
   const validIds=new Set(registry.lessons.map(item=>item.id));
   completed=new Set(Array.from(completed).filter(id=>validIds.has(id)));
   const total=registry.lessons.length,done=completed.size,percent=total?Math.round(done/total*100):0,isOm=language==="om";
+  progressPanel.setAttribute("aria-label",isOm?"Adeemsa barnootaa":"Learning progress");
   progressPanel.innerHTML='<h3>'+(isOm?'Adeemsa barnootaa kee':'Your learning progress')+'</h3>'+
    '<p>'+(isOm?done+' / '+total+' barnoota xumurame ('+percent+'%)':done+' of '+total+' resources completed ('+percent+'%)')+'</p>'+
    '<progress max="'+total+'" value="'+done+'" aria-label="'+(isOm?'Barnoota xumurame':'Completed learning resources')+'" style="width:100%;height:1.1rem"></progress>'+
    '<p class="system-meta">'+(isOm?'Galmeen kun meeshaa kana irratti qofa kuufama; account ykn meeshaa biraatti hin wal-simsiisu.':'Progress is saved on this device only; it is not synced to an account or other devices.')+'</p>'+
    '<button class="system-filter" id="clearLearningProgress" type="button">'+(isOm?'Galmee xumurame haqi':'Reset progress')+'</button>';
+  renderAssessmentSummary(isOm);
+  renderGuidedPathways(isOm);
  }
 
 
@@ -250,31 +411,76 @@ function init(){
   if(count)count.textContent=isOromo?"Tarreen barnootaa barbaadamu fe’amuu hin dandeenye.":"The searchable lesson index could not be loaded.";
   if(empty)empty.hidden=true;
  }
+ function safeLessonHref(value){
+  if(typeof value!=="string"||value.length>240||value.startsWith("/")||value.includes("\\")||value.split("/").includes(".."))return null;
+  return /^[a-z0-9][a-z0-9._/-]*\.(?:html|pdf)(?:#[a-z0-9_-]+)?$/i.test(value)?value:null;
+ }
+ function createLessonLink(label,value){
+  const link=document.createElement("a");
+  link.textContent=String(label==null?"":label);
+  const href=safeLessonHref(value);
+  if(href){link.setAttribute("href",href);}
+  else{link.setAttribute("aria-disabled","true");link.setAttribute("tabindex","-1");}
+  return link;
+ }
+ function appendMetaLine(card,label,value,pathLabel,pathway){
+  const line=document.createElement("p");
+  line.className="system-meta";
+  const strong=document.createElement("strong");strong.textContent=label;
+  line.append(strong,document.createTextNode(" "+String(value==null?"":value)+" · "));
+  const second=document.createElement("strong");second.textContent=pathLabel;
+  line.append(second,document.createTextNode(" "+String(pathway==null?"":pathway)));
+  card.appendChild(line);
+ }
  function render(){
-  if(!registry){return;}
+  if(!registry||!Array.isArray(registry.lessons)||!Array.isArray(registry.levels))return;
   const q=search.value.trim().toLowerCase();
-  const items=registry.lessons.filter(item=>(active==="all"||String(item.level)===active)&&(!q||[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...item.prerequisites].filter(Boolean).join(" ").toLowerCase().includes(q)));
-  lessonGrid.innerHTML=items.map(item=>{
-   const level=registry.levels.find(x=>x.id===item.level);
-   const next=item.next.map(url=>'<a href="'+url+'">Next step ↗</a>').join("");
-   const title=language==="om"?(omTitles[item.title]||item.title):item.title;
-   const note=language==="om"?(omNotes[item.title]||item.note):item.note;
-   const kind=language==="om"?(kindOm[item.kind]||item.kind):item.kind;
-   const topic=language==="om"?(topicOm[item.topic]||item.topic):item.topic;
-   const pathway=language==="om"?(pathOm[item.path]||item.path):item.path;
-   const prerequisites=language==="om"?item.prerequisites.map(function(value){return omTitles[value]||value;}):item.prerequisites;
-   const levelLabel=language==="om"?"Sadarkaa ":"Level ";
-   const topicLabel=language==="om"?"Mata-duree:":"Topic:";
-   const pathLabel=language==="om"?"Daandii:":"Pathway:";
-   const prerequisiteLabel=language==="om"?"Beekumsa duraa:":"Prerequisites:";
-   const contextLabel=language==="om"?"Haala sagantaa →":"Curriculum context →";
-   const nextLabel=language==="om"?"Tarkaanfii itti aanu →":"Next step →";
-   return '<article class="system-card"><span class="system-tag">'+kind+'</span> <span class="system-tag">'+levelLabel+item.level+'</span><h3><a href="'+item.url+'">'+title+'</a></h3><p>'+note+'</p><p class="system-meta"><strong>'+topicLabel+'</strong> '+topic+' · <strong>'+pathLabel+'</strong> '+pathway+'</p><p class="system-meta"><strong>'+prerequisiteLabel+'</strong> '+prerequisites.join("; ")+'</p><div class="system-links"><a href="'+level.url+'">'+contextLabel+'</a>'+next.replaceAll("Next step ↗",nextLabel)+'</div><p><button class="system-filter" type="button" data-progress-toggle="'+item.id+'" aria-pressed="'+String(completed.has(item.id))+'">'+(completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete"))+'</button></p></article>';
-  }).join("");
+  const items=registry.lessons.filter(item=>{
+   if(!item||typeof item!=="object")return false;
+   const prerequisites=Array.isArray(item.prerequisites)?item.prerequisites:[];
+   const searchable=[item.title,item.kind,item.topic,item.path,item.keywords,item.note,omTitles[item.title],omNotes[item.title],topicOm[item.topic],pathOm[item.path],...prerequisites].filter(value=>typeof value==="string").join(" ").toLowerCase();
+   return(active==="all"||String(item.level)===active)&&(!q||searchable.includes(q));
+  });
+  lessonGrid.replaceChildren();
+  items.forEach(item=>{
+   const level=registry.levels.find(entry=>entry&&entry.id===item.level);
+   const card=document.createElement("article");card.className="system-card";
+   const kind=document.createElement("span");kind.className="system-tag";
+   kind.textContent=language==="om"?(omTitles[item.kind]||kindOm[item.kind]||item.kind||""):(item.kind||"");
+   const levelTag=document.createElement("span");levelTag.className="system-tag";
+   levelTag.textContent=(language==="om"?"Sadarkaa ":"Level ")+String(item.level==null?"":item.level);
+   card.append(kind,document.createTextNode(" "),levelTag);
+   const heading=document.createElement("h3");
+   const title=language==="om"?(omTitles[item.title]||item.title):(item.title||"");
+   heading.appendChild(createLessonLink(title,item.url));card.appendChild(heading);
+   const note=document.createElement("p");
+   note.textContent=language==="om"?(omNotes[item.title]||item.note||""):(item.note||"");
+   card.appendChild(note);
+   const topic=language==="om"?(topicOm[item.topic]||item.topic):(item.topic||"");
+   const pathway=language==="om"?(pathOm[item.path]||item.path):(item.path||"");
+   appendMetaLine(card,language==="om"?"Mata-duree:":"Topic:",topic,language==="om"?"Daandii:":"Pathway:",pathway);
+   const prereqLine=document.createElement("p");prereqLine.className="system-meta";
+   const prereqLabel=document.createElement("strong");prereqLabel.textContent=language==="om"?"Beekumsa duraa:":"Prerequisites:";
+   const prereqs=Array.isArray(item.prerequisites)?item.prerequisites:[];
+   const translated=language==="om"?prereqs.map(value=>omTitles[value]||value):prereqs;
+   prereqLine.append(prereqLabel,document.createTextNode(" "+translated.filter(value=>typeof value==="string").join("; ")));
+   card.appendChild(prereqLine);
+   const links=document.createElement("div");links.className="system-links";
+   links.appendChild(createLessonLink(language==="om"?"Haala sagantaa →":"Curriculum context →",level&&level.url));
+   const nextItems=Array.isArray(item.next)?item.next:[];
+   nextItems.forEach(url=>links.appendChild(createLessonLink(language==="om"?"Tarkaanfii itti aanu →":"Next step ↗",url)));
+   card.appendChild(links);
+   const actionLine=document.createElement("p");
+   const toggle=document.createElement("button");toggle.type="button";toggle.className="system-filter";
+   toggle.dataset.progressToggle=String(item.id==null?"":item.id);
+   toggle.setAttribute("aria-pressed",String(completed.has(item.id)));
+   toggle.textContent=completed.has(item.id)?(language==="om"?"Xumurame ✓":"Completed ✓"):(language==="om"?"Xumurame godhi":"Mark complete");
+   actionLine.appendChild(toggle);card.appendChild(actionLine);
+   lessonGrid.appendChild(card);
+  });
   const shown=items.length+" of "+registry.lessons.length+" learning resources shown.";
   const shownOm="Maddaalee barnootaa "+items.length+" keessaa "+registry.lessons.length+" agarsiifamaa jiru.";
   if(count){count.dataset.enText=shown;count.dataset.omText=shownOm;count.textContent=language==="en"?shown:shownOm;}
-  // Do not show an empty-result warning until a visitor has searched or filtered.
   if(empty)empty.hidden=!(q||active!=="all")||items.length!==0;
   renderProgress();
  }
@@ -294,6 +500,9 @@ function init(){
  });
  progressPanel.addEventListener("click",event=>{
   if(event.target.closest("#clearLearningProgress")){completed.clear();saveProgress();render();}
+ });
+ window.addEventListener("storage",event=>{
+  if(event.key==="eme-assessment-history-v1"||event.key===null)renderProgress();
  });
  search.addEventListener("input",render);
  const clear=document.getElementById("clearSystemSearch");

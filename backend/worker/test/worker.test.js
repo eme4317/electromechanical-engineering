@@ -174,6 +174,109 @@ test("profile read is scoped to the verified identity", async () => {
   assert.deepEqual(db.calls[0].values, ["synthetic-alice"]);
 });
 
+test("rejects oversized streamed profile bodies before database access", async () => {
+  const db = fakeDb();
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("x".repeat(2049)));
+      controller.close();
+    },
+  });
+  const request = new Request("https://api.example.test/api/me/profile", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "application/json",
+    },
+    body,
+    duplex: "half",
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
+test("rejects non-JSON content types before database access", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "text/plain",
+    },
+    body: JSON.stringify({ resource_key: "motor-basics", status: "completed" }),
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
+test("accepts a valid declared content length for learner progress", async () => {
+  const db = fakeDb();
+  const raw = JSON.stringify({ resource_key: "motor-basics", status: "completed" });
+  const request = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "application/json",
+      "Content-Length": String(new TextEncoder().encode(raw).byteLength),
+    },
+    body: raw,
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(db.calls.length, 1);
+  assert.equal(db.calls[0].values[1], "synthetic-alice");
+});
+
+test("rejects malformed content length and invalid UTF-8 learner-record bodies", async () => {
+  const db = fakeDb();
+  const auth = async () => ({ uid: "synthetic-alice" });
+  const env = { DB: db, FIREBASE_PROJECT_ID: PROJECT };
+  const malformedLength = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "application/json",
+      "Content-Length": "not-a-number",
+    },
+    body: JSON.stringify({ resource_key: "motor-basics", status: "completed" }),
+  });
+  const malformedResponse = await handleRequest(malformedLength, env, auth);
+  assert.equal(malformedResponse.status, 400);
+
+  const invalidUtf8 = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array([0xff, 0xfe, 0xfd]));
+      controller.close();
+    },
+  });
+  const invalidRequest = new Request("https://api.example.test/api/me/progress", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test",
+      "Content-Type": "application/json",
+    },
+    body: invalidUtf8,
+    duplex: "half",
+  });
+  const invalidResponse = await handleRequest(invalidRequest, env, auth);
+  assert.equal(invalidResponse.status, 400);
+  assert.equal(db.calls.length, 0);
+});
+
 test("profile write ignores no spoofed identity because user_id is not accepted", async () => {
   const db = fakeDb();
   const request = new Request("https://api.example.test/api/me/profile", {

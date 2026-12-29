@@ -32,6 +32,12 @@
     .composer button:disabled{opacity:.55;cursor:not-allowed}
     .hint{font-size:.82rem;color:var(--muted);margin:0}
     .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+    .research-sources{align-self:flex-start;max-width:min(92%,680px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;font-size:.9rem}
+    .research-sources h2{font-size:1rem;margin:0 0 8px}
+    .research-sources ul{margin:0;padding-left:20px}
+    .research-sources li+li{margin-top:8px}
+    .research-sources a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+    .research-meta{display:block;color:var(--muted);font-size:.8rem}
     a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
     @media(max-width:560px){.tutor-shell{margin:16px auto 32px}.tutor-head{padding:20px}.messages{min-height:280px;padding:14px}.message{max-width:96%}.composer{padding:12px}.composer button{width:100%}}
   </style>
@@ -59,7 +65,7 @@
         <label for="question" id="questionLabel" data-en="Your engineering question" data-om="Gaaffii injinariingii kee">Your engineering question</label>
         <textarea id="question" maxlength="3000" placeholder="For example: Explain how a three-phase induction motor works." required></textarea>
         <div class="composer-row">
-          <p class="hint" id="privacyHint">When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.</p>
+          <p class="hint" id="privacyHint">When you press Send, your question and recent chat messages go to Cloudflare Workers AI. If external research is enabled, your latest question is also sent to Firecrawl, Crossref and arXiv to retrieve public web and scholarly information. Do not enter personal or sensitive information.</p>
           <button id="sendButton" type="submit">Send</button>
         </div>
       </form>
@@ -77,7 +83,7 @@
           home:"← Back to EME",language:"Afaan Oromoo",status:"Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.",
           welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
           label:"Your engineering question",placeholder:"For example: Explain how a three-phase induction motor works.",
-          privacy:"When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.",
+          privacy:"When you press Send, your question and recent chat messages go to Cloudflare Workers AI. If external research is enabled, your latest question is also sent to Firecrawl, Crossref and arXiv to retrieve public web and scholarly information. Do not enter personal or sensitive information.",
           send:"Send",safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
           you:"You",assistant:"EME AI Tutor",error:"The tutor is not available yet. Please try again later."
         },
@@ -86,7 +92,7 @@
           home:"← Gara EME deebi'i",language:"English",status:"Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.",
           welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
           label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
-          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
+          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara Cloudflare Workers AI ergu. Yoo qorannoon alaa hojii irra jiraate, gaaffiin kee inni dhumaa odeeffannoo marsariitii fi qorannoo uummataaf banaa argachuuf gara Firecrawl, Crossref fi arXiv ni ergama. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
           send:"Ergi",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
           you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
         }
@@ -107,6 +113,33 @@
         try{localStorage.setItem("eme-language",next);}catch(error){}
         setLanguage(next);
       });
+      function appendSources(container,sources){
+        if(!Array.isArray(sources)||!sources.length)return;
+        const section=document.createElement("section");
+        section.className="research-sources";
+        section.setAttribute("aria-label",lang==="en"?"Research sources":"Maddoota qorannoo");
+        const heading=document.createElement("h2");
+        heading.textContent=lang==="en"?"Research sources":"Maddoota qorannoo";
+        section.append(heading);
+        const list=document.createElement("ul");
+        for(const source of sources){
+          if(!source||typeof source.title!=="string"||typeof source.url!=="string")continue;
+          let parsed;
+          try{parsed=new URL(source.url);}catch(error){continue;}
+          if(parsed.protocol!=="https:")continue;
+          const item=document.createElement("li");
+          const link=document.createElement("a");
+          link.href=parsed.href;link.target="_blank";link.rel="noopener noreferrer";
+          link.textContent="["+String(source.id||"R")+"] "+source.title;
+          item.append(link);
+          const meta=document.createElement("span");
+          meta.className="research-meta";
+          meta.textContent=[source.provider,source.publication,source.year].filter(Boolean).join(" · ");
+          item.append(meta);list.append(item);
+        }
+        if(!list.children.length)return;
+        section.append(list);container.append(section);
+      }
       const history=[];
       $("chatForm").addEventListener("submit",async event=>{
         event.preventDefault();
@@ -119,11 +152,13 @@
         const reply=document.createElement("div");reply.className="message assistant";reply.textContent=lang==="en"?"Connecting to the tutor…":"Gargaaraa waliin wal qunnamaa jira…";$("messages").append(reply);
         $("messages").scrollTop=$("messages").scrollHeight;
         try{
-          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-8)})});
+          const recentMessages=history.slice(-8);
+          if(recentMessages[0]?.role!=="user")recentMessages.shift();
+          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:recentMessages})});
           const data=await response.json();
           if(!response.ok)throw new Error(data.error||copy[lang].error);
           if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
-          reply.textContent=data.answer;history.push({role:"assistant",content:data.answer});
+          reply.textContent=data.answer;appendSources($("messages"),data.sources);history.push({role:"assistant",content:data.answer});
         }catch(error){
           reply.textContent=error.message||copy[lang].error;
           history.pop();
