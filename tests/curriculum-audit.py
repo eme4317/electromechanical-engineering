@@ -208,6 +208,17 @@ for filename in LEVEL7_LESSONS + LEVEL8_LESSONS:
         if "curriculum-tools.js" not in source:
             errors.append(f"{filename}: shared calculator script is not loaded")
 
+for filename in LEVEL8_LESSONS:
+    path = ROOT / filename
+    if path.exists():
+        source = path.read_text(encoding="utf-8")
+        om_start = source.find('class="curriculum-om"')
+        om_source = source[om_start:] if om_start >= 0 else ""
+        if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', om_source, re.I):
+            errors.append(f"{filename}: Afaan Oromoo section is missing its accessible learning diagram")
+        if not re.search(r'<title\b', om_source, re.I) or not re.search(r'<desc\b', om_source, re.I):
+            errors.append(f"{filename}: Afaan Oromoo diagram needs both an SVG title and description")
+
 for filename, required_asset in (
     ("industrial-condition-monitoring-predictive-maintenance.html", "images/maintenance-condition-monitoring.svg"),
     ("engineering-research-methodology-experimental-design.html", '<svg viewBox="0 0 960 260"'),

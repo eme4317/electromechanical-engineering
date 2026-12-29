@@ -285,6 +285,13 @@ try {
     "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
     "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
+  const level8VisualPages = new Set([
+    "level-8-research-professional-practice.html",
+    "engineering-research-methodology-experimental-design.html",
+    "engineering-innovation-product-development.html",
+    "professional-engineering-practice-ethics-standards.html",
+    "advanced-electromechanical-research-capstone.html"
+  ]);
   for (const file of bilingualSummaryPages) {
     await page.evaluate(() => localStorage.removeItem("eme-language"));
     await page.goto(base + "/" + file, { waitUntil: "domcontentloaded" });
@@ -305,9 +312,11 @@ try {
       (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
        Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
-    if (file === "level-8-research-professional-practice.html") {
-      const cycle = page.locator(".curriculum-om svg[aria-labelledby='research-cycle-om-title research-cycle-om-desc']");
-      if (await cycle.count() !== 1 || !(await cycle.isVisible())) failures.push(file + " Oromo research-cycle diagram is missing or hidden");
+    if (level8VisualPages.has(file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < 1 || !(await diagrams.first().isVisible())) {
+        failures.push(file + " Oromo engineering learning diagram is missing or hidden");
+      }
     }
     if (file === "industrial-condition-monitoring-predictive-maintenance.html") {
       const localizedImage = page.locator(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
