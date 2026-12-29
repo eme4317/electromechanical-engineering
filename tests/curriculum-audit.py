@@ -281,6 +281,17 @@ if reliability_path.exists():
 ethics_path = ROOT / "professional-engineering-practice-ethics-standards.html"
 if ethics_path.exists():
     ethics_source = ethics_path.read_text(encoding="utf-8")
+    if ethics_source.count("data-ethics-lab") != 2:
+        errors.append("Professional practice lesson must provide English and Afaan Oromoo ethical decision labs")
+    if "curriculum-tools.js" not in ethics_source or "data-ethics-check" not in ethics_source:
+        errors.append("Professional practice lesson is missing its interactive ethics decision tool")
+    if "https://www.ieee.org/about/corporate/governance/p7-8.html" not in ethics_source:
+        errors.append("Professional practice lesson must link to the official IEEE Code of Ethics")
+    ethics_om_start = ethics_source.find('class="curriculum-om"')
+    ethics_om = ethics_source[ethics_om_start:] if ethics_om_start >= 0 else ""
+    if "Review a fictional commissioning report" in ethics_om or "Professional portfolio prototype" in ethics_om:
+        errors.append("Professional practice Oromo section still contains untranslated English case-study text")
+
     if "ISO 9001:2026" not in ethics_source or "https://www.iso.org/standard/9001" not in ethics_source:
         errors.append("Professional practice lesson must link to the current ISO 9001:2026 edition")
     if "https://www.iso.org/standard/62085.html" in ethics_source:

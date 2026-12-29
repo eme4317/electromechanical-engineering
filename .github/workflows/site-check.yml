@@ -430,3 +430,6 @@ jobs:
 
       - name: Run mobile smoke against exact Preview
         run: BASE_URL="$EME_BASE_URL" node tests/mobile-smoke.mjs
+
+      - name: Run interactive calculators and ethics lab against exact Preview
+        run: BASE_URL="$EME_BASE_URL" node tests/curriculum-tools.mjs

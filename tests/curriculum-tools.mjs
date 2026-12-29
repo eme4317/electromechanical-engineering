@@ -209,12 +209,51 @@ try {
     }
   }
 
+  const ethicsResponse = await page.goto(base + "/professional-engineering-practice-ethics-standards.html", { waitUntil: "domcontentloaded" });
+  if (!ethicsResponse || !ethicsResponse.ok()) {
+    failures.push("Professional ethics page did not load for decision-lab testing");
+  } else {
+    const labs = page.locator("[data-ethics-lab]");
+    if (await labs.count() !== 2) {
+      failures.push("Professional ethics page should expose English and Afaan Oromoo decision labs");
+    } else {
+      const runDecisionLab = async (lab, language) => {
+        const feedback = lab.locator("[data-ethics-feedback]");
+        const check = lab.locator("[data-ethics-check]");
+        if (await feedback.getAttribute("role") !== "status" || await feedback.getAttribute("aria-live") !== "polite") {
+          failures.push(language + " ethics lab feedback is not announced accessibly");
+        }
+        await check.click();
+        if (await feedback.getAttribute("data-state") !== "empty") failures.push(language + " ethics lab did not validate an empty choice");
+        await lab.locator('input[value="conceal"]').check();
+        await check.click();
+        if (await feedback.getAttribute("data-state") !== "incorrect" || !(await feedback.innerText()).trim()) {
+          failures.push(language + " ethics lab did not reject concealing the risk");
+        }
+        await lab.locator('input[value="responsible"]').check();
+        await check.click();
+        const message = await feedback.innerText();
+        if (await feedback.getAttribute("data-state") !== "correct" ||
+            (language === "en" && !message.includes("Correct")) ||
+            (language === "om" && !message.includes("Sirrii"))) {
+          failures.push(language + " ethics lab did not accept the evidence-based action");
+        }
+      };
+      await runDecisionLab(labs.first(), "en");
+      await page.locator("[data-curriculum-language-toggle]").click();
+      if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Ethics decision lab language toggle did not switch to Afaan Oromoo");
+      const omLab = page.locator(".curriculum-om [data-ethics-lab]");
+      if (await omLab.count() !== 1 || !(await omLab.isVisible())) failures.push("Afaan Oromoo ethics decision lab is missing or hidden");
+      else await runDecisionLab(omLab, "om");
+    }
+  }
+
   if (failures.length) {
     console.error("Curriculum calculator checks failed:");
     failures.forEach(failure => console.error(" - " + failure));
     process.exitCode = 1;
   } else {
-    console.log("Curriculum calculator checks passed: eight calculators, bilingual execution and four viewport widths per page.");
+    console.log("Curriculum tool checks passed: eight calculators, bilingual execution, ethics decision lab and four viewport widths per page.");
   }
 } finally {
   await browser.close();
