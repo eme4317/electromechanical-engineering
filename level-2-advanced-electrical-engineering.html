@@ -64,17 +64,141 @@
 <section class="soft"><div class="wrap"><div class="intro"><div class="kicker">Engineering tools and outcomes</div><h2>Recommended free-first engineering tools</h2><p>Use software as an aid to engineering reasoning, not as a substitute for circuit theory, equipment data, safe test methods or engineering judgement.</p><div class="grid"><div class="card"><h3>Circuit analysis</h3><p><strong>LTspice</strong> for circuit simulation; <strong>SimulIDE</strong> for introductory interactive circuit experiments.</p></div><div class="card"><h3>Electrical drawings</h3><p><strong>QElectroTech</strong> for electrical schematics and control-panel documentation.</p></div><div class="card"><h3>Numerical analysis</h3><p><strong>GNU Octave</strong> and <strong>Python</strong> for calculations, plots, data processing and numerical studies.</p></div><div class="card"><h3>Embedded and control prototypes</h3><p><strong>Arduino IDE</strong> for low-voltage educational control prototypes; use appropriate isolated interfaces and supervision.</p></div></div><p class="note">Software availability and licensing can change. Verify current terms before installation. Never use a simulation result alone to select protection settings or approve live electrical equipment.</p><h2>Expected competence</h2><p>Analyse electrical circuits and machines, interpret power-system behaviour, compare motor-control methods, and justify equipment selection and protection concepts using calculations, documented assumptions and safe evidence.</p></div></div></section>
 <section class="soft"><div class="wrap"><div class="intro"><div class="kicker">Source roadmap coverage</div><h2>Additional electrical power topics</h2><div class="grid"><article class="card"><h3>Renewable energy integration</h3><p>Study the electrical integration of renewable generation, including intermittency, grid connection concepts, power conversion, protection coordination and power-quality considerations.</p></article><article class="card"><h3>Power-factor monitoring and correction</h3><p>Develop a monitoring concept, interpret real and reactive power, estimate correction requirements, and assess capacitor-bank switching, harmonics and resonance risks before any practical design.</p></article></div><p class="note">These topics extend the detailed learning sequence and should be taught with worked calculations, documented assumptions, practical or simulated exercises, assessment evidence and relevant safety requirements.</p></div></div></section>
 <section class="curriculum-om" lang="om" hidden>
-<h1>Sadarkaa 2: Injinariingii Elektirikii Sadarkaa Olaanaa</h1>
-<p>Sadarkaan kun analysis circuit, maashinoota elektirikii, power system, protection fi drives walitti fida. Barataan equation qofa osoo hin taane unit, operating condition, equipment limit, test evidence fi nageenya waliin hiikuu qaba.</p>
-<h2>2.1 Electrical Circuit Analysis</h2><ul><li>DC/AC series, parallel fi mixed network; Ohm's law V=IR.</li><li>Kirchhoff current law (ΣI=0) fi voltage law (ΣV=0).</li><li>Thevenin, Norton, superposition fi maximum power transfer.</li><li>R, L, C transient; time constant τ=RC ykn L/R (simple first-order).</li><li>Impedance ZR=R, ZL=jωL, ZC=1/(jωC); phasor fi resonance.</li><li>Single/three-phase power, power factor, harmonics fi power quality.</li></ul>
-<h2>2.2 Electrical Machines</h2><ul><li>DC motor/generator: back EMF, torque, speed fi efficiency.</li><li>Induction motor: rotating field, synchronous speed ns=120f/P, slip s=(ns−nr)/ns.</li><li>Synchronous machine: excitation, power angle fi operating modes.</li><li>Transformer: turns ratio, equivalent circuit, regulation, losses fi vector group.</li><li>Machine testing: no-load, blocked-rotor (approved laboratory only), temperature rise fi performance curve.</li></ul>
-<h2>2.3 Electrical Power Systems</h2><ul><li>Generation, transmission, distribution, substation fi switchgear.</li><li>Load flow, voltage regulation, power factor fi reactive power.</li><li>Short-circuit current, earthing/grounding, protective relay objective fi coordination.</li><li>Overcurrent, earth-fault, differential, thermal fi under/over-voltage protection principles.</li><li>Renewable integration, inverter interface, grid code fi power quality.</li></ul>
-<h2>2.4 Electrical Drives and Motor Control</h2><p>DOL starter simple dha garuu starting current guddaa qabaachuu danda'a. Star-delta starting line current hir'isa; starting torque illee hir'isa, motor terminal/configuration irratti hundaa'a. Soft starter voltage ramp/limit; VFD frequency fi voltage jijjiiruun speed control godha. Servo drive feedback encoder fi closed-loop motion fayyadama. Regenerative braking energy DC bus/grid/resistor tti deebisa depending on design.</p>
-<h2>2.5 Worked calculations</h2><article class="card"><h3>Three-phase real power</h3><p>Balanced system: P=√3×VL×IL×cosφ. VL=400 V, IL=10 A, power factor=0.8: P=√3×400×10×0.8=5.54 kW. Current and voltage line quantities ta'uu isaanii mirkaneessi.</p></article><article class="card"><h3>Induction motor slip</h3><p>50 Hz, four-pole motor: ns=120×50/4=1500 rpm. Rotor speed 1440 rpm: s=(1500−1440)/1500=0.04=4%. Motor speed load waliin jijjiirama.</p></article><article class="card"><h3>Transformer ratio</h3><p>Primary 2300 turns/volts equivalent, secondary 230 V ideal ratio 10:1. Ideal transformer V1/V2=N1/N2; current ratio inverse dha. Actual regulation, losses fi nameplate connection ilaali.</p></article><article class="card"><h3>Power-factor correction</h3><p>Capacitor kvar Qc=P(tanφ1−tanφ2). P=50 kW, pf1=0.75, pf2=0.95: φ1≈41.41°, φ2≈18.19°, Qc≈50(0.882−0.328)=27.7 kvar. Actual bank switching, harmonics, voltage rise fi resonance qoradhu.</p></article>
-<h2>2.6 Testing fi protection</h2><ol><li>Read nameplate, rated voltage/current, frequency, connection fi duty.</li><li>Check wiring, protective device rating, earthing fi enclosure.</li><li>Test motor direction, no-load current, vibration fi temperature under approved setup.</li><li>Protection coordination keessatti fault level, relay curve, CT ratio, trip time fi selectivity verify godhi.</li><li>Power-quality measurement keessatti harmonics, imbalance, sag/swell fi PF record godhi.</li><li>Calculation, test equipment calibration, uncertainty fi limitations gabaasi.</li></ol>
-<h2>2.7 Practical projects and review</h2><ul><li>Three-phase motor performance and efficiency study.</li><li>Transformer voltage regulation and loss estimate.</li><li>Power factor monitoring/correction study.</li><li>Motor starter/VFD selection for a defined load.</li><li>Protection philosophy and coordination case study.</li></ul>
-<h2>Gaaffilee shaakalaa</h2><ol><li>400 V, 10 A, pf 0.8 three-phase power? <strong>Deebii:</strong> 5.54 kW.</li><li>50 Hz, 4-pole synchronous speed? <strong>Deebii:</strong> 1500 rpm.</li><li>Rotor speed 1440 rpm slip? <strong>Deebii:</strong> 4%.</li><li>2300/230 V ideal transformer ratio? <strong>Deebii:</strong> 10:1.</li><li>Maaliif star-delta starting torque hir'isa? <strong>Deebii:</strong> motor winding phase voltage fi current jalqabaa gadi bu'a.</li></ol>
-<p class="om-note"><strong>Safety:</strong> Mains, transformer, motor starter fi protection test energized irratti qualified personnel, approved isolation, rated instrument fi lab procedure qofaan raawwadhu.</p>
+<h1>Sadarkaa 2: Injinariingii Elektirikii Sadarkaa Ol’aanaa</h1>
+<p>Sadarkaan kun beekumsa sarkiyuutii irraa kaasee hanga maashinoota, tiraansifoormaroota, sirnoota humnaa, eegumsa elektirikii fi drive mootoraatti si geessa. Barataan sirna xiinxaluu, shallaggii sirrii taasisuu, bu’aa hiikuu, filannoo teeknikaa ragaan deeggaruu fi daangaa nageenyaa kabajuu danda’uu qaba.</p>
+<div class="om-note"><strong>Kaayyoo waliigalaa:</strong> Sirnoota elektirikii dizaayinii, xiinxala, hojii, qorannoo fi eegumsaaf beekumsa teeknikaa barbaachisu horachuu. Foormulaa qofa yaadachuu osoo hin taane, yeroo itti fayyadamnu, tilmaama isaa fi daangaa isaa hubachuun barbaachisaadha.</div>
+<h2>2.1 Xiinxala Sarkiyuutii Elektirikii</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Yaad-rimeewwan ijoo</h3><ul>
+<li>Sarkiyuutii DC fi AC; walitti hidhamiinsa series, parallel fi makaa.</li>
+<li>Seera Ohm: V = IR; hariiroo voolteejii, kaarentii fi mormii.</li>
+<li>Seera kaarentii Kirchhoff (KCL): walitti qabamni kaarentii node tokkootti seenuu fi bahuu walqixa.</li>
+<li>Seera voolteejii Kirchhoff (KVL): marsaa cufaa keessatti jijjiiramni voolteejii waliigalaa zeeroo.</li>
+<li>Mala nodal fi mesh; Thevenin, Norton, superposition fi maximum power transfer.</li>
+<li>Amala yeroo ce’umsaa fi haala tasgabbaa’aa sarkiyuutii R, L fi C.</li>
+<li>Impedance, phasor, resonance fi deebii frequency.</li>
+<li>Sarkiyuutii single-phase fi three-phase madaalawaa/ykn madaala hin qabne.</li>
+<li>Power factor, reactive power, harmonics fi qulqullina humna elektirikii.</li>
+</ul><p><strong>Dandeettii eegamu:</strong> sarkiyuutii bakka-bu’aa ijaaruu, networkii DC/AC furuu, phasor fi humna hiikuu, akkasumas tilmaamni moodeela ideal eessa akka daangeffamu ibsuu.</p></article>
+<article class="om-card"><h3>Mala fi foormulaawwan bu’uuraa</h3>
+<p>Impedance waliigalaa: Z = R + jX; kaarentiin phasor I = V/Z. R mormii, X reactance, j lakkoofsa imaginary dha.</p>
+<p>Sarkiyuutii RC sadarkaa jalqabaa keessatti yeroo dhaabbataa τ = RC; sarkiyuutii RL keessatti τ = L/R. Kun moodeela qaama tokkoof qofa; networkii walxaxaa keessatti mala bal’aa barbaachisa.</p>
+<p>Humna AC keessatti P = VI cosφ, Q = VI sinφ fi S = VI (single-phase, RMS). Qajeelfamni mallattoo fi gosa load hubatamuu qaba.</p></article>
+</div>
+<h2>2.2 Maashinoota Elektirikii</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Gosoota maashinii fi hojii isaanii</h3><ul>
+<li>Generatorii fi mootora DC: back EMF, torque, saffisa fi efficiency.</li>
+<li>Mootora induction three-phase: rotating magnetic field, slip, torque fi equivalent circuit.</li>
+<li>Generatorii fi mootora synchronous: excitation, power angle fi haala hojii.</li>
+<li>Mootora single-phase fi seera jalqabsiisummaa isaa.</li>
+<li>Tiraansifoormara single-phase fi three-phase; ratio, vector group fi regulation.</li>
+<li>Maashinoota elektirikii hojii addaa qaban.</li>
+<li>Qorannoo maashinii, efficiency, ho’a, vibration fi raawwii.</li>
+</ul><p><strong>Dandeettii eegamu:</strong> hojii maashinii ibsuu, raawwii xiinxaluu, odeeffannoo nameplate fi bu’aa qorannoo hiikuu, akkasumas maashinii hojii murtaa’eef filachuu.</p></article>
+<article class="om-card"><h3>Saffisa fi slip mootora induction</h3>
+<p>Saffisni synchronous: nₛ = 120f/P (rpm). f frequency Hz, P lakkoofsa pole dha.</p>
+<p>Slip: s = (nₛ − nᵣ)/nₛ. nᵣ saffisa rotor dha. Mootora induction yeroo motoring idilee keessatti rotor saffisa synchronous gadiin naanna’a.</p>
+<p>Qorannoon open-circuit fi short-circuit/blocked-rotor meeshaa, qajeelfama laaboraatorii fi to’annoo ogeessaa barbaada. Qorannoo kana akka qajeelfama hojii humna qabuutti hin fudhatin.</p></article>
+</div>
+<h2>2.3 Sirnoota Humna Elektirikii</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Caasaalee fi hojii sirnaa</h3><ul>
+<li>Oomisha humnaa, dabarsa (transmission) fi raabsa (distribution).</li>
+<li>Substation, switchgear, busbar fi caasaa networkii.</li>
+<li>Load-flow bu’uuraa, voltage regulation fi reactive power.</li>
+<li>Short-circuit/fault current fi kaayyoo eegumsa sirnaa.</li>
+<li>Earthing/grounding fi hojii isaa balaa hir’isuuf qabu.</li>
+<li>Relay, circuit breaker, fuse fi qindoomina eegumsaa.</li>
+<li>Renewable energy grid waliin walitti makuu; inverter fi power quality.</li>
+</ul><p><strong>Dandeettii eegamu:</strong> caasaa sirna humnaa ibsuu, shallaggii jalqabaa raawwachuu, kaayyoo eegumsaa adda baasuu fi ragaa qorannoo amanamaa ta’eef barbaachisu tarreessuu.</p></article>
+<article class="om-card"><h3>Qajeelfama eegumsaa</h3><ul>
+<li>Overcurrent fi short-circuit protection.</li>
+<li>Earth-fault protection fi earthing.</li>
+<li>Differential protection fi thermal protection.</li>
+<li>Under-voltage/over-voltage fi frequency protection.</li>
+<li>Protection coordination: selectivity, sensitivity fi yeroo hojii.</li>
+</ul><p>Setting relay ykn filannoo circuit breaker shallaggii fault-level, data load, cable, CT/VT fi standard hojii irratti hundaa’a. Lakkoofsa fakkeenyaa irraa setting hojii dhugaa hin murteessin.</p></article>
+</div>
+<h2>2.4 Drive Elektirikii fi To’annoo Mootoraa</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Mala jalqabsiisuu fi to’annoo</h3><ul>
+<li>DOL starter: salphaa dha; garuu starting current guddaa kaasuu danda’a.</li>
+<li>Star-delta starter: starting current hir’isa; torque jalqabaa illee hir’isa. Mootorri terminal fi connection isaaf mijataa ta’uu qaba.</li>
+<li>Soft starter: voolteejii jalqabaa suuta dabaluun ykn daangessuun current fi mechanical stress to’ata.</li>
+<li>Variable-frequency drive (VFD): frequency fi voltage to’achuun saffisa mootoraa jijjiira.</li>
+<li>Servo drive: encoder/feedback fi closed-loop control fayyadamuun sochii sirrii to’ata.</li>
+<li>Regenerative braking: yeroo deceleration ykn braking keessatti humna gara DC bus, grid ykn resistor deebisuu danda’a; kun dizaayinii drive irratti hundaa’a.</li>
+<li>Saffisa, torque, duty cycle, interlock fi protection waliin madaaluu.</li>
+</ul><p><strong>Dandeettii eegamu:</strong> mala drive walbira qabuu, torque-speed requirement hiikuu, barbaachisummaa interlock fi protection adda baasuu, akkasumas commissioning check ibsuu.</p></article>
+<article class="om-card"><h3>Walbira qabuu gabaabaa</h3><ul>
+<li>DOL: sirna salphaa; current jalqabaa guddaa ta’uu danda’a.</li>
+<li>Star-delta: current fi torque jalqabaa gadi buusa; load jalqabaa ulfaataa ta’eef yeroo hunda mijataa miti.</li>
+<li>Soft starter: yeroo jalqabaa/ dhaabuu keessatti voltage ramp to’ata; yeroo hunda speed control guutuu hin kennu.</li>
+<li>VFD: frequency jijjiiruun speed control bal’aa kenna; harmonic, cooling fi parameter setting ilaaluun barbaachisa.</li>
+<li>Servo: position/speed/torque sirriitti to’ata; feedback fi tuning barbaada.</li>
+</ul></article>
+</div>
+<h2>2.5 Pirojektoota Qabatamaa</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Yaadota pirojektii</h3><ul>
+<li>Qorannoo raawwii fi efficiency mootora induction three-phase.</li>
+<li>Qorannoo sirna automatic transfer switching (ATS) ykn prototype to’annoo jalatti qophaa’e.</li>
+<li>Sirna eegumsa fi hordoffii mootoraa.</li>
+<li>Sirna to’annoo saffisa mootoraa.</li>
+<li>Qorannoo hordoffii fi fooyya’iinsa power factor.</li>
+</ul><p><strong>Dandeettii eegamu:</strong> fedhii hojii ibsuu, shallaggii fi dizaayinii ragaan deeggaruu, simulation ykn prototype to’atame qopheessuu, balaa madaaluu, bu’aa qorannoo galmeessuu fi gabaasa teeknikaa barreessuu.</p></article>
+<article class="om-card"><h3>Ragaa pirojektii keessatti dhiyaatu</h3><ul>
+<li>Rakkoo, kaayyoo, daangaa sirnaa fi ulaagaalee hojii.</li>
+<li>Shallaggii, filannoo qaamolee fi sababaa filannoo.</li>
+<li>Electrical/control diagram fi ragaa simulation.</li>
+<li>Risk assessment, test plan, bu’aa, daangaa fi gabaasa.</li>
+</ul></article>
+</div>
+<h2>Foormulaawwan bu’uuraa fi yeroo itti fayyadaman</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Seera Ohm</h3><div class="eq">V = IR</div><p>Qaama resistive keessatti voolteejii, current fi resistance walitti hidha; haala hojii sirrii mirkaneessi.</p></article>
+<article class="om-card"><h3>Impedance</h3><div class="eq">Z = R + jX ; I = V/Z</div><p>X reactance waliigalaa dha; phasor fi AC steady-state keessatti fayyada.</p></article>
+<article class="om-card"><h3>Humna dhugaa single-phase</h3><div class="eq">P = V I cosφ</div><p>V fi I RMS yoo ta’an, sinusoidal voltage/current keessatti fayyada.</p></article>
+<article class="om-card"><h3>Humna dhugaa three-phase madaalawaa</h3><div class="eq">P = √3 Vᴸ Iᴸ cosφ</div><p>Vᴸ line-to-line voltage, Iᴸ line current; sirni madaalawaa ta’uu qaba.</p></article>
+<article class="om-card"><h3>Apparent fi reactive power</h3><div class="eq">S = VI ; Q = VI sinφ</div><p>Foormulaa single-phase RMS; sign convention fi gosa load ilaali.</p></article>
+<article class="om-card"><h3>Ratio tiraansifoormara ideal</h3><div class="eq">V₁/V₂ = N₁/N₂ ; I₁/I₂ = N₂/N₁</div><p>Moodeela ideal dha; tiraansifoormarri dhugaa loss, leakage impedance fi voltage regulation qaba.</p></article>
+<article class="om-card"><h3>Slip mootora induction</h3><div class="eq">s = (nₛ − nᵣ)/nₛ</div><p>nₛ saffisa synchronous, nᵣ saffisa rotor; yuunitii wal-fakkaataa fayyadami.</p></article>
+<article class="om-card"><h3>Saffisa synchronous</h3><div class="eq">nₛ = 120 f/P</div><p>Bu’aan rpm dha; f Hz, P lakkoofsa pole.</p></article>
+<article class="om-card"><h3>Humna elektirikii yeroo irratti</h3><div class="eq">E = P t</div><p>Humni P dhaabbataa yoo ta’e; kW fi sa’aatii fayyadamuun kWh argatta.</p></article>
+<article class="om-card"><h3>Capacitive reactance</h3><div class="eq">X꜀ = 1/(2π f C)</div><p>Magnitude reactance capacitor keessatti, AC sinusoidal steady-state irratti.</p></article>
+</div>
+<h2>Fakkeenya shallaggii hojjetame</h2>
+<article class="om-card"><h3>Humna input mootora three-phase</h3><p><strong>Kenname:</strong> mootora madaalawaan 400 V line-to-line irraa current 12 A harkisa; power factor 0.82 lagging. Haalli sinusoidal akka ta’e fudhadhu.</p><div class="eq">Pᵢₙ = √3 × 400 × 12 × 0.82 ≈ 6.82 kW</div><p>Kun humna dhugaa elektirikii input dha; humna shaft output miti. Efficiency η = 0.90 yoo ta’e:</p><div class="eq">Pₒᵤₜ = ηPᵢₙ = 0.90 × 6.82 ≈ 6.14 kW</div><p>Voltage, connection, current hojii, power factor, efficiency fi qulqullina supply nameplate fi meeshaa safartuu irratti mirkaneessi. Fakkeenya kana qofaan cable ykn protection hin filatin.</p></article>
+<article class="om-card"><h3>Slip mootora induction</h3><p>Frequency 50 Hz fi pole afur: nₛ = 120 × 50/4 = 1500 rpm. Rotor 1440 rpm yoo ta’e:</p><div class="eq">s = (1500 − 1440)/1500 = 0.04 = 4%</div><p>Yeroo load jijjiiramu saffisni rotor illee jijjiirama.</p></article>
+<article class="om-card"><h3>Ratio tiraansifoormara</h3><p>Primary 2300 turns fi secondary 230 turns yoo qabaate, ratio ideal 10:1 dha. Foormulaan V₁/V₂ = N₁/N₂. Dhugaa irratti regulation, loss fi connection nameplate ilaali.</p></article>
+<article class="om-card"><h3>Fooyya’iinsa power factor</h3><div class="eq">Q꜀ = P(tanφ₁ − tanφ₂)</div><p>P = 50 kW, pf jalqabaa 0.75 fi pf kaayyoo 0.95 yoo ta’e, capacitor bank tilmaamaan 27.7 kvar barbaada. Dizaayinii dhugaa keessatti harmonic, resonance, voltage rise fi switching qorachuun dirqama.</p></article>
+<h2>Hojii xiinxala injinariingii: odeeffannoo irraa gara murtii amanamaatti</h2>
+<ol class="om-steps"><li class="om-step">Daangaa sirnaa, supply, haala hojii fi bu’aa barbaadamu ibsi.</li><li class="om-step">Nameplate, drawing, safartuu fi data manufacturer mirkaneeffadhu.</li><li class="om-step">Moodeela sirrii filadhu: single/three-phase, balanced/unbalanced, steady/transient.</li><li class="om-step">Tilmaama, RMS, direction fi sign convention barreessi.</li><li class="om-step">Foormulaa fi unit waliin shallagi; input, output fi loss adda baasi.</li><li class="om-step">Bu’aa physical limit, rating fi independent estimate waliin ilaali.</li><li class="om-step">Balaa, isolation, earthing, interlock fi failure mode madaali.</li><li class="om-step">Simulation, test ykn inspection to’atameen mirkaneessi.</li><li class="om-step">Daangaa moodeelaa fi odeeffannoo hanqate gabaasi.</li></ol>
+<h2>Laaboraatorii, simulation fi hojii madaallii</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Shaakala sarkiyuutii</h3><ul><li>Networkii DC mala nodal fi mesh fayyadamuun furi.</li><li>Thevenin fi Norton networkii tokko irratti walbira qabi.</li><li>Deebii RLC series fi haala resonance qoradhu.</li><li>Humna three-phase balanced fi case unbalanced ifatti ibsame shallagi.</li></ul></article>
+<article class="om-card"><h3>Maashinoota fi tiraansifoormara</h3><ul><li>Odeeffannoo nameplate mootoraa fi tiraansifoormaraa hiiki.</li><li>Qorannoo open-circuit fi short-circuit tiraansifoormaraa qajeelfama laaboraatorii hayyamameen baradhu.</li><li>Torque-speed curve data kennametti ykn data ogeessaan safarameen kaasi.</li><li>Efficiency tilmaami; dogoggora safartuu mari’adhu.</li></ul></article>
+<article class="om-card"><h3>Drive fi protection</h3><ul><li>DOL, star-delta, soft starter fi VFD walbira qabi.</li><li>Control sequence fi interlock truth table qopheessi.</li><li>Overload, short-circuit, earth-fault fi emergency-stop kaayyoo isaanii ibsi.</li><li>Hardware dura operating state fi fault response simulation godhi.</li></ul></article>
+<article class="om-card"><h3>Gabaasa pirojektii</h3><ul><li>Ibsa rakkoo, kaayyoo fi system boundary.</li><li>Ulaagaalee, shallaggii fi filannoo qaamolee.</li><li>Drawing elektirikii, control logic fi simulation.</li><li>Risk assessment, test plan, bu’aa, daangaa fi gabaasa xumuraa.</li></ul></article>
+</div>
+<h3>Ulaagaalee madaallii</h3>
+<div class="tablewrap"><table><thead><tr><th>Madaallii</th><th>Ragaa dhiyaatu</th><th>Ulaagaalee qulqullinaa</th></tr></thead><tbody>
+<tr><td>Xiinxala barreeffamaa</td><td>Shallaggii networkii, maashinii fi power system.</td><td>Moodeela, mala, unit fi hiika sirrii.</td></tr>
+<tr><td>Simulation</td><td>Moodeela circuit/drive fi test case ibsame.</td><td>Tilmaamni fi bu’aan hordofamuu danda’u.</td></tr>
+<tr><td>Qorannoo qabatamaa</td><td>Galmee test hayyamame fi data safarame.</td><td>Mala nageenya qabu, calibration fi irra-deddeebii.</td></tr>
+<tr><td>Pirojektii dizaayinii</td><td>Drawing, filannoo qaamolee, protection concept fi gabaasa.</td><td>Ulaagaalee, nageenya, hojii irra ooluu fi mirkaneessa.</td></tr>
+</tbody></table></div>
+<h2>Meeshaalee barnootaa bilisaa irratti xiyyeeffatan</h2>
+<div class="om-grid">
+<article class="om-card"><h3>Xiinxala circuit</h3><p><strong>LTspice</strong> simulation circuit; <strong>SimulIDE</strong> shaakala circuit bu’uuraa.</p></article>
+<article class="om-card"><h3>Drawing elektirikii</h3><p><strong>QElectroTech</strong> schematic fi galmee control panel.</p></article>
+<article class="om-card"><h3>Xiinxala lakkoofsaa</h3><p><strong>GNU Octave</strong> fi <strong>Python</strong> shallaggii, plot, data fi numerical study.</p></article>
+<article class="om-card"><h3>Embedded fi control</h3><p><strong>Arduino IDE</strong> prototype barnootaa low-voltage; interface adda baafame fi to’annoo ogeessaa fayyadami.</p></article>
+</div>
+<h2>Dandeettii xumuraa</h2>
+<p>Sarkiyuutii fi maashinoota elektirikii xiinxaluu, amala sirna humnaa hiikuu, mala to’annoo mootoraa walbira qabuu, filannoo meeshaa fi yaada eegumsaa shallaggii, tilmaama ifaa fi ragaa nageenya qabuun deeggaruu.</p>
+<div class="om-note"><strong>Daangaa nageenyaa elektirikii:</strong> Barnoonni kun qajeelfama wiring ykn hayyama meeshaa humna qabu irratti hojjechuuf kennamu miti. Mains, DC humna guddaa qabu, mootora naanna’u, capacitor bank fi switchgear miidhaa lubbuu namaa fi ibidda fiduu danda’u. Hojii qabatamaa ogeessa gahumsa qabuun, isolation mirkanaa’e, meeshaa safartuu rating sirrii qabu, risk assessment fi qajeelfama manufacturer/standard hordofuun qofa raawwatama. Setting protection ykn rating meeshaa fakkeenya salphaa irraa hin tilmaamin.</div>
 </section></main><footer class="footer"><div class="wrap">EME | Electromechanical · Learn · Build · Maintain</div></footer>
 
   <script src="site-footer.js" defer></script>
