@@ -76,6 +76,35 @@ try {
         if (!(await lab.locator("[data-vibration-summary]").innerText()).includes("RPM value from 1 to 100000")) {
           failures.push(item.path + ": vibration lab accepted zero RPM");
         }
+        await lab.locator("[data-vibration-rpm]").fill("1470");
+        await lab.locator("[data-vibration-rate]").selectOption("256");
+        await lab.locator("[data-vibration-run]").click();
+        const waveform = lab.locator("[data-vibration-waveform] svg");
+        const waveformLabel = await waveform.getAttribute("aria-label");
+        if (!waveformLabel?.includes("Unwindowed")) {
+          failures.push(item.path + ": time waveform does not identify the unwindowed signal");
+        }
+        const waveformPath = await waveform.locator("path").nth(1).getAttribute("d");
+        const points = [...waveformPath.matchAll(/(-?\\d+(?:\\.\\d+)?)\\s+(-?\\d+(?:\\.\\d+)?)/g)];
+        const sampleCount = 512;
+        const sampleRate = 256;
+        const lastIndex = sampleCount - 1;
+        const f1 = 1470 / 60;
+        const rawLast = Math.sin(2 * Math.PI * f1 * lastIndex / sampleRate) +
+          0.35 * Math.sin(2 * Math.PI * 2 * f1 * lastIndex / sampleRate);
+        let rawMax = 0;
+        for (let i = 0; i < sampleCount; i++) {
+          const value = Math.sin(2 * Math.PI * f1 * i / sampleRate) +
+            0.35 * Math.sin(2 * Math.PI * 2 * f1 * i / sampleRate);
+          rawMax = Math.max(rawMax, Math.abs(value));
+        }
+        const expectedLastY = 12 + 148 -
+          ((rawLast + rawMax * 1.08) / (2 * rawMax * 1.08)) * 148;
+        const actualLastY = Number(points.at(-1)?.[2]);
+        if (points.length !== sampleCount || !Number.isFinite(actualLastY) ||
+            Math.abs(actualLastY - expectedLastY) > 0.1) {
+          failures.push(item.path + ": time waveform is not plotting the raw signal separately from the Hann-windowed FFT");
+        }
         await lab.locator("[data-vibration-rpm]").fill("2000");
         await lab.locator("[data-vibration-rate]").selectOption("128");
         await lab.locator("[data-vibration-run]").click();
@@ -86,10 +115,78 @@ try {
     }
 
     if (item.type === "maintenance") {
+      const output = english.locator("[data-calc-output]");
       await english.locator('[data-field="scheduled"]').fill("0");
       await english.locator("[data-calc-run]").click();
-      if (!(await english.locator("[data-calc-output]").innerText()).includes("Enter valid values")) {
+      if (!(await output.innerText()).includes("Enter valid values")) {
         failures.push(item.path + ": calculator accepted a zero scheduled-work count");
+      }
+      await english.locator('[data-field="scheduled"]').fill("40");
+      await english.locator('[data-field="completed"]').fill("41");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("Enter valid values")) {
+        failures.push(item.path + ": calculator accepted completed work greater than scheduled work");
+      }
+      await english.locator('[data-field="completed"]').fill("34");
+      await english.locator('[data-field="planned"]').fill("201");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("Enter valid values")) {
+        failures.push(item.path + ": calculator accepted planned hours greater than total hours");
+      }
+    }
+    if (item.type === "reliability") {
+      const output = english.locator("[data-calc-output]");
+      await english.locator('[data-field="mtbf"]').fill("0");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("MTBF > 0")) {
+        failures.push(item.path + ": calculator accepted zero MTBF");
+      }
+      await english.locator('[data-field="mtbf"]').fill("500");
+      await english.locator('[data-field="mttr"]').fill("-1");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("MTTR and mission time")) {
+        failures.push(item.path + ": calculator accepted negative MTTR");
+      }
+      await english.locator('[data-field="mttr"]').fill("5");
+      await english.locator('[data-field="mission"]').fill("-1");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("MTTR and mission time")) {
+        failures.push(item.path + ": calculator accepted negative mission time");
+      }
+    }
+    if (item.type === "condition") {
+      await english.locator('[data-field="rpm"]').fill("0");
+      await english.locator("[data-calc-run]").click();
+      if (!(await english.locator("[data-calc-output]").innerText()).includes("positive RPM")) {
+        failures.push(item.path + ": shaft-frequency calculator accepted zero RPM");
+      }
+    }
+    if (item.type === "asset") {
+      const output = english.locator("[data-calc-output]");
+      await english.locator('[data-field="capex"]').fill("-1");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("non-negative costs")) {
+        failures.push(item.path + ": lifecycle calculator accepted a negative capital cost");
+      }
+      await english.locator('[data-field="capex"]').fill("12000");
+      await english.locator('[data-field="years"]').fill("0");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("study period greater than zero")) {
+        failures.push(item.path + ": lifecycle calculator accepted a zero study period");
+      }
+    }
+    if (item.type === "safety") {
+      const output = english.locator("[data-calc-output]");
+      await english.locator('[data-field="likelihood"]').fill("0");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("ratings from 1 to 5")) {
+        failures.push(item.path + ": risk calculator accepted a rating below 1");
+      }
+      await english.locator('[data-field="likelihood"]').fill("4");
+      await english.locator('[data-field="severity"]').fill("6");
+      await english.locator("[data-calc-run]").click();
+      if (!(await output.innerText()).includes("ratings from 1 to 5")) {
+        failures.push(item.path + ": risk calculator accepted a rating above 5");
       }
     }
     if (item.type === "research") {
