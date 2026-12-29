@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Isolated, un-deployed EME Worker API prototype",
   "scripts": {
-    "test": "node --test test/worker.test.js",
+    "test": "node --test test/worker.test.js test/firebase-client-contract.test.js",
     "test:local": "node --test test/local-worker.test.js"
   },
   "dependencies": {
