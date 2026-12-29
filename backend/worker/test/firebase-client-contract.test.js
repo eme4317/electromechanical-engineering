@@ -60,5 +60,5 @@ test("test harness exercises Firebase only and never exposes or sends ID tokens"
   assert.match(harness, /token was not displayed, stored, or sent anywhere/);
   assert.doesNotMatch(harness, /fetch\\s*\\(|XMLHttpRequest|WebSocket/);
   assert.doesNotMatch(harness, /localStorage|sessionStorage/);
-  assert.doesNotMatch(harness, /textContent\\s*=\\s*[^;]*token/i);
+  assert.doesNotMatch(harness, /textContent\s*=\s*[^;]*token/i);
 });
