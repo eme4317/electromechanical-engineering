@@ -1,0 +1,44 @@
+# EME Firebase learner-authentication foundation (prototype)
+
+**Status: isolated development prototype; not connected to any public page and not deployed.**
+
+This directory contains the first client-side Firebase Authentication adapter for the EME learner-account workstream.
+
+## What it currently provides
+
+- Firebase JavaScript modular SDK 13.5.1 from the official gstatic CDN.
+- A named Firebase app for project 'eme-learning-platform'.
+- Google sign-in via redirect (mobile-browser friendly).
+- Email/password registration and sign-in.
+- Verification-email sending and resend.
+- Password-reset email requests.
+- Sign-out and auth-state observation.
+- ID-token retrieval only after email verification.
+- Browser-session persistence; no manual token/profile storage.
+- Safe, user-facing error messages rather than raw Firebase error text.
+
+## Explicit non-features
+
+- No HTML page, navigation link, or public registration/sign-in UI.
+- No import from production pages or scripts.
+- No request to the undeployed learner Worker and no API base URL.
+- No D1 writes, learner profile creation, progress synchronization, bookmarks, or assessment synchronization.
+- No Firebase Analytics, Firestore, Storage, App Check, or service-account credentials.
+- No deployment, Firebase Hosting, or production configuration change.
+
+## Why it remains isolated
+
+The account lifecycle release gates in 'docs/account-data-lifecycle-plan.md' remain mandatory. Before public account UI or real learner data is enabled, EME still needs tested account export and deletion, backup/restore evidence, privacy and retention wording, abuse controls, cross-user integration tests, a real synthetic-project integration test, and independent security review. The current Worker is an undeployed prototype.
+
+## Firebase configuration
+
+The Firebase Web configuration embedded in the client module is public client configuration, not a private key. Firebase's security boundary must be enforced by Authentication and the backend; hiding the Web API key is not a security control. Never add Firebase service-account JSON, private keys, passwords, or user credentials to this repository.
+
+The SDK version and CDN import style follow Firebase's current official CDN setup guidance. This project has no root npm build system, so browser-module CDN imports are used without introducing a bundler or changing Cloudflare Pages hosting.
+
+## Manual validation still required
+
+- Serve this prototype over HTTPS or localhost; do not open it as a file:// URL.
+- Test only with designated synthetic accounts.
+- Verify Google redirect, registration, email verification, sign-in, password reset, sign-out, and tab-session behavior in supported mobile and desktop browsers.
+- Do not connect it to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
