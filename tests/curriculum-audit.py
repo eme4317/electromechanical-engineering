@@ -156,6 +156,21 @@ else:
 
 
 # Level 7 and Level 8 detailed lessons need practical resources, not only text.
+level8_hub_path = ROOT / "level-8-research-professional-practice.html"
+if level8_hub_path.exists():
+    hub_source = level8_hub_path.read_text(encoding="utf-8")
+    hub_om_start = hub_source.find('class="curriculum-om"')
+    hub_om = hub_source[hub_om_start:] if hub_om_start >= 0 else ""
+    for required in ("Ragaa, naamusa fi reproducibility", "Sadarkaa dandeettii injinariingii ja'a",
+                     "Galmee pirojektii barbaachisu", "Meeshaalee qorannoo bilisaa",
+                     "Guddina oomishaa fi kalaqa", "professional licence"):
+        if required.lower() not in hub_om.lower():
+            errors.append(f"Level 8 hub Oromo section is missing: {required}")
+    if "guutummaatti hiikamuu isaanii" in hub_om:
+        errors.append("Level 8 hub still displays an incomplete-translation disclaimer")
+    if not re.search(r'<svg\\b[^>]*role=.img.[^>]*aria-labelledby=', hub_om, re.I):
+        errors.append("Level 8 hub Oromo section is missing its accessible research-cycle diagram")
+
 LEVEL7_LESSONS = [
     "industrial-maintenance-engineering-work-management.html",
     "reliability-engineering-fmea-root-cause-analysis.html",
