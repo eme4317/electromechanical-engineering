@@ -1123,10 +1123,10 @@ input:focus-visible {
 
 <section class="card" id="motor-model">
   <div class="kicker">08 • Explain · Illustrate · Calculate · Simulate</div>
-  <h2>Induction Motor Operating Point — Interactive Model</h2>
-  <p>This simplified model links load torque, slip, rotor speed and mechanical output power. It is an educational operating-region approximation, not a manufacturer torque–speed curve or a motor-selection tool.</p>
+  <h2 class="en">Induction Motor Operating Point — Interactive Model</h2><h2 class="om">Haala Hojii Mootara Induction — Moodeela Wal-qunnamtii</h2>
+  <p class="en">This simplified model links load torque, slip, rotor speed and mechanical output power. It is an educational operating-region approximation, not a manufacturer torque–speed curve or a motor-selection tool.</p><p class="om">Moodeelli salphaan kun torque fe'umsaa, slip, saffisa rotor fi humna makaanikaa ba'aa walitti hidha. Kun tilmaama barnootaa naannoo hojii tokko qofaati; giraafii torque–speed oomishtaa ykn meeshaa mootora filachuuf oolu miti.</p>
   <div class="diagram" style="text-align:left">
-    <h3 style="margin-top:0">Torque–speed characteristic (illustrative)</h3>
+    <h3 class="en" style="margin-top:0">Torque–speed characteristic (illustrative)</h3><h3 class="om" style="margin-top:0">Amala torque fi saffisaa (fakkeenya)</h3>
     <svg id="motorCurve" viewBox="0 0 720 330" role="img" aria-labelledby="motorCurveTitle motorCurveDesc" style="width:100%;height:auto;display:block">
       <title id="motorCurveTitle">Illustrative induction motor torque versus speed</title>
       <desc id="motorCurveDesc">Torque rises as rotor speed falls slightly below synchronous speed. The highlighted point follows the selected load.</desc>
@@ -1139,30 +1139,30 @@ input:focus-visible {
       <circle id="motorPoint" cx="450" cy="90" r="9" fill="#c15b24" stroke="#fff" stroke-width="3"/>
       <path id="motorGuide" d="M450 90V270" stroke="#c15b24" stroke-width="2" stroke-dasharray="5 4"/>
     </svg>
-    <p class="muted">The curve is schematic. The slider model uses a transparent linear slip approximation between no-load and rated-load points; it does not reproduce starting torque, breakdown torque or the full equivalent-circuit curve.</p>
+    <p class="muted en">The curve is schematic. The slider model uses a transparent linear slip approximation between no-load and rated-load points; it does not reproduce starting torque, breakdown torque or the full equivalent-circuit curve.</p><p class="muted om">Giraafiin kun fakkii ibsaati. Isliideriin tilmaama slip sarara-qajeelaa fe'umsaan ala irraa hanga fe'umsaa rating tti fayyadama; torque ka'umsaa, torque caccabaa ykn giraafii guutuu equivalent-circuit hin agarsiisu.</p>
   </div>
   <div class="two">
     <div>
-      <label for="motorLoad"><strong>Load torque demand</strong></label>
+      <label for="motorLoad"><strong class="en">Load torque demand</strong><strong class="om">Torque fe'umsaa barbaadame</strong></label>
       <input id="motorLoad" type="range" min="0" max="100" step="1" value="70" style="width:100%;min-height:38px">
-      <p><strong><output id="motorLoadOut">70%</output></strong> of illustrative rated torque</p>
+      <p><strong><output id="motorLoadOut">70%</output></strong> <span class="en">of illustrative rated torque</span><span class="om">torque rating fakkeenyaa keessaa</span></p>
     </div>
-    <div class="term"><strong>Model assumptions</strong><p>50 Hz, 4 poles, rated torque 20 N·m, no-load slip 0.5%, rated-load slip 4%. Values are illustrative only.</p></div>
+    <div class="term"><strong class="en">Model assumptions</strong><strong class="om">Tilmaamoota moodeelichaa</strong><p class="en">50 Hz, 4 poles, rated torque 20 N·m, no-load slip 0.5%, rated-load slip 4%. Values are illustrative only.</p><p class="om">50 Hz, poolii 4, torque rating 20 N·m, slip fe'umsaan ala 0.5%, slip fe'umsa rating 4%. Gatiiwwan kun fakkeenya barnootaati qofa.</p></div>
   </div>
   <div class="tablewrap" style="overflow-x:auto">
-    <table><thead><tr><th>Calculated quantity</th><th>Model result</th><th>Relationship</th></tr></thead>
+    <table><thead><tr><th><span class="en">Calculated quantity</span><span class="om">Wanta shallagame</span></th><th><span class="en">Model result</span><span class="om">Bu'aa moodeelichaa</span></th><th><span class="en">Relationship</span><span class="om">Walitti dhufeenya</span></th></tr></thead>
     <tbody>
-      <tr><td>Synchronous speed</td><td id="motorNs">1500 rpm</td><td>nₛ = 120f/P</td></tr>
-      <tr><td>Estimated slip</td><td id="motorSlip">2.95%</td><td>s = (nₛ − nᵣ)/nₛ</td></tr>
-      <tr><td>Rotor speed</td><td id="motorNr">1455.8 rpm</td><td>nᵣ = nₛ(1 − s)</td></tr>
-      <tr><td>Torque demand</td><td id="motorTorque">14.0 N·m</td><td>T = load fraction × Tᵣ</td></tr>
-      <tr><td>Mechanical output</td><td id="motorPower">2.13 kW</td><td>Pₘ = T × 2πnᵣ/60</td></tr>
+      <tr><td><span class="en">Synchronous speed</span><span class="om">Saffisa synchronous</span></td><td id="motorNs">1500 rpm</td><td>nₛ = 120f/P</td></tr>
+      <tr><td><span class="en">Estimated slip</span><span class="om">Slip tilmaamame</span></td><td id="motorSlip">2.95%</td><td>s = (nₛ − nᵣ)/nₛ</td></tr>
+      <tr><td><span class="en">Rotor speed</span><span class="om">Saffisa rotor</span></td><td id="motorNr">1455.8 rpm</td><td>nᵣ = nₛ(1 − s)</td></tr>
+      <tr><td><span class="en">Torque demand</span><span class="om">Torque barbaadame</span></td><td id="motorTorque">14.0 N·m</td><td>T = load fraction × Tᵣ</td></tr>
+      <tr><td><span class="en">Mechanical output</span><span class="om">Humna makaanikaa ba'aa</span></td><td id="motorPower">2.13 kW</td><td>Pₘ = T × 2πnᵣ/60</td></tr>
     </tbody></table>
   </div>
   <p class="callout" id="motorInterpretation" aria-live="polite">As load increases, the model increases slip and reduces rotor speed slightly below synchronous speed.</p>
-  <h3>Worked calculation at rated load</h3>
-  <p>For a 50 Hz, four-pole motor: nₛ = 120 × 50 / 4 = 1500 rpm. At 4% slip, nᵣ = 1500(1 − 0.04) = 1440 rpm. With 20 N·m shaft torque, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p>
-  <p class="warning"><strong>Engineering limitation:</strong> Actual motor speed and torque depend on supply voltage/frequency, motor design, temperature, load, control method and operating point. Use the nameplate, manufacturer data and appropriate tests for real engineering decisions. Never adjust or test live motor circuits from this learning model.</p>
+  <h3 class="en">Worked calculation at rated load</h3><h3 class="om">Shallaggii fe'umsaa rating irratti</h3>
+  <p class="en">For a 50 Hz, four-pole motor: nₛ = 120 × 50 / 4 = 1500 rpm. At 4% slip, nᵣ = 1500(1 − 0.04) = 1440 rpm. With 20 N·m shaft torque, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p><p class="om">Mootara 50 Hz fi poolii afur qabuuf: nₛ = 120 × 50 / 4 = 1500 rpm. Slip 4% irratti, nᵣ = 1500(1 − 0.04) = 1440 rpm. Torque shaft 20 N·m yoo ta'e, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p>
+  <p class="warning"><strong class="en">Engineering limitation:</strong><strong class="om">Daangaa moodeelichaa:</strong> <span class="en">Actual motor speed and torque depend on supply voltage/frequency, motor design, temperature, load, control method and operating point. Use the nameplate, manufacturer data and appropriate tests for real engineering decisions. Never adjust or test live motor circuits from this learning model.</span><span class="om">Saffisni fi torque mootora dhugaa voolteejii/firikuweensii madda humnaa, dizaayinii mootoraa, ho'a, fe'umsaa, mala to'annoo fi haala hojii irratti hundaa'a. Murtii injinariingii dhugaatiif nameplate, odeeffannoo oomishtaa fi qorannoo sirrii fayyadami. Moodeela barnootaa kanaan sarkiyuutii mootora humna qabu hin sirreessin ykn hin qorin.</span></p>
 </section>
 
 <section class="card warning" id="safety">
@@ -1514,6 +1514,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
     put("motorInterpretation",load===0
       ?"At zero demanded shaft torque, the idealised model approaches its small no-load slip; real motors still draw current and have losses."
       :"Increasing demanded torque increases the modelled slip. The rotor remains below synchronous speed while producing induction-motor torque.");
+    const om=document.getElementById("motorInterpretationOm");
+    if(om) om.textContent=load===0
+      ?"Torque shaft barbaadame zeeroo yoo ta'e, moodeelli tilmaamaa slip fe'umsaan ala xiqqaa agarsiisa; mootaronni dhugaa garuu ammas yaa'a elektirikii harkisu, kasaaraas qabu."
+      :"Torque barbaadame dabaluun slip moodeelichaa dabala. Mootarri torque induction oomishaa jiru saffisa synchronous gadiitti naanna'a.");
     const x=70+(nr/ns)*610;
     const y=250-(torque/25)*230;
     document.getElementById("motorPoint").setAttribute("cx",x.toFixed(1));
