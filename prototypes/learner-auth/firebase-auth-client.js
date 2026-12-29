@@ -5,9 +5,9 @@
 import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   browserSessionPersistence, createUserWithEmailAndPassword, getAuth, getIdToken,
-  getRedirectResult, onAuthStateChanged, reload, sendEmailVerification,
+  onAuthStateChanged, reload, sendEmailVerification,
   sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword,
-  signInWithRedirect, signOut, GoogleAuthProvider,
+  signInWithPopup, signOut, GoogleAuthProvider,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const APP_NAME = "eme-learning-platform-client";
@@ -95,21 +95,12 @@ export async function signInWithEmailPassword(email, password) {
   }
 }
 
-/** Redirect flow is more reliable than popups on many mobile browsers. */
-export async function startGoogleSignIn() {
+/** Use popup sign-in because this site is hosted on Cloudflare Pages, not Firebase Hosting. */
+export async function signInWithGooglePopup() {
   try {
     const auth = await initializeEmEAuth();
-    await signInWithRedirect(auth, new GoogleAuthProvider());
-  } catch (error) {
-    throw toSafeAuthError(error);
-  }
-}
-
-export async function completeGoogleSignInRedirect() {
-  try {
-    const auth = await initializeEmEAuth();
-    const result = await getRedirectResult(auth);
-    return result?.user || null;
+    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+    return credential.user;
   } catch (error) {
     throw toSafeAuthError(error);
   }
