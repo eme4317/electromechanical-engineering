@@ -83,9 +83,10 @@
 <script>
 (function(){
 "use strict";
-var lang="en", language=document.getElementById("language");
-function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-en][data-om]").forEach(function(el){el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});language.textContent=next==="en"?"Afaan Oromo":"English";}
+var lang="en";try{lang=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}var language=document.getElementById("language");
+function setLanguage(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-en][data-om]").forEach(function(el){el.textContent=el.getAttribute(next==="om"?"data-om":"data-en");});language.textContent=next==="en"?"Afaan Oromoo":"English";try{localStorage.setItem("eme-language",next);}catch(error){}}
 language.addEventListener("click",function(){setLanguage(lang==="en"?"om":"en");});
+setLanguage(lang);
 function number(id){return Number(document.getElementById(id).value);}
 function valid(values,limits){return values.every(function(v,i){return Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1];});}
 document.getElementById("powerButton").addEventListener("click",function(){
