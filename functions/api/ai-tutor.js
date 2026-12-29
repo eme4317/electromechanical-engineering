@@ -32,6 +32,23 @@ function environmentEnabled(env) {
   return env?.AI_TUTOR_ENABLED === "true" && environmentFlag === "true";
 }
 
+function inferenceErrorMetadata(error) {
+  const metadata = {
+    event: "ai_tutor_inference_failed",
+    error_type: error instanceof Error ? error.name : typeof error
+  };
+  const status = Number(error?.status ?? error?.statusCode);
+  if (Number.isInteger(status) && status >= 100 && status <= 599) {
+    metadata.status = status;
+  }
+  const code = error?.code;
+  if ((typeof code === "string" || typeof code === "number") &&
+      /^[A-Za-z0-9_.:-]{1,64}$/.test(String(code))) {
+    metadata.code = String(code);
+  }
+  return metadata;
+}
+
 function json(data, status, origin = SITE_ORIGIN) {
   return new Response(JSON.stringify(data), {
     status,
@@ -247,11 +264,16 @@ export async function onRequestPost({ request, env }) {
         : "";
 
     if (!answer.trim()) {
+      console.warn(JSON.stringify({
+        event: "ai_tutor_empty_model_response",
+        result_type: result === null ? "null" : typeof result
+      }));
       return reply({ error: "The tutor could not produce an answer. Please try again." }, 502);
     }
 
     return reply({ answer: answer.trim() }, 200);
-  } catch {
+  } catch (error) {
+    console.error(JSON.stringify(inferenceErrorMetadata(error)));
     return reply({ error: "The AI service is temporarily unavailable. Please try again later." }, 503);
   }
 }
