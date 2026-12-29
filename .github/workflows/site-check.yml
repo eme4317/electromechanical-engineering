@@ -206,6 +206,12 @@ jobs:
               print("Pages with no paired Oromo content markers: " + ", ".join(bilingual_missing))
           print(f"EME website checks passed: {len(pages)} HTML pages, local links, unique IDs and sitemap.")
           PY
+      - name: Audit bilingual electronics glossary
+        run: node tests/electronics-glossary-audit.mjs
+
+      - name: Audit Afaan Oromoo technical lesson coverage
+        run: node tests/afaan-oromoo-technical-coverage.mjs
+
       - name: Report bilingual translation depth
         run: python tests/bilingual-depth-audit.py
 
