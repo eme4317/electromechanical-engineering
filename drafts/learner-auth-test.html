@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EME Firebase Authentication Test</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 24px 16px; background: #f3f6fa; color: #172b43; }
+    main { max-width: 620px; margin: 0 auto; padding: 24px; background: #fff; border: 1px solid #d7e0ea; border-radius: 14px; }
+    h1 { margin-top: 0; font-size: 1.55rem; }
+    .warning { padding: 12px; border-left: 4px solid #b7791f; background: #fff8e8; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #9aaabd; border-radius: 8px; font: inherit; }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; margin-top: 18px; }
+    button { min-height: 44px; padding: 10px 12px; border: 0; border-radius: 8px; background: #145b91; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    #status, #accountStatus { display: block; margin-top: 18px; padding: 12px; background: #edf3f8; border-radius: 8px; overflow-wrap: anywhere; }
+    @media (max-width: 420px) { main { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EME Firebase Authentication Test</h1>
+    <p class="warning"><strong>Prototype testing only.</strong> Use a dedicated synthetic test account. Do not use real learner data or your main personal Google account. This page does not connect to the learner API or save learning progress.</p>
+    <label for="email">Test email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="test account email" disabled>
+    <label for="password">Test password</label>
+    <input id="password" type="password" autocomplete="new-password" placeholder="Use a unique test password" disabled>
+    <div class="actions">
+      <button id="register" type="button" disabled>Create test account</button>
+      <button id="emailSignIn" type="button" disabled>Sign in with email</button>
+      <button id="googleSignIn" type="button" disabled>Sign in with Google</button>
+      <button id="resendVerification" type="button" disabled>Resend verification email</button>
+      <button id="passwordReset" type="button" disabled>Send password-reset email</button>
+      <button id="tokenCheck" type="button" disabled>Test verified ID token</button>
+      <button id="signOut" type="button" disabled>Sign out</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Initializing Firebase Authentication…</p>
+    <h2>Current test-account state</h2>
+    <p id="accountStatus" aria-live="polite">Waiting for Firebase Authentication.</p>
+  </main>
+  <script type="module" src="../prototypes/learner-auth/test-harness.js"></script>
+</body>
+</html>
