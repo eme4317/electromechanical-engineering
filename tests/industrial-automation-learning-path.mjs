@@ -27,7 +27,7 @@ try {
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Afaan Oromoo switch did not update document language");
   if (!(await page.locator("h1").innerText()).includes("Karaa Barnootaa")) failures.push("Main heading did not translate into Afaan Oromoo");
-  if (!(await page.locator(".unit").first().innerText()).includes("Kutaa 1")) failures.push("Unit labels did not translate into Afaan Oromoo");
+  if (!(await page.locator(".unit .tag").first().textContent()).trim().startsWith("Kutaa 1")) failures.push("Unit labels did not translate into Afaan Oromoo");
   await page.locator("#languageToggle").click();
   if (await page.locator("html").getAttribute("lang") !== "en") failures.push("English switch did not restore document language");
   for (const width of [360, 390, 768, 1280]) {
