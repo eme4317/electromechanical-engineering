@@ -8,7 +8,7 @@ This directory contains the first client-side Firebase Authentication adapter fo
 
 - Firebase JavaScript modular SDK 13.5.1 from the official gstatic CDN.
 - A named Firebase app for project 'eme-learning-platform'.
-- Google sign-in via redirect (mobile-browser friendly).
+- Google sign-in via popup. This avoids Firebase's documented cross-origin redirect-storage problem for apps hosted outside Firebase Hosting; Android popup behavior still needs real-device testing.
 - Email/password registration and sign-in.
 - Verification-email sending and resend.
 - Password-reset email requests.
@@ -34,11 +34,11 @@ The account lifecycle release gates in 'docs/account-data-lifecycle-plan.md' rem
 
 The Firebase Web configuration embedded in the client module is public client configuration, not a private key. Firebase's security boundary must be enforced by Authentication and the backend; hiding the Web API key is not a security control. Never add Firebase service-account JSON, private keys, passwords, or user credentials to this repository.
 
-The SDK version and CDN import style follow Firebase's current official CDN setup guidance. This project has no root npm build system, so browser-module CDN imports are used without introducing a bundler or changing Cloudflare Pages hosting.
+The SDK version and CDN import style follow Firebase's current official CDN setup guidance. Google popup sign-in is chosen because Firebase documents that redirect sign-in on non-Firebase hosting needs additional same-origin/proxy configuration on browsers that block third-party storage. See https://firebase.google.com/docs/auth/web/redirect-best-practices. This project has no root npm build system, so browser-module CDN imports are used without introducing a bundler or changing Cloudflare Pages hosting.
 
 ## Manual validation still required
 
 - Serve this prototype over HTTPS or localhost; do not open it as a file:// URL.
 - Test only with designated synthetic accounts.
-- Verify Google redirect, registration, email verification, sign-in, password reset, sign-out, and tab-session behavior in supported mobile and desktop browsers.
+- Verify Google popup sign-in, registration, email verification, sign-in, password reset, sign-out, and tab-session behavior in supported mobile and desktop browsers. If popup behavior is unreliable on target mobile browsers, implement and test Firebase's documented Cloudflare Pages reverse-proxy option before switching to redirect sign-in.
 - Do not connect it to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
