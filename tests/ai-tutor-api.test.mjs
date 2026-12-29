@@ -375,6 +375,8 @@ test("production feature flags must both be exactly true", async () => {
   for (const flags of cases) {
     let modelCalls = 0;
     const env = enabledEnv(async () => { modelCalls++; });
+    delete env.AI_TUTOR_ENABLED;
+    delete env.AI_TUTOR_PRODUCTION_ENABLED;
     Object.assign(env, flags);
     const response = await onRequestPost({
       request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
