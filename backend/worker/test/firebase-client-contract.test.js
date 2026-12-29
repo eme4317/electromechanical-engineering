@@ -56,7 +56,7 @@ test("prototype remains disconnected from public pages and learner API", () => {
 });
 
 test("test harness exercises Firebase only and never exposes or sends ID tokens", () => {
-  assert.match(readme, /noindex, unlinked test-only harness/i);
+  assert.match(readme, /noindex, unlinked test page/i);
   assert.match(harness, /getVerifiedLearnerIdToken/);
   assert.match(harness, /token was not displayed, stored, or sent anywhere/);
   assert.doesNotMatch(harness, /fetch\\s*\\(|XMLHttpRequest|WebSocket/);
