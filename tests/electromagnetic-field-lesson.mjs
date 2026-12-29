@@ -52,7 +52,7 @@ try {
   }
 
   const englishOutput = await output.innerText();
-  const englishEstimate = Number(englishOutput.match(/estimated B = ([\\d.]+) T/)?.[1]);
+  const englishEstimate = Number(englishOutput.match(/estimated B = ([\d.]+) T/)?.[1]);
   if (!Number.isFinite(englishEstimate)) failures.push("English numerical result could not be parsed before language switch");
   await page.locator("[data-curriculum-language-toggle]").click();
   if (await page.locator("html").getAttribute("lang") !== "om") {
@@ -62,7 +62,7 @@ try {
     failures.push("Afaan Oromoo lesson heading did not appear");
   }
   const oromoOutput = await output.innerText();
-  const oromoEstimate = Number(oromoOutput.match(/estimated B = ([\\d.]+) T/)?.[1]);
+  const oromoEstimate = Number(oromoOutput.match(/estimated B = ([\d.]+) T/)?.[1]);
   if (!Number.isFinite(oromoEstimate) || Math.abs(oromoEstimate - englishEstimate) > 0.000001) {
     failures.push("Numerical model value changed or disappeared when switching language: " + oromoOutput);
   }
