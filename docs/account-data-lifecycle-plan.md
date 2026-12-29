@@ -1,6 +1,6 @@
 # EME Account Data Lifecycle and Recovery Plan
 
-**Status:** Design and release-gate specification. An isolated learner profile/progress API prototype exists under `backend/worker` with synthetic unit tests and local-D1 integration tests; it is not deployed or configured for real learner accounts. No Firebase project, sign-in UI, remote learner D1 database, real accounts, or real learner data are implemented or authorized.
+**Status:** Design and release-gate specification. An isolated learner profile/progress API prototype exists under `backend/worker` with synthetic unit tests and local-D1 integration tests; it is not deployed or configured for real learner accounts. The Firebase project and Web app have been created. An isolated Firebase client-auth adapter prototype exists in the review branch, but there is no public sign-in UI, remote learner D1 database, real learner account rollout, or real learner data collection.
 
 **Separate service boundary:** The `eme-ai-tutor-limiter` Worker has a Production deployment for AI Tutor visitor-rate limiting, but the AI Tutor remains disabled. That Worker is not the learner-account backend and does not implement account export, account deletion, or learner-data recovery.
 **Budget:** 0 ETB. Do not enable billing, paid tiers, R2, Durable Objects, paid email, or paid add-ons.
@@ -93,5 +93,5 @@ Do not create public account UI, deploy the Worker, create a remote D1 database,
 - Account deletion: not implemented.
 - Backup/recovery: design only; no remote D1 exists.
 - AI Tutor visitor rate limiting: implemented in the separate `eme-ai-tutor-limiter` Worker using a Durable Object; it is not an account-data quota service. Account-specific export/deletion rate controls remain unimplemented.
-- Authentication UI and Firebase project: not created.
+- Firebase project and Web app: created; Google and Email/Password providers enabled; the Pages domain is authorized. An isolated client-auth adapter prototype exists in the review branch. Public authentication UI: not implemented or authorized.
 - Production deployment: the AI Tutor limiter Worker exists in Production, but AI Tutor activation is not authorized. No learner-account Worker or remote learner D1 database is deployed.
