@@ -85,7 +85,7 @@ try {
           failures.push(item.path + ": time waveform does not identify the unwindowed signal");
         }
         const waveformPath = await waveform.locator("path").nth(1).getAttribute("d");
-        const points = [...waveformPath.matchAll(/(-?\\d+(?:\\.\\d+)?)\\s+(-?\\d+(?:\\.\\d+)?)/g)];
+        const coordinates = (waveformPath.match(/-?[0-9]+(?:[.][0-9]+)?/g) || []).map(Number);
         const sampleCount = 512;
         const sampleRate = 256;
         const lastIndex = sampleCount - 1;
@@ -100,8 +100,8 @@ try {
         }
         const expectedLastY = 12 + 148 -
           ((rawLast + rawMax * 1.08) / (2 * rawMax * 1.08)) * 148;
-        const actualLastY = Number(points.at(-1)?.[2]);
-        if (points.length !== sampleCount || !Number.isFinite(actualLastY) ||
+        const actualLastY = coordinates.at(-1);
+        if (coordinates.length !== sampleCount * 2 || !Number.isFinite(actualLastY) ||
             Math.abs(actualLastY - expectedLastY) > 0.1) {
           failures.push(item.path + ": time waveform is not plotting the raw signal separately from the Hann-windowed FFT");
         }
