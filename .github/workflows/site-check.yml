@@ -26,6 +26,8 @@ jobs:
           for file in *.js; do
             node --check "$file"
           done
+          node --check prototypes/learner-auth/firebase-auth-client.js
+          node --check prototypes/learner-auth/test-harness.js
 
       - name: Validate EME AI Tutor Function and tests
         run: |
@@ -212,7 +214,8 @@ jobs:
       - name: Audit eight-level engineering curriculum
         run: python tests/curriculum-audit.py
 
-      - name: Verify published Cloudflare Pages deployment
+      - name: Verify published Cloudflare Pages deployment (main branch only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           python - <<'PY'
           import concurrent.futures
