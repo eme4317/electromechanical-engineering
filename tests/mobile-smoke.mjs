@@ -307,9 +307,18 @@ try {
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
     if (file === "industrial-condition-monitoring-predictive-maintenance.html") {
       const localizedImage = page.locator(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
-      if (await localizedImage.count() !== 1 || !(await localizedImage.isVisible()) ||
-          !(await localizedImage.evaluate(el => el.complete && el.naturalWidth > 0))) {
-        failures.push(file + " did not render its localized Afaan Oromoo condition-monitoring graphic");
+      let localizedImageLoaded = false;
+      if (await localizedImage.count() === 1 && await localizedImage.isVisible()) {
+        try {
+          await localizedImage.scrollIntoViewIfNeeded();
+          await localizedImage.evaluate(el => el.decode());
+          localizedImageLoaded = await localizedImage.evaluate(el => el.complete && el.naturalWidth > 0);
+        } catch {
+          localizedImageLoaded = false;
+        }
+      }
+      if (!localizedImageLoaded) {
+        failures.push(file + " did not load its localized Afaan Oromoo condition-monitoring graphic after scrolling it into view");
       }
       const runVibration = page.locator(".curriculum-om [data-vibration-run]");
       if (await runVibration.count() !== 1) failures.push(file + " Oromo vibration simulator control is missing");

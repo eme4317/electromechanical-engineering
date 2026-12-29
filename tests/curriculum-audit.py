@@ -239,6 +239,9 @@ if safety_path.exists():
         errors.append("Safety lesson: electrical isolation must explain the prove-test-prove check")
     if "prove–test–prove" not in safety_om or "lock dhuunfaa isaa" not in safety_om:
         errors.append("Safety lesson Oromo section: missing prove-test-prove or personal-lock ownership guidance")
+    for standard in ("1910/1910.333", "1910/1910.334"):
+        if standard not in safety_source or standard not in safety_om:
+            errors.append(f"Safety lesson: missing electrical safety reference {standard}")
 
 reliability_path = ROOT / "reliability-engineering-fmea-root-cause-analysis.html"
 if reliability_path.exists():
