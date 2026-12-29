@@ -52,6 +52,8 @@ try {
   }
 
   const englishOutput = await output.innerText();
+  const englishEstimate = Number(englishOutput.match(/estimated B = ([\\d.]+) T/)?.[1]);
+  if (!Number.isFinite(englishEstimate)) failures.push("English numerical result could not be parsed before language switch");
   await page.locator("[data-curriculum-language-toggle]").click();
   if (await page.locator("html").getAttribute("lang") !== "om") {
     failures.push("Afaan Oromoo toggle did not update document language");
@@ -59,8 +61,10 @@ try {
   if (!(await page.locator("body").innerText()).includes("Simuleeshinii Dirree Elektromaagneetikaa")) {
     failures.push("Afaan Oromoo lesson heading did not appear");
   }
-  if (await output.innerText() !== englishOutput) {
-    failures.push("Numerical model result changed when switching language");
+  const oromoOutput = await output.innerText();
+  const oromoEstimate = Number(oromoOutput.match(/estimated B = ([\\d.]+) T/)?.[1]);
+  if (!Number.isFinite(oromoEstimate) || Math.abs(oromoEstimate - englishEstimate) > 0.000001) {
+    failures.push("Numerical model value changed or disappeared when switching language: " + oromoOutput);
   }
   if (!(await page.locator("body").innerText()).includes("Daangaa")) {
     failures.push("Afaan Oromoo section is missing its model limitation boundary");
