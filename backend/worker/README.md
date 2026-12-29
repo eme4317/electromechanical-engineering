@@ -56,7 +56,7 @@ Do not add project secrets or credentials to this repository. Do not create or d
 
 ## Deliberate limitations — not production-ready
 
-- No Firebase project or client-side sign-up/sign-in interface exists yet.
+- The Firebase project exists and an isolated client-auth adapter prototype is present under `prototypes/learner-auth`; it is not imported by public pages, has no public sign-up/sign-in interface, and is not connected to the learner Worker.
 - No Worker configuration, D1 binding, database instance, or deployment exists.
 - Revocation and disabled-user checks use Firebase `accounts:lookup` and compare the token's `auth_time` with the account's `validSince` value. This adds a Firebase network request to every authenticated API request; network failures currently fail closed. This behavior still requires integration testing against a real synthetic Firebase project before production.
 - No rate limiting, App Check enforcement, account deletion workflow, export workflow, backup/restore, or production monitoring is implemented.
