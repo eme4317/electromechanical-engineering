@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const clientUrl = new URL("../../prototypes/learner-auth/firebase-auth-client.js", import.meta.url);
-const readmeUrl = new URL("../../prototypes/learner-auth/README.md", import.meta.url);
+const clientUrl = new URL("../../../prototypes/learner-auth/firebase-auth-client.js", import.meta.url);
+const readmeUrl = new URL("../../../prototypes/learner-auth/README.md", import.meta.url);
 const client = await readFile(clientUrl, "utf8");
 const readme = await readFile(readmeUrl, "utf8");
 
