@@ -22,7 +22,10 @@ test("client supports enabled sign-in and account recovery flows", () => {
     "requestPasswordReset", "signOutLearner", "observeLearnerAuthState",
     "getVerifiedLearnerIdToken",
   ]) assert.match(client, new RegExp("export async function " + name + "\\b"));
-  assert.match(client, /signInWithPopup\(auth,\s*new GoogleAuthProvider\(\)\)/);
+  assert.match(client, /signInWithPopup\(authInstance,\s*new GoogleAuthProvider\(\)\)/);
+  const popupFunction = client.match(/export function signInWithGooglePopup\(\) \{([\s\S]*?)\n\}/)?.[1] || "";
+  assert.ok(popupFunction.includes("signInWithPopup(authInstance"), "Google popup must start from the click handler");
+  assert.doesNotMatch(popupFunction, /await\s+initializeEmEAuth/, "Google popup must not await initialization inside the click handler");
   assert.doesNotMatch(client, /signInWithRedirect|getRedirectResult/);
   assert.match(client, /sendEmailVerification\(credential\.user\)/);
   assert.match(client, /sendPasswordResetEmail\(auth,\s*email\.trim\(\)\)/);
