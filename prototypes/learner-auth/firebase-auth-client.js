@@ -2,10 +2,10 @@
  * EME learner authentication client foundation.
  * Isolated prototype: not imported by public pages and not deployed.
  */
-import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   browserSessionPersistence, createUserWithEmailAndPassword, getAuth, getIdToken,
-  getRedirectResult, onAuthStateChanged, sendEmailVerification,
+  getRedirectResult, onAuthStateChanged, reload, sendEmailVerification,
   sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword,
   signInWithRedirect, signOut, GoogleAuthProvider,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -40,6 +40,10 @@ const SAFE_ERROR_MESSAGES = Object.freeze({
   "auth/operation-not-allowed": "This sign-in method is not enabled for EME.",
   "auth/unauthorized-domain": "This website domain is not authorized for EME sign-in.",
   "auth/requires-recent-login": "Sign in again before repeating this sensitive action.",
+  "auth/no-current-user": "Sign in before continuing.",
+  "auth/email-not-verified": "Verify your email address before syncing learning progress.",
+  "auth/browser-required": "EME sign-in requires a supported web browser.",
+  "auth/invalid-callback": "A valid authentication-state callback is required.",
 });
 
 export function toSafeAuthError(error) {
@@ -70,8 +74,12 @@ export async function registerWithEmailPassword(email, password) {
   try {
     const auth = await initializeEmEAuth();
     const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
-    await sendEmailVerification(credential.user);
-    return { user: credential.user, verificationEmailSent: true };
+    try {
+      await sendEmailVerification(credential.user);
+      return { user: credential.user, verificationEmailSent: true, verificationError: null };
+    } catch (verificationError) {
+      return { user: credential.user, verificationEmailSent: false, verificationError: toSafeAuthError(verificationError) };
+    }
   } catch (error) {
     throw toSafeAuthError(error);
   }
@@ -152,6 +160,11 @@ export async function getVerifiedLearnerIdToken() {
   const auth = await initializeEmEAuth();
   const user = auth.currentUser;
   if (!user) throw authError("auth/no-current-user", "Sign in to continue.");
+  try {
+    await reload(user);
+  } catch (error) {
+    throw toSafeAuthError(error);
+  }
   if (!user.emailVerified) {
     throw authError("auth/email-not-verified", "Verify your email address before syncing learning progress.");
   }
