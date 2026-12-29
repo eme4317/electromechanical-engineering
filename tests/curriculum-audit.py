@@ -122,6 +122,10 @@ if level2_overview.exists():
         errors.append("Level 2 English machine domain is missing its electromagnetic field simulation lesson link")
     if machine_field_lesson not in level2_om:
         errors.append("Level 2 Afaan Oromoo machine domain is missing its electromagnetic field simulation lesson link")
+    if "Advanced extension (Level 6)" not in level2_en:
+        errors.append("Level 2 English machine domain must identify the electromagnetic field lesson as an optional Level 6 extension")
+    if "Barnoota dabalataa Sadarkaa 6 irraa" not in level2_om:
+        errors.append("Level 2 Afaan Oromoo machine domain must identify the electromagnetic field lesson as an optional Level 6 extension")
     if not (ROOT / machine_field_lesson).exists():
         errors.append("Level 2 electromagnetic field simulation lesson file is missing")
 
