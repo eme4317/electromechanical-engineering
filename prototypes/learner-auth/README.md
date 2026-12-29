@@ -8,13 +8,13 @@ This directory contains the first client-side Firebase Authentication adapter fo
 
 - Firebase JavaScript modular SDK 13.5.1 from the official gstatic CDN.
 - A named Firebase app for project 'eme-learning-platform'.
-- Google sign-in via popup. The page must initialize authentication during startup and enable the Google button only after initialization; the popup call itself starts synchronously in the click handler to preserve mobile-browser user activation. This avoids Firebase's documented cross-origin redirect-storage problem for apps hosted outside Firebase Hosting; Android popup behavior still needs real-device testing.
+- Google sign-in via popup. The page initializes authentication during startup and enables the Google button only after initialization; the popup call starts synchronously in the click handler to preserve mobile-browser user activation. Google sign-in and account linking have passed on the tested Android Chrome device; cancellation also leaves the user signed out.
 - Email/password registration and sign-in.
 - Verification-email sending and resend.
 - Password-reset email requests.
 - Sign-out and auth-state observation.
 - ID-token retrieval only after email verification.
-- Browser-session persistence; no manual token/profile storage.
+- Browser-local persistence via Firebase `browserLocalPersistence`; on the tested Android Chrome device, sign-in survived a full Chrome close and reopen. No manual token/profile storage is used.
 - Safe, user-facing error messages rather than raw Firebase error text.
 
 ## Explicit non-features
@@ -38,11 +38,24 @@ The SDK version and CDN import style follow Firebase's current official CDN setu
 
 ## Isolated test harness
 
-A noindex, unlinked test page is available at `/drafts/learner-auth-test.html` on the Cloudflare Pages branch preview. It exercises registration, email/password sign-in, Google popup sign-in, verification resend, password reset, sign-out, and verified-token retrieval. It never displays, stores, or transmits the ID token and does not call the learner API. Use only a disposable synthetic account; remove test accounts from Firebase Authentication after testing. The page is not linked from public EME navigation and must not be promoted to the production site.
+A noindex, unlinked test page is available at `/drafts/learner-auth-test.html` on the Cloudflare Pages branch preview. It exercises registration, email/password sign-in, Google popup sign-in, verification resend, password reset, sign-out, and verified-token retrieval. It never displays, stores, or transmits the ID token and does not call the learner API. Use only disposable synthetic accounts; remove test accounts from Firebase Authentication after testing. The page is not linked from public EME navigation and must not be promoted to the production site.
 
-## Manual validation still required
+## Manual validation completed on Android Chrome
 
-- Serve this prototype over HTTPS or localhost; do not open it as a file:// URL.
-- Test only with designated synthetic accounts.
-- Verify Google popup sign-in, registration, email verification, sign-in, password reset, sign-out, and tab-session behavior in supported mobile and desktop browsers. If popup behavior is unreliable on target mobile browsers, implement and test Firebase's documented Cloudflare Pages reverse-proxy option before switching to redirect sign-in.
-- Do not connect it to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
+Using synthetic test accounts, the following were observed on the real device:
+- Email/password registration and sign-in.
+- Email verification, including resend and the verified/unverified ID-token gate.
+- Password reset followed by successful sign-in with the new password.
+- Google popup sign-in and linking with the password provider on the same Firebase user.
+- Browser-local persistence after fully closing and reopening Chrome.
+- Sign-out and Google account-chooser cancellation.
+- Safe rejection messages for incorrect credentials, duplicate registration, and invalid email input.
+
+A second Google account was not tested because no dedicated synthetic Google account was available; personal accounts were not used for that test. Short-password input was blocked by the harness/browser's six-character minimum, so this manual test does not independently prove Firebase's server-side weak-password response. Desktop and other mobile browsers remain untested.
+
+## Remaining validation and release gates
+
+- Add or run an automated Firebase integration test for server-side weak-password rejection, independent of the harness's HTML `minlength` constraint.
+- Review password-reset and verification behavior under rate limits and network failures.
+- Test supported desktop and additional mobile browsers.
+- Do not connect this prototype to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
