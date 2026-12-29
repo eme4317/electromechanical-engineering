@@ -6,6 +6,7 @@ const paths = [
   "/learning-system.html",
   "/learning-library.html",
   "/level-1-engineering-foundations.html",
+  "/level-2-advanced-electrical-engineering.html",
   "/level-8-research-professional-practice.html",
   "/electrical-engineering-learning-path.html",
   "/electronics-engineering-learning-path.html",
@@ -375,7 +376,7 @@ try {
     ["/steam-gas-turbines-energy-conversion.html", "Pelectric=4,920×0.98×0.96≈4,626 kW"],
     ["/industrial-communication-networks.html", "253/10=25.3 °C"],
     ["/level-3-advanced-mechanical-engineering.html", "τ=16T/(πd³)"],
-    ["/level-2-advanced-electrical-engineering.html", "P=√3×400×10×0.8=5.54 kW"],
+    ["/level-2-advanced-electrical-engineering.html", "Pᵢₙ = √3 × 400 × 12 × 0.82 ≈ 6.82 kW"],
     ["/level-5-industrial-automation-robotics-embedded.html", "pressure=50 bar"],
     ["/hydraulic-pneumatic-power-transmission.html", "F₁=pA₁≈19.6 kN"],
     ["/level-1-engineering-foundations.html", "F=ma"],
@@ -405,6 +406,29 @@ try {
     if (await page.locator("html").getAttribute("lang") !== "om" || !bodyText.includes(marker)) {
       failures.push(path + " did not expose the expanded Oromo learning guide");
     }
+  }
+
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.goto(base + "/level-2-advanced-electrical-engineering.html", { waitUntil: "domcontentloaded" });
+  const level2Language = page.locator("[data-curriculum-language-toggle]");
+  await level2Language.click();
+  const level2Oromo = page.locator(".curriculum-om");
+  const level2Nav = page.locator("header nav");
+  if (await page.locator("html").getAttribute("lang") !== "om" ||
+      !(await level2Oromo.isVisible()) ||
+      !(await level2Oromo.innerText()).includes("Ulaagaalee madaallii") ||
+      !(await level2Oromo.innerText()).includes("Daangaa nageenyaa elektirikii") ||
+      !(await level2Nav.locator(".om").first().isVisible()) ||
+      (await level2Nav.locator(".en").first().isVisible())) {
+    failures.push("Level 2 Oromo curriculum or bilingual navigation did not display the complete translated sections");
+  }
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "om" || !(await page.locator(".curriculum-om").isVisible())) {
+    failures.push("Level 2 Oromo language preference did not persist after reload");
+  }
+  await page.locator("[data-curriculum-language-toggle]").click();
+  if (await page.locator("html").getAttribute("lang") !== "en" || await page.locator(".curriculum-english").isHidden()) {
+    failures.push("Level 2 curriculum did not switch back to English");
   }
 
   for (const [path, marker] of bilingualDepthChecks) {
