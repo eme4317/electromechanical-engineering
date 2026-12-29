@@ -28,7 +28,8 @@ const paths = [
   "/industrial-safety-risk-assessment-permit-to-work.html",
   "/engineering-visual-media-studio.html",
   "/advanced-engineering-assessment.html",
-  "/three-phase-transformers.html"
+  "/three-phase-transformers.html",
+  "/motors-basics.html"
 ];
 const failures = [];
 const browser = await chromium.launch({ headless: true });
@@ -675,6 +676,50 @@ try {
     const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (dimensions.documentWidth > dimensions.width + 2) failures.push("Assessment Centre has horizontal overflow at " + width + "px");
   }
+
+
+  // Electric Motor Basics: operating model, language and quiz regression.
+  await page.evaluate(() => localStorage.removeItem("eme-language"));
+  await page.goto(base + "/motors-basics.html", { waitUntil: "domcontentloaded" });
+  if (await page.locator("html").getAttribute("lang") !== "en") failures.push("Motor lesson did not start in English");
+  if ((await page.locator("#motorSlip").innerText()).trim() !== "2.95%") failures.push("Motor model initial slip is incorrect");
+  if ((await page.locator("#motorNr").innerText()).trim() !== "1455.8 rpm") failures.push("Motor model initial rotor speed is incorrect");
+  if ((await page.locator("#motorPower").innerText()).trim() !== "2.13 kW") failures.push("Motor model initial output power is incorrect");
+
+  await page.locator("#motorLoad").evaluate(el => { el.value = "100"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  if ((await page.locator("#motorSlip").innerText()).trim() !== "4.00%" ||
+      (await page.locator("#motorNr").innerText()).trim() !== "1440.0 rpm" ||
+      (await page.locator("#motorTorque").innerText()).trim() !== "20.0 N·m" ||
+      (await page.locator("#motorPower").innerText()).trim() !== "3.02 kW") {
+    failures.push("Motor model rated-load calculations failed");
+  }
+
+  await page.locator("#motorLoad").evaluate(el => { el.value = "0"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  if ((await page.locator("#motorSlip").innerText()).trim() !== "0.50%" ||
+      (await page.locator("#motorNr").innerText()).trim() !== "1492.5 rpm" ||
+      (await page.locator("#motorTorque").innerText()).trim() !== "0.0 N·m" ||
+      (await page.locator("#motorPower").innerText()).trim() !== "0.00 kW" ||
+      !(await page.locator("#motorInterpretation").innerText()).includes("zero demanded shaft torque")) {
+    failures.push("Motor model no-load boundary calculations or interpretation failed");
+  }
+
+  await page.locator("#language").click();
+  if (await page.locator("html").getAttribute("lang") !== "om" ||
+      (await page.locator("#language").innerText()).trim() !== "English" ||
+      !(await page.locator("#motorInterpretationOm").isVisible()) ||
+      !(await page.locator("#motorInterpretationOm").innerText()).includes("Torque shaft barbaadame zeeroo") ||
+      await page.locator("#motorInterpretation").isVisible()) {
+    failures.push("Motor model Afaan Oromoo interpretation or language toggle failed");
+  }
+
+  const motorQuizAnswers = { q1: "b", q2: "c", q3: "b", q4: "a", q5: "b" };
+  for (const [question, answer] of Object.entries(motorQuizAnswers)) {
+    await page.locator('input[name="' + question + '"][value="' + answer + '"]').check();
+  }
+  await page.locator("#check").click();
+  if (!(await page.locator("#score").innerText()).includes("5 / 5")) failures.push("Motor lesson bilingual quiz did not score five correct answers");
+  await page.locator("#reset").click();
+  if ((await page.locator("#score").innerText()).trim() !== "") failures.push("Motor lesson quiz reset did not clear the score");
 
   if (failures.length) {
     console.error("EME browser checks failed:");
