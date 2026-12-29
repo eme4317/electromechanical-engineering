@@ -5,7 +5,7 @@
   --teal: #087b83;
   --mint: #85e5de;
   --ink: #172536;
-  --muted: #56677a;
+  --muted: #405363;
   --pale: #f0f6fa;
   --line: #dce6ee;
   --white: #ffffff;
@@ -32,7 +32,6 @@ body {
   color: var(--ink);
   line-height: 1.7;
   background: var(--white);
-  -webkit-font-smoothing: antialiased;
 }
 
 img,
@@ -1431,4 +1430,18 @@ nav[aria-label="Tutorial sections"] a {
 nav[aria-label="Tutorial sections"] a:focus-visible {
   outline: 3px solid #087b83 !important;
   outline-offset: 2px !important;
+}
+
+
+/* READABILITY: strengthen secondary learning text across the site */
+.small,
+figcaption,
+.note,
+.muted,
+.text-muted,
+.reference-note,
+.eme-reference-note {
+  color: #405363;
+  font-weight: 500;
+  line-height: 1.65;
 }
