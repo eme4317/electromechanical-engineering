@@ -15,7 +15,7 @@ This directory contains the first client-side Firebase Authentication adapter fo
 - Sign-out and auth-state observation.
 - ID-token retrieval only after email verification.
 - Browser-local persistence via Firebase `browserLocalPersistence`; on the tested Android Chrome device, sign-in survived a full Chrome close and reopen. No manual token/profile storage is used.
-- Safe, user-facing error messages rather than raw Firebase error text.
+- Safe, user-facing errors rather than raw Firebase error text.
 
 ## Explicit non-features
 
@@ -24,7 +24,7 @@ This directory contains the first client-side Firebase Authentication adapter fo
 - No request to the undeployed learner Worker and no API base URL.
 - No D1 writes, learner profile creation, progress synchronization, bookmarks, or assessment synchronization.
 - No Firebase Analytics, Firestore, Storage, App Check, or service-account credentials.
-- No deployment, Firebase Hosting, or production configuration change.
+- No production deployment, Firebase Hosting, or production configuration change. Cloudflare Pages hosts only the isolated pull-request preview.
 
 ## Why it remains isolated
 
@@ -50,12 +50,12 @@ Using synthetic test accounts, the following were observed on the real device:
 - Browser-local persistence after fully closing and reopening Chrome.
 - Sign-out and Google account-chooser cancellation.
 - Safe rejection messages for incorrect credentials, duplicate registration, and invalid email input.
+- Firebase rejection of a three-character password with the message `Choose a stronger password.` after removing the harness's HTML minimum-length constraint.
 
-A second Google account was not tested because no dedicated synthetic Google account was available; personal accounts were not used for that test. The server-side weak-password test is now enabled in the harness but still needs to be performed. Desktop and other mobile browsers remain untested.
+A second Google account was not tested because no dedicated synthetic Google account was available; personal accounts were not used for that test. Desktop and other mobile browsers remain untested.
 
 ## Remaining validation and release gates
 
-- Complete the manual Firebase weak-password rejection test using the updated harness and a disposable synthetic email address; do not reuse a real account.
 - Review password-reset and verification behavior under rate limits and network failures.
 - Test supported desktop and additional mobile browsers.
 - Do not connect this prototype to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
