@@ -51,7 +51,7 @@ test("only verified email accounts can obtain an ID token", () => {
 test("prototype remains disconnected from public pages and learner API", () => {
   assert.match(readme, /not connected to any public page and not deployed/i);
   assert.match(readme, /No request to the undeployed learner Worker/);
-  assert.match(readme, /No HTML page, navigation link, or public registration\/sign-in UI/);
+  assert.match(readme, /No public navigation link or learner-facing account UI/);
   assert.doesNotMatch(client, /fetch\s*\(|XMLHttpRequest|WebSocket/);
 });
 
@@ -59,7 +59,7 @@ test("test harness exercises Firebase only and never exposes or sends ID tokens"
   assert.match(readme, /noindex, unlinked test page/i);
   assert.match(harness, /getVerifiedLearnerIdToken/);
   assert.match(harness, /token was not displayed, stored, or sent anywhere/);
-  assert.doesNotMatch(harness, /fetch\\s*\\(|XMLHttpRequest|WebSocket/);
+  assert.doesNotMatch(harness, /fetch\s*\(|XMLHttpRequest|WebSocket/);
   assert.doesNotMatch(harness, /localStorage|sessionStorage/);
   assert.doesNotMatch(harness, /textContent\s*=\s*[^;]*token/i);
 });
