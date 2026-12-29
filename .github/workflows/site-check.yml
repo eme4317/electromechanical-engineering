@@ -80,6 +80,7 @@ jobs:
           node tests/plc-conveyor-safety.mjs
           node tests/mechanical-calculation-regressions.mjs
           node tests/advanced-lesson-models.mjs
+          # Verify bilingual magnetic-circuit model, accessible diagram and mobile layout.
           node tests/electromagnetic-field-lesson.mjs
           node tests/motor-starter-models.mjs
           python tests/visual-media-audit.py
