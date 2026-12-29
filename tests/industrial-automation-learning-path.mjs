@@ -14,7 +14,7 @@ try {
   const required = [
     "plc-conveyor-automation-design.html",
     "industrial-instrumentation-sensors.html",
-    "pid-control-engineering.html",
+    "control-systems-modelling-pid.html",
     "industrial-robotics-kinematics.html",
     "embedded-systems-microcontrollers.html",
     "industrial-communication-networks.html",
