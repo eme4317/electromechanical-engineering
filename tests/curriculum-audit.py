@@ -205,6 +205,8 @@ for filename, required_asset in (
 
 for filename in (
     "industrial-maintenance-engineering-work-management.html",
+    "reliability-engineering-fmea-root-cause-analysis.html",
+    "industrial-asset-management-lifecycle-engineering.html",
     "industrial-safety-risk-assessment-permit-to-work.html",
 ):
     path = ROOT / filename
@@ -214,6 +216,22 @@ for filename in (
             errors.append(f"{filename}: missing an accessible labelled engineering diagram")
         if not re.search(r'<title\b', source, re.I) or not re.search(r'<desc\b', source, re.I):
             errors.append(f"{filename}: diagram needs both an SVG title and description")
+
+condition_path = ROOT / "industrial-condition-monitoring-predictive-maintenance.html"
+if condition_path.exists():
+    condition_source = condition_path.read_text(encoding="utf-8")
+    om_start = condition_source.find('class="curriculum-om"')
+    if om_start < 0 or "images/maintenance-condition-monitoring.svg" not in condition_source[om_start:]:
+        errors.append("Condition-monitoring lesson: Oromo section is missing its learning graphic")
+
+reliability_path = ROOT / "reliability-engineering-fmea-root-cause-analysis.html"
+if reliability_path.exists():
+    reliability_source = reliability_path.read_text(encoding="utf-8")
+    om_start = reliability_source.find('class="curriculum-om"')
+    reliability_om = reliability_source[om_start:] if om_start >= 0 else ""
+    for required in ("Weibull", "Series fi parallel system reliability", "Pirojektii xiqqaa"):
+        if required.lower() not in reliability_om.lower():
+            errors.append(f"Reliability lesson Oromo section is missing: {required}")
 
 ethics_path = ROOT / "professional-engineering-practice-ethics-standards.html"
 if ethics_path.exists():
