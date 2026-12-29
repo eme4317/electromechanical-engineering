@@ -110,6 +110,21 @@ for index, filename in enumerate(LEVELS, start=1):
         errors.append(f"{filename}: expected at least three linked detailed lessons; found {len(lesson_links)}")
     lesson_total += len(lesson_links)
 
+# Level 2 must expose its electromagnetic machine-design lesson in both languages.
+level2_overview = ROOT / LEVELS[1]
+if level2_overview.exists():
+    overview_source = level2_overview.read_text(encoding="utf-8")
+    level2_om_start = overview_source.find('<section class="curriculum-om"')
+    level2_en = overview_source[:level2_om_start] if level2_om_start >= 0 else overview_source
+    level2_om = overview_source[level2_om_start:] if level2_om_start >= 0 else ""
+    machine_field_lesson = "electromagnetic-field-simulation-machines.html"
+    if machine_field_lesson not in level2_en:
+        errors.append("Level 2 English machine domain is missing its electromagnetic field simulation lesson link")
+    if machine_field_lesson not in level2_om:
+        errors.append("Level 2 Afaan Oromoo machine domain is missing its electromagnetic field simulation lesson link")
+    if not (ROOT / machine_field_lesson).exists():
+        errors.append("Level 2 electromagnetic field simulation lesson file is missing")
+
 # Detailed Level 1 lessons need their own quality gate; overview presence alone
 # must not be mistaken for technical completeness or bilingual parity.
 for filename in LEVEL1_LESSONS:
