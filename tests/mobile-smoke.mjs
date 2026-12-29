@@ -305,6 +305,35 @@ try {
       (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
        Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
+    if (file === "industrial-condition-monitoring-predictive-maintenance.html") {
+      const localizedImage = page.locator(".curriculum-om img[src='images/maintenance-condition-monitoring-om.svg']");
+      if (await localizedImage.count() !== 1 || !(await localizedImage.isVisible()) ||
+          !(await localizedImage.evaluate(el => el.complete && el.naturalWidth > 0))) {
+        failures.push(file + " did not render its localized Afaan Oromoo condition-monitoring graphic");
+      }
+      const runVibration = page.locator(".curriculum-om [data-vibration-run]");
+      if (await runVibration.count() !== 1) failures.push(file + " Oromo vibration simulator control is missing");
+      else {
+        await runVibration.click();
+        const waveform = page.locator(".curriculum-om [data-vibration-waveform] svg");
+        const label = await waveform.getAttribute("aria-label");
+        if (!label || !label.includes("Unwindowed")) failures.push(file + " Preview waveform is not labelled as the raw time-domain signal");
+      }
+    }
+    if (file === "reliability-engineering-fmea-root-cause-analysis.html" &&
+        await page.locator(".curriculum-om svg[role='img']").count() < 2) {
+      failures.push(file + " Oromo series/parallel diagrams are missing");
+    }
+    if (file === "industrial-asset-management-lifecycle-engineering.html") {
+      const lifecycle = page.locator(".curriculum-om svg[aria-labelledby='asset-lifecycle-om-title asset-lifecycle-om-desc']");
+      if (await lifecycle.count() !== 1 || !(await lifecycle.isVisible())) failures.push(file + " Oromo lifecycle diagram is missing or hidden");
+    }
+    if (file === "industrial-safety-risk-assessment-permit-to-work.html") {
+      const safetyOromo = await page.locator(".curriculum-om").innerText();
+      if (!safetyOromo.includes("prove–test–prove") || !safetyOromo.includes("lock dhuunfaa isaa")) {
+        failures.push(file + " Oromo LOTO guidance is missing instrument verification or personal-lock ownership");
+      }
+    }
   }
 
   const checks = [
@@ -794,7 +823,10 @@ try {
     failures.forEach(item => console.error(" - " + item));
     process.exitCode = 1;
   } else {
-    console.log("EME browser checks passed: 12 pages, four viewport widths, mobile navigation, bilingual curriculum and interactive models.");
+    const normalizePath = path => path.startsWith("/") ? path : "/" + path;
+    const uniquePublicPageCount = new Set(allPublicPages.map(normalizePath)).size;
+    const priorityPageCount = new Set([...paths, ...bilingualSummaryPages].map(normalizePath)).size;
+    console.log(`EME browser checks passed: ${uniquePublicPageCount} sitemap pages at 360px, ${paths.length} primary pages at four viewport widths, ${priorityPageCount} priority pages with bilingual checks, plus interactive models, navigation and PDF verification.`);
   }
 } finally {
   await browser.close();

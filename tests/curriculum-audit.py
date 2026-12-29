@@ -216,13 +216,29 @@ for filename in (
             errors.append(f"{filename}: missing an accessible labelled engineering diagram")
         if not re.search(r'<title\b', source, re.I) or not re.search(r'<desc\b', source, re.I):
             errors.append(f"{filename}: diagram needs both an SVG title and description")
+        om_start = source.find('class="curriculum-om"')
+        om_source = source[om_start:] if om_start >= 0 else ""
+        if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', om_source, re.I):
+            errors.append(f"{filename}: Afaan Oromoo section is missing its accessible diagram")
+        if not re.search(r'<title\b', om_source, re.I) or not re.search(r'<desc\b', om_source, re.I):
+            errors.append(f"{filename}: Afaan Oromoo diagram needs both an SVG title and description")
 
 condition_path = ROOT / "industrial-condition-monitoring-predictive-maintenance.html"
 if condition_path.exists():
     condition_source = condition_path.read_text(encoding="utf-8")
     om_start = condition_source.find('class="curriculum-om"')
-    if om_start < 0 or "images/maintenance-condition-monitoring.svg" not in condition_source[om_start:]:
-        errors.append("Condition-monitoring lesson: Oromo section is missing its learning graphic")
+    if om_start < 0 or "images/maintenance-condition-monitoring-om.svg" not in condition_source[om_start:]:
+        errors.append("Condition-monitoring lesson: Oromo section is missing its localized learning graphic")
+
+safety_path = ROOT / "industrial-safety-risk-assessment-permit-to-work.html"
+if safety_path.exists():
+    safety_source = safety_path.read_text(encoding="utf-8")
+    om_start = safety_source.find('class="curriculum-om"')
+    safety_om = safety_source[om_start:] if om_start >= 0 else ""
+    if "prove–test–prove" not in safety_source:
+        errors.append("Safety lesson: electrical isolation must explain the prove-test-prove check")
+    if "prove–test–prove" not in safety_om or "lock dhuunfaa isaa" not in safety_om:
+        errors.append("Safety lesson Oromo section: missing prove-test-prove or personal-lock ownership guidance")
 
 reliability_path = ROOT / "reliability-engineering-fmea-root-cause-analysis.html"
 if reliability_path.exists():
