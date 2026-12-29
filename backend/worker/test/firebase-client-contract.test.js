@@ -20,10 +20,11 @@ test("Firebase client uses official modular CDN SDK and registered EME project",
 test("client supports enabled sign-in and account recovery flows", () => {
   for (const name of [
     "initializeEmEAuth", "registerWithEmailPassword", "signInWithEmailPassword",
-    "signInWithGooglePopup", "resendVerificationEmail",
+    "resendVerificationEmail",
     "requestPasswordReset", "signOutLearner", "observeLearnerAuthState",
     "getVerifiedLearnerIdToken",
   ]) assert.match(client, new RegExp("export async function " + name + "\\b"));
+  assert.match(client, /export function signInWithGooglePopup\\b/);
   assert.match(client, /signInWithPopup\(authInstance,\s*new GoogleAuthProvider\(\)\)/);
   const popupFunction = client.match(/export function signInWithGooglePopup\(\) \{([\s\S]*?)\n\}/)?.[1] || "";
   assert.ok(popupFunction.includes("signInWithPopup(authInstance"), "Google popup must start from the click handler");
