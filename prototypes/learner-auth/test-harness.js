@@ -94,8 +94,10 @@ async function start() {
       } else if (!user) {
         accountStatus.textContent = "Signed out.";
       } else {
+        const providerIds = [...new Set((user.providerData || []).map((provider) => provider.providerId))];
         accountStatus.textContent = "Signed in as " + (user.email || "Google account") +
-          ". Email verified: " + (user.emailVerified ? "yes" : "no") + ".";
+          ". Email verified: " + (user.emailVerified ? "yes" : "no") +
+          ". Sign-in providers: " + (providerIds.length ? providerIds.join(", ") : "none reported") + ".";
       }
     });
     ready = true;
