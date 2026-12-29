@@ -1160,6 +1160,7 @@ input:focus-visible {
     </tbody></table>
   </div>
   <p class="callout" id="motorInterpretation" aria-live="polite">As load increases, the model increases slip and reduces rotor speed slightly below synchronous speed.</p>
+  <p class="callout om" id="motorInterpretationOm" aria-live="polite">Fe'umsaan dabaluun slip moodeelichaa dabala; saffisni rotor immoo xiqqoo saffisa synchronous gadi ta'a.</p>
   <h3 class="en">Worked calculation at rated load</h3><h3 class="om">Shallaggii fe'umsaa rating irratti</h3>
   <p class="en">For a 50 Hz, four-pole motor: nₛ = 120 × 50 / 4 = 1500 rpm. At 4% slip, nᵣ = 1500(1 − 0.04) = 1440 rpm. With 20 N·m shaft torque, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p><p class="om">Mootara 50 Hz fi poolii afur qabuuf: nₛ = 120 × 50 / 4 = 1500 rpm. Slip 4% irratti, nᵣ = 1500(1 − 0.04) = 1440 rpm. Torque shaft 20 N·m yoo ta'e, Pₘ = 20 × 2π × 1440 / 60 ≈ 3.02 kW.</p>
   <p class="warning"><strong class="en">Engineering limitation:</strong><strong class="om">Daangaa moodeelichaa:</strong> <span class="en">Actual motor speed and torque depend on supply voltage/frequency, motor design, temperature, load, control method and operating point. Use the nameplate, manufacturer data and appropriate tests for real engineering decisions. Never adjust or test live motor circuits from this learning model.</span><span class="om">Saffisni fi torque mootora dhugaa voolteejii/firikuweensii madda humnaa, dizaayinii mootoraa, ho'a, fe'umsaa, mala to'annoo fi haala hojii irratti hundaa'a. Murtii injinariingii dhugaatiif nameplate, odeeffannoo oomishtaa fi qorannoo sirrii fayyadami. Moodeela barnootaa kanaan sarkiyuutii mootora humna qabu hin sirreessin ykn hin qorin.</span></p>
@@ -1517,7 +1518,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     const om=document.getElementById("motorInterpretationOm");
     if(om) om.textContent=load===0
       ?"Torque shaft barbaadame zeeroo yoo ta'e, moodeelli tilmaamaa slip fe'umsaan ala xiqqaa agarsiisa; mootaronni dhugaa garuu ammas yaa'a elektirikii harkisu, kasaaraas qabu."
-      :"Torque barbaadame dabaluun slip moodeelichaa dabala. Mootarri torque induction oomishaa jiru saffisa synchronous gadiitti naanna'a.");
+      :"Torque barbaadame dabaluun slip moodeelichaa dabala. Mootarri torque induction oomishaa jiru saffisa synchronous gadiitti naanna'a.";
     const x=70+(nr/ns)*610;
     const y=250-(torque/25)*230;
     document.getElementById("motorPoint").setAttribute("cx",x.toFixed(1));
