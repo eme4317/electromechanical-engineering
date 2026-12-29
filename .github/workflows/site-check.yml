@@ -213,6 +213,7 @@ jobs:
         run: python tests/curriculum-audit.py
 
       - name: Verify published Cloudflare Pages deployment
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
           python - <<'PY'
           import concurrent.futures

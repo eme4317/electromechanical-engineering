@@ -17,7 +17,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   AI_TUTOR_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
   AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
-  AI_GATEWAY_ID: "eme-ai-gateway",
+  AI_GATEWAY_ID: "eme-tutor",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
   AI: { run }
@@ -283,7 +283,7 @@ test("routes a valid model request through the configured AI Gateway with output
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, "Voltage is the electrical potential difference between two points.");
   assert.equal(captured[0], "@cf/zai-org/glm-4.7-flash");
-  assert.equal(captured[2].gateway.id, "eme-ai-gateway");
+  assert.equal(captured[2].gateway.id, "eme-tutor");
   assert.equal(captured[1].max_completion_tokens, 450);
   assert.equal(captured[1].messages[0].role, "system");
 });
@@ -332,6 +332,61 @@ test("fails closed when the visitor IP HMAC secret is missing", async () => {
   assert.equal(calls, 0);
 });
 
+test("fails closed when the visitor IP HMAC secret is shorter than 32 characters", async () => {
+  let limiterCalls = 0;
+  let modelCalls = 0;
+  const limiter = {
+    idFromName: (name) => { limiterCalls++; return name; },
+    get: () => ({ fetch: async () => Response.json({ allowed: true }) })
+  };
+  const env = enabledEnv(async () => { modelCalls++; }, limiter);
+  env.AI_TUTOR_IP_HASH_SECRET = "x".repeat(31);
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env
+  });
+  assert.equal(response.status, 503);
+  assert.equal(limiterCalls, 0);
+  assert.equal(modelCalls, 0);
+});
+
+test("uses an HMAC-derived visitor key rather than the raw visitor IP", async () => {
+  let limiterKey;
+  const limiter = {
+    idFromName: (name) => { limiterKey = name; return name; },
+    get: () => ({ fetch: async () => Response.json({ allowed: true }) })
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => ({ response: "A safe answer." }), limiter)
+  });
+  assert.equal(response.status, 200);
+  assert.match(limiterKey, /^[a-f0-9]{64}$/);
+  assert.notEqual(limiterKey, "203.0.113.10");
+});
+
+test("production feature flags must both be exactly true", async () => {
+  const cases = [
+    { AI_TUTOR_ENABLED: "false", AI_TUTOR_PRODUCTION_ENABLED: "true" },
+    { AI_TUTOR_ENABLED: "true", AI_TUTOR_PRODUCTION_ENABLED: "false" },
+    { AI_TUTOR_ENABLED: "true" },
+    { AI_TUTOR_PRODUCTION_ENABLED: "true" }
+  ];
+  for (const flags of cases) {
+    let modelCalls = 0;
+    const env = enabledEnv(async () => { modelCalls++; });
+    delete env.AI_TUTOR_ENABLED;
+    delete env.AI_TUTOR_PRODUCTION_ENABLED;
+    Object.assign(env, flags);
+    const response = await onRequestPost({
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+      env
+    });
+    assert.equal(response.status, 503);
+    assert.equal(modelCalls, 0);
+  }
+});
+
 
 test("validates requests before consuming visitor quota and checks limiter before inference", async () => {
   const events = [];
@@ -347,7 +402,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
-    AI_GATEWAY_ID: "eme-ai-gateway",
+    AI_GATEWAY_ID: "eme-tutor",
     AI_TUTOR_LIMITER: limiter,
     AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
     AI: { run: async () => {
