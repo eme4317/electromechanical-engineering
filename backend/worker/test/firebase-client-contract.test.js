@@ -63,3 +63,9 @@ test("test harness exercises Firebase only and never exposes or sends ID tokens"
   assert.doesNotMatch(harness, /localStorage|sessionStorage/);
   assert.doesNotMatch(harness, /textContent\s*=\s*[^;]*token/i);
 });
+
+test("network and throttling failures are mapped to safe user-facing messages", () => {
+  assert.match(client, /"auth\/network-request-failed":\s*"Network connection failed\./);
+  assert.match(client, /"auth\/too-many-requests":\s*"Too many attempts\./);
+  assert.match(client, /SAFE_ERROR_MESSAGES\[code\]\s*\|\|\s*"Sign-in could not be completed/);
+});
