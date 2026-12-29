@@ -38,7 +38,7 @@ The SDK version and CDN import style follow Firebase's current official CDN setu
 
 ## Isolated test harness
 
-A noindex, unlinked test page is available at `/drafts/learner-auth-test.html` on the Cloudflare Pages branch preview. It exercises registration, email/password sign-in, Google popup sign-in, verification resend, password reset, sign-out, and verified-token retrieval. It never displays, stores, or transmits the ID token and does not call the learner API. Use only disposable synthetic accounts; remove test accounts from Firebase Authentication after testing. The page is not linked from public EME navigation and must not be promoted to the production site.
+A noindex, unlinked test page is available at `/drafts/learner-auth-test.html` on the Cloudflare Pages branch preview. It exercises registration, email/password sign-in, Google popup sign-in, verification resend, password reset, sign-out, and verified-token retrieval. It never displays, stores, or transmits the ID token and does not call the learner API. The password field deliberately has no HTML minimum-length constraint so a short-password attempt can reach Firebase and test its server-side policy. Use only disposable synthetic accounts; remove test accounts from Firebase Authentication after testing. The page is not linked from public EME navigation and must not be promoted to the production site.
 
 ## Manual validation completed on Android Chrome
 
@@ -51,11 +51,11 @@ Using synthetic test accounts, the following were observed on the real device:
 - Sign-out and Google account-chooser cancellation.
 - Safe rejection messages for incorrect credentials, duplicate registration, and invalid email input.
 
-A second Google account was not tested because no dedicated synthetic Google account was available; personal accounts were not used for that test. Short-password input was blocked by the harness/browser's six-character minimum, so this manual test does not independently prove Firebase's server-side weak-password response. Desktop and other mobile browsers remain untested.
+A second Google account was not tested because no dedicated synthetic Google account was available; personal accounts were not used for that test. The server-side weak-password test is now enabled in the harness but still needs to be performed. Desktop and other mobile browsers remain untested.
 
 ## Remaining validation and release gates
 
-- Add or run an automated Firebase integration test for server-side weak-password rejection, independent of the harness's HTML `minlength` constraint.
+- Complete the manual Firebase weak-password rejection test using the updated harness and a disposable synthetic email address; do not reuse a real account.
 - Review password-reset and verification behavior under rate limits and network failures.
 - Test supported desktop and additional mobile browsers.
 - Do not connect this prototype to the learner API until that API has a reviewed deployment URL and all account-data release gates have passed.
