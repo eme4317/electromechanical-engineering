@@ -8,7 +8,7 @@ This directory contains the first client-side Firebase Authentication adapter fo
 
 - Firebase JavaScript modular SDK 13.5.1 from the official gstatic CDN.
 - A named Firebase app for project 'eme-learning-platform'.
-- Google sign-in via popup. This avoids Firebase's documented cross-origin redirect-storage problem for apps hosted outside Firebase Hosting; Android popup behavior still needs real-device testing.
+- Google sign-in via popup. The page must initialize authentication during startup and enable the Google button only after initialization; the popup call itself starts synchronously in the click handler to preserve mobile-browser user activation. This avoids Firebase's documented cross-origin redirect-storage problem for apps hosted outside Firebase Hosting; Android popup behavior still needs real-device testing.
 - Email/password registration and sign-in.
 - Verification-email sending and resend.
 - Password-reset email requests.
