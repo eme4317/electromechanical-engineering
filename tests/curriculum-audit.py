@@ -171,6 +171,36 @@ if level8_hub_path.exists():
     if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', hub_om, re.I):
         errors.append("Level 8 hub Oromo section is missing its accessible research-cycle diagram")
 
+level7_hub_path = ROOT / "level-7-maintenance-reliability.html"
+if level7_hub_path.exists():
+    hub_source = level7_hub_path.read_text(encoding="utf-8")
+    hub_om_start = hub_source.find('class="curriculum-om"')
+    hub_om = hub_source[hub_om_start:] if hub_om_start >= 0 else ""
+    hub_en = hub_source[:hub_om_start] if hub_om_start >= 0 else hub_source
+    for href in ("industrial-maintenance-engineering-work-management.html",
+                 "reliability-engineering-fmea-root-cause-analysis.html",
+                 "industrial-condition-monitoring-predictive-maintenance.html",
+                 "industrial-asset-management-lifecycle-engineering.html",
+                 "industrial-safety-risk-assessment-permit-to-work.html"):
+        if href not in hub_om:
+            errors.append(f"Level 7 hub Oromo section is missing lesson link: {href}")
+    for required in ("Equation ijoo fi hiika isaanii", "Ragaa kufaatii irraa gara hojii to'atameetti",
+                     "Portfolio suphaa fi reliability", "Meeshaalee bilisaa fi dandeettii eegamu",
+                     "Daangaa nageenyaa"):
+        if required.lower() not in hub_om.lower():
+            errors.append(f"Level 7 hub Oromo section is missing: {required}")
+    if "guutummaatti hiikamuu isaanii" in hub_om:
+        errors.append("Level 7 hub still displays an incomplete-translation disclaimer")
+    def word_count(fragment):
+        plain = re.sub(r"<[^>]+>", " ", fragment)
+        return len(re.findall(r"[A-Za-z0-9À-ž]+", plain))
+    en_words = word_count(hub_en)
+    om_words = word_count(hub_om)
+    if en_words and om_words / en_words < 0.45:
+        errors.append(f"Level 7 hub Oromo translation depth is below 45% ({om_words}/{en_words} words)")
+    if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', hub_om, re.I):
+        errors.append("Level 7 hub Oromo section is missing its accessible maintenance-cycle diagram")
+
 LEVEL7_LESSONS = [
     "industrial-maintenance-engineering-work-management.html",
     "reliability-engineering-fmea-root-cause-analysis.html",
@@ -249,12 +279,28 @@ for filename in (
         if not re.search(r'<title\b', om_source, re.I) or not re.search(r'<desc\b', om_source, re.I):
             errors.append(f"{filename}: Afaan Oromoo diagram needs both an SVG title and description")
 
+level7_visual_minimums = {
+    "industrial-maintenance-engineering-work-management.html": 1,
+    "reliability-engineering-fmea-root-cause-analysis.html": 3,
+    "industrial-asset-management-lifecycle-engineering.html": 2,
+    "industrial-safety-risk-assessment-permit-to-work.html": 1,
+}
+for filename, minimum in level7_visual_minimums.items():
+    path = ROOT / filename
+    if path.exists():
+        source = path.read_text(encoding="utf-8")
+        om_start = source.find('class="curriculum-om"')
+        om_source = source[om_start:] if om_start >= 0 else ""
+        if len(re.findall(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', om_source, re.I)) < minimum:
+            errors.append(f"{filename}: Afaan Oromoo needs at least {minimum} accessible learning diagrams")
+
 condition_path = ROOT / "industrial-condition-monitoring-predictive-maintenance.html"
 if condition_path.exists():
     condition_source = condition_path.read_text(encoding="utf-8")
     om_start = condition_source.find('class="curriculum-om"')
-    if om_start < 0 or "images/maintenance-condition-monitoring-om.svg" not in condition_source[om_start:]:
-        errors.append("Condition-monitoring lesson: Oromo section is missing its localized learning graphic")
+    condition_om = condition_source[om_start:] if om_start >= 0 else ""
+    if "images/maintenance-condition-monitoring-om.svg" not in condition_om or not re.search(r'<img[^>]+alt=', condition_om, re.I):
+        errors.append("Condition-monitoring lesson: Oromo localized graphic needs descriptive alt text")
 
 safety_path = ROOT / "industrial-safety-risk-assessment-permit-to-work.html"
 if safety_path.exists():

@@ -285,6 +285,13 @@ try {
     "engineering-design-optimisation-sensitivity.html","industrial-safety-risk-assessment-permit-to-work.html","advanced-engineering-mechanics-dynamics-vibration.html",
     "hydraulic-pneumatic-power-transmission.html","manufacturing-processes-workshop-engineering.html","dol-motor-starter-project.html"
   ];
+  const level7DiagramCounts = {
+    "level-7-maintenance-reliability.html": 1,
+    "industrial-maintenance-engineering-work-management.html": 1,
+    "reliability-engineering-fmea-root-cause-analysis.html": 3,
+    "industrial-asset-management-lifecycle-engineering.html": 2,
+    "industrial-safety-risk-assessment-permit-to-work.html": 1
+  };
   const level8VisualPages = new Set([
     "level-8-research-professional-practice.html",
     "engineering-research-methodology-experimental-design.html",
@@ -312,6 +319,21 @@ try {
       (document.querySelector(".curriculum-om") ? !document.querySelector(".curriculum-om").hidden :
        Array.from(document.querySelectorAll(".om")).some(el => !el.hidden)));
     if (!visible) failures.push(file + " did not reveal Afaan Oromoo content");
+    if (Object.prototype.hasOwnProperty.call(level7DiagramCounts, file)) {
+      const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
+      if (await diagrams.count() < level7DiagramCounts[file]) failures.push(file + " Oromo accessible diagram count is below the required minimum");
+    }
+    if (file === "level-7-maintenance-reliability.html") {
+      for (const href of [
+        "industrial-maintenance-engineering-work-management.html",
+        "reliability-engineering-fmea-root-cause-analysis.html",
+        "industrial-condition-monitoring-predictive-maintenance.html",
+        "industrial-asset-management-lifecycle-engineering.html",
+        "industrial-safety-risk-assessment-permit-to-work.html"
+      ]) {
+        if (await page.locator(".curriculum-om a[href='" + href + "']").count() !== 1) failures.push(file + " Oromo section is missing lesson link " + href);
+      }
+    }
     if (level8VisualPages.has(file)) {
       const diagrams = page.locator(".curriculum-om svg[role='img'][aria-labelledby]");
       if (await diagrams.count() < 1 || !(await diagrams.first().isVisible())) {
