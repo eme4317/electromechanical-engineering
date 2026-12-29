@@ -34,9 +34,9 @@ test("client supports enabled sign-in and account recovery flows", () => {
   assert.match(client, /sendPasswordResetEmail\(auth,\s*email\.trim\(\)\)/);
 });
 
-test("client uses session persistence and never manually stores credentials or tokens", () => {
-  assert.match(client, /browserSessionPersistence/);
-  assert.match(client, /setPersistence\(auth,\s*browserSessionPersistence\)/);
+test("client uses persistent browser sign-in and never manually stores credentials or tokens", () => {
+  assert.match(client, /browserLocalPersistence/);
+  assert.match(client, /setPersistence\(auth,\s*browserLocalPersistence\)/);
   assert.doesNotMatch(client, /localStorage|sessionStorage/);
   assert.doesNotMatch(client, /service.?account|private.?key/i);
   assert.doesNotMatch(client, /getAnalytics|firebase-analytics/);
