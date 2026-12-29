@@ -24,7 +24,7 @@ test("client supports enabled sign-in and account recovery flows", () => {
     "requestPasswordReset", "signOutLearner", "observeLearnerAuthState",
     "getVerifiedLearnerIdToken",
   ]) assert.match(client, new RegExp("export async function " + name + "\\b"));
-  assert.match(client, /export function signInWithGooglePopup\\b/);
+  assert.match(client, /export function signInWithGooglePopup\b/);
   assert.match(client, /signInWithPopup\(authInstance,\s*new GoogleAuthProvider\(\)\)/);
   const popupFunction = client.match(/export function signInWithGooglePopup\(\) \{([\s\S]*?)\n\}/)?.[1] || "";
   assert.ok(popupFunction.includes("signInWithPopup(authInstance"), "Google popup must start from the click handler");
