@@ -32,6 +32,9 @@
     var useOromo=language==="om";
     english.hidden=useOromo;
     oromo.hidden=!useOromo;
+    document.querySelectorAll(".en, .om").forEach(function(element){
+      element.hidden=useOromo?!element.classList.contains("om"):!element.classList.contains("en");
+    });
     document.documentElement.lang=useOromo?"om":"en";
     button.textContent=useOromo?"English":"Afaan Oromoo";
     button.setAttribute("aria-label",useOromo?"Switch to English":"Switch to Afaan Oromoo");
