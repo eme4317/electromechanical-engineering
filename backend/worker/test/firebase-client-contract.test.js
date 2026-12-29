@@ -4,8 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const clientUrl = new URL("../../../prototypes/learner-auth/firebase-auth-client.js", import.meta.url);
 const readmeUrl = new URL("../../../prototypes/learner-auth/README.md", import.meta.url);
+const harnessUrl = new URL("../../../prototypes/learner-auth/test-harness.js", import.meta.url);
 const client = await readFile(clientUrl, "utf8");
 const readme = await readFile(readmeUrl, "utf8");
+const harness = await readFile(harnessUrl, "utf8");
 
 test("Firebase client uses official modular CDN SDK and registered EME project", () => {
   assert.match(client, /firebasejs\/13\.5\.1\/firebase-app\.js/);
@@ -50,4 +52,13 @@ test("prototype remains disconnected from public pages and learner API", () => {
   assert.match(readme, /No request to the undeployed learner Worker/);
   assert.match(readme, /No HTML page, navigation link, or public registration\/sign-in UI/);
   assert.doesNotMatch(client, /fetch\s*\(|XMLHttpRequest|WebSocket/);
+});
+
+test("test harness exercises Firebase only and never exposes or sends ID tokens", () => {
+  assert.match(readme, /noindex, unlinked test-only harness/i);
+  assert.match(harness, /getVerifiedLearnerIdToken/);
+  assert.match(harness, /token was not displayed, stored, or sent anywhere/);
+  assert.doesNotMatch(harness, /fetch\\s*\\(|XMLHttpRequest|WebSocket/);
+  assert.doesNotMatch(harness, /localStorage|sessionStorage/);
+  assert.doesNotMatch(harness, /textContent\\s*=\\s*[^;]*token/i);
 });
