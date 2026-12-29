@@ -168,7 +168,7 @@ if level8_hub_path.exists():
             errors.append(f"Level 8 hub Oromo section is missing: {required}")
     if "guutummaatti hiikamuu isaanii" in hub_om:
         errors.append("Level 8 hub still displays an incomplete-translation disclaimer")
-    if not re.search(r'<svg\\b[^>]*role=.img.[^>]*aria-labelledby=', hub_om, re.I):
+    if not re.search(r'<svg\b[^>]*role=.img.[^>]*aria-labelledby=', hub_om, re.I):
         errors.append("Level 8 hub Oromo section is missing its accessible research-cycle diagram")
 
 LEVEL7_LESSONS = [
