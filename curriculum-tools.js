@@ -99,7 +99,8 @@
     var samples=[],windowSum=0;
     for(var i=0;i<N;i++){
       var w=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
-      samples.push({t:i/fs,y:(Math.sin(2*Math.PI*f1*i/fs)+0.35*Math.sin(2*Math.PI*f2*i/fs))*w,w:w});
+      var raw=Math.sin(2*Math.PI*f1*i/fs)+0.35*Math.sin(2*Math.PI*f2*i/fs);
+      samples.push({t:i/fs,y:raw,windowed:raw*w,w:w});
       windowSum+=w;
     }
     var bins=[];
@@ -107,7 +108,7 @@
       var re=0,im=0;
       for(var n=0;n<N;n++){
         var angle=2*Math.PI*k*n/N;
-        re+=samples[n].y*Math.cos(angle);im-=samples[n].y*Math.sin(angle);
+        re+=samples[n].windowed*Math.cos(angle);im-=samples[n].windowed*Math.sin(angle);
       }
       var mag=Math.hypot(re,im)/windowSum*(k===0||k===N/2?1:2);
       bins.push({f:k*fs/N,a:mag});
@@ -120,7 +121,7 @@
       return svg;
     }
     var maxAmp=Math.max.apply(null,samples.map(function(p){return Math.abs(p.y);}))||1;
-    wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,-maxAmp*1.08,maxAmp*1.08,"Synthetic vibration waveform in time domain");
+    wave.innerHTML=plotSvg(samples.map(function(p){return {x:p.t,y:p.y};}),"Amplitude",samples[N-1].t,-maxAmp*1.08,maxAmp*1.08,"Unwindowed synthetic vibration waveform in time domain");
     var maxMag=Math.max.apply(null,bins.map(function(p){return p.a;}))||1;
     var bars=bins.map(function(p){return {x:p.f,y:p.a};});
     spectrum.innerHTML=plotSvg(bars,"Magnitude",nyquist,0,maxMag*1.12,"One-sided FFT magnitude spectrum of synthetic vibration signal");
