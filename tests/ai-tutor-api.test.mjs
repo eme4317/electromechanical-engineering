@@ -546,7 +546,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     env
   });
   assert.equal(validResponse.status, 200);
-  assert.deepEqual(events, ["limiter", "limiter", "inference"], "visitor and account limiters must both run before model inference");
+  assert.deepEqual(events, ["limiter", "limiter", "limiter", "inference"], "visitor, account, and global daily limiters must run before model inference");
 });
 
 
