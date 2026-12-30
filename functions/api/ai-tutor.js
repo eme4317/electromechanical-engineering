@@ -142,7 +142,7 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
   // Keep the service closed unless explicit environment enablement is configured.
   if (!environmentEnabled(env)) {
     return reply({
-      error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
+      error: "The EME AI Tutor is currently disabled in this environment. No AI inference has been activated."
     }, 503);
   }
 
