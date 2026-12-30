@@ -113,6 +113,24 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
   return { uid: payload.sub, authTime: payload.auth_time };
 }
 
+async function createRateLimitKey(secret, scope, identifier) {
+  if (typeof secret !== "string" || secret.length < 32 || secret.length > 512) {
+    throw new Error("Rate-limit key secret is not configured.");
+  }
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(identifier)),
+  );
+  const digest = Array.from(signature, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${scope}:${digest}`;
+}
+
 async function enforceRateLimit(binding, key, headers, delta = 1) {
   if (!binding || typeof binding.limit !== "function") {
     return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
@@ -310,7 +328,8 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
 
   if (
     !env.AUTH_IP_LIMITER || typeof env.AUTH_IP_LIMITER.limit !== "function" ||
-    !env.LEARNER_UID_LIMITER || typeof env.LEARNER_UID_LIMITER.limit !== "function"
+    !env.LEARNER_UID_LIMITER || typeof env.LEARNER_UID_LIMITER.limit !== "function" ||
+    typeof env.RATE_LIMIT_KEY_SECRET !== "string" || env.RATE_LIMIT_KEY_SECRET.length < 32
   ) {
     return json({ error: "Rate limiting is not configured." }, 503, headers);
   }
@@ -319,9 +338,15 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
   if (!clientIp || clientIp.length > 128) {
     return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
   }
+  let ipRateLimitKey;
+  try {
+    ipRateLimitKey = await createRateLimitKey(env.RATE_LIMIT_KEY_SECRET, "auth-ip", clientIp);
+  } catch {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
   const ipLimitResponse = await enforceRateLimit(
     env.AUTH_IP_LIMITER,
-    `auth-ip:${clientIp}`,
+    ipRateLimitKey,
     headers,
   );
   if (ipLimitResponse) return ipLimitResponse;
