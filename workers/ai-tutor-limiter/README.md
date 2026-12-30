@@ -28,6 +28,17 @@ The Pages Function derives the exact origin separately for each deployment: Prod
 
 Pages has the `AI_TUTOR_IP_HASH_SECRET` secret and the `AI_TUTOR_LIMITER` Durable Object binding configured for both environments; never expose or commit the secret value. The approved `AI_TUTOR_GLOBAL_DAILY_LIMIT` is `25` in both Preview and Production. Keep `AI_TUTOR_ENABLED`, `AI_TUTOR_PREVIEW_ENABLED`, and `AI_TUTOR_PRODUCTION_ENABLED` under separate release approval; do not enable inference as part of routine configuration. The API deliberately fails closed if the binding, secret, or valid daily ceiling is missing. The daily counter is shared by all authenticated users in that environment and resets at 00:00 UTC. Production and Preview use separate Durable Object namespaces and therefore have separate daily counters. Rotating this secret changes visitor identifiers and resets their rate-limit identity.
 
+## Runtime tests
+
+The Durable Object runtime suite uses Cloudflare's Workers Vitest integration and isolated local storage; it does not contact or consume quota in the deployed Preview or Production namespaces. From this directory, run:
+
+```sh
+npm install --no-audit --no-fund
+npm run test:runtime
+```
+
+The suite verifies persisted visitor and daily counters, concurrent requests, corrupt-state fail-closed behavior, and alarm cleanup in the Cloudflare Workers runtime. Keep the existing Node unit tests as a separate API and limiter logic check.
+
 ## Behavior and limitations
 
 - Fixed window: 5 accepted requests per 60 seconds, per Cloudflare visitor IP.
