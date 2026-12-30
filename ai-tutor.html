@@ -175,8 +175,8 @@
       $("safetyNote").textContent = c.safety;
       $("authHeading").textContent = c.authHeading;
       $("authIntro").textContent = c.authIntro;
-      $("authEmail").previousElementSibling && ($("authEmail").previousElementSibling.childNodes[0].textContent = c.email);
-      $("authPassword").previousElementSibling && ($("authPassword").previousElementSibling.childNodes[0].textContent = c.password);
+      $("authEmail").parentElement.firstChild.textContent = c.email;
+      $("authPassword").parentElement.firstChild.textContent = c.password;
       $("signInButton").textContent = c.signIn;
       $("signUpButton").textContent = c.signUp;
       $("resendButton").textContent = c.resend;
