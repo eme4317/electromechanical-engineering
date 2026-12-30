@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
+import { evictDurableObject, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it, vi } from "vitest";
 
 function limiterStub(name) {
@@ -70,6 +70,48 @@ describe("EME AI Tutor Durable Object runtime", () => {
       expect(daily.count).toBe(25);
       expect(daily.day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
+  });
+
+  it("serializes concurrent daily checks at the shared ceiling", async () => {
+    const stub = limiterStub("runtime-global-daily-concurrency");
+    const responses = await Promise.all(
+      Array.from({ length: 40 }, () => call(stub, "daily-check", { limit: 25 }))
+    );
+
+    expect(responses.filter(response => response.status === 200)).toHaveLength(25);
+    expect(responses.filter(response => response.status === 429)).toHaveLength(15);
+
+    await runInDurableObject(stub, async (_instance, state) => {
+      expect(await state.storage.get("daily")).toMatchObject({ count: 25 });
+    });
+  });
+
+  it("preserves visitor and daily counters across Durable Object eviction", async () => {
+    const stub = limiterStub("runtime-storage-recovery");
+    expect((await call(stub, "check")).status).toBe(200);
+    expect((await call(stub, "daily-check", { limit: 25 })).status).toBe(200);
+
+    await evictDurableObject(stub);
+
+    expect((await call(stub, "check")).status).toBe(200);
+    expect((await call(stub, "daily-check", { limit: 25 })).status).toBe(200);
+    await runInDurableObject(stub, async (_instance, state) => {
+      expect(await state.storage.get("rate")).toMatchObject({ count: 2 });
+      expect(await state.storage.get("daily")).toMatchObject({ count: 2 });
+    });
+  });
+
+  it("fails closed when persisted daily state is corrupt", async () => {
+    const stub = limiterStub("runtime-corrupt-daily-state");
+    await runInDurableObject(stub, async (_instance, state) => {
+      await state.storage.put("daily", {
+        day: new Date().toISOString().slice(0, 10),
+        count: "twenty-five"
+      });
+    });
+
+    const response = await call(stub, "daily-check", { limit: 25 });
+    expect(response.status).toBe(503);
   });
 
   it("fails closed when persisted visitor state is corrupt", async () => {
