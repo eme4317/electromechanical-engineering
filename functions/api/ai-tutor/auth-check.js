@@ -1,0 +1,115 @@
+import { verifyFirebaseIdToken } from "../_firebase-auth.js";
+
+const ALLOWED_BRANCH = "feature/ai-tutor-secure-backend-rebuild";
+const PREVIEW_ORIGIN = "https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev";
+
+function isApprovedPreview(env) {
+  if (env?.CF_PAGES_BRANCH !== ALLOWED_BRANCH) return false;
+  const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
+  try {
+    const parsed = new URL(deploymentUrl);
+    return parsed.protocol === "https:" &&
+      parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
+      parsed.origin === deploymentUrl;
+  } catch {
+    return false;
+  }
+}
+
+function json(data, status) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "access-control-allow-origin": PREVIEW_ORIGIN,
+      "vary": "Origin",
+      "x-content-type-options": "nosniff"
+    }
+  });
+}
+
+export async function onRequestOptions({ request, env }) {
+  if (!isApprovedPreview(env) || request.headers.get("Origin") !== PREVIEW_ORIGIN) {
+    return new Response(null, { status: 403 });
+  }
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "access-control-allow-origin": PREVIEW_ORIGIN,
+      "access-control-allow-methods": "POST, OPTIONS",
+      "access-control-allow-headers": "Authorization",
+      "access-control-max-age": "300",
+      "vary": "Origin"
+    }
+  });
+}
+
+export async function onRequestPost({ request, env }, authenticate = verifyFirebaseIdToken) {
+  if (!isApprovedPreview(env) || request.headers.get("Origin") !== PREVIEW_ORIGIN) {
+    return new Response(null, { status: 403 });
+  }
+
+  // This endpoint is deliberately isolated from the Tutor enablement flags and AI binding.
+  // It verifies identity only; it never invokes AI inference or consumes AI usage quotas.
+  if (request.headers.has("content-type") || request.headers.has("content-length")) {
+    return json({ error: "This endpoint does not accept a request body." }, 400);
+  }
+
+  const authorization = request.headers.get("Authorization") || "";
+  if (!/^Bearer [A-Za-z0-9._~-]{1,8192}$/.test(authorization)) {
+    return json({ error: "Sign in with your EME account and try again." }, 401);
+  }
+
+  const ip = request.headers.get("CF-Connecting-IP");
+  const secret = env?.AI_TUTOR_IP_HASH_SECRET;
+  const limiterNamespace = env?.AI_TUTOR_LIMITER;
+  if (!ip || typeof secret !== "string" || secret.length < 32 ||
+      !limiterNamespace || typeof limiterNamespace.idFromName !== "function" ||
+      typeof limiterNamespace.get !== "function") {
+    return json({ error: "Account verification is temporarily unavailable." }, 503);
+  }
+
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(secret),
+      { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+    );
+    const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("auth-check:" + ip));
+    const visitorKey = "auth-" + Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const limiter = limiterNamespace.get(limiterNamespace.idFromName(visitorKey));
+    const limited = await limiter.fetch("https://ai-tutor-limiter.internal/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "check" })
+    });
+    if (limited.status === 429) {
+      return new Response(JSON.stringify({ error: "Too many verification attempts. Please try again shortly." }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": PREVIEW_ORIGIN,
+          "vary": "Origin",
+          "retry-after": limited.headers.get("retry-after") || "60",
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!limited.ok) return json({ error: "Account verification is temporarily unavailable." }, 503);
+    const limitResult = await limited.json();
+    if (limitResult?.allowed !== true) return json({ error: "Account verification is temporarily unavailable." }, 503);
+  } catch {
+    return json({ error: "Account verification is temporarily unavailable." }, 503);
+  }
+
+  try {
+    await authenticate(request, env);
+    return json({ verified: true }, 200);
+  } catch (error) {
+    if (error?.status === 401) {
+      return json({ verified: false, error: "Your EME account could not be verified. Sign in again and confirm your email address." }, 401);
+    }
+    return json({ error: "Account verification is temporarily unavailable. Please try again later." }, 503);
+  }
+}
