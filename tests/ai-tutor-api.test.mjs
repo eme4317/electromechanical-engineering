@@ -45,7 +45,7 @@ function makeRawRequest(raw, headers = {}, requestOrigin = origin) {
   });
 }
 
-test("AI Tutor stays disabled unless the enable flag and protected gateway are configured", async () => {
+test("AI Tutor stays disabled unless the environment is explicitly enabled", async () => {
   let calls = 0;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
@@ -54,6 +54,14 @@ test("AI Tutor stays disabled unless the enable flag and protected gateway are c
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
   assert.match((await response.json()).error, /usage protections/i);
+});
+
+test("fails closed when Cloudflare Pages branch context is missing", async () => {
+  const response = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: origin } }),
+    env: {}
+  });
+  assert.equal(response.status, 403);
 });
 
 test("AI Tutor rejects requests from other origins before model invocation", async () => {
@@ -69,7 +77,7 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
 test("preflight permits the exact production origin or current Preview deployment URL", async () => {
   const allowedProduction = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: origin } }),
-    env: {}
+    env: { CF_PAGES_BRANCH: "main" }
   });
   const allowedPreview = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
