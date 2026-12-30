@@ -1,6 +1,7 @@
 name: AI Tutor security tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - security/ai-tutor-visitor-limiter
