@@ -244,6 +244,11 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     return reply({ error: message }, status);
   }
 
+  if (!authenticatedUser || typeof authenticatedUser.uid !== "string" ||
+      authenticatedUser.uid.length < 1 || authenticatedUser.uid.length > 128) {
+    return reply({ error: "Account verification is temporarily unavailable. Please try again later." }, 503);
+  }
+
   // A second limiter keyed by a one-way HMAC of the Firebase UID prevents one account
   // from bypassing its quota by changing networks or devices. No UID is stored as a key.
   try {
