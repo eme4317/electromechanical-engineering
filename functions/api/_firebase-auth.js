@@ -4,6 +4,11 @@
  * No service-account credential or third-party package is required.
  */
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+// These are the existing Firebase Web app's public configuration values.
+// A Firebase Web API key is not a service-account secret; it is already present
+// in the browser client configuration. Environment variables may override them.
+const DEFAULT_FIREBASE_PROJECT_ID = "eme-learning-platform";
+const DEFAULT_FIREBASE_WEB_API_KEY = "AIzaSyAWTOa9tWqJ-MzdISqmCpvBU9ovys0v_dI";
 const MAX_TOKEN_AGE_SECONDS = 60 * 60;
 let jwksCache = null;
 
@@ -84,8 +89,12 @@ function parseBearerToken(request) {
 }
 
 export async function verifyFirebaseIdToken(request, env, fetchImpl = fetch) {
-  const projectId = typeof env?.FIREBASE_PROJECT_ID === "string" ? env.FIREBASE_PROJECT_ID.trim() : "";
-  const apiKey = typeof env?.FIREBASE_WEB_API_KEY === "string" ? env.FIREBASE_WEB_API_KEY.trim() : "";
+  const projectId = typeof env?.FIREBASE_PROJECT_ID === "string" && env.FIREBASE_PROJECT_ID.trim()
+    ? env.FIREBASE_PROJECT_ID.trim()
+    : DEFAULT_FIREBASE_PROJECT_ID;
+  const apiKey = typeof env?.FIREBASE_WEB_API_KEY === "string" && env.FIREBASE_WEB_API_KEY.trim()
+    ? env.FIREBASE_WEB_API_KEY.trim()
+    : DEFAULT_FIREBASE_WEB_API_KEY;
   if (!projectId || !apiKey) {
     throw new FirebaseAuthError("Authentication is not configured.", 503);
   }
