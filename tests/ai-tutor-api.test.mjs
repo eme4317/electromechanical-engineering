@@ -80,6 +80,27 @@ test("fails closed when Cloudflare Pages branch context is missing", async () =>
   assert.equal(response.status, 403);
 });
 
+test("fails closed on POST when Cloudflare Pages branch context and Origin are missing", async () => {
+  let inferenceCalls = 0;
+  const response = await secureOnRequestPost({
+    request: new Request("https://eme.example/api/ai-tutor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Explain voltage." }] })
+    }),
+    env: {
+      AI_TUTOR_ENABLED: "true",
+      AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
+      AI_TUTOR_PRODUCTION_ENABLED: "true",
+      AI_TUTOR_LIMITER: allowedLimiter,
+      AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
+      AI: { run: async () => { inferenceCalls++; return { response: "unsafe test" }; } }
+    }
+  });
+  assert.equal(response.status, 503);
+  assert.equal(inferenceCalls, 0);
+});
+
 test("AI Tutor rejects requests from other origins before model invocation", async () => {
   let calls = 0;
   const response = await onRequestPost({
