@@ -32,6 +32,17 @@
     .composer button:disabled{opacity:.55;cursor:not-allowed}
     .hint{font-size:.82rem;color:var(--muted);margin:0}
     .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+    .auth-panel{background:#fff;border:1px solid var(--line);padding:18px;margin:14px 0;border-radius:12px}
+    .auth-panel h2{font-size:1.15rem;margin:0 0 8px;color:var(--navy)}
+    .auth-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .auth-fields input{width:100%;min-width:0;padding:11px;border:1px solid #b9cbd8;border-radius:8px;font:inherit}
+    .auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+    .auth-actions button{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:#fff;font-weight:700}
+    .auth-actions button.secondary{background:#eaf1f6;color:var(--navy)}
+    .auth-message{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+    .auth-message[role=alert]{color:#9b2c2c}
+    [hidden]{display:none!important}
+    @media(max-width:560px){.auth-fields{grid-template-columns:1fr}.auth-actions button{flex:1}}
     a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
     @media(max-width:560px){.tutor-shell{margin:16px auto 32px}.tutor-head{padding:20px}.messages{min-height:280px;padding:14px}.message{max-width:96%}.composer{padding:12px}.composer button{width:100%}}
   </style>
@@ -51,7 +62,27 @@
       Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.
     </div>
 
-    <section class="chat-panel" aria-label="AI Tutor chat">
+    <section class="auth-panel" id="authPanel" aria-labelledby="authHeading">
+      <h2 id="authHeading">Sign in to use the EME AI Tutor</h2>
+      <p id="authIntro">Use your EME account. New accounts must verify their email before asking questions.</p>
+      <div class="auth-fields" id="authFields">
+        <label>Email
+          <input id="authEmail" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+        </label>
+      </div>
+      <div class="auth-actions" id="authActions">
+        <button id="signInButton" type="button">Sign in</button>
+        <button id="signUpButton" type="button" class="secondary">Create account</button>
+        <button id="resendButton" type="button" class="secondary" hidden>Resend verification email</button>
+        <button id="signOutButton" type="button" class="secondary" hidden>Sign out</button>
+      </div>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Your password is sent only to Firebase Authentication, never to the EME AI service.</p>
+    </section>
+
+    <section class="chat-panel" id="chatPanel" aria-label="AI Tutor chat" hidden>
       <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
         <div class="message assistant" id="welcome" data-en="Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step." data-om="Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.">Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.</div>
       </div>
@@ -68,72 +99,245 @@
     <p class="notice" id="safetyNote" data-en="Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment." data-om="Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.">Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.</p>
   </main>
 
-  <script>
-    (function(){
-      "use strict";
-      const copy = {
-        en:{
-          title:"EME AI Tutor",intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
-          home:"← Back to EME",language:"Afaan Oromoo",status:"Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.",
-          welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
-          label:"Your engineering question",placeholder:"For example: Explain how a three-phase induction motor works.",
-          privacy:"When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.",
-          send:"Send",safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
-          you:"You",assistant:"EME AI Tutor",error:"The tutor is not available yet. Please try again later."
-        },
-        om:{
-          title:"Gargaaraa AI Barnootaa EME",intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
-          home:"← Gara EME deebi'i",language:"English",status:"Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.",
-          welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
-          label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
-          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
-          send:"Ergi",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
-          you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
-        }
-      };
-      let lang="en";
-      try{lang=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
-      const $=id=>document.getElementById(id);
-      function setLanguage(next){
-        lang=next;const c=copy[lang];
-        document.documentElement.lang=lang;
-        $("pageTitle").textContent=c.title;$("intro").textContent=c.intro;$("homeLink").textContent=c.home;
-        $("languageButton").textContent=c.language;$("status").textContent=c.status;$("welcome").textContent=c.welcome;
-        $("questionLabel").textContent=c.label;$("question").placeholder=c.placeholder;
-        $("privacyHint").textContent=c.privacy;$("sendButton").textContent=c.send;$("safetyNote").textContent=c.safety;
+  <script type="module">
+    import {
+      auth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged, sendEmailVerification, reload
+    } from "./firebase-auth-client.js";
+
+    const copy = {
+      en: {
+        title:"EME AI Tutor", intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
+        home:"← Back to EME", language:"Afaan Oromoo",
+        status:"Sign in with your EME account and verify your email before using the AI Tutor.",
+        welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
+        label:"Your engineering question", placeholder:"For example: Explain how a three-phase induction motor works.",
+        privacy:"Your recent chat messages are sent to the AI service when you press Send. Do not enter personal or sensitive information.",
+        send:"Send", safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
+        authHeading:"Sign in to use the EME AI Tutor", authIntro:"Use your EME account. New accounts must verify their email before asking questions.",
+        email:"Email", password:"Password", signIn:"Sign in", signUp:"Create account", resend:"Resend verification email", signOut:"Sign out",
+        authReady:"Signed in as", verify:"Your email is not verified yet. Check your inbox, then select “I have verified my email” or resend the verification email.",
+        refresh:"I have verified my email", verifySent:"Verification email sent. Check your inbox and spam folder.",
+        signedOut:"You are signed out.", signedIn:"You are signed in. Your verified email is required to use the Tutor.",
+        working:"Checking your EME account…", unavailable:"Authentication is temporarily unavailable. Reload the page and try again.",
+        error:"The tutor is not available yet. Please try again later.", sending:"Sending…", connecting:"Connecting to the tutor…",
+        genericAuthError:"Could not complete sign-in. Check your email and password and try again.",
+        you:"You", assistant:"EME AI Tutor"
+      },
+      om: {
+        title:"Gargaaraa AI Barnootaa EME", intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
+        home:"← Gara EME deebi'i", language:"English",
+        status:"Gargaaraa AI fayyadamuuf herrega EME seeniitii imeelii kee mirkaneessi.",
+        welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
+        label:"Gaaffii injinariingii kee", placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
+        privacy:"Ergaawwan haasawaa dhiheenyaa yeroo Send cuqaastu gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
+        send:"Ergi", safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
+        authHeading:"Gargaaraa AI EME fayyadamuuf seeni", authIntro:"Herrega EME kee fayyadami. Herregni haaraan gaaffii gaafachuu dura imeelii mirkaneessuu qaba.",
+        email:"Imeelii", password:"Jecha darbii", signIn:"Seeni", signUp:"Herrega uumi", resend:"Imeelii mirkaneessaa irra deebi'i ergi", signOut:"Ba'i",
+        authReady:"Seenteetta:", verify:"Imeeliin kee hin mirkanoofne. Sanduuqa imeelii ilaali; booda mirkaneessuu kee haaromsi ykn imeelii irra deebi'ii ergi.",
+        refresh:"Imeelii koo mirkaneesseera", verifySent:"Imeeliin mirkaneessaa ergameera. Sanduuqa imeelii fi spam ilaali.",
+        signedOut:"Herrega keessaa baateetta.", signedIn:"Seenteetta. Gargaaraa fayyadamuuf imeelii mirkanaa'e barbaachisa.",
+        working:"Herrega EME kee mirkaneessaa jira…", unavailable:"Mirkaneessuun yeroo ammaa hin danda'amu. Fuula haaromsiitii irra deebi'i.",
+        error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i.", sending:"Ergaa jira…", connecting:"Gargaaraa waliin wal qunnamaa jira…",
+        genericAuthError:"Seenuun hin milkoofne. Imeelii fi jecha darbii kee mirkaneessi.",
+        you:"Ati", assistant:"Gargaaraa AI EME"
       }
-      $("languageButton").addEventListener("click",()=>{
-        const next=lang==="en"?"om":"en";
-        try{localStorage.setItem("eme-language",next);}catch(error){}
-        setLanguage(next);
-      });
-      const history=[];
-      $("chatForm").addEventListener("submit",async event=>{
-        event.preventDefault();
-        const question=$("question").value.trim();
-        if(!question)return;
-        const button=$("sendButton");
-        const userNode=document.createElement("div");userNode.className="message user";userNode.textContent=question;$("messages").append(userNode);
-        history.push({role:"user",content:question});
-        $("question").value="";button.disabled=true;button.textContent=lang==="en"?"Sending…":"Ergaa jira…";
-        const reply=document.createElement("div");reply.className="message assistant";reply.textContent=lang==="en"?"Connecting to the tutor…":"Gargaaraa waliin wal qunnamaa jira…";$("messages").append(reply);
-        $("messages").scrollTop=$("messages").scrollHeight;
-        try{
-          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-8)})});
-          const data=await response.json();
-          if(!response.ok)throw new Error(data.error||copy[lang].error);
-          if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
-          reply.textContent=data.answer;history.push({role:"assistant",content:data.answer});
-        }catch(error){
-          reply.textContent=error.message||copy[lang].error;
-          history.pop();
-        }finally{
-          button.disabled=false;button.textContent=lang==="en"?"Send":"Ergi";
-          $("messages").scrollTop=$("messages").scrollHeight;
-        }
-      });
-      setLanguage(lang);
-    })();
+    };
+
+    const $ = id => document.getElementById(id);
+    let lang = "en";
+    let currentUser = null;
+    let verifiedUser = null;
+    const history = [];
+
+    try { lang = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch {}
+
+    function setMessage(message, isError = false) {
+      $("authMessage").textContent = message;
+      $("authMessage").setAttribute("role", isError ? "alert" : "status");
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      const c = copy[lang];
+      document.documentElement.lang = lang;
+      $("pageTitle").textContent = c.title;
+      $("intro").textContent = c.intro;
+      $("homeLink").textContent = c.home;
+      $("languageButton").textContent = c.language;
+      $("status").textContent = c.status;
+      $("welcome").textContent = c.welcome;
+      $("questionLabel").textContent = c.label;
+      $("question").placeholder = c.placeholder;
+      $("privacyHint").textContent = c.privacy;
+      $("sendButton").textContent = c.send;
+      $("safetyNote").textContent = c.safety;
+      $("authHeading").textContent = c.authHeading;
+      $("authIntro").textContent = c.authIntro;
+      $("authEmail").previousElementSibling && ($("authEmail").previousElementSibling.childNodes[0].textContent = c.email);
+      $("authPassword").previousElementSibling && ($("authPassword").previousElementSibling.childNodes[0].textContent = c.password);
+      $("signInButton").textContent = c.signIn;
+      $("signUpButton").textContent = c.signUp;
+      $("resendButton").textContent = c.resend;
+      $("signOutButton").textContent = c.signOut;
+      $("refreshVerificationButton").textContent = c.refresh;
+    }
+
+    function showAuthenticatedState(user) {
+      currentUser = user;
+      const isVerified = Boolean(user && user.emailVerified);
+      verifiedUser = isVerified ? user : null;
+      $("chatPanel").hidden = !isVerified;
+      $("authFields").hidden = Boolean(user);
+      $("signInButton").hidden = Boolean(user);
+      $("signUpButton").hidden = Boolean(user);
+      $("resendButton").hidden = !user || isVerified;
+      $("signOutButton").hidden = !user;
+      $("refreshVerificationButton").hidden = !user || isVerified;
+      $("authIntro").textContent = user
+        ? (isVerified ? copy[lang].signedIn : copy[lang].verify)
+        : copy[lang].authIntro;
+      if (user && isVerified) {
+        setMessage(copy[lang].authReady + " " + (user.email || "EME learner") + ".");
+      } else if (user) {
+        setMessage(copy[lang].verify);
+      } else {
+        setMessage(copy[lang].signedOut);
+      }
+    }
+
+    async function refreshVerification() {
+      if (!currentUser) return;
+      try {
+        await reload(currentUser);
+        showAuthenticatedState(auth.currentUser);
+      } catch {
+        setMessage(copy[lang].unavailable, true);
+      }
+    }
+
+    $("languageButton").addEventListener("click", () => {
+      const next = lang === "en" ? "om" : "en";
+      try { localStorage.setItem("eme-language", next); } catch {}
+      setLanguage(next);
+      if (auth.currentUser) showAuthenticatedState(auth.currentUser);
+    });
+
+    $("signInButton").addEventListener("click", async () => {
+      const email = $("authEmail").value.trim();
+      const password = $("authPassword").value;
+      if (!email || !password) return setMessage(copy[lang].genericAuthError, true);
+      $("signInButton").disabled = true;
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        await reload(result.user);
+        showAuthenticatedState(auth.currentUser);
+      } catch (error) {
+        setMessage(error?.code === "auth/network-request-failed" ? copy[lang].unavailable : copy[lang].genericAuthError, true);
+      } finally {
+        $("signInButton").disabled = false;
+      }
+    });
+
+    $("signUpButton").addEventListener("click", async () => {
+      const email = $("authEmail").value.trim();
+      const password = $("authPassword").value;
+      if (!email || password.length < 6) return setMessage(copy[lang].genericAuthError, true);
+      $("signUpButton").disabled = true;
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        await sendEmailVerification(result.user);
+        await reload(result.user);
+        showAuthenticatedState(auth.currentUser);
+        setMessage(copy[lang].verifySent);
+      } catch (error) {
+        setMessage(error?.code === "auth/network-request-failed" ? copy[lang].unavailable : copy[lang].genericAuthError, true);
+      } finally {
+        $("signUpButton").disabled = false;
+      }
+    });
+
+    $("resendButton").addEventListener("click", async () => {
+      if (!currentUser) return;
+      try {
+        await sendEmailVerification(currentUser);
+        setMessage(copy[lang].verifySent);
+      } catch {
+        setMessage(copy[lang].unavailable, true);
+      }
+    });
+
+    $("refreshVerificationButton").addEventListener("click", refreshVerification);
+    $("signOutButton").addEventListener("click", async () => {
+      try { await signOut(auth); showAuthenticatedState(null); }
+      catch { setMessage(copy[lang].unavailable, true); }
+    });
+
+    $("chatForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const question = $("question").value.trim();
+      if (!question || !verifiedUser) return;
+      const button = $("sendButton");
+      const userNode = document.createElement("div");
+      userNode.className = "message user";
+      userNode.textContent = question;
+      $("messages").append(userNode);
+      history.push({ role: "user", content: question });
+      $("question").value = "";
+      button.disabled = true;
+      button.textContent = copy[lang].sending;
+      const reply = document.createElement("div");
+      reply.className = "message assistant";
+      reply.textContent = copy[lang].connecting;
+      $("messages").append(reply);
+      $("messages").scrollTop = $("messages").scrollHeight;
+      try {
+        const token = await verifiedUser.getIdToken();
+        const response = await fetch("/api/ai-tutor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ messages: history.slice(-8) })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || copy[lang].error);
+        if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error(copy[lang].error);
+        reply.textContent = data.answer;
+        history.push({ role: "assistant", content: data.answer });
+      } catch (error) {
+        reply.textContent = error.message || copy[lang].error;
+        history.pop();
+      } finally {
+        button.disabled = false;
+        button.textContent = copy[lang].send;
+        $("messages").scrollTop = $("messages").scrollHeight;
+      }
+    });
+
+    $("refreshVerificationButton").insertAdjacentHTML("afterend", "");
+    const refreshButton = document.createElement("button");
+    refreshButton.id = "refreshVerificationButton";
+    refreshButton.type = "button";
+    refreshButton.className = "secondary";
+    refreshButton.hidden = true;
+    refreshButton.textContent = copy[lang].refresh;
+    $("authActions").append(refreshButton);
+    refreshButton.addEventListener("click", refreshVerification);
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        showAuthenticatedState(null);
+        return;
+      }
+      try {
+        await reload(user);
+        showAuthenticatedState(auth.currentUser);
+      } catch {
+        showAuthenticatedState(null);
+        setMessage(copy[lang].unavailable, true);
+      }
+    });
+
+    setLanguage(lang);
   </script>
   <script src="site-footer.js" defer></script>
 </body>
