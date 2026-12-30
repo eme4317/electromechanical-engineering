@@ -49,6 +49,7 @@ function testEnv(db, extra = {}) {
     FIREBASE_PROJECT_ID: PROJECT,
     AUTH_IP_LIMITER: testRateLimiter(),
     LEARNER_UID_LIMITER: testRateLimiter(),
+    RATE_LIMIT_KEY_SECRET: "synthetic-test-secret-with-at-least-32-bytes",
     ...extra,
   };
 }
@@ -427,6 +428,7 @@ function rateLimitEnv(db, authLimiter, learnerLimiter) {
     FIREBASE_PROJECT_ID: PROJECT,
     AUTH_IP_LIMITER: authLimiter,
     LEARNER_UID_LIMITER: learnerLimiter,
+    RATE_LIMIT_KEY_SECRET: "synthetic-test-secret-with-at-least-32-bytes",
   };
 }
 
@@ -445,7 +447,8 @@ test("pre-auth IP rate limit rejects before Firebase authentication or D1 access
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("retry-after"), "60");
   assert.equal(response.headers.get("cache-control"), "no-store");
-  assert.equal(authLimiter.calls[0].key, "auth-ip:203.0.113.10");
+  assert.match(authLimiter.calls[0].key, /^auth-ip:[0-9a-f]{64}$/);
+  assert.equal(authLimiter.calls[0].key.includes("203.0.113.10"), false);
   assert.equal(authenticated, false);
   assert.equal(authLimiter.calls.length, 1);
   assert.equal(db.calls.length, 0);
@@ -519,6 +522,24 @@ test("rate-limit service errors fail closed before Firebase authentication", asy
   );
   assert.equal(response.status, 503);
   assert.equal(authenticated, false);
+  assert.equal(db.calls.length, 0);
+});
+
+test("missing HMAC secret fails closed before Firebase authentication", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT, AUTH_IP_LIMITER: authLimiter, LEARNER_UID_LIMITER: learnerLimiter },
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(authLimiter.calls.length, 0);
   assert.equal(db.calls.length, 0);
 });
 
