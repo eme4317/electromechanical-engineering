@@ -55,6 +55,7 @@ import {
     let lang = "en";
     let currentUser = null;
     let verifiedUser = null;
+    let serverVerifiedUid = null;
     const history = [];
 
     try { lang = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch {}
@@ -107,8 +108,8 @@ import {
       }
       currentUser = user;
       const isVerified = Boolean(user && user.emailVerified);
-      verifiedUser = isVerified ? user : null;
-      $("chatPanel").hidden = !isVerified;
+      verifiedUser = isVerified && serverVerifiedUid === user.uid ? user : null;
+      $("chatPanel").hidden = !verifiedUser;
       $("authFields").hidden = Boolean(user);
       $("signInButton").hidden = Boolean(user);
       $("signUpButton").hidden = Boolean(user);
@@ -118,12 +119,41 @@ import {
       $("authIntro").textContent = user
         ? (isVerified ? copy[lang].signedIn : copy[lang].verify)
         : copy[lang].authIntro;
-      if (user && isVerified) {
+      if (user && isVerified && verifiedUser) {
         setMessage(copy[lang].authReady + " " + (user.email || "EME learner") + ".");
+      } else if (user && isVerified) {
+        setMessage(copy[lang].working);
       } else if (user) {
         setMessage(copy[lang].verify);
       } else {
         setMessage(copy[lang].signedOut);
+      }
+    }
+
+    async function verifyServerAccount(user) {
+      serverVerifiedUid = null;
+      verifiedUser = null;
+      $("chatPanel").hidden = true;
+      if (!user || !user.emailVerified) return;
+      setMessage(copy[lang].working);
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch("/api/ai-tutor/auth-check", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const data = await response.json();
+        if (!response.ok || data?.verified !== true) {
+          throw new Error(data?.error || copy[lang].unavailable);
+        }
+        if (auth.currentUser?.uid !== user.uid) return;
+        serverVerifiedUid = user.uid;
+        showAuthenticatedState(auth.currentUser);
+      } catch {
+        serverVerifiedUid = null;
+        verifiedUser = null;
+        $("chatPanel").hidden = true;
+        setMessage(copy[lang].unavailable, true);
       }
     }
 
@@ -132,6 +162,7 @@ import {
       try {
         await reload(currentUser);
         showAuthenticatedState(auth.currentUser);
+        await verifyServerAccount(auth.currentUser);
       } catch {
         setMessage(copy[lang].unavailable, true);
       }
@@ -153,6 +184,7 @@ import {
         const result = await signInWithEmailAndPassword(auth, email, password);
         await reload(result.user);
         showAuthenticatedState(auth.currentUser);
+        await verifyServerAccount(auth.currentUser);
       } catch (error) {
         setMessage(error?.code === "auth/network-request-failed" ? copy[lang].unavailable : copy[lang].genericAuthError, true);
       } finally {
@@ -190,7 +222,7 @@ import {
 
     $("refreshVerificationButton").addEventListener("click", refreshVerification);
     $("signOutButton").addEventListener("click", async () => {
-      try { await signOut(auth); showAuthenticatedState(null); }
+      try { serverVerifiedUid = null; await signOut(auth); showAuthenticatedState(null); }
       catch { setMessage(copy[lang].unavailable, true); }
     });
 
@@ -244,6 +276,7 @@ import {
       try {
         await reload(user);
         showAuthenticatedState(auth.currentUser);
+        await verifyServerAccount(auth.currentUser);
       } catch {
         showAuthenticatedState(null);
         setMessage(copy[lang].unavailable, true);
