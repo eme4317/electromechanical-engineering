@@ -1,0 +1,72 @@
+# EME AI Tutor secure backend rebuild
+
+**Status:** isolated development branch only. This document does not authorize a preview deployment, production setting change, merge, or production release.
+
+## Scope and preservation
+
+- Keep the public EME website, lesson content, and current AI Tutor page unchanged in this backend-only stage.
+- Keep the existing Cloudflare Pages Function endpoint and request/response shape.
+- Preserve the existing HMAC-based visitor limiter and its fail-closed behavior.
+- Require Firebase Authentication for every AI Tutor request.
+- Do not persist questions, answers, profiles, or learner progress in this API.
+- Use only synthetic test identities during development and validation.
+
+## Authentication contract
+
+The browser must send the Firebase ID token in the HTTP `Authorization: Bearer <ID_TOKEN>` header. The server:
+
+1. Requires a configured Firebase project ID and Web API key.
+2. Validates JWT structure, RS256 algorithm, key ID, signature, issuer, audience, subject, issue time, expiry, authentication time, and `email_verified === true`.
+3. Retrieves Firebase's published Secure Token JWK set and caches it in memory according to the published cache lifetime.
+4. Calls Firebase Identity Toolkit `accounts:lookup` to confirm the account still exists, its email remains verified, it is not disabled, and the token's authentication time is not older than Firebase's `validSince` value.
+5. Fails closed if either signature-key retrieval or account-status verification is unavailable.
+
+No Firebase service-account JSON, private key, Admin SDK credential, or learner password belongs in this repository. The Firebase Web API key is public client configuration, not a private credential; it is supplied to the Pages Function as an environment variable to avoid hard-coding it in this backend module.
+
+## Request protection
+
+- Validate the origin, content type, bounded request body, and message schema.
+- Consume the existing visitor/IP quota before external authentication calls.
+- Authenticate the Firebase user before any model inference.
+- Apply a second quota using an HMAC-derived account identifier through the existing Durable Object namespace. The raw Firebase UID is not used as a Durable Object name.
+- Fail closed if either quota check fails.
+- Never accept a user ID supplied in the question payload.
+
+The existing Durable Object currently allows five requests per visitor per 60-second window. The account-level check uses the same configured Durable Object and quota. Shared IP addresses may share the visitor quota; account quotas apply across a user's devices.
+
+## Inference
+
+Use the existing Pages Workers AI binding directly:
+
+- Model: `@cf/zai-org/glm-4.7-flash`
+- No AI Gateway argument or Gateway credit dependency.
+- Keep the bounded output token setting and safe error handling.
+- Preserve bilingual behavior: English by default, Afaan Oromoo when the learner writes in Afaan Oromoo.
+- Retain engineering safety guidance, uncertainty handling, calculation transparency, and mobile-friendly answers.
+
+## Pages Function environment requirements
+
+The existing Pages project must already provide its Workers AI binding, Durable Object limiter binding, HMAC secret, and enablement flags. This code additionally expects:
+
+- `FIREBASE_PROJECT_ID`: `eme-learning-platform`
+- `FIREBASE_WEB_API_KEY`: the Web API key from the existing EME Firebase Web app configuration
+
+These values are requirements to configure and verify later; this branch does not change Cloudflare settings. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
+
+## Integration limitation
+
+The currently deployed `ai-tutor.html` does not yet obtain a Firebase ID token or attach an Authorization header. The existing Firebase client adapter remains an isolated prototype and is not connected to the public Tutor page. Therefore this backend branch is not a complete end-to-end release and must not be enabled in production until a separately reviewed frontend integration is completed and tested.
+
+## Required verification gates
+
+- API contract, origin, malformed body, size, and content-type tests.
+- Missing, invalid-signature, expired, wrong-project, unverified, disabled, and revoked-token tests.
+- Firebase JWK/account-service outage tests; all must fail closed.
+- Visitor and account quota, concurrency, and expiry tests.
+- Ensure unauthorized and unverified users never reach Workers AI.
+- Verify the model call uses the direct Workers AI binding and no Gateway option.
+- Verify no tokens, API keys, raw IP addresses, or raw UIDs appear in logs.
+- Run full repository CI and review all changed files.
+- Complete the frontend integration and synthetic-account end-to-end tests in an isolated preview before any production release.
+
+A passing automated suite is necessary but does not by itself prove zero defects. No production deployment is authorized by this document.
