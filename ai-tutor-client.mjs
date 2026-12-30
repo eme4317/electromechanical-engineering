@@ -143,9 +143,16 @@ import {
           method: "POST",
           headers: { "Authorization": "Bearer " + token }
         });
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
         if (!response.ok || data?.verified !== true) {
-          throw new Error(data?.error || copy[lang].unavailable);
+          serverVerifiedUid = null;
+          verifiedUser = null;
+          $("chatPanel").hidden = true;
+          const message = response.status === 401 || response.status === 429
+            ? (data?.error || copy[lang].unavailable)
+            : copy[lang].unavailable;
+          setMessage(message, true);
+          return;
         }
         if (auth.currentUser?.uid !== user.uid) return;
         serverVerifiedUid = user.uid;
