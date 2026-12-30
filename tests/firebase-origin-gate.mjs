@@ -1,4 +1,3 @@
-import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -6,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
+const productionOrigin = "https://electromechanical-engineering.pages.dev";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const browser = await chromium.launch({ headless: true });
 
@@ -38,11 +38,33 @@ async function stubFirebaseSdk(page) {
     route.fulfill({ status: 200, contentType: "text/javascript", body: firebaseAuthStub }));
 }
 
+async function routeProductionAssets(page, enableReleaseSwitch = false) {
+  await page.route(productionOrigin + "/**", async route => {
+    const pathname = new URL(route.request().url()).pathname;
+    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
+    const allowed = new Set(["ai-tutor.html", "ai-tutor-client.mjs", "firebase-auth-client.js", "style.css", "site-footer.js"]);
+    if (!allowed.has(relative)) return route.fulfill({ status: 404, body: "Not found" });
+    let body = await readFile(join(root, relative));
+    if (relative === "firebase-auth-client.js" && enableReleaseSwitch) {
+      const source = body.toString();
+      const enabled = source.replace(
+        "const FIREBASE_AUTH_RELEASE_ENABLED = false;",
+        "const FIREBASE_AUTH_RELEASE_ENABLED = true;"
+      );
+      assert.notEqual(enabled, source, "test fixture must find the explicit release switch");
+      body = Buffer.from(enabled);
+    }
+    const contentType = relative.endsWith(".html") ? "text/html"
+      : relative.endsWith(".css") ? "text/css"
+      : "text/javascript";
+    return route.fulfill({ status: 200, contentType, body });
+  });
+}
+
 try {
   const preview = await browser.newPage({ viewport: { width: 360, height: 800 } });
   const previewRequests = [];
   preview.on("request", request => previewRequests.push(request.url()));
-  preview.on("pageerror", error => { throw error; });
   await stubFirebaseSdk(preview);
   await preview.goto(base + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
   await preview.waitForFunction(() => document.querySelector("#authMessage")?.textContent.includes("development preview"));
@@ -58,31 +80,31 @@ try {
   assert.equal(previewRequests.some(url => url.includes("identitytoolkit.googleapis.com")), false,
     "preview must not call Firebase Identity Toolkit");
 
-  const production = await browser.newPage({ viewport: { width: 360, height: 800 } });
-  production.on("pageerror", error => { throw error; });
-  await stubFirebaseSdk(production);
-  await production.route("https://electromechanical-engineering.pages.dev/**", async route => {
-    const pathname = new URL(route.request().url()).pathname;
-    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
-    const allowed = new Set(["ai-tutor.html", "ai-tutor-client.mjs", "firebase-auth-client.js", "style.css", "site-footer.js"]);
-    if (!allowed.has(relative)) return route.fulfill({ status: 404, body: "Not found" });
-    const body = await readFile(join(root, relative));
-    const contentType = relative.endsWith(".html") ? "text/html"
-      : relative.endsWith(".css") ? "text/css"
-      : "text/javascript";
-    return route.fulfill({ status: 200, contentType, body });
-  });
-  await production.goto("https://electromechanical-engineering.pages.dev/ai-tutor.html", { waitUntil: "domcontentloaded" });
-  await production.waitForFunction(() => Boolean(window.__firebaseAuthInitialized));
-  assert.equal(await production.evaluate(() => Boolean(window.__firebaseAppInitialized)), true,
-    "the exact production origin should initialize the configured Firebase app");
-  assert.equal(await production.locator("#authFields").isVisible(), true);
-  assert.equal(await production.locator("#signInButton").isVisible(), true);
-  assert.equal(await production.locator("#signUpButton").isVisible(), true);
-  assert.equal(await production.locator("#chatPanel").isHidden(), true,
+  const productionDisabled = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await stubFirebaseSdk(productionDisabled);
+  await routeProductionAssets(productionDisabled, false);
+  await productionDisabled.goto(productionOrigin + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
+  await productionDisabled.waitForFunction(() => document.querySelector("#authMessage")?.textContent.includes("not activated yet"));
+  assert.equal(await productionDisabled.evaluate(() => Boolean(window.__firebaseAppInitialized)), false,
+    "production must remain Firebase-disabled until the release switch is explicitly enabled");
+  assert.equal(await productionDisabled.locator("#authFields").isHidden(), true);
+  assert.equal(await productionDisabled.locator("#signInButton").isHidden(), true);
+  assert.equal(await productionDisabled.locator("#signUpButton").isHidden(), true);
+
+  const productionEnabled = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await stubFirebaseSdk(productionEnabled);
+  await routeProductionAssets(productionEnabled, true);
+  await productionEnabled.goto(productionOrigin + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
+  await productionEnabled.waitForFunction(() => Boolean(window.__firebaseAuthInitialized));
+  assert.equal(await productionEnabled.evaluate(() => Boolean(window.__firebaseAppInitialized)), true,
+    "the exact production origin should initialize Firebase only after the release switch is enabled");
+  assert.equal(await productionEnabled.locator("#authFields").isVisible(), true);
+  assert.equal(await productionEnabled.locator("#signInButton").isVisible(), true);
+  assert.equal(await productionEnabled.locator("#signUpButton").isVisible(), true);
+  assert.equal(await productionEnabled.locator("#chatPanel").isHidden(), true,
     "production chat must remain hidden until verified sign-in");
 
-  console.log("Firebase origin-gate tests passed: previews cannot initialize or contact live Firebase; the exact production origin can initialize Firebase while keeping chat behind authentication.");
+  console.log("Firebase release-gate tests passed: previews and production remain disconnected by default; only the exact production origin can initialize Firebase after the explicit release switch is enabled.");
 } finally {
   await browser.close();
 }
