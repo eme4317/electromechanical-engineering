@@ -143,6 +143,13 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     }, 503);
   }
 
+  // Require an explicit, bounded global daily request ceiling before accepting traffic.
+  // This is an abuse/usage ceiling, not a guarantee of zero inference cost.
+  const globalDailyLimit = Number(env.AI_TUTOR_GLOBAL_DAILY_LIMIT);
+  if (!Number.isSafeInteger(globalDailyLimit) || globalDailyLimit < 1 || globalDailyLimit > 1000) {
+    return reply({ error: "The tutor's daily usage protection is not configured." }, 503);
+  }
+
   if (request.headers.get("content-type")?.toLowerCase().split(";")[0].trim() !== "application/json") {
     return reply({ error: "Send a JSON request." }, 415);
   }
@@ -276,6 +283,40 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     if (accountLimit?.allowed !== true) return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
   } catch {
     return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
+  }
+
+  // One shared Durable Object per Pages environment enforces a service-wide UTC-day ceiling.
+  // Production and Preview use separate namespaces, so Preview cannot consume Production's quota.
+  try {
+    const dailyLimiter = env.AI_TUTOR_LIMITER.get(env.AI_TUTOR_LIMITER.idFromName("global-daily"));
+    const dailyResponse = await dailyLimiter.fetch("https://ai-tutor-limiter.internal/daily-check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "daily-check", limit: globalDailyLimit })
+    });
+    if (dailyResponse.status === 429) {
+      const retryAfter = dailyResponse.headers.get("retry-after") || "86400";
+      return new Response(JSON.stringify({ error: "The EME AI Tutor has reached its daily request limit. Please try again after the UTC daily reset." }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": allowedOrigin,
+          "vary": "Origin",
+          "retry-after": retryAfter,
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!dailyResponse.ok) {
+      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
+    }
+    const dailyResult = await dailyResponse.json();
+    if (dailyResult?.allowed !== true) {
+      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
+    }
+  } catch {
+    return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
   }
 
   if (!env.AI || typeof env.AI.run !== "function") {
