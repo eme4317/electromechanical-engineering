@@ -9,7 +9,7 @@ const MAX_OUTPUT_TOKENS = 450;
 const ALLOWED_PREVIEW_BRANCH = "feature/ai-tutor-secure-backend-rebuild";
 
 function allowedOriginFor(env) {
-  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
   if (branch === "main") return SITE_ORIGIN;
   // Preview credentials and bindings are shared across Pages preview branches.
   // Permit only this reviewed development branch; all other previews fail closed.
