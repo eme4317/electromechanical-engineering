@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - security/ai-tutor-visitor-limiter
+      - feature/ai-tutor-secure-backend-rebuild
   pull_request:
     branches:
       - main
