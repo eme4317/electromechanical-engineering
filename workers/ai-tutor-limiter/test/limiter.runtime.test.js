@@ -88,13 +88,20 @@ describe("EME AI Tutor Durable Object runtime", () => {
 
   it("preserves visitor and daily counters across Durable Object eviction", async () => {
     const stub = limiterStub("runtime-storage-recovery");
-    expect((await call(stub, "check")).status).toBe(200);
-    expect((await call(stub, "daily-check", { limit: 25 })).status).toBe(200);
+    const consumeStatus = async (action, extra = {}) => {
+      const response = await call(stub, action, extra);
+      const status = response.status;
+      await response.arrayBuffer();
+      return status;
+    };
+
+    expect(await consumeStatus("check")).toBe(200);
+    expect(await consumeStatus("daily-check", { limit: 25 })).toBe(200);
 
     await evictDurableObject(stub);
 
-    expect((await call(stub, "check")).status).toBe(200);
-    expect((await call(stub, "daily-check", { limit: 25 })).status).toBe(200);
+    expect(await consumeStatus("check")).toBe(200);
+    expect(await consumeStatus("daily-check", { limit: 25 })).toBe(200);
     await runInDurableObject(stub, async (_instance, state) => {
       expect(await state.storage.get("rate")).toMatchObject({ count: 2 });
       expect(await state.storage.get("daily")).toMatchObject({ count: 2 });
