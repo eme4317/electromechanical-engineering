@@ -120,7 +120,7 @@ export async function onRequestOptions({ request, env }) {
     headers: {
       "access-control-allow-origin": allowedOrigin,
       "access-control-allow-methods": "POST, OPTIONS",
-      "access-control-allow-headers": "Content-Type",
+      "access-control-allow-headers": "Authorization, Content-Type",
       "access-control-max-age": "600",
       "vary": "Origin"
     }
