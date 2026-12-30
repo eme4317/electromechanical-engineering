@@ -19,6 +19,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   CF_PAGES_BRANCH: environment === "preview" ? "feature/ai-tutor-secure-backend-rebuild" : "main",
   CF_PAGES_URL: previewOrigin,
   AI_TUTOR_ENABLED: "true",
+  AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
   AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
   AI_GATEWAY_ID: "eme-ai-gateway",
@@ -54,6 +55,21 @@ test("AI Tutor stays disabled unless the environment is explicitly enabled", asy
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
   assert.match((await response.json()).error, /usage protections/i);
+});
+
+test("legacy production flags cannot enable the Firebase rebuild without its new opt-in", async () => {
+  let inferenceCalls = 0;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: {
+      CF_PAGES_BRANCH: "main",
+      AI_TUTOR_ENABLED: "true",
+      AI_TUTOR_PRODUCTION_ENABLED: "true",
+      AI: { run: async () => { inferenceCalls++; } }
+    }
+  });
+  assert.equal(response.status, 503);
+  assert.equal(inferenceCalls, 0);
 });
 
 test("fails closed when Cloudflare Pages branch context is missing", async () => {
