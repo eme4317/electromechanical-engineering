@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { generateKeyPairSync, sign } from "node:crypto";
 
 const source = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
 const authSource = await readFile(new URL("../functions/api/_firebase-auth.js", import.meta.url), "utf8");
@@ -608,4 +609,74 @@ test("blocks inference when the global daily request ceiling is reached", async 
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("retry-after"), "43200");
   assert.equal(inferenceCalls, 0);
+});
+
+
+test("integrates real Firebase ID-token verification with the protected Tutor route", async () => {
+  const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const kid = "eme-route-integration-key";
+  const jwk = { ...publicKey.export({ format: "jwk" }), kid, alg: "RS256", use: "sig" };
+  const issuedAt = Math.floor(Date.now() / 1000);
+  const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const header = encode({ alg: "RS256", typ: "JWT", kid });
+  const claims = encode({
+    iss: "https://securetoken.google.com/eme-learning-platform",
+    aud: "eme-learning-platform",
+    sub: "synthetic-route-user",
+    iat: issuedAt,
+    exp: issuedAt + 3600,
+    auth_time: issuedAt,
+    email_verified: true
+  });
+  const signingInput = header + "." + claims;
+  const token = signingInput + "." + sign("RSA-SHA256", Buffer.from(signingInput), privateKey).toString("base64url");
+
+  const originalFetch = globalThis.fetch;
+  let accountLookupCalls = 0;
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url).startsWith("https://www.googleapis.com/service_accounts/")) {
+      return Response.json({ keys: [jwk] }, { headers: { "cache-control": "public, max-age=3600" } });
+    }
+    if (String(url).startsWith("https://identitytoolkit.googleapis.com/")) {
+      accountLookupCalls++;
+      assert.equal(new URL(String(url)).searchParams.get("key"), "synthetic-test-api-key");
+      assert.deepEqual(JSON.parse(options.body), { idToken: token });
+      return Response.json({
+        users: [{
+          localId: "synthetic-route-user",
+          emailVerified: true,
+          disabled: false,
+          validSince: String(issuedAt - 10)
+        }]
+      });
+    }
+    throw new Error("Unexpected network request in Firebase integration test");
+  };
+
+  let inferenceCalls = 0;
+  try {
+    const request = new Request(origin + "/api/ai-tutor", {
+      method: "POST",
+      headers: {
+        Origin: origin,
+        "Content-Type": "application/json",
+        "CF-Connecting-IP": "203.0.113.10",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Explain voltage." }] })
+    });
+    const response = await secureOnRequestPost({
+      request,
+      env: enabledEnv(async () => {
+        inferenceCalls++;
+        return { response: "Synthetic authenticated response." };
+      })
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).answer, "Synthetic authenticated response.");
+    assert.equal(accountLookupCalls, 1, "Firebase account status must be checked server-side");
+    assert.equal(inferenceCalls, 1, "only the verified synthetic identity may reach the stubbed inference function");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
