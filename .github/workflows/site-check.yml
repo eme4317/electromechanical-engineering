@@ -31,6 +31,7 @@ jobs:
         run: |
           node --input-type=module --check < functions/api/ai-tutor.js
           node --input-type=module --check < functions/api/_firebase-auth.js
+          node --check ai-tutor-client.mjs
           node --test tests/ai-tutor-api.test.mjs tests/firebase-auth.test.mjs
 
       - name: Check inline scripts in all HTML pages
