@@ -40,8 +40,12 @@ try {
         listener(user);
         return { user };
       }
-      export async function sendEmailVerification() {}
-      export async function reload() {}
+      export async function sendEmailVerification() {
+        window.__verificationEmails = (window.__verificationEmails || 0) + 1;
+      }
+      export async function reload(user) {
+        if (user.email === "verify-now@example.com") user.emailVerified = true;
+      }
       export async function signOut() { auth.currentUser = null; listener(null); }
     `
   }));
@@ -70,7 +74,24 @@ try {
   if (!(await page.locator("#chatPanel").isHidden())) failures.push("Unverified account was allowed to open the Tutor");
   if (!(await page.locator("#resendButton").isVisible())) failures.push("Unverified account cannot request a verification email");
 
+  await page.locator("#resendButton").click();
+  if (await page.evaluate(() => window.__verificationEmails || 0) !== 1) failures.push("Resend verification email action did not run");
+
   await page.locator("#signOutButton").click();
+  await page.locator("#authEmail").fill("verify-now@example.com");
+  await page.locator("#authPassword").fill("synthetic-password");
+  await page.locator("#signInButton").click();
+  await page.locator("#refreshVerificationButton").click();
+  await page.waitForSelector("#chatPanel:not([hidden])");
+  await page.locator("#signOutButton").click();
+
+  await page.locator("#authEmail").fill("new-learner@example.com");
+  await page.locator("#authPassword").fill("synthetic-password");
+  await page.locator("#signUpButton").click();
+  await page.waitForSelector("#resendButton:not([hidden])");
+  if (await page.evaluate(() => window.__verificationEmails || 0) !== 2) failures.push("New account did not send a verification email");
+  await page.locator("#signOutButton").click();
+
   await page.locator("#authEmail").fill("learner@example.com");
   await page.locator("#authPassword").fill("synthetic-password");
   await page.locator("#signInButton").click();
