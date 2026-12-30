@@ -15,13 +15,13 @@
 
 The browser must send the Firebase ID token in the HTTP `Authorization: Bearer <ID_TOKEN>` header. The server:
 
-1. Requires a configured Firebase project ID and Web API key.
+1. Uses the existing EME Firebase Web app's public project ID and Web API key by default; optional `FIREBASE_PROJECT_ID` and `FIREBASE_WEB_API_KEY` environment variables can override them.
 2. Validates JWT structure, RS256 algorithm, key ID, signature, issuer, audience, subject, issue time, expiry, authentication time, and `email_verified === true`.
 3. Retrieves Firebase's published Secure Token JWK set and caches it in memory according to the published cache lifetime.
 4. Calls Firebase Identity Toolkit `accounts:lookup` to confirm the account still exists, its email remains verified, it is not disabled, and the token's authentication time is not older than Firebase's `validSince` value.
 5. Fails closed if either signature-key retrieval or account-status verification is unavailable.
 
-No Firebase service-account JSON, private key, Admin SDK credential, or learner password belongs in this repository. The Firebase Web API key is public client configuration, not a private credential; it is supplied to the Pages Function as an environment variable to avoid hard-coding it in this backend module.
+No Firebase service-account JSON, private key, Admin SDK credential, or learner password belongs in this repository. The Firebase Web API key is public client configuration, not a private credential. The existing EME Firebase Web app configuration is already present in the browser client; the backend uses the same public values as defaults so no Cloudflare setting change is required. Optional environment overrides are supported.
 
 ## Request protection
 
@@ -46,12 +46,7 @@ Use the existing Pages Workers AI binding directly:
 
 ## Pages Function environment requirements
 
-The existing Pages project must already provide its Workers AI binding, Durable Object limiter binding, HMAC secret, and enablement flags. This code additionally expects:
-
-- `FIREBASE_PROJECT_ID`: `eme-learning-platform`
-- `FIREBASE_WEB_API_KEY`: the Web API key from the existing EME Firebase Web app configuration
-
-These values are requirements to configure and verify later; this branch does not change Cloudflare settings. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
+The existing Pages project must already provide its Workers AI binding, Durable Object limiter binding, HMAC secret, and enablement flags. Firebase project ID and Web API key default to the existing EME Firebase Web app's public configuration. Optional environment overrides are supported, but no Cloudflare setting change is required or made by this branch. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
 
 ## Frontend integration status
 
@@ -69,8 +64,8 @@ The production `ai-tutor.html` remains unchanged and does not yet contain this i
 - Verify the model call uses the direct Workers AI binding and no Gateway option.
 - Verify no tokens, API keys, raw IP addresses, or raw UIDs appear in logs.
 - Run full repository CI and review all changed files.
-- Verify Firebase email/password provider status and authorized domains in the existing Firebase project.
-- Verify the preview has the required Firebase project ID and Web API key environment variables without changing production.
+- Verify Firebase email/password provider status and authorized domains in the existing Firebase project (read-only until explicitly authorized).
+- Verify that the Firebase project ID and Web API key match the existing EME Firebase Web app configuration.
 - Complete synthetic-account sign-in, email verification, and real inference tests in an isolated preview only after separate approval.
 
 A passing automated suite is necessary but does not by itself prove zero defects. No production deployment is authorized by this document.
