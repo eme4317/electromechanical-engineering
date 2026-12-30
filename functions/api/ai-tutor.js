@@ -6,32 +6,34 @@ const MAX_BODY_BYTES = 16_000;
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 3_000;
 const MAX_OUTPUT_TOKENS = 450;
+const ALLOWED_PREVIEW_BRANCH = "feature/ai-tutor-secure-backend-rebuild";
 
 function allowedOriginFor(env) {
-  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
-  if (branch && branch !== "main") {
-    const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
-    try {
-      const parsed = new URL(deploymentUrl);
-      if (parsed.protocol === "https:" &&
-          parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
-          parsed.origin === deploymentUrl) {
-        return parsed.origin;
-      }
-    } catch {
-      // A Preview without a valid Cloudflare deployment URL must fail closed.
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
+  if (branch === "main") return SITE_ORIGIN;
+  // Preview credentials and bindings are shared across Pages preview branches.
+  // Permit only this reviewed development branch; all other previews fail closed.
+  if (branch !== ALLOWED_PREVIEW_BRANCH) return null;
+
+  const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
+  try {
+    const parsed = new URL(deploymentUrl);
+    if (parsed.protocol === "https:" &&
+        parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
+        parsed.origin === deploymentUrl) {
+      return parsed.origin;
     }
-    return null;
+  } catch {
+    // A Preview without a valid Cloudflare deployment URL must fail closed.
   }
-  return SITE_ORIGIN;
+  return null;
 }
 
 function environmentEnabled(env) {
   const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
-  const environmentFlag = branch === "main"
-    ? env?.AI_TUTOR_PRODUCTION_ENABLED
-    : env?.AI_TUTOR_PREVIEW_ENABLED;
-  return env?.AI_TUTOR_ENABLED === "true" && environmentFlag === "true";
+  if (env?.AI_TUTOR_ENABLED !== "true") return false;
+  if (branch === "main") return env?.AI_TUTOR_PRODUCTION_ENABLED === "true";
+  return branch === ALLOWED_PREVIEW_BRANCH && env?.AI_TUTOR_PREVIEW_ENABLED === "true";
 }
 
 function inferenceErrorMetadata(error) {
