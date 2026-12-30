@@ -50,6 +50,7 @@ jobs:
           sleep 2
           node tests/mobile-smoke.mjs
           node tests/ai-tutor-browser.mjs
+          node tests/firebase-origin-gate.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
