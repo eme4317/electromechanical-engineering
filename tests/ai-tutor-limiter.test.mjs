@@ -211,3 +211,16 @@ test("fails closed when persisted visitor rate state is malformed", async () => 
   assert.equal(response.status, 503);
   assert.equal(values.get("rate").count, "0");
 });
+
+
+test("fails closed for impossible or future persisted UTC days", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(Date.parse("2026-12-30T12:00:00.000Z"), async () => {
+    for (const day of ["2026-02-30", "2026-12-31"]) {
+      values.set("daily", { day, count: 0 });
+      const response = await dailyCheck(limiter, 10);
+      assert.equal(response.status, 503);
+      assert.deepEqual(values.get("daily"), { day, count: 0 });
+    }
+  });
+});
