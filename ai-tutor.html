@@ -77,6 +77,7 @@
         <button id="signInButton" type="button">Sign in</button>
         <button id="signUpButton" type="button" class="secondary">Create account</button>
         <button id="resendButton" type="button" class="secondary" hidden>Resend verification email</button>
+        <button id="refreshVerificationButton" type="button" class="secondary" hidden>I have verified my email</button>
         <button id="signOutButton" type="button" class="secondary" hidden>Sign out</button>
       </div>
       <p class="auth-message" id="authMessage" role="status" aria-live="polite">Your password is sent only to Firebase Authentication, never to the EME AI service.</p>
@@ -293,10 +294,12 @@
       $("messages").scrollTop = $("messages").scrollHeight;
       try {
         const token = await verifiedUser.getIdToken();
+        let recentMessages = history.slice(-8);
+        if (recentMessages[0]?.role !== "user") recentMessages = recentMessages.slice(1);
         const response = await fetch("/api/ai-tutor", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-          body: JSON.stringify({ messages: history.slice(-8) })
+          body: JSON.stringify({ messages: recentMessages })
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || copy[lang].error);
@@ -312,16 +315,6 @@
         $("messages").scrollTop = $("messages").scrollHeight;
       }
     });
-
-    $("refreshVerificationButton").insertAdjacentHTML("afterend", "");
-    const refreshButton = document.createElement("button");
-    refreshButton.id = "refreshVerificationButton";
-    refreshButton.type = "button";
-    refreshButton.className = "secondary";
-    refreshButton.hidden = true;
-    refreshButton.textContent = copy[lang].refresh;
-    $("authActions").append(refreshButton);
-    refreshButton.addEventListener("click", refreshVerification);
 
     onAuthStateChanged(auth, async user => {
       if (!user) {
