@@ -4,7 +4,7 @@ A private Durable Object namespace for the Pages Function. It enforces a fixed-w
 
 ## Deploy
 
-**Release dependency:** Pages and this Durable Object Worker must run compatible code. The latest Pages Function calls the `daily-check` action. The older deployed Worker versions do not include that action until this Worker is updated. Do not enable AI Tutor inference or merge-and-enable Pages configuration before deploying and verifying the updated limiter Worker in the intended environment. Unit tests against the branch do not deploy this Worker.
+**Release dependency:** Pages and this Durable Object Worker must run compatible code. The latest Pages Function calls the `daily-check` action. The older deployed Worker versions do not include that action until this Worker is updated. A read-only inspection of the current deployed scripts found that Production supports only the visitor `check` action; Preview has an older monthly-reservation action, but the latest Pages Function does not call it. Neither deployed script currently implements the new shared daily counter. Do not enable AI Tutor inference or merge-and-enable Pages configuration before deploying and verifying the updated limiter Worker in the intended environment. Unit tests against the branch do not deploy this Worker.
 
 Deploy the Worker before enabling either Pages environment, then verify the deployed Worker version and confirm its Durable Object namespace is the same namespace bound to that Pages environment. Production and Preview must continue to use their separate namespaces. Do not run `wrangler deploy` against Production without explicit release approval.
 
