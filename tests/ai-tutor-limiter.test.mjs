@@ -194,3 +194,20 @@ test("serializes concurrent daily checks so the global ceiling cannot be exceede
     count: 7
   });
 });
+
+
+test("fails closed when persisted daily usage state is malformed", async () => {
+  const { limiter, values } = makeLimiter();
+  values.set("daily", { day: new Date().toISOString().slice(0, 10), count: "0" });
+  const response = await dailyCheck(limiter, 10);
+  assert.equal(response.status, 503);
+  assert.equal(values.get("daily").count, "0");
+});
+
+test("fails closed when persisted visitor rate state is malformed", async () => {
+  const { limiter, values } = makeLimiter();
+  values.set("rate", { window: Math.floor(Date.now() / 60_000), count: "0" });
+  const response = await check(limiter);
+  assert.equal(response.status, 503);
+  assert.equal(values.get("rate").count, "0");
+});
