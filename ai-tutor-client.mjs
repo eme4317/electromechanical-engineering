@@ -107,6 +107,7 @@ import {
         return;
       }
       currentUser = user;
+      if (!user) serverVerifiedUid = null;
       const isVerified = Boolean(user && user.emailVerified);
       verifiedUser = isVerified && serverVerifiedUid === user.uid ? user : null;
       $("chatPanel").hidden = !verifiedUser;
