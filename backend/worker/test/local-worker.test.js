@@ -39,7 +39,9 @@ test("Worker runs in workerd with local D1 binding and migration", async () => {
     }
     assert.equal(ready, true, `Local Worker did not start in time.\\n${stdout}\\n${stderr}`);
 
-    const protectedResponse = await fetch(`${base}/api/me`);
+    const protectedResponse = await fetch(`${base}/api/me`, {
+      headers: { "CF-Connecting-IP": "127.0.0.1" },
+    });
     assert.equal(protectedResponse.status, 401);
 
     const preflight = await fetch(`${base}/api/me`, {
