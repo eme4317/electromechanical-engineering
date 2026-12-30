@@ -42,6 +42,8 @@ Use the existing Pages Workers AI binding directly:
 - No AI Gateway argument or Gateway credit dependency.
 - Keep the bounded output token setting and safe error handling.
 - Preserve bilingual behavior: English by default, Afaan Oromoo when the learner writes in Afaan Oromoo.
+- GLM-4.7-Flash is listed as available on Workers Free, with a 10,000-Neuron daily free allocation. The daily allowance is not unlimited. On a Free plan, requests beyond the allowance fail; on a Paid plan, usage beyond the allowance can be billed.
+- Because the account's Workers plan could not be confirmed through the available read-only API permissions, do not enable real inference until the account is verified as Free or an explicit spending limit is agreed.
 - Retain engineering safety guidance, uncertainty handling, calculation transparency, and mobile-friendly answers.
 
 ## Pages Function environment requirements
