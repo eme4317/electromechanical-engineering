@@ -14,10 +14,11 @@ const allowedLimiter = {
   idFromName: (name) => name,
   get: () => ({ fetch: async () => Response.json({ allowed: true }) })
 };
-const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
+const previewOrigin = "https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev";
+const previewDeploymentUrl = "https://e72f245c.electromechanical-engineering.pages.dev";
 const enabledEnv = (run, limiter = allowedLimiter, environment = "production") => ({
   CF_PAGES_BRANCH: environment === "preview" ? "feature/ai-tutor-secure-backend-rebuild" : "main",
-  CF_PAGES_URL: previewOrigin,
+  CF_PAGES_URL: previewDeploymentUrl,
   AI_TUTOR_ENABLED: "true",
   AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
@@ -112,22 +113,27 @@ test("AI Tutor rejects requests from other origins before model invocation", asy
   assert.equal(calls, 0);
 });
 
-test("preflight permits the exact production origin or current Preview deployment URL", async () => {
+test("preflight permits production or the exact reviewed Preview branch alias, not its deployment URL", async () => {
   const allowedProduction = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: origin } }),
     env: { CF_PAGES_BRANCH: "main" }
   });
   const allowedPreview = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
-    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewDeploymentUrl }
+  });
+  const deploymentUrlDenied = await onRequestOptions({
+    request: new Request(origin, { headers: { Origin: previewDeploymentUrl } }),
+    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewDeploymentUrl }
   });
   const denied = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: "https://example.com" } }),
-    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewDeploymentUrl }
   });
   assert.equal(allowedProduction.status, 204);
   assert.equal(allowedPreview.status, 204);
   assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
+  assert.equal(deploymentUrlDenied.status, 403, "unique deployment URL must not be an allowed origin");
   assert.match(allowedPreview.headers.get("access-control-allow-headers"), /Authorization/i);
   assert.equal(denied.status, 403);
 });
@@ -135,7 +141,7 @@ test("preflight permits the exact production origin or current Preview deploymen
 test("denies all Preview branches except the reviewed AI Tutor development branch", async () => {
   const unapprovedEnv = {
     CF_PAGES_BRANCH: "another-feature-branch",
-    CF_PAGES_URL: previewOrigin,
+    CF_PAGES_URL: previewDeploymentUrl,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true"
   };
@@ -153,7 +159,7 @@ test("denies all Preview branches except the reviewed AI Tutor development branc
   assert.equal(inferenceCalls, 0);
 });
 
-test("Preview inference uses only its exact current deployment origin", async () => {
+test("Preview inference accepts only the exact reviewed branch alias", async () => {
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
     env: enabledEnv(async () => ({ response: "Voltage is potential difference." }), allowedLimiter, "preview")
@@ -162,7 +168,7 @@ test("Preview inference uses only its exact current deployment origin", async ()
   assert.equal(response.headers.get("access-control-allow-origin"), previewOrigin);
 
   const wrongOrigin = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, origin),
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewDeploymentUrl),
     env: enabledEnv(async () => ({ response: "Should not run." }), allowedLimiter, "preview")
   });
   assert.equal(wrongOrigin.status, 403);
@@ -487,7 +493,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
   };
   const env = {
     CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild",
-    CF_PAGES_URL: previewOrigin,
+    CF_PAGES_URL: previewDeploymentUrl,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
