@@ -34,12 +34,13 @@ function makeToken(overrides = {}, signingKey = privateKey) {
   return input + "." + sign("RSA-SHA256", Buffer.from(input), signingKey).toString("base64url");
 }
 
-function makeFetch(account = {}) {
+function makeFetch(account = {}, expectedApiKey = API_KEY) {
   return async (url) => {
     if (String(url).startsWith("https://www.googleapis.com/service_accounts/")) {
       return Response.json({ keys: [jwk] }, { headers: { "cache-control": "public, max-age=3600" } });
     }
     if (String(url).startsWith("https://identitytoolkit.googleapis.com/")) {
+      assert.equal(new URL(String(url)).searchParams.get("key"), expectedApiKey);
       return Response.json({
         users: [{
           localId: "synthetic-alice",
@@ -67,7 +68,11 @@ test("accepts a correctly signed, verified synthetic Firebase ID token", async (
 });
 
 test("uses the existing EME Firebase Web configuration when optional variables are absent", async () => {
-  const result = await verifyFirebaseIdToken(request(makeToken()), {}, makeFetch());
+  const result = await verifyFirebaseIdToken(
+    request(makeToken()),
+    {},
+    makeFetch({}, "AIzaSyAWTOa9tWqJ-MzdISqmCpvBU9ovys0v_dI")
+  );
   assert.equal(result.uid, "synthetic-alice");
 });
 
