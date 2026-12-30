@@ -19,9 +19,11 @@ const firebaseConfig = Object.freeze({
   measurementId: "G-TMDEWXVPD1"
 });
 
-// Only the exact production origin may connect to the live Firebase project.
-// All Pages previews, branch aliases, localhost and other hosts are read-only.
-const isProductionOrigin = window.location.origin === "https://electromechanical-engineering.pages.dev";
+// This release switch must stay false until a separately approved production release.
+// Even the production origin cannot connect to Firebase while this switch is false.
+const FIREBASE_AUTH_RELEASE_ENABLED = false;
+const isProductionOrigin = FIREBASE_AUTH_RELEASE_ENABLED &&
+  window.location.origin === "https://electromechanical-engineering.pages.dev";
 const app = isProductionOrigin ? initializeApp(firebaseConfig) : null;
 const auth = app ? getAuth(app) : null;
 
