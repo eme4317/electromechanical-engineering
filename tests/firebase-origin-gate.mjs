@@ -84,7 +84,7 @@ try {
   await stubFirebaseSdk(approvedPreview);
   await approvedPreview.route("https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev/**", async route => {
     const pathname = new URL(route.request().url()).pathname;
-    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\\//, "");
+    const relative = pathname === "/" ? "index.html" : pathname.slice(1);
     const allowed = new Set(["ai-tutor.html", "ai-tutor-client.mjs", "firebase-auth-client.js", "style.css", "site-footer.js"]);
     if (!allowed.has(relative)) return route.fulfill({ status: 404, body: "Not found" });
     const body = await readFile(join(root, relative));
