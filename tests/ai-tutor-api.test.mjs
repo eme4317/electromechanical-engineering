@@ -278,6 +278,45 @@ test("does not call inference if Cloudflare visitor IP is unavailable", async ()
   assert.equal(calls, 0);
 });
 
+test("enforces the per-account quota after the visitor quota and before inference", async () => {
+  const names = [];
+  let inferenceCalls = 0;
+  const limiter = {
+    idFromName(name) { names.push(name); return name; },
+    get(name) {
+      return { fetch: async () => name.startsWith("user-")
+        ? Response.json({ allowed: false }, { status: 429 })
+        : Response.json({ allowed: true }) };
+    }
+  };
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain current." }] }),
+    env: enabledEnv(async () => { inferenceCalls++; }, limiter)
+  });
+  assert.equal(response.status, 429);
+  assert.equal(inferenceCalls, 0);
+  assert.equal(names.length, 2);
+  assert.match(names[0], /^[a-f0-9]{64}$/);
+  assert.match(names[1], /^user-[a-f0-9]{64}$/);
+  assert.equal(names.some(name => name.includes("synthetic-alice")), false);
+});
+
+test("fails closed when account quota protection is unavailable", async () => {
+  const limiter = {
+    idFromName: name => name,
+    get: name => ({ fetch: async () => name.startsWith("user-")
+      ? new Response("unavailable", { status: 503 })
+      : Response.json({ allowed: true }) })
+  };
+  let inferenceCalls = 0;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain current." }] }),
+    env: enabledEnv(async () => { inferenceCalls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.equal(inferenceCalls, 0);
+});
+
 test("routes a valid model request directly through Workers AI with an output cap", async () => {
   let captured;
   const response = await onRequestPost({
