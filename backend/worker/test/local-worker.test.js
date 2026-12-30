@@ -15,6 +15,7 @@ test("Worker runs in workerd with local D1 binding and migration", async () => {
   const child = spawn(wrangler, [
     "dev", "--local", "--ip", "127.0.0.1", "--port", String(port),
     "--inspector-port", "0",
+    "--var", "RATE_LIMIT_KEY_SECRET:local-only-test-secret-for-worker-integration-2026",
   ], { stdio: ["ignore", "pipe", "pipe"], env: process.env });
 
   let stdout = "";
@@ -39,7 +40,9 @@ test("Worker runs in workerd with local D1 binding and migration", async () => {
     }
     assert.equal(ready, true, `Local Worker did not start in time.\\n${stdout}\\n${stderr}`);
 
-    const protectedResponse = await fetch(`${base}/api/me`);
+    const protectedResponse = await fetch(`${base}/api/me`, {
+      headers: { "CF-Connecting-IP": "127.0.0.1" },
+    });
     assert.equal(protectedResponse.status, 401);
 
     const preflight = await fetch(`${base}/api/me`, {

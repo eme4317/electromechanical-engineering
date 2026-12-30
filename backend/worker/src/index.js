@@ -9,7 +9,12 @@ const FIREBASE_JWKS_URL = new URL(
 const firebaseJwks = createRemoteJWKSet(FIREBASE_JWKS_URL);
 const MAX_PROFILE_BODY_BYTES = 2048;
 
-class FirebaseAccountCheckUnavailable extends Error {}
+export class FirebaseAccountCheckUnavailable extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "FirebaseAccountCheckUnavailable";
+  }
+}
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -106,6 +111,46 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
   }
 
   return { uid: payload.sub, authTime: payload.auth_time };
+}
+
+async function createRateLimitKey(secret, scope, identifier) {
+  if (typeof secret !== "string" || secret.length < 32 || secret.length > 512) {
+    throw new Error("Rate-limit key secret is not configured.");
+  }
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(identifier)),
+  );
+  const digest = Array.from(signature, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${scope}:${digest}`;
+}
+
+async function enforceRateLimit(binding, key, headers, delta = 1) {
+  if (!binding || typeof binding.limit !== "function") {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+  try {
+    const result = await binding.limit({ key, delta });
+    if (!result || typeof result.success !== "boolean") {
+      throw new Error("Invalid rate-limit response.");
+    }
+    if (!result.success) {
+      return json(
+        { error: "Too many requests. Please wait before trying again." },
+        429,
+        { ...headers, "retry-after": "60" },
+      );
+    }
+    return null;
+  } catch {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
 }
 
 function bearerToken(request) {
@@ -281,6 +326,31 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
     return json({ error: "Backend is not configured." }, 503, headers);
   }
 
+  if (
+    !env.AUTH_IP_LIMITER || typeof env.AUTH_IP_LIMITER.limit !== "function" ||
+    !env.LEARNER_UID_LIMITER || typeof env.LEARNER_UID_LIMITER.limit !== "function" ||
+    typeof env.RATE_LIMIT_KEY_SECRET !== "string" || env.RATE_LIMIT_KEY_SECRET.length < 32
+  ) {
+    return json({ error: "Rate limiting is not configured." }, 503, headers);
+  }
+
+  const clientIp = request.headers.get("CF-Connecting-IP");
+  if (!clientIp || clientIp.length > 128) {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+  let ipRateLimitKey;
+  try {
+    ipRateLimitKey = await createRateLimitKey(env.RATE_LIMIT_KEY_SECRET, "auth-ip", clientIp);
+  } catch {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+  const ipLimitResponse = await enforceRateLimit(
+    env.AUTH_IP_LIMITER,
+    ipRateLimitKey,
+    headers,
+  );
+  if (ipLimitResponse) return ipLimitResponse;
+
   const token = bearerToken(request);
   if (!token) return json({ error: "Authentication required." }, 401, headers);
 
@@ -298,6 +368,14 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
   if (typeof uid !== "string" || !uid || uid.length > 128) {
     return json({ error: "Invalid authentication identity." }, 401, headers);
   }
+
+  const learnerLimitResponse = await enforceRateLimit(
+    env.LEARNER_UID_LIMITER,
+    `learner:${uid}`,
+    headers,
+    request.method === "GET" ? 1 : 2,
+  );
+  if (learnerLimitResponse) return learnerLimitResponse;
 
   try {
     if (learnerRecordPaths.includes(url.pathname)) {

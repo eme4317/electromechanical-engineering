@@ -12,3 +12,21 @@ binding = "DB"
 database_name = "eme-local"
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "../../migrations"
+
+# Approximate per-location abuse controls. Choose namespace IDs that are unique
+# across this Cloudflare account before deploying this prototype.
+[[ratelimits]]
+name = "AUTH_IP_LIMITER"
+namespace_id = "84012001"
+
+[ratelimits.simple]
+limit = 120
+period = 60
+
+[[ratelimits]]
+name = "LEARNER_UID_LIMITER"
+namespace_id = "84012002"
+
+[ratelimits.simple]
+limit = 120
+period = 60

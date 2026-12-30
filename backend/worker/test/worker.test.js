@@ -6,7 +6,7 @@ import {
   SignJWT,
   createLocalJWKSet,
 } from "jose";
-import { handleRequest, verifyFirebaseIdToken } from "../src/index.js";
+import { FirebaseAccountCheckUnavailable, handleRequest, verifyFirebaseIdToken } from "../src/index.js";
 
 const PROJECT = "eme-test-project";
 const ISSUER = `https://securetoken.google.com/${PROJECT}`;
@@ -36,6 +36,28 @@ async function makeVerifier() {
     return builder.sign(privateKey);
   }
   return { keySet, token };
+}
+
+
+function testRateLimiter() {
+  return { async limit() { return { success: true }; } };
+}
+
+function testEnv(db, extra = {}) {
+  return {
+    DB: db,
+    FIREBASE_PROJECT_ID: PROJECT,
+    AUTH_IP_LIMITER: testRateLimiter(),
+    LEARNER_UID_LIMITER: testRateLimiter(),
+    RATE_LIMIT_KEY_SECRET: "synthetic-test-secret-with-at-least-32-bytes",
+    ...extra,
+  };
+}
+
+function testRequest(url, init = {}) {
+  const headers = new Headers(init.headers || {});
+  if (!headers.has("CF-Connecting-IP")) headers.set("CF-Connecting-IP", "203.0.113.10");
+  return new Request(url, { ...init, headers });
 }
 
 function fakeDb() {
@@ -153,20 +175,20 @@ test("rejects a token without Firebase auth_time", async () => {
 
 test("private profile endpoint rejects missing bearer token", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me");
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT });
+  const request = testRequest("https://api.example.test/api/me");
+  const response = await handleRequest(request, testEnv(db));
   assert.equal(response.status, 401);
   assert.equal(db.calls.length, 0);
 });
 
 test("profile read is scoped to the verified identity", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me", {
+  const request = testRequest("https://api.example.test/api/me", {
     headers: { Authorization: "Bearer synthetic-valid-token" },
   });
   const response = await handleRequest(
     request,
-    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    testEnv(db),
     async () => ({ uid: "synthetic-alice" }),
   );
   assert.equal(response.status, 200);
@@ -176,7 +198,7 @@ test("profile read is scoped to the verified identity", async () => {
 
 test("profile write ignores no spoofed identity because user_id is not accepted", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/profile", {
+  const request = testRequest("https://api.example.test/api/me/profile", {
     method: "POST",
     headers: {
       Authorization: "Bearer synthetic-valid-token",
@@ -190,7 +212,7 @@ test("profile write ignores no spoofed identity because user_id is not accepted"
   });
   const response = await handleRequest(
     request,
-    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    testEnv(db),
     async () => ({ uid: "synthetic-alice" }),
   );
   assert.equal(response.status, 400);
@@ -199,7 +221,7 @@ test("profile write ignores no spoofed identity because user_id is not accepted"
 
 test("profile write uses verified identity, not a browser-supplied user ID", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/profile", {
+  const request = testRequest("https://api.example.test/api/me/profile", {
     method: "POST",
     headers: {
       Authorization: "Bearer synthetic-valid-token",
@@ -209,7 +231,7 @@ test("profile write uses verified identity, not a browser-supplied user ID", asy
   });
   const response = await handleRequest(
     request,
-    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    testEnv(db),
     async () => ({ uid: "synthetic-alice" }),
   );
   assert.equal(response.status, 200);
@@ -220,12 +242,12 @@ test("profile write uses verified identity, not a browser-supplied user ID", asy
 test("rejects unsupported language and oversized display name", async () => {
   const db = fakeDb();
   const auth = async () => ({ uid: "synthetic-alice" });
-  const env = { DB: db, FIREBASE_PROJECT_ID: PROJECT };
+  const env = testEnv(db);
   for (const body of [
     { display_name: "Alice", preferred_language: "xx" },
     { display_name: "A".repeat(81), preferred_language: "en" },
   ]) {
-    const request = new Request("https://api.example.test/api/me/profile", {
+    const request = testRequest("https://api.example.test/api/me/profile", {
       method: "POST",
       headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -238,12 +260,12 @@ test("rejects unsupported language and oversized display name", async () => {
 
 test("lesson progress is written only for the verified learner", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/progress", {
+  const request = testRequest("https://api.example.test/api/me/progress", {
     method: "POST",
     headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
     body: JSON.stringify({ resource_key: "motor-basics", status: "completed" }),
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 200);
   assert.equal(db.calls[0].values[1], "synthetic-alice");
   assert.match(db.calls[0].sql, /ON CONFLICT\(user_id, resource_key\)/);
@@ -251,23 +273,23 @@ test("lesson progress is written only for the verified learner", async () => {
 
 test("invalid lesson progress is rejected before database access", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/progress", {
+  const request = testRequest("https://api.example.test/api/me/progress", {
     method: "POST",
     headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
     body: JSON.stringify({ resource_key: "../private", status: "completed" }),
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 400);
   assert.equal(db.calls.length, 0);
 });
 
 test("bookmark deletion is scoped to the verified learner", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/bookmarks?resource_key=motor-basics", {
+  const request = testRequest("https://api.example.test/api/me/bookmarks?resource_key=motor-basics", {
     method: "DELETE",
     headers: { Authorization: "Bearer test" },
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 200);
   assert.match(db.calls[0].sql, /DELETE FROM bookmarks WHERE user_id = \?1 AND resource_key = \?2/);
   assert.deepEqual(db.calls[0].values, ["synthetic-alice", "motor-basics"]);
@@ -275,34 +297,34 @@ test("bookmark deletion is scoped to the verified learner", async () => {
 
 test("assessment attempts reject impossible scores", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/assessments", {
+  const request = testRequest("https://api.example.test/api/me/assessments", {
     method: "POST",
     headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
     body: JSON.stringify({ assessment_key: "electrical-foundations", score: 12, total_questions: 10 }),
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 400);
   assert.equal(db.calls.length, 0);
 });
 
 test("assessment attempts are saved under the verified learner ID", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/assessments", {
+  const request = testRequest("https://api.example.test/api/me/assessments", {
     method: "POST",
     headers: { Authorization: "Bearer test", "Content-Type": "application/json" },
     body: JSON.stringify({ assessment_key: "electrical-foundations", score: 8, total_questions: 10 }),
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 201);
   assert.equal(db.calls[0].values[1], "synthetic-alice");
 });
 
 test("learner record listing is scoped to the verified learner ID", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/progress", {
+  const request = testRequest("https://api.example.test/api/me/progress", {
     headers: { Authorization: "Bearer test" },
   });
-  const response = await handleRequest(request, { DB: db, FIREBASE_PROJECT_ID: PROJECT }, async () => ({ uid: "synthetic-alice" }));
+  const response = await handleRequest(request, testEnv(db), async () => ({ uid: "synthetic-alice" }));
   assert.equal(response.status, 200);
   assert.match(db.calls[0].sql, /WHERE user_id = \?1/);
   assert.equal(db.calls[0].values[0], "synthetic-alice");
@@ -310,7 +332,7 @@ test("learner record listing is scoped to the verified learner ID", async () => 
 
 test("allowed origin receives CORS headers on learner record responses", async () => {
   const db = fakeDb();
-  const request = new Request("https://api.example.test/api/me/progress", {
+  const request = testRequest("https://api.example.test/api/me/progress", {
     headers: {
       Authorization: "Bearer test",
       Origin: "https://electromechanical-engineering.pages.dev",
@@ -318,7 +340,7 @@ test("allowed origin receives CORS headers on learner record responses", async (
   });
   const response = await handleRequest(
     request,
-    { DB: db, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGIN: "https://electromechanical-engineering.pages.dev" },
+    testEnv(db, { ALLOWED_ORIGIN: "https://electromechanical-engineering.pages.dev" }),
     async () => ({ uid: "synthetic-alice" }),
   );
   assert.equal(response.status, 200);
@@ -326,15 +348,229 @@ test("allowed origin receives CORS headers on learner record responses", async (
 });
 
 test("health endpoint works without database or auth configuration", async () => {
-  const response = await handleRequest(new Request("https://api.example.test/health"), {});
+  const response = await handleRequest(testRequest("https://api.example.test/health"), {});
   assert.equal(response.status, 200);
 });
 
 test("rejects unapproved cross-origin requests", async () => {
-  const request = new Request("https://api.example.test/api/me", {
+  const request = testRequest("https://api.example.test/api/me", {
     method: "OPTIONS",
     headers: { Origin: "https://evil.example" },
   });
   const response = await handleRequest(request, { ALLOWED_ORIGIN: "https://electromechanical-engineering.pages.dev" });
   assert.equal(response.status, 403);
+});
+
+
+test("Firebase account lookup network failure is classified as unavailable", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(
+    () => verifyFirebaseIdToken(
+      token,
+      PROJECT,
+      verifier.keySet,
+      "synthetic-web-api-key",
+      async () => { throw new Error("synthetic network failure"); },
+    ),
+    { name: "FirebaseAccountCheckUnavailable" },
+  );
+});
+
+test("Firebase account lookup server errors are classified as unavailable", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(
+    () => verifyFirebaseIdToken(
+      token,
+      PROJECT,
+      verifier.keySet,
+      "synthetic-web-api-key",
+      async () => new Response("temporary upstream failure", { status: 503 }),
+    ),
+    { name: "FirebaseAccountCheckUnavailable" },
+  );
+});
+
+test("Firebase account status outage returns 503 and never accesses learner data", async () => {
+  const db = fakeDb();
+  const request = testRequest("https://api.example.test/api/me", {
+    headers: { Authorization: "Bearer synthetic-valid-token" },
+  });
+  const response = await handleRequest(
+    request,
+    testEnv(db),
+    async () => { throw new FirebaseAccountCheckUnavailable("synthetic outage"); },
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), {
+    error: "Authentication status service is temporarily unavailable.",
+  });
+  assert.equal(db.calls.length, 0);
+});
+
+
+function fakeRateLimiter(success = true, shouldThrow = false) {
+  const calls = [];
+  return {
+    calls,
+    async limit(input) {
+      calls.push(input);
+      if (shouldThrow) throw new Error("synthetic rate-limit outage");
+      return { success };
+    },
+  };
+}
+
+function rateLimitEnv(db, authLimiter, learnerLimiter) {
+  return {
+    DB: db,
+    FIREBASE_PROJECT_ID: PROJECT,
+    AUTH_IP_LIMITER: authLimiter,
+    LEARNER_UID_LIMITER: learnerLimiter,
+    RATE_LIMIT_KEY_SECRET: "synthetic-test-secret-with-at-least-32-bytes",
+  };
+}
+
+test("pre-auth IP rate limit rejects before Firebase authentication or D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(false);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "60");
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.match(authLimiter.calls[0].key, /^auth-ip:[0-9a-f]{64}$/);
+  assert.equal(authLimiter.calls[0].key.includes("203.0.113.10"), false);
+  assert.equal(authenticated, false);
+  assert.equal(authLimiter.calls.length, 1);
+  assert.equal(db.calls.length, 0);
+});
+
+test("learner UID rate limit rejects after authentication but before D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(false);
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 429);
+  assert.equal(learnerLimiter.calls[0].key, "learner:synthetic-alice");
+  assert.equal(learnerLimiter.calls[0].delta, 1);
+  assert.equal(db.calls.length, 0);
+});
+
+test("learner write operations consume twice the rate-limit weight of reads", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me/profile", {
+      method: "POST",
+      headers: {
+        "CF-Connecting-IP": "203.0.113.10",
+        Authorization: "Bearer test",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ display_name: "Alice", preferred_language: "en" }),
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(learnerLimiter.calls[0].delta, 2);
+  assert.equal(db.calls.length, 1);
+});
+
+test("missing rate-limit bindings fail closed before authentication", async () => {
+  const db = fakeDb();
+  let authenticated = false;
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(db.calls.length, 0);
+});
+
+test("rate-limit service errors fail closed before Firebase authentication", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true, true);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(db.calls.length, 0);
+});
+
+test("learner rate-limit service errors fail closed before D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true, true);
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 503);
+  assert.equal(learnerLimiter.calls[0].key, "learner:synthetic-alice");
+  assert.equal(db.calls.length, 0);
+});
+
+test("missing HMAC secret fails closed before Firebase authentication", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT, AUTH_IP_LIMITER: authLimiter, LEARNER_UID_LIMITER: learnerLimiter },
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(authLimiter.calls.length, 0);
+  assert.equal(db.calls.length, 0);
+});
+
+test("missing client IP fails closed instead of sharing one anonymous quota", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authLimiter.calls.length, 0);
+  assert.equal(db.calls.length, 0);
 });
