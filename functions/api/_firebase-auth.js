@@ -38,7 +38,8 @@ function decodeJsonPart(value) {
   }
 }
 
-async function loadJwks(fetchImpl) {
+async function loadJwks(fetchImpl, forceRefresh = false) {
+  if (forceRefresh) jwksCache = null;
   if (jwksCache && jwksCache.expiresAt > Date.now()) return jwksCache.keys;
 
   let response;
@@ -113,12 +114,14 @@ export async function verifyFirebaseIdToken(request, env, fetchImpl = fetch) {
     throw new FirebaseAuthError("Your EME account session is invalid or your email is not verified.");
   }
 
-  const keys = await loadJwks(fetchImpl);
-  const jwk = keys.find(key => key?.kid === protectedHeader.kid && key?.kty === "RSA");
+  let keys = await loadJwks(fetchImpl);
+  let jwk = keys.find(key => key?.kid === protectedHeader.kid && key?.kty === "RSA");
   if (!jwk) {
-    jwksCache = null;
-    throw new FirebaseAuthError("Authentication verification is temporarily unavailable.", 503);
+    // A cached key set can briefly lag Google's signing-key rotation. Refresh once.
+    keys = await loadJwks(fetchImpl, true);
+    jwk = keys.find(key => key?.kid === protectedHeader.kid && key?.kty === "RSA");
   }
+  if (!jwk) throw new FirebaseAuthError("Authentication verification is temporarily unavailable.", 503);
 
   let signatureValid = false;
   try {
