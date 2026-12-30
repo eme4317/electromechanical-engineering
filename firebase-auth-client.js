@@ -19,12 +19,17 @@ const firebaseConfig = Object.freeze({
   measurementId: "G-TMDEWXVPD1"
 });
 
-// This release switch must stay false until a separately approved production release.
-// Even the production origin cannot connect to Firebase while this switch is false.
+// Firebase may initialize only on the dedicated PR branch alias for approved preview testing.
+// All deployment-specific preview URLs, other branches, and production remain disconnected.
+const FIREBASE_AUTH_PREVIEW_TEST_ENABLED = true;
+const APPROVED_PREVIEW_ORIGIN =
+  "https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev";
 const FIREBASE_AUTH_RELEASE_ENABLED = false;
+const isApprovedPreviewOrigin = FIREBASE_AUTH_PREVIEW_TEST_ENABLED &&
+  window.location.origin === APPROVED_PREVIEW_ORIGIN;
 const isProductionOrigin = FIREBASE_AUTH_RELEASE_ENABLED &&
   window.location.origin === "https://electromechanical-engineering.pages.dev";
-const app = isProductionOrigin ? initializeApp(firebaseConfig) : null;
+const app = isApprovedPreviewOrigin || isProductionOrigin ? initializeApp(firebaseConfig) : null;
 const auth = app ? getAuth(app) : null;
 
 function previewAuthError() {
