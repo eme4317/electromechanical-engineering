@@ -22,6 +22,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
   AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
+  AI_TUTOR_GLOBAL_DAILY_LIMIT: "25",
   AI_GATEWAY_ID: "eme-ai-gateway",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
@@ -490,6 +491,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
+    AI_TUTOR_GLOBAL_DAILY_LIMIT: "25",
     AI_GATEWAY_ID: "eme-ai-gateway",
     AI_TUTOR_LIMITER: limiter,
     AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
@@ -545,4 +547,59 @@ test("validates requests before consuming visitor quota and checks limiter befor
   });
   assert.equal(validResponse.status, 200);
   assert.deepEqual(events, ["limiter", "limiter", "inference"], "visitor and account limiters must both run before model inference");
+});
+
+
+test("fails closed when the required global daily request ceiling is missing or invalid", async () => {
+  for (const value of [undefined, "0", "-1", "1001", "1.5", "not-a-number"]) {
+    let inferenceCalls = 0;
+    const env = enabledEnv(async () => { inferenceCalls++; });
+    if (value === undefined) delete env.AI_TUTOR_GLOBAL_DAILY_LIMIT;
+    else env.AI_TUTOR_GLOBAL_DAILY_LIMIT = value;
+    const response = await onRequestPost({
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+      env
+    });
+    assert.equal(response.status, 503);
+    assert.equal(inferenceCalls, 0);
+    assert.match((await response.json()).error, /daily usage protection/i);
+  }
+});
+
+test("fails closed when the global daily limiter is unavailable", async () => {
+  const limiter = {
+    idFromName: name => name,
+    get: name => ({
+      fetch: async () => name === "global-daily"
+        ? new Response("unavailable", { status: 503 })
+        : Response.json({ allowed: true })
+    })
+  };
+  let inferenceCalls = 0;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { inferenceCalls++; }, limiter)
+  });
+  assert.equal(response.status, 503);
+  assert.equal(inferenceCalls, 0);
+  assert.match((await response.json()).error, /daily usage protection/i);
+});
+
+test("blocks inference when the global daily request ceiling is reached", async () => {
+  const limiter = {
+    idFromName: name => name,
+    get: name => ({
+      fetch: async () => name === "global-daily"
+        ? new Response(JSON.stringify({ allowed: false }), { status: 429, headers: { "retry-after": "43200" } })
+        : Response.json({ allowed: true })
+    })
+  };
+  let inferenceCalls = 0;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { inferenceCalls++; }, limiter)
+  });
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "43200");
+  assert.equal(inferenceCalls, 0);
 });
