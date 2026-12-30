@@ -48,13 +48,13 @@ Use the existing Pages Workers AI binding directly:
 
 ## Pages Function environment requirements
 
-The existing Pages project must already provide its Workers AI binding, Durable Object limiter binding, HMAC secret, and enablement flags. Firebase project ID and Web API key default to the existing EME Firebase Web app's public configuration. Optional environment overrides are supported, but no Cloudflare setting change is required or made by this branch. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
+The existing Pages project must already provide its Workers AI binding, Durable Object limiter binding, and HMAC secret. In addition to the legacy enablement flags, this rebuild requires a new explicit `AI_TUTOR_FIREBASE_AUTH_ENABLED=true` opt-in. It is currently absent and must remain unset until a separately approved release. This prevents the existing production flags from enabling the new backend automatically when the branch is merged. Firebase project ID and Web API key default to the existing EME Firebase Web app's public configuration. Optional environment overrides are supported, but no Cloudflare setting change is required or made by this branch. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
 
 ## Frontend integration status
 
 The development branch now includes a Firebase modular Web SDK client integration for the existing EME Website Firebase app. It supports email/password sign-in, account creation, verification-email delivery, verification refresh, and sign-out. The AI Tutor sends a Firebase ID token in the Authorization bearer header only after the client reports a verified email. Recent conversation messages remain in page memory and are not persisted by this API.
 
-The production `ai-tutor.html` remains unchanged and does not yet contain this integration. The development preview has the Tutor disabled. The frontend integration is not considered verified until the browser checks and a separately approved synthetic-account end-to-end test pass.
+The production `ai-tutor.html` remains unchanged and does not yet contain this integration. The development preview has the Tutor disabled. The frontend also refuses to initialize the live Firebase app on preview origins, so preview visits cannot create or sign into production Firebase accounts. The frontend integration is not considered verified until the browser checks and a separately approved synthetic-account end-to-end test pass.
 
 ## Required verification gates
 
@@ -63,6 +63,7 @@ The production `ai-tutor.html` remains unchanged and does not yet contain this i
 - Firebase JWK/account-service outage tests; all must fail closed.
 - Visitor and account quota, concurrency, expiry, and unapproved-preview-branch tests.
 - Ensure unauthorized and unverified users never reach Workers AI.
+- Verify the new Firebase enablement flag is absent in production and preview until an approved release.
 - Verify the model call uses the direct Workers AI binding and no Gateway option.
 - Verify no tokens, API keys, raw IP addresses, or raw UIDs appear in logs.
 - Run full repository CI and review all changed files.
