@@ -2,7 +2,7 @@ name: EME website checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/ai-tutor-secure-backend-rebuild]
   pull_request:
     branches: [main]
   workflow_dispatch:
