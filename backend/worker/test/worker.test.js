@@ -386,3 +386,131 @@ test("Firebase account status outage returns 503 and never accesses learner data
   });
   assert.equal(db.calls.length, 0);
 });
+
+
+function fakeRateLimiter(success = true, shouldThrow = false) {
+  const calls = [];
+  return {
+    calls,
+    async limit(input) {
+      calls.push(input);
+      if (shouldThrow) throw new Error("synthetic rate-limit outage");
+      return { success };
+    },
+  };
+}
+
+function rateLimitEnv(db, authLimiter, learnerLimiter) {
+  return {
+    DB: db,
+    FIREBASE_PROJECT_ID: PROJECT,
+    AUTH_IP_LIMITER: authLimiter,
+    LEARNER_UID_LIMITER: learnerLimiter,
+  };
+}
+
+test("pre-auth IP rate limit rejects before Firebase authentication or D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(false);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "60");
+  assert.equal(authenticated, false);
+  assert.equal(authLimiter.calls.length, 1);
+  assert.equal(db.calls.length, 0);
+});
+
+test("learner UID rate limit rejects after authentication but before D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(false);
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 429);
+  assert.equal(learnerLimiter.calls[0].key, "learner:synthetic-alice");
+  assert.equal(learnerLimiter.calls[0].delta, 1);
+  assert.equal(db.calls.length, 0);
+});
+
+test("learner write operations consume twice the rate-limit weight of reads", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me/profile", {
+      method: "POST",
+      headers: {
+        "CF-Connecting-IP": "203.0.113.10",
+        Authorization: "Bearer test",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ display_name: "Alice", preferred_language: "en" }),
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(learnerLimiter.calls[0].delta, 2);
+  assert.equal(db.calls.length, 1);
+});
+
+test("missing rate-limit bindings fail closed before authentication", async () => {
+  const db = fakeDb();
+  let authenticated = false;
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(db.calls.length, 0);
+});
+
+test("rate-limit service errors fail closed before Firebase authentication", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true, true);
+  const learnerLimiter = fakeRateLimiter(true);
+  let authenticated = false;
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => { authenticated = true; return { uid: "synthetic-alice" }; },
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authenticated, false);
+  assert.equal(db.calls.length, 0);
+});
+
+test("missing client IP fails closed instead of sharing one anonymous quota", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true);
+  const response = await handleRequest(
+    new Request("https://api.example.test/api/me", {
+      headers: { Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 503);
+  assert.equal(authLimiter.calls.length, 0);
+  assert.equal(db.calls.length, 0);
+});
