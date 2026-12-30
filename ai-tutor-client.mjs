@@ -8,6 +8,7 @@ import {
         title:"EME AI Tutor", intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
         home:"← Back to EME", language:"Afaan Oromoo",
         status:"Sign in with your EME account and verify your email before using the AI Tutor.",
+        previewDisabled:"This is a development preview. Live Firebase sign-in and account creation are disabled here.",
         welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
         label:"Your engineering question", placeholder:"For example: Explain how a three-phase induction motor works.",
         privacy:"Your recent chat messages are sent to the AI service when you press Send. Do not enter personal or sensitive information.",
@@ -26,6 +27,7 @@ import {
         title:"Gargaaraa AI Barnootaa EME", intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
         home:"← Gara EME deebi'i", language:"English",
         status:"Gargaaraa AI fayyadamuuf herrega EME seeniitii imeelii kee mirkaneessi.",
+        previewDisabled:"Kun fuula qormaata misoomaa ti. Seensi Firebase fi herrega uumuu fuula qormaataa kana irratti cufameera.",
         welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
         label:"Gaaffii injinariingii kee", placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
         privacy:"Ergaawwan haasawaa dhiheenyaa yeroo Send cuqaastu gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
@@ -63,7 +65,7 @@ import {
       $("intro").textContent = c.intro;
       $("homeLink").textContent = c.home;
       $("languageButton").textContent = c.language;
-      $("status").textContent = c.status;
+      $("status").textContent = auth ? c.status : c.previewDisabled;
       $("welcome").textContent = c.welcome;
       $("questionLabel").textContent = c.label;
       $("question").placeholder = c.placeholder;
@@ -71,7 +73,7 @@ import {
       $("sendButton").textContent = c.send;
       $("safetyNote").textContent = c.safety;
       $("authHeading").textContent = c.authHeading;
-      $("authIntro").textContent = c.authIntro;
+      $("authIntro").textContent = auth ? c.authIntro : c.previewDisabled;
       $("authEmail").parentElement.firstChild.textContent = c.email;
       $("authPassword").parentElement.firstChild.textContent = c.password;
       $("signInButton").textContent = c.signIn;
@@ -82,6 +84,20 @@ import {
     }
 
     function showAuthenticatedState(user) {
+      if (!auth) {
+        currentUser = null;
+        verifiedUser = null;
+        $("chatPanel").hidden = true;
+        $("authFields").hidden = true;
+        $("signInButton").hidden = true;
+        $("signUpButton").hidden = true;
+        $("resendButton").hidden = true;
+        $("signOutButton").hidden = true;
+        $("refreshVerificationButton").hidden = true;
+        $("authIntro").textContent = copy[lang].previewDisabled;
+        setMessage(copy[lang].previewDisabled);
+        return;
+      }
       currentUser = user;
       const isVerified = Boolean(user && user.emailVerified);
       verifiedUser = isVerified ? user : null;
@@ -118,7 +134,7 @@ import {
       const next = lang === "en" ? "om" : "en";
       try { localStorage.setItem("eme-language", next); } catch {}
       setLanguage(next);
-      if (auth.currentUser) showAuthenticatedState(auth.currentUser);
+      if (auth?.currentUser) showAuthenticatedState(auth.currentUser);
     });
 
     $("signInButton").addEventListener("click", async () => {
