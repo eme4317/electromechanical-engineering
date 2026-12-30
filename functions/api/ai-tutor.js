@@ -7,6 +7,7 @@ const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 3_000;
 const MAX_OUTPUT_TOKENS = 450;
 const ALLOWED_PREVIEW_BRANCH = "feature/ai-tutor-secure-backend-rebuild";
+const PREVIEW_ORIGIN = "https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev";
 
 function allowedOriginFor(env) {
   const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
@@ -21,7 +22,9 @@ function allowedOriginFor(env) {
     if (parsed.protocol === "https:" &&
         parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
         parsed.origin === deploymentUrl) {
-      return parsed.origin;
+      // CF_PAGES_URL is the unique deployment URL; learners use the stable branch alias.
+      // Allow only the exact reviewed alias, never arbitrary deployment or preview origins.
+      return PREVIEW_ORIGIN;
     }
   } catch {
     // A Preview without a valid Cloudflare deployment URL must fail closed.
