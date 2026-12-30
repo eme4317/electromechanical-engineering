@@ -423,6 +423,8 @@ test("pre-auth IP rate limit rejects before Firebase authentication or D1 access
   );
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("retry-after"), "60");
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(authLimiter.calls[0].key, "auth-ip:203.0.113.10");
   assert.equal(authenticated, false);
   assert.equal(authLimiter.calls.length, 1);
   assert.equal(db.calls.length, 0);
