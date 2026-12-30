@@ -27,7 +27,7 @@ try {
       export async function signInWithEmailAndPassword(_auth, email) {
         const user = {
           email,
-          emailVerified: !email.startsWith("unverified"),
+          emailVerified: !email.startsWith("unverified") && !email.startsWith("verify-now"),
           getIdToken: async () => "synthetic-firebase-id-token"
         };
         auth.currentUser = user;
