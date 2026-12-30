@@ -29,17 +29,18 @@ No Firebase service-account JSON, private key, Admin SDK credential, or learner 
 - Consume the existing visitor/IP quota before external authentication calls.
 - Authenticate the Firebase user before any model inference.
 - Apply a second quota using an HMAC-derived account identifier through the existing Durable Object namespace. The raw Firebase UID is not used as a Durable Object name.
-- Fail closed if either quota check fails.
+- Apply a shared, environment-wide UTC-day request ceiling through a reserved Durable Object identity. Require `AI_TUTOR_GLOBAL_DAILY_LIMIT` to be explicitly configured as an integer from 1 to 1000; missing or invalid configuration fails closed.
+- Fail closed if any quota check fails.
 - Never accept a user ID supplied in the question payload.
 
-The existing Durable Object currently allows five requests per visitor per 60-second window. The account-level check uses the same configured Durable Object and quota. Shared IP addresses may share the visitor quota; account quotas apply across a user's devices.
+The existing Durable Object allows five requests per visitor per 60-second window. The account-level check uses the same per-identity quota. A separate reserved Durable Object identity maintains one global daily request counter per Pages environment. Production and Preview use separate namespaces, so Preview does not consume Production's daily allowance. Shared IP addresses may share the visitor quota; account quotas apply across a user's devices. The daily counter limits request volume only; it is not a spending cap or proof of zero cost.
 
 ## Inference
 
 Use the existing Pages Workers AI binding directly:
 
 - Model: `@cf/zai-org/glm-4.7-flash`
-- No AI Gateway argument or Gateway credit dependency.
+- The current branch still calls the Workers AI binding directly. AI Gateway integration remains a separate design decision; the existing Gateway's `byok_only` setting does not block Workers AI binding requests, while its Workers AI billing mode is `postpaid`. If integrated, Gateway logging and limits would be additional controls, not a substitute for the Durable Object quotas or confirmation of the account's billing plan.
 - Keep the bounded output token setting and safe error handling.
 - Preserve bilingual behavior: English by default, Afaan Oromoo when the learner writes in Afaan Oromoo.
 - GLM-4.7-Flash is listed as available on Workers Free, with a 10,000-Neuron daily free allocation. The daily allowance is not unlimited. On a Free plan, requests beyond the allowance fail; on a Paid plan, usage beyond the allowance can be billed.
@@ -61,11 +62,11 @@ The production `ai-tutor.html` remains unchanged and does not yet contain this i
 - API contract, origin, malformed body, size, and content-type tests.
 - Missing, invalid-signature, expired, wrong-project, unverified, disabled, and revoked-token tests.
 - Firebase JWK/account-service outage tests; all must fail closed.
-- Visitor and account quota, concurrency, expiry, and unapproved-preview-branch tests.
+- Visitor, account, and global daily quota tests, concurrency, expiry, UTC reset, and unapproved-preview-branch tests.
 - Ensure unauthorized and unverified users never reach Workers AI.
 - Verify the new Firebase backend enablement flag is absent in production and preview until an approved release.
 - Verify the frontend Firebase release switch remains false until an approved release.
-- Verify the model call uses the direct Workers AI binding and no Gateway option.
+- Verify the model call's intended Gateway routing and billing behavior, or explicitly document why direct Workers AI is retained.
 - Verify no tokens, API keys, raw IP addresses, or raw UIDs appear in logs.
 - Run full repository CI and review all changed files.
 - Verify Firebase email/password provider status and authorized domains in the existing Firebase project (read-only until explicitly authorized).
