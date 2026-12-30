@@ -56,7 +56,7 @@ test("AI Tutor stays disabled unless the environment is explicitly enabled", asy
   });
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
-  assert.match((await response.json()).error, /usage protections/i);
+  assert.match((await response.json()).error, /currently disabled in this environment/i);
 });
 
 test("legacy production flags cannot enable the Firebase rebuild without its new opt-in", async () => {
