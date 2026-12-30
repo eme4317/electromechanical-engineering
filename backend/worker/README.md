@@ -50,7 +50,7 @@ Resource keys are limited to 160 safe identifier characters. Assessment totals a
 
 The prototype declares two Cloudflare Workers Rate Limiting bindings:
 
-- `AUTH_IP_LIMITER`: 120 requests per 60 seconds per client IP, checked before Firebase token verification and Firebase account-status lookup.
+- `AUTH_IP_LIMITER`: 120 requests per 60 seconds per client IP, checked before Firebase token verification and Firebase account-status lookup. The IP is converted to an HMAC-SHA-256 pseudonymous key using a Worker secret; the raw IP is not used as the limiter key.
 - `LEARNER_UID_LIMITER`: 120 weighted units per 60 seconds per verified Firebase UID. Reads consume one unit; writes and deletes consume two.
 
 The IP threshold is deliberately generous because mobile carriers, schools, workplaces, and households can share public IP addresses. It is still a coarse pre-authentication abuse control, not a way to identify a person. The UID threshold is the primary per-learner control.
@@ -62,6 +62,7 @@ Cloudflare's built-in Rate Limiting API is approximate and local to each Cloudfl
 These are not configured yet:
 
 - `FIREBASE_PROJECT_ID`: the Firebase project ID used as the token audience and issuer.
+- `RATE_LIMIT_KEY_SECRET`: a Worker secret containing at least 32 random bytes, used to HMAC the pre-authentication IP into a pseudonymous limiter key. Never commit this value; rotating it resets IP-based limiter identities.
 - `FIREBASE_WEB_API_KEY`: the Firebase project's Web API key used for the documented `accounts:lookup` account-status check. This is a client API key, not a service-account credential; apply Firebase API restrictions where supported.
 - `ALLOWED_ORIGIN`: exactly `https://electromechanical-engineering.pages.dev` for the current production site.
 - `DB`: a Cloudflare D1 binding pointing to the EME database.
