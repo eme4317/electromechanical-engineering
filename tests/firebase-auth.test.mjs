@@ -66,6 +66,11 @@ test("accepts a correctly signed, verified synthetic Firebase ID token", async (
   assert.equal(result.uid, "synthetic-alice");
 });
 
+test("uses the existing EME Firebase Web configuration when optional variables are absent", async () => {
+  const result = await verifyFirebaseIdToken(request(makeToken()), {}, makeFetch());
+  assert.equal(result.uid, "synthetic-alice");
+});
+
 test("rejects a missing bearer token", async () => {
   await assert.rejects(() => verifyFirebaseIdToken(request(null), env, makeFetch()), error => error.status === 401);
 });
