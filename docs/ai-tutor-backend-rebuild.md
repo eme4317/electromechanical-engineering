@@ -4,7 +4,7 @@
 
 ## Scope and preservation
 
-- Keep the public EME website, lesson content, and current AI Tutor page unchanged in this backend-only stage.
+- Keep the live production website and lesson content unchanged. The development branch includes the Firebase sign-in UI on the AI Tutor page; it is not live.
 - Keep the existing Cloudflare Pages Function endpoint and request/response shape.
 - Preserve the existing HMAC-based visitor limiter and its fail-closed behavior.
 - Require Firebase Authentication for every AI Tutor request.
@@ -53,20 +53,24 @@ The existing Pages project must already provide its Workers AI binding, Durable 
 
 These values are requirements to configure and verify later; this branch does not change Cloudflare settings. The existing Gateway ID is no longer used by this inference path and should not be removed from account settings until the backend and preview behavior have been reviewed.
 
-## Integration limitation
+## Frontend integration status
 
-The currently deployed `ai-tutor.html` does not yet obtain a Firebase ID token or attach an Authorization header. The existing Firebase client adapter remains an isolated prototype and is not connected to the public Tutor page. Therefore this backend branch is not a complete end-to-end release and must not be enabled in production until a separately reviewed frontend integration is completed and tested.
+The development branch now includes a Firebase modular Web SDK client integration for the existing EME Website Firebase app. It supports email/password sign-in, account creation, verification-email delivery, verification refresh, and sign-out. The AI Tutor sends a Firebase ID token in the Authorization bearer header only after the client reports a verified email. Recent conversation messages remain in page memory and are not persisted by this API.
+
+The production `ai-tutor.html` remains unchanged and does not yet contain this integration. The development preview has the Tutor disabled. The frontend integration is not considered verified until the browser checks and a separately approved synthetic-account end-to-end test pass.
 
 ## Required verification gates
 
 - API contract, origin, malformed body, size, and content-type tests.
 - Missing, invalid-signature, expired, wrong-project, unverified, disabled, and revoked-token tests.
 - Firebase JWK/account-service outage tests; all must fail closed.
-- Visitor and account quota, concurrency, and expiry tests.
+- Visitor and account quota, concurrency, expiry, and unapproved-preview-branch tests.
 - Ensure unauthorized and unverified users never reach Workers AI.
 - Verify the model call uses the direct Workers AI binding and no Gateway option.
 - Verify no tokens, API keys, raw IP addresses, or raw UIDs appear in logs.
 - Run full repository CI and review all changed files.
-- Complete the frontend integration and synthetic-account end-to-end tests in an isolated preview before any production release.
+- Verify Firebase email/password provider status and authorized domains in the existing Firebase project.
+- Verify the preview has the required Firebase project ID and Web API key environment variables without changing production.
+- Complete synthetic-account sign-in, email verification, and real inference tests in an isolated preview only after separate approval.
 
 A passing automated suite is necessary but does not by itself prove zero defects. No production deployment is authorized by this document.
