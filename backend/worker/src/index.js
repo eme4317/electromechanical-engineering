@@ -113,6 +113,28 @@ export async function verifyFirebaseIdToken(token, projectId, jwks = firebaseJwk
   return { uid: payload.sub, authTime: payload.auth_time };
 }
 
+async function enforceRateLimit(binding, key, headers, delta = 1) {
+  if (!binding || typeof binding.limit !== "function") {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+  try {
+    const result = await binding.limit({ key, delta });
+    if (!result || typeof result.success !== "boolean") {
+      throw new Error("Invalid rate-limit response.");
+    }
+    if (!result.success) {
+      return json(
+        { error: "Too many requests. Please wait before trying again." },
+        429,
+        { ...headers, "retry-after": "60" },
+      );
+    }
+    return null;
+  } catch {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+}
+
 function bearerToken(request) {
   const value = request.headers.get("Authorization") || "";
   const match = /^Bearer ([A-Za-z0-9._~-]+)$/.exec(value);
@@ -286,6 +308,24 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
     return json({ error: "Backend is not configured." }, 503, headers);
   }
 
+  if (
+    !env.AUTH_IP_LIMITER || typeof env.AUTH_IP_LIMITER.limit !== "function" ||
+    !env.LEARNER_UID_LIMITER || typeof env.LEARNER_UID_LIMITER.limit !== "function"
+  ) {
+    return json({ error: "Rate limiting is not configured." }, 503, headers);
+  }
+
+  const clientIp = request.headers.get("CF-Connecting-IP");
+  if (!clientIp || clientIp.length > 128) {
+    return json({ error: "Rate limiting is temporarily unavailable." }, 503, headers);
+  }
+  const ipLimitResponse = await enforceRateLimit(
+    env.AUTH_IP_LIMITER,
+    `auth-ip:${clientIp}`,
+    headers,
+  );
+  if (ipLimitResponse) return ipLimitResponse;
+
   const token = bearerToken(request);
   if (!token) return json({ error: "Authentication required." }, 401, headers);
 
@@ -303,6 +343,14 @@ export async function handleRequest(request, env, authenticate = verifyFirebaseI
   if (typeof uid !== "string" || !uid || uid.length > 128) {
     return json({ error: "Invalid authentication identity." }, 401, headers);
   }
+
+  const learnerLimitResponse = await enforceRateLimit(
+    env.LEARNER_UID_LIMITER,
+    `learner:${uid}`,
+    headers,
+    request.method === "GET" ? 1 : 2,
+  );
+  if (learnerLimitResponse) return learnerLimitResponse;
 
   try {
     if (learnerRecordPaths.includes(url.pathname)) {
