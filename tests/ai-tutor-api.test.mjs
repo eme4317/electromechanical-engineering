@@ -467,6 +467,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild",
     CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
+    AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
     AI_GATEWAY_ID: "eme-ai-gateway",
     AI_TUTOR_LIMITER: limiter,
