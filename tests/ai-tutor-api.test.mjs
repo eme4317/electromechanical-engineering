@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
-const { onRequestPost, onRequestOptions } = await import(moduleUrl);
+const { onRequestPost: secureOnRequestPost, onRequestOptions } = await import(moduleUrl);
+const onRequestPost = context => secureOnRequestPost(context, async () => ({ uid: "synthetic-alice" }));
 const origin = "https://electromechanical-engineering.pages.dev";
 const allowedLimiter = {
   idFromName: (name) => name,
@@ -271,7 +272,7 @@ test("does not call inference if Cloudflare visitor IP is unavailable", async ()
   assert.equal(calls, 0);
 });
 
-test("routes a valid model request through the configured AI Gateway with output cap", async () => {
+test("routes a valid model request directly through Workers AI with an output cap", async () => {
   let captured;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }] }),
@@ -283,9 +284,39 @@ test("routes a valid model request through the configured AI Gateway with output
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, "Voltage is the electrical potential difference between two points.");
   assert.equal(captured[0], "@cf/zai-org/glm-4.7-flash");
-  assert.equal(captured[2].gateway.id, "eme-ai-gateway");
+  assert.equal(captured.length, 2, "inference must not depend on an AI Gateway");
   assert.equal(captured[1].max_completion_tokens, 450);
   assert.equal(captured[1].messages[0].role, "system");
+});
+
+test("rejects an unauthenticated request before model inference", async () => {
+  let calls = 0;
+  const response = await secureOnRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; })
+  });
+  assert.equal(response.status, 401);
+  assert.equal(calls, 0);
+});
+
+test("fails closed when Firebase verification is unavailable", async () => {
+  let calls = 0;
+  const response = await secureOnRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; })
+  }, async () => { const error = new Error("network"); error.status = 503; throw error; });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
+});
+
+test("rejects an invalid Firebase identity before model inference", async () => {
+  let calls = 0;
+  const response = await secureOnRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env: enabledEnv(async () => { calls++; })
+  }, async () => { const error = new Error("invalid"); error.status = 401; throw error; });
+  assert.equal(response.status, 401);
+  assert.equal(calls, 0);
 });
 
 test("returns a safe error when the model throws or returns no answer", async () => {
