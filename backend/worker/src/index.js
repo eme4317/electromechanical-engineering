@@ -9,7 +9,12 @@ const FIREBASE_JWKS_URL = new URL(
 const firebaseJwks = createRemoteJWKSet(FIREBASE_JWKS_URL);
 const MAX_PROFILE_BODY_BYTES = 2048;
 
-class FirebaseAccountCheckUnavailable extends Error {}
+export class FirebaseAccountCheckUnavailable extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "FirebaseAccountCheckUnavailable";
+  }
+}
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
