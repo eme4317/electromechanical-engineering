@@ -80,6 +80,29 @@ try {
   assert.equal(previewRequests.some(url => url.includes("identitytoolkit.googleapis.com")), false,
     "preview must not call Firebase Identity Toolkit");
 
+  const approvedPreview = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await stubFirebaseSdk(approvedPreview);
+  await approvedPreview.route("https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev/**", async route => {
+    const pathname = new URL(route.request().url()).pathname;
+    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\\//, "");
+    const allowed = new Set(["ai-tutor.html", "ai-tutor-client.mjs", "firebase-auth-client.js", "style.css", "site-footer.js"]);
+    if (!allowed.has(relative)) return route.fulfill({ status: 404, body: "Not found" });
+    const body = await readFile(join(root, relative));
+    const contentType = relative.endsWith(".html") ? "text/html"
+      : relative.endsWith(".css") ? "text/css"
+      : "text/javascript";
+    return route.fulfill({ status: 200, contentType, body });
+  });
+  await approvedPreview.goto("https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev/ai-tutor.html", { waitUntil: "domcontentloaded" });
+  await approvedPreview.waitForFunction(() => Boolean(window.__firebaseAuthInitialized));
+  assert.equal(await approvedPreview.evaluate(() => Boolean(window.__firebaseAppInitialized)), true,
+    "only the explicitly approved PR branch alias may initialize Firebase for preview testing");
+  assert.equal(await approvedPreview.locator("#authFields").isVisible(), true);
+  assert.equal(await approvedPreview.locator("#signInButton").isVisible(), true);
+  assert.equal(await approvedPreview.locator("#signUpButton").isVisible(), true);
+  assert.equal(await approvedPreview.locator("#chatPanel").isHidden(), true,
+    "preview chat must remain hidden until verified sign-in");
+
   const productionDisabled = await browser.newPage({ viewport: { width: 360, height: 800 } });
   await stubFirebaseSdk(productionDisabled);
   await routeProductionAssets(productionDisabled, false);
@@ -104,7 +127,7 @@ try {
   assert.equal(await productionEnabled.locator("#chatPanel").isHidden(), true,
     "production chat must remain hidden until verified sign-in");
 
-  console.log("Firebase release-gate tests passed: previews and production remain disconnected by default; only the exact production origin can initialize Firebase after the explicit release switch is enabled.");
+  console.log("Firebase release-gate tests passed: ordinary previews and production remain disconnected; only the exact approved PR branch alias can initialize Firebase for preview testing.");
 } finally {
   await browser.close();
 }
