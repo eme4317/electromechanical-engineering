@@ -13,6 +13,9 @@ This directory contains an **undeployed prototype** for a separate Cloudflare Wo
 - Read and update lesson progress, list/add/remove bookmarks, and record/list assessment attempts, always scoped to the verified learner ID.
 - Reject browser-supplied identity fields, unexpected profile fields, unsupported languages and oversized bodies.
 - Apply exact-origin CORS when `ALLOWED_ORIGIN` is configured.
+- Apply a pre-authentication per-IP abuse threshold before Firebase token/account lookups.
+- Apply a per-verified-UID learner API threshold before any D1 access; writes consume twice the weight of reads.
+- Return HTTP 429 with `Retry-After: 60` when a configured threshold is reached, and fail closed with HTTP 503 if limiter bindings are missing or unavailable.
 
 The prototype uses the open-source MIT-licensed `jose` package, pinned to version 6.3.1.
 
@@ -43,6 +46,17 @@ All routes below require a Firebase ID token in the `Authorization: Bearer <ID_T
 
 Resource keys are limited to 160 safe identifier characters. Assessment totals are limited to 200 questions and scores cannot exceed the total. List endpoints have server-enforced limits. Assessment records store scores and totals only, not question answers. Scores are submitted by the client and are therefore self-reported, not independently verified; never use them for certification, prizes, ranking or other high-stakes decisions without server-side assessment validation.
 
+## Rate limiting behavior
+
+The prototype declares two Cloudflare Workers Rate Limiting bindings:
+
+- `AUTH_IP_LIMITER`: 120 requests per 60 seconds per client IP, checked before Firebase token verification and Firebase account-status lookup.
+- `LEARNER_UID_LIMITER`: 120 weighted units per 60 seconds per verified Firebase UID. Reads consume one unit; writes and deletes consume two.
+
+The IP threshold is deliberately generous because mobile carriers, schools, workplaces, and households can share public IP addresses. It is still a coarse pre-authentication abuse control, not a way to identify a person. The UID threshold is the primary per-learner control.
+
+Cloudflare's built-in Rate Limiting API is approximate and local to each Cloudflare location; requests may exceed a configured threshold while counters synchronize, and different locations do not share a global counter. It is abuse friction, not a strict global quota or a guaranteed spending cap. The configured namespace IDs must be checked for uniqueness in the Cloudflare account before any deployment. These bindings are declarative only; this change does not create or deploy Cloudflare resources.
+
 ## Runtime bindings required later
 
 These are not configured yet:
@@ -59,7 +73,7 @@ Do not add project secrets or credentials to this repository. Do not create or d
 - No Firebase project or client-side sign-up/sign-in interface exists yet.
 - No Worker configuration, D1 binding, database instance, or deployment exists.
 - Revocation and disabled-user checks use Firebase `accounts:lookup` and compare the token's `auth_time` with the account's `validSince` value. This adds a Firebase network request to every authenticated API request; network failures currently fail closed. This behavior still requires integration testing against a real synthetic Firebase project before production.
-- No rate limiting, App Check enforcement, account deletion workflow, export workflow, backup/restore, or production monitoring is implemented.
+- The API prototype has approximate IP and verified-UID rate limits declared, but Cloudflare bindings have not been deployed or runtime-tested against the account. App Check enforcement, account deletion workflow, export workflow, backup/restore, and production monitoring remain outstanding.
 - No account registration or email verification flow is implemented in this Worker. Firebase must perform email/password sign-in and send its built-in verification/reset emails; the Worker only accepts already-verified ID tokens.
 - CORS is not an authentication mechanism. Every private request still requires a valid bearer token.
 - D1 access for profiles, progress, bookmarks and assessment attempts is scoped to the verified token subject. Automated tests cover representative ownership, validation and score-boundary cases, but full cross-user integration testing and independent security review are still outstanding.
