@@ -30,7 +30,7 @@ function allowedOriginFor(env) {
 }
 
 function environmentEnabled(env) {
-  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "main";
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
   // A separate opt-in prevents legacy production flags from activating the Firebase rebuild on merge.
   if (env?.AI_TUTOR_ENABLED !== "true" || env?.AI_TUTOR_FIREBASE_AUTH_ENABLED !== "true") return false;
   if (branch === "main") return env?.AI_TUTOR_PRODUCTION_ENABLED === "true";
