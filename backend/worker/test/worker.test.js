@@ -525,6 +525,22 @@ test("rate-limit service errors fail closed before Firebase authentication", asy
   assert.equal(db.calls.length, 0);
 });
 
+test("learner rate-limit service errors fail closed before D1 access", async () => {
+  const db = fakeDb();
+  const authLimiter = fakeRateLimiter(true);
+  const learnerLimiter = fakeRateLimiter(true, true);
+  const response = await handleRequest(
+    testRequest("https://api.example.test/api/me", {
+      headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
+    }),
+    rateLimitEnv(db, authLimiter, learnerLimiter),
+    async () => ({ uid: "synthetic-alice" }),
+  );
+  assert.equal(response.status, 503);
+  assert.equal(learnerLimiter.calls[0].key, "learner:synthetic-alice");
+  assert.equal(db.calls.length, 0);
+});
+
 test("missing HMAC secret fails closed before Firebase authentication", async () => {
   const db = fakeDb();
   const authLimiter = fakeRateLimiter(true);
