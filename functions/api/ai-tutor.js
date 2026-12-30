@@ -1,3 +1,5 @@
+import { verifyFirebaseIdToken } from "./_firebase-auth.js";
+
 const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
 const SITE_ORIGIN = "https://electromechanical-engineering.pages.dev";
 const MAX_BODY_BYTES = 16_000;
@@ -125,14 +127,14 @@ export async function onRequestOptions({ request, env }) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env }, authenticate = verifyFirebaseIdToken) {
   const allowedOrigin = allowedOriginFor(env);
   const reply = (data, status) => json(data, status, allowedOrigin);
   const origin = request.headers.get("Origin");
   if (origin !== allowedOrigin) return reply({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
   // Keep the service closed unless both explicit enablement and the Gateway are configured.
-  if (!environmentEnabled(env) || typeof env.AI_GATEWAY_ID !== "string" || !env.AI_GATEWAY_ID.trim()) {
+  if (!environmentEnabled(env)) {
     return reply({
       error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
     }, 503);
@@ -231,6 +233,43 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: "Visitor protection is temporarily unavailable. Please try again later." }, 503);
   }
 
+  let authenticatedUser;
+  try {
+    authenticatedUser = await authenticate(request, env);
+  } catch (error) {
+    const status = error?.status === 401 ? 401 : 503;
+    const message = status === 401
+      ? "Sign in with an active EME account and verify your email before using the AI Tutor."
+      : "Account verification is temporarily unavailable. Please try again later.";
+    return reply({ error: message }, status);
+  }
+
+  // A second limiter keyed by a one-way HMAC of the Firebase UID prevents one account
+  // from bypassing its quota by changing networks or devices. No UID is stored as a key.
+  try {
+    const accountHmacKey = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(hashSecret),
+      { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+    );
+    const accountDigest = await crypto.subtle.sign(
+      "HMAC", accountHmacKey, new TextEncoder().encode("user:" + authenticatedUser.uid)
+    );
+    const accountKey = "user-" + Array.from(new Uint8Array(accountDigest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const accountLimiter = env.AI_TUTOR_LIMITER.get(env.AI_TUTOR_LIMITER.idFromName(accountKey));
+    const accountLimitResponse = await accountLimiter.fetch("https://ai-tutor-limiter.internal/check", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "check" })
+    });
+    if (accountLimitResponse.status === 429) {
+      return reply({ error: "This EME account has reached its AI Tutor request limit. Please try again shortly." }, 429);
+    }
+    if (!accountLimitResponse.ok) return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
+    const accountLimit = await accountLimitResponse.json();
+    if (accountLimit?.allowed !== true) return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
+  } catch {
+    return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
+  }
+
   if (!env.AI || typeof env.AI.run !== "function") {
     return reply({ error: "The AI service is not connected. Please try again later." }, 503);
   }
@@ -253,8 +292,6 @@ export async function onRequestPost({ request, env }) {
       messages: [systemMessage, ...messages],
       max_completion_tokens: MAX_OUTPUT_TOKENS,
       temperature: 0.35
-    }, {
-      gateway: { id: env.AI_GATEWAY_ID.trim() }
     });
 
     const answer = typeof result?.response === "string"
