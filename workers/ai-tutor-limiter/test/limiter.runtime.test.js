@@ -68,7 +68,7 @@ describe("EME AI Tutor Durable Object runtime", () => {
     await runInDurableObject(stub, async (_instance, state) => {
       const daily = await state.storage.get("daily");
       expect(daily.count).toBe(25);
-      expect(daily.day).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+      expect(daily.day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
   });
 
