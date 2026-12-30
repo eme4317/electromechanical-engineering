@@ -29,6 +29,12 @@ export class VisitorRateLimiter {
         const now = Date.now();
         const day = new Date(now).toISOString().slice(0, 10);
         const stored = await this.ctx.storage.get("daily");
+        if (stored !== undefined &&
+            (!stored || typeof stored.day !== "string" ||
+             !/^\\d{4}-\\d{2}-\\d{2}$/.test(stored.day) ||
+             !Number.isSafeInteger(stored.count) || stored.count < 0 || stored.count > 1000)) {
+          return Response.json({ error: "Daily usage state is invalid." }, { status: 503 });
+        }
         const state = stored?.day === day
           ? stored
           : { day, count: 0 };
@@ -59,6 +65,11 @@ export class VisitorRateLimiter {
       const now = Date.now();
       const currentWindow = Math.floor(now / WINDOW_MS);
       const stored = await this.ctx.storage.get("rate");
+      if (stored !== undefined &&
+          (!stored || !Number.isSafeInteger(stored.window) || stored.window < 0 ||
+           !Number.isSafeInteger(stored.count) || stored.count < 0 || stored.count > MAX_REQUESTS)) {
+        return Response.json({ error: "Rate-limit state is invalid." }, { status: 503 });
+      }
       const isNewWindow = stored?.window !== currentWindow;
       const state = isNewWindow
         ? { window: currentWindow, count: 0 }
