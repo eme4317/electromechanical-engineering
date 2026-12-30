@@ -49,7 +49,7 @@ test("AI Tutor stays disabled unless the environment is explicitly enabled", asy
   let calls = 0;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
-    env: { AI: { run: async () => { calls++; return { response: "unsafe test" }; } } }
+    env: { CF_PAGES_BRANCH: "main", AI: { run: async () => { calls++; return { response: "unsafe test" }; } } }
   });
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
