@@ -497,7 +497,7 @@ test("missing rate-limit bindings fail closed before authentication", async () =
     testRequest("https://api.example.test/api/me", {
       headers: { "CF-Connecting-IP": "203.0.113.10", Authorization: "Bearer test" },
     }),
-    testEnv(db),
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
     async () => { authenticated = true; return { uid: "synthetic-alice" }; },
   );
   assert.equal(response.status, 503);
@@ -527,7 +527,7 @@ test("missing client IP fails closed instead of sharing one anonymous quota", as
   const authLimiter = fakeRateLimiter(true);
   const learnerLimiter = fakeRateLimiter(true);
   const response = await handleRequest(
-    testRequest("https://api.example.test/api/me", {
+    new Request("https://api.example.test/api/me", {
       headers: { Authorization: "Bearer test" },
     }),
     rateLimitEnv(db, authLimiter, learnerLimiter),
