@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const source = await readFile(new URL("../functions/api/ai-tutor.js", import.meta.url), "utf8");
-const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+const authSource = await readFile(new URL("../functions/api/_firebase-auth.js", import.meta.url), "utf8");
+const authModuleUrl = "data:text/javascript;base64," + Buffer.from(authSource).toString("base64");
+const sourceWithAuth = source.replace('from "./_firebase-auth.js"', `from "${authModuleUrl}"`);
+const moduleUrl = "data:text/javascript;base64," + Buffer.from(sourceWithAuth).toString("base64");
 const { onRequestPost: secureOnRequestPost, onRequestOptions } = await import(moduleUrl);
 const onRequestPost = context => secureOnRequestPost(context, async () => ({ uid: "synthetic-alice" }));
 const origin = "https://electromechanical-engineering.pages.dev";
@@ -79,6 +82,7 @@ test("preflight permits the exact production origin or current Preview deploymen
   assert.equal(allowedProduction.status, 204);
   assert.equal(allowedPreview.status, 204);
   assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
+  assert.match(allowedPreview.headers.get("access-control-allow-headers"), /Authorization/i);
   assert.equal(denied.status, 403);
 });
 
