@@ -16,7 +16,7 @@ const allowedLimiter = {
 };
 const previewOrigin = "https://e72f245c.electromechanical-engineering.pages.dev";
 const enabledEnv = (run, limiter = allowedLimiter, environment = "production") => ({
-  CF_PAGES_BRANCH: environment === "preview" ? "security/ai-tutor-visitor-limiter" : "main",
+  CF_PAGES_BRANCH: environment === "preview" ? "feature/ai-tutor-secure-backend-rebuild" : "main",
   CF_PAGES_URL: previewOrigin,
   AI_TUTOR_ENABLED: "true",
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
@@ -73,17 +73,38 @@ test("preflight permits the exact production origin or current Preview deploymen
   });
   const allowedPreview = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: previewOrigin } }),
-    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewOrigin }
   });
   const denied = await onRequestOptions({
     request: new Request(origin, { headers: { Origin: "https://example.com" } }),
-    env: { CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter", CF_PAGES_URL: previewOrigin }
+    env: { CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild", CF_PAGES_URL: previewOrigin }
   });
   assert.equal(allowedProduction.status, 204);
   assert.equal(allowedPreview.status, 204);
   assert.equal(allowedPreview.headers.get("access-control-allow-origin"), previewOrigin);
   assert.match(allowedPreview.headers.get("access-control-allow-headers"), /Authorization/i);
   assert.equal(denied.status, 403);
+});
+
+test("denies all Preview branches except the reviewed AI Tutor development branch", async () => {
+  const unapprovedEnv = {
+    CF_PAGES_BRANCH: "another-feature-branch",
+    CF_PAGES_URL: previewOrigin,
+    AI_TUTOR_ENABLED: "true",
+    AI_TUTOR_PREVIEW_ENABLED: "true"
+  };
+  const options = await onRequestOptions({
+    request: new Request(origin + "/api/ai-tutor", { method: "OPTIONS", headers: { Origin: previewOrigin } }),
+    env: unapprovedEnv
+  });
+  assert.equal(options.status, 403);
+  let inferenceCalls = 0;
+  const response = await secureOnRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }, previewOrigin),
+    env: { ...unapprovedEnv, AI: { run: async () => { inferenceCalls++; } } }
+  });
+  assert.equal(response.status, 403);
+  assert.equal(inferenceCalls, 0);
 });
 
 test("Preview inference uses only its exact current deployment origin", async () => {
@@ -419,7 +440,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     } })
   };
   const env = {
-    CF_PAGES_BRANCH: "security/ai-tutor-visitor-limiter",
+    CF_PAGES_BRANCH: "feature/ai-tutor-secure-backend-rebuild",
     CF_PAGES_URL: previewOrigin,
     AI_TUTOR_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
