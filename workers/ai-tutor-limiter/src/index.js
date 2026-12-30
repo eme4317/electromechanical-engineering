@@ -2,7 +2,7 @@ const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 5;
 
 function isValidUtcDay(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const timestamp = Date.parse(value + "T00:00:00.000Z");
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
@@ -36,8 +36,7 @@ export class VisitorRateLimiter {
         const day = new Date(now).toISOString().slice(0, 10);
         const stored = await this.ctx.storage.get("daily");
         if (stored !== undefined &&
-            (!stored || typeof stored.day !== "string" ||
-             !/^\d{4}-\d{2}-\d{2}$/.test(stored.day) ||
+            (!stored || !isValidUtcDay(stored.day) || stored.day > day ||
              !Number.isSafeInteger(stored.count) || stored.count < 0 || stored.count > 1000)) {
           return Response.json({ error: "Daily usage state is invalid." }, { status: 503 });
         }
