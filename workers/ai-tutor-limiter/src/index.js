@@ -31,7 +31,7 @@ export class VisitorRateLimiter {
         const stored = await this.ctx.storage.get("daily");
         if (stored !== undefined &&
             (!stored || typeof stored.day !== "string" ||
-             !/^\\d{4}-\\d{2}-\\d{2}$/.test(stored.day) ||
+             !/^\d{4}-\d{2}-\d{2}$/.test(stored.day) ||
              !Number.isSafeInteger(stored.count) || stored.count < 0 || stored.count > 1000)) {
           return Response.json({ error: "Daily usage state is invalid." }, { status: 503 });
         }
