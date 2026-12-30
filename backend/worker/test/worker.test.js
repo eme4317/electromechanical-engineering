@@ -6,7 +6,7 @@ import {
   SignJWT,
   createLocalJWKSet,
 } from "jose";
-import { handleRequest, verifyFirebaseIdToken } from "../src/index.js";
+import { FirebaseAccountCheckUnavailable, handleRequest, verifyFirebaseIdToken } from "../src/index.js";
 
 const PROJECT = "eme-test-project";
 const ISSUER = `https://securetoken.google.com/${PROJECT}`;
@@ -337,4 +337,52 @@ test("rejects unapproved cross-origin requests", async () => {
   });
   const response = await handleRequest(request, { ALLOWED_ORIGIN: "https://electromechanical-engineering.pages.dev" });
   assert.equal(response.status, 403);
+});
+
+
+test("Firebase account lookup network failure is classified as unavailable", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(
+    () => verifyFirebaseIdToken(
+      token,
+      PROJECT,
+      verifier.keySet,
+      "synthetic-web-api-key",
+      async () => { throw new Error("synthetic network failure"); },
+    ),
+    { name: "FirebaseAccountCheckUnavailable" },
+  );
+});
+
+test("Firebase account lookup server errors are classified as unavailable", async () => {
+  const verifier = await makeVerifier();
+  const token = await verifier.token();
+  await assert.rejects(
+    () => verifyFirebaseIdToken(
+      token,
+      PROJECT,
+      verifier.keySet,
+      "synthetic-web-api-key",
+      async () => new Response("temporary upstream failure", { status: 503 }),
+    ),
+    { name: "FirebaseAccountCheckUnavailable" },
+  );
+});
+
+test("Firebase account status outage returns 503 and never accesses learner data", async () => {
+  const db = fakeDb();
+  const request = new Request("https://api.example.test/api/me", {
+    headers: { Authorization: "Bearer synthetic-valid-token" },
+  });
+  const response = await handleRequest(
+    request,
+    { DB: db, FIREBASE_PROJECT_ID: PROJECT },
+    async () => { throw new FirebaseAccountCheckUnavailable("synthetic outage"); },
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), {
+    error: "Authentication status service is temporarily unavailable.",
+  });
+  assert.equal(db.calls.length, 0);
 });
