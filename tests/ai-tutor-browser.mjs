@@ -31,20 +31,21 @@ try {
           getIdToken: async () => "synthetic-firebase-id-token"
         };
         auth.currentUser = user;
-        listener(user);
         return { user };
       }
       export async function createUserWithEmailAndPassword(_auth, email) {
         const user = { email, emailVerified: false, getIdToken: async () => "synthetic-firebase-id-token" };
         auth.currentUser = user;
-        listener(user);
         return { user };
       }
       export async function sendEmailVerification() {
         window.__verificationEmails = (window.__verificationEmails || 0) + 1;
       }
       export async function reload(user) {
-        if (user.email === "verify-now@example.com") user.emailVerified = true;
+        if (user.email === "verify-now@example.com") {
+          window.__verifyNowReloads = (window.__verifyNowReloads || 0) + 1;
+          if (window.__verifyNowReloads >= 2) user.emailVerified = true;
+        }
       }
       export async function signOut() { auth.currentUser = null; listener(null); }
     `
