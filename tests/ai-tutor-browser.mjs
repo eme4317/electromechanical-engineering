@@ -9,6 +9,8 @@ const failures = [];
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
   let capturedAuthorization = null;
+  let capturedAuthCheckAuthorization = null;
+  let authCheckCalls = 0;
   let capturedMessages = null;
 
   page.on("pageerror", error => failures.push("Browser error: " + error.message));
@@ -50,6 +52,16 @@ try {
       export async function signOut() { auth.currentUser = null; listener(null); }
     `
   }));
+
+  await page.route("**/api/ai-tutor/auth-check", async route => {
+    authCheckCalls++;
+    capturedAuthCheckAuthorization = route.request().headers()["authorization"] || null;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ verified: true })
+    });
+  });
 
   await page.route("**/api/ai-tutor", async route => {
     capturedAuthorization = route.request().headers()["authorization"] || null;
@@ -102,6 +114,8 @@ try {
   await page.locator("#sendButton").click();
   await page.waitForFunction(() => document.querySelector("#messages").innerText.includes("electromagnetic induction"));
 
+  if (authCheckCalls < 1) failures.push("Verified sign-in did not call the server-side Firebase auth-check endpoint");
+  if (capturedAuthCheckAuthorization !== "Bearer synthetic-firebase-id-token") failures.push("Server-side auth-check did not receive the Firebase bearer token");
   if (capturedAuthorization !== "Bearer synthetic-firebase-id-token") failures.push("AI request did not include the Firebase bearer token");
   if (!Array.isArray(capturedMessages) || capturedMessages.length !== 1 || capturedMessages[0].role !== "user") {
     failures.push("AI request did not contain the expected bounded chat history");
