@@ -22,4 +22,4 @@ jobs:
         with:
           node-version: 22
       - name: Run AI Tutor API and limiter tests
-        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-limiter.test.mjs
+        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-limiter.test.mjs tests/firebase-auth.test.mjs
