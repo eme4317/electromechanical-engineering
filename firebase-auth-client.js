@@ -1,12 +1,12 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  sendEmailVerification,
-  reload
+  createUserWithEmailAndPassword as firebaseCreateUser,
+  signInWithEmailAndPassword as firebaseSignIn,
+  signOut as firebaseSignOut,
+  onAuthStateChanged as firebaseOnAuthStateChanged,
+  sendEmailVerification as firebaseSendEmailVerification,
+  reload as firebaseReload
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = Object.freeze({
@@ -19,8 +19,50 @@ const firebaseConfig = Object.freeze({
   measurementId: "G-TMDEWXVPD1"
 });
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+// Only the exact production origin may connect to the live Firebase project.
+// All Pages previews, branch aliases, localhost and other hosts are read-only.
+const isProductionOrigin = window.location.origin === "https://electromechanical-engineering.pages.dev";
+const app = isProductionOrigin ? initializeApp(firebaseConfig) : null;
+const auth = app ? getAuth(app) : null;
+
+function previewAuthError() {
+  const error = new Error("Firebase authentication is disabled on development previews.");
+  error.code = "auth/preview-disabled";
+  return error;
+}
+
+function onAuthStateChanged(_auth, callback) {
+  if (!auth) {
+    queueMicrotask(() => callback(null));
+    return () => {};
+  }
+  return firebaseOnAuthStateChanged(auth, callback);
+}
+
+function createUserWithEmailAndPassword(_auth, email, password) {
+  if (!auth) return Promise.reject(previewAuthError());
+  return firebaseCreateUser(auth, email, password);
+}
+
+function signInWithEmailAndPassword(_auth, email, password) {
+  if (!auth) return Promise.reject(previewAuthError());
+  return firebaseSignIn(auth, email, password);
+}
+
+function signOut() {
+  if (!auth) return Promise.reject(previewAuthError());
+  return firebaseSignOut(auth);
+}
+
+function sendEmailVerification(user) {
+  if (!auth) return Promise.reject(previewAuthError());
+  return firebaseSendEmailVerification(user);
+}
+
+function reload(user) {
+  if (!auth) return Promise.reject(previewAuthError());
+  return firebaseReload(user);
+}
 
 export {
   auth,
