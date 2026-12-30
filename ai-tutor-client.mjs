@@ -9,6 +9,7 @@ import {
         home:"← Back to EME", language:"Afaan Oromoo",
         status:"Sign in with your EME account and verify your email before using the AI Tutor.",
         previewDisabled:"This is a development preview. Live Firebase sign-in and account creation are disabled here.",
+        productionDisabled:"The AI Tutor is not activated yet. Sign-in and account creation are disabled until the approved release.",
         welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
         label:"Your engineering question", placeholder:"For example: Explain how a three-phase induction motor works.",
         privacy:"Your recent chat messages are sent to the AI service when you press Send. Do not enter personal or sensitive information.",
@@ -28,6 +29,7 @@ import {
         home:"← Gara EME deebi'i", language:"English",
         status:"Gargaaraa AI fayyadamuuf herrega EME seeniitii imeelii kee mirkaneessi.",
         previewDisabled:"Kun fuula qormaata misoomaa ti. Seensi Firebase fi herrega uumuu fuula qormaataa kana irratti cufameera.",
+        productionDisabled:"Gargaaraan AI ammallee hin banamne. Seenuun fi herrega uumuu hanga yeroo ifatti eeyyamamutti cufameera.",
         welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
         label:"Gaaffii injinariingii kee", placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
         privacy:"Ergaawwan haasawaa dhiheenyaa yeroo Send cuqaastu gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
@@ -43,6 +45,11 @@ import {
         you:"Ati", assistant:"Gargaaraa AI EME"
       }
     };
+
+    const productionOrigin = "https://electromechanical-engineering.pages.dev";
+    const authDisabledMessage = () => window.location.origin === productionOrigin
+      ? copy[lang].productionDisabled
+      : copy[lang].previewDisabled;
 
     const $ = id => document.getElementById(id);
     let lang = "en";
@@ -65,7 +72,7 @@ import {
       $("intro").textContent = c.intro;
       $("homeLink").textContent = c.home;
       $("languageButton").textContent = c.language;
-      $("status").textContent = auth ? c.status : c.previewDisabled;
+      $("status").textContent = auth ? c.status : authDisabledMessage();
       $("welcome").textContent = c.welcome;
       $("questionLabel").textContent = c.label;
       $("question").placeholder = c.placeholder;
@@ -73,7 +80,7 @@ import {
       $("sendButton").textContent = c.send;
       $("safetyNote").textContent = c.safety;
       $("authHeading").textContent = c.authHeading;
-      $("authIntro").textContent = auth ? c.authIntro : c.previewDisabled;
+      $("authIntro").textContent = auth ? c.authIntro : authDisabledMessage();
       $("authEmail").parentElement.firstChild.textContent = c.email;
       $("authPassword").parentElement.firstChild.textContent = c.password;
       $("signInButton").textContent = c.signIn;
@@ -94,8 +101,8 @@ import {
         $("resendButton").hidden = true;
         $("signOutButton").hidden = true;
         $("refreshVerificationButton").hidden = true;
-        $("authIntro").textContent = copy[lang].previewDisabled;
-        setMessage(copy[lang].previewDisabled);
+        $("authIntro").textContent = authDisabledMessage();
+        setMessage(authDisabledMessage());
         return;
       }
       currentUser = user;
