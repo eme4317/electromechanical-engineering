@@ -133,7 +133,7 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
   const origin = request.headers.get("Origin");
   if (origin !== allowedOrigin) return reply({ error: "This endpoint only accepts requests from the EME website." }, 403);
 
-  // Keep the service closed unless both explicit enablement and the Gateway are configured.
+  // Keep the service closed unless explicit environment enablement is configured.
   if (!environmentEnabled(env)) {
     return reply({
       error: "The EME AI Tutor is not enabled yet. Its usage protections must be configured first."
