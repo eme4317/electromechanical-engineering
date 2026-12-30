@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - name: Run AI Tutor API and limiter unit tests
-        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-limiter.test.mjs tests/firebase-auth.test.mjs
+        run: node --test tests/ai-tutor-api.test.mjs tests/ai-tutor-auth-check.test.mjs tests/ai-tutor-limiter.test.mjs tests/firebase-auth.test.mjs
       - name: Install isolated Durable Object runtime test dependencies
         working-directory: workers/ai-tutor-limiter
         run: npm install --no-audit --no-fund
