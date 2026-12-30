@@ -21,6 +21,8 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   AI_GATEWAY_ID: "eme-ai-gateway",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
+  FIREBASE_PROJECT_ID: "eme-learning-platform",
+  FIREBASE_WEB_API_KEY: "synthetic-test-api-key",
   AI: { run }
 });
 
