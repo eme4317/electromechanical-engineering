@@ -4,6 +4,10 @@ A private Durable Object namespace for the Pages Function. It enforces a fixed-w
 
 ## Deploy
 
+**Release dependency:** Pages and this Durable Object Worker must run compatible code. The latest Pages Function calls the `daily-check` action. The older deployed Worker versions do not include that action until this Worker is updated. Do not enable AI Tutor inference or merge-and-enable Pages configuration before deploying and verifying the updated limiter Worker in the intended environment. Unit tests against the branch do not deploy this Worker.
+
+Deploy the Worker before enabling either Pages environment, then verify the deployed Worker version and confirm its Durable Object namespace is the same namespace bound to that Pages environment. Production and Preview must continue to use their separate namespaces. Do not run `wrangler deploy` against Production without explicit release approval.
+
 From this directory, with Wrangler authenticated to the EME Cloudflare account:
 
 ```sh
