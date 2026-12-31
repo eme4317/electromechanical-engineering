@@ -52,7 +52,10 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
 
   // This endpoint is deliberately isolated from the Tutor enablement flags and AI binding.
   // It verifies identity only; it never invokes AI inference or consumes AI usage quotas.
-  if (request.headers.has("content-type") || request.headers.has("content-length")) {
+  const declaredLength = request.headers.get("content-length");
+  const hasUnexpectedBody = request.body !== null ||
+    (declaredLength !== null && (!/^\d+$/.test(declaredLength) || Number(declaredLength) !== 0));
+  if (request.headers.has("content-type") || hasUnexpectedBody) {
     return json({ error: "This endpoint does not accept a request body." }, 400);
   }
 
