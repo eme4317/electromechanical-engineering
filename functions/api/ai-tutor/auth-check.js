@@ -46,7 +46,13 @@ export async function onRequestOptions({ request, env }) {
 }
 
 export async function onRequestGet({ request, env }, authenticate = verifyFirebaseIdToken) {
-  if (!isApprovedPreview(env) || request.headers.get("Origin") !== PREVIEW_ORIGIN) {
+  const requestOrigin = request.headers.get("Origin");
+  let urlOrigin = "";
+  try { urlOrigin = new URL(request.url).origin; } catch {}
+  // Same-origin GET fetches may omit the Origin header. Validate the request URL
+  // host instead, while rejecting any explicitly supplied foreign Origin.
+  if (!isApprovedPreview(env) || urlOrigin !== PREVIEW_ORIGIN ||
+      (requestOrigin !== null && requestOrigin !== PREVIEW_ORIGIN)) {
     return new Response(null, { status: 403 });
   }
 
