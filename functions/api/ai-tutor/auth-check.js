@@ -70,7 +70,7 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
   if (!ip || typeof secret !== "string" || secret.length < 32 ||
       !limiterNamespace || typeof limiterNamespace.idFromName !== "function" ||
       typeof limiterNamespace.get !== "function") {
-    return json({ error: "Account verification is temporarily unavailable." }, 503);
+    return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_CONFIG" }, 503);
   }
 
   try {
@@ -99,11 +99,11 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
         }
       });
     }
-    if (!limited.ok) return json({ error: "Account verification is temporarily unavailable." }, 503);
+    if (!limited.ok) return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_HTTP" }, 503);
     const limitResult = await limited.json();
-    if (limitResult?.allowed !== true) return json({ error: "Account verification is temporarily unavailable." }, 503);
+    if (limitResult?.allowed !== true) return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_DENIED" }, 503);
   } catch {
-    return json({ error: "Account verification is temporarily unavailable." }, 503);
+    return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_EXCEPTION" }, 503);
   }
 
   try {
@@ -113,6 +113,6 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     if (error?.status === 401) {
       return json({ verified: false, error: "Your EME account could not be verified. Sign in again and confirm your email address." }, 401);
     }
-    return json({ error: "Account verification is temporarily unavailable. Please try again later." }, 503);
+    return json({ error: "Account verification is temporarily unavailable. Please try again later.", code: "AUTH_CHECK_FIREBASE_UNAVAILABLE" }, 503);
   }
 }
