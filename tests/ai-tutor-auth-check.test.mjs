@@ -7,7 +7,7 @@ const authSource = await readFile(new URL("../functions/api/_firebase-auth.js", 
 const authModuleUrl = "data:text/javascript;base64," + Buffer.from(authSource).toString("base64");
 const sourceWithAuth = source.replace('from "../_firebase-auth.js"', `from "${authModuleUrl}"`);
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(sourceWithAuth).toString("base64");
-const { onRequestPost, onRequestOptions } = await import(moduleUrl);
+const { onRequestGet, onRequestOptions } = await import(moduleUrl);
 
 const origin = "https://feature-ai-tutor-secure-back.electromechanical-engineering.pages.dev";
 const env = (limiter = { idFromName: name => name, get: () => ({ fetch: async () => Response.json({ allowed: true }) }) }) => ({
@@ -29,7 +29,7 @@ test("auth check is available only on the exact approved preview branch and orig
     [env(), "https://attacker.example"],
     [{ ...env(), CF_PAGES_URL: "https://attacker.example" }, origin]
   ]) {
-    const response = await onRequestPost({ request: request("Bearer synthetic-token", candidateOrigin), env: candidateEnv }, async () => {
+    const response = await onRequestGet({ request: request("Bearer synthetic-token", candidateOrigin), env: candidateEnv }, async () => {
       assert.fail("Authentication must not run outside the approved preview");
     });
     assert.equal(response.status, 403);
@@ -39,14 +39,14 @@ test("auth check is available only on the exact approved preview branch and orig
 test("preflight is limited to the approved preview", async () => {
   const allowed = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }), env: env() });
   assert.equal(allowed.status, 204);
-  assert.equal(allowed.headers.get("access-control-allow-methods"), "POST, OPTIONS");
+  assert.equal(allowed.headers.get("access-control-allow-methods"), "GET, OPTIONS");
   const blocked = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }), env: { ...env(), CF_PAGES_BRANCH: "main" } });
   assert.equal(blocked.status, 403);
 });
 
 test("requires a Firebase bearer token before invoking verification", async () => {
   for (const authorization of ["", "Basic abc", "Bearer "]) {
-    const response = await onRequestPost({ request: request(authorization), env: env() }, async () => {
+    const response = await onRequestGet({ request: request(authorization), env: env() }, async () => {
       assert.fail("Verifier must not run without a valid bearer header");
     });
     assert.equal(response.status, 401);
@@ -60,7 +60,7 @@ test("returns only a minimal success result for a verified identity and does not
     limiterCalls++;
     return Response.json({ allowed: true });
   } }) };
-  const response = await onRequestPost({ request: request(), env: env(limiter) }, async () => {
+  const response = await onRequestGet({ request: request(), env: env(limiter) }, async () => {
     authCalls++;
     return { uid: "private-user-id" };
   });
@@ -72,7 +72,7 @@ test("returns only a minimal success result for a verified identity and does not
 });
 
 test("returns a generic authentication failure without exposing identity details", async () => {
-  const response = await onRequestPost({ request: request(), env: env() }, async () => {
+  const response = await onRequestGet({ request: request(), env: env() }, async () => {
     const error = new Error("private account details");
     error.status = 401;
     throw error;
@@ -89,7 +89,7 @@ test("fails closed when the visitor limiter denies or is unavailable", async () 
     { idFromName: name => name, get: () => ({ fetch: async () => new Response("unavailable", { status: 503 }) }) }
   ]) {
     let authCalls = 0;
-    const response = await onRequestPost({ request: request(), env: env(limiter) }, async () => {
+    const response = await onRequestGet({ request: request(), env: env(limiter) }, async () => {
       authCalls++;
       return { uid: "private-user-id" };
     });
@@ -102,13 +102,13 @@ test("fails closed when the visitor limiter denies or is unavailable", async () 
   }
 });
 
-test("accepts a legitimate empty POST with content-length zero", async () => {
+test("accepts a body-free GET verification request", async () => {
   let authCalls = 0;
   const emptyRequest = new Request(origin + "/api/ai-tutor/auth-check", {
     method: "POST",
     headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Length": "0" }
   });
-  const response = await onRequestPost({ request: emptyRequest, env: env() }, async () => {
+  const response = await onRequestGet({ request: emptyRequest, env: env() }, async () => {
     authCalls++;
     return { uid: "private-user-id" };
   });
@@ -116,18 +116,18 @@ test("accepts a legitimate empty POST with content-length zero", async () => {
   assert.equal(authCalls, 1);
 });
 
-test("rejects request bodies and does not expose server errors", async () => {
+test("rejects GET requests carrying a body and does not expose server errors", async () => {
   const withBody = new Request(origin + "/api/ai-tutor/auth-check", {
     method: "POST",
     headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Type": "application/json" },
     body: "{}"
   });
-  const response = await onRequestPost({ request: withBody, env: env() }, async () => {
+  const response = await onRequestGet({ request: withBody, env: env() }, async () => {
     assert.fail("Verifier must not run for a body-bearing request");
   });
   assert.equal(response.status, 400);
 
-  const unavailable = await onRequestPost({ request: request(), env: env() }, async () => {
+  const unavailable = await onRequestGet({ request: request(), env: env() }, async () => {
     throw new Error("private provider detail");
   });
   assert.equal(unavailable.status, 503);
