@@ -10,6 +10,7 @@ const moduleUrl = "data:text/javascript;base64," + Buffer.from(sourceWithAuth).t
 const { onRequestGet, onRequestOptions } = await import(moduleUrl);
 
 const origin = "https://ai-tutor-isolated.electromechanical-engineering.pages.dev";
+const productionOrigin = "https://electromechanical-engineering.pages.dev";
 const env = (limiter = { idFromName: name => name, get: () => ({ fetch: async () => Response.json({ allowed: true }) }) }) => ({
   CF_PAGES_BRANCH: "ai-tutor-isolated",
   CF_PAGES_URL: "https://381a6fef.electromechanical-engineering.pages.dev",
@@ -20,6 +21,17 @@ const request = (authorization = "Bearer synthetic-token", requestOrigin = origi
   new Request(origin + "/api/ai-tutor/auth-check", {
     method: "GET",
     headers: { Origin: requestOrigin, Authorization: authorization, "CF-Connecting-IP": "203.0.113.10" }
+  });
+const productionEnv = () => ({
+  ...env(),
+  CF_PAGES_BRANCH: "main",
+  AI_TUTOR_ENABLED: "true",
+  AI_TUTOR_FIREBASE_AUTH_ENABLED: "true"
+});
+const productionRequest = (requestOrigin = productionOrigin) =>
+  new Request(productionOrigin + "/api/ai-tutor/auth-check", {
+    method: "GET",
+    headers: { Origin: requestOrigin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10" }
   });
 
 test("auth check is available only on the exact approved preview branch and origin", async () => {
@@ -52,6 +64,26 @@ test("preflight is limited to the approved preview", async () => {
   assert.equal(allowed.headers.get("access-control-allow-methods"), "GET, OPTIONS");
   const blocked = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }), env: { ...env(), CF_PAGES_BRANCH: "main" } });
   assert.equal(blocked.status, 403);
+});
+
+test("production auth-check requires its explicit Firebase-auth opt-in and returns production CORS", async () => {
+  const disabled = await onRequestGet({ request: productionRequest(), env: { ...productionEnv(), AI_TUTOR_FIREBASE_AUTH_ENABLED: "false" } }, async () => {
+    assert.fail("Production auth must remain closed without its explicit opt-in");
+  });
+  assert.equal(disabled.status, 403);
+
+  const response = await onRequestGet({ request: productionRequest(), env: productionEnv() }, async () => ({ uid: "synthetic-production-user" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { verified: true });
+  assert.equal(response.headers.get("access-control-allow-origin"), productionOrigin);
+});
+
+test("production preflight requires the same explicit Firebase-auth opt-in", async () => {
+  const blocked = await onRequestOptions({ request: new Request(productionOrigin, { headers: { Origin: productionOrigin } }), env: { ...productionEnv(), AI_TUTOR_FIREBASE_AUTH_ENABLED: "false" } });
+  assert.equal(blocked.status, 403);
+  const allowed = await onRequestOptions({ request: new Request(productionOrigin, { headers: { Origin: productionOrigin } }), env: productionEnv() });
+  assert.equal(allowed.status, 204);
+  assert.equal(allowed.headers.get("access-control-allow-origin"), productionOrigin);
 });
 
 test("requires a Firebase bearer token before invoking verification", async () => {
