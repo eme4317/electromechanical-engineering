@@ -14,7 +14,7 @@ import {
         label:"Your engineering question", placeholder:"For example: Explain how a three-phase induction motor works.",
         privacy:"Your recent chat messages are sent to the AI service when you press Send. Do not enter personal or sensitive information.",
         send:"Send", safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
-        authHeading:"Sign in to use the EME AI Tutor", authIntro:"Use your EME account. New accounts must verify their email before asking questions.",
+        authHeading:"Sign in to use the EME AI Tutor", authHeadingSignedIn:"Your EME AI Tutor account", authChecking:"Checking your EME sign-in session…", authIntro:"Use your EME account. New accounts must verify their email before asking questions.",
         email:"Email", password:"Password", signIn:"Sign in", signUp:"Create account", resend:"Resend verification email", signOut:"Sign out",
         authReady:"Signed in as", verify:"Your email is not verified yet. Check your inbox, then select “I have verified my email” or resend the verification email.",
         refresh:"I have verified my email", verifySent:"Verification email sent. Check your inbox and spam folder.",
@@ -34,7 +34,7 @@ import {
         label:"Gaaffii injinariingii kee", placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
         privacy:"Ergaawwan haasawaa dhiheenyaa yeroo Send cuqaastu gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
         send:"Ergi", safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
-        authHeading:"Gargaaraa AI EME fayyadamuuf seeni", authIntro:"Herrega EME kee fayyadami. Herregni haaraan gaaffii gaafachuu dura imeelii mirkaneessuu qaba.",
+        authHeading:"Gargaaraa AI EME fayyadamuuf seeni", authHeadingSignedIn:"Herrega Gargaaraa AI EME", authChecking:"Herrega EME kee mirkaneessaa jira…", authIntro:"Herrega EME kee fayyadami. Herregni haaraan gaaffii gaafachuu dura imeelii mirkaneessuu qaba.",
         email:"Imeelii", password:"Jecha darbii", signIn:"Seeni", signUp:"Herrega uumi", resend:"Imeelii mirkaneessaa irra deebi'i ergi", signOut:"Ba'i",
         authReady:"Seenteetta:", verify:"Imeeliin kee hin mirkanoofne. Sanduuqa imeelii ilaali; booda mirkaneessuu kee haaromsi ykn imeelii irra deebi'ii ergi.",
         refresh:"Imeelii koo mirkaneesseera", verifySent:"Imeeliin mirkaneessaa ergameera. Sanduuqa imeelii fi spam ilaali.",
@@ -54,6 +54,7 @@ import {
     const $ = id => document.getElementById(id);
     let lang = "en";
     let currentUser = null;
+    let authStateReady = false;
     let verifiedUser = null;
     let serverVerifiedUid = null;
     const history = [];
@@ -80,7 +81,7 @@ import {
       $("privacyHint").textContent = c.privacy;
       $("sendButton").textContent = c.send;
       $("safetyNote").textContent = c.safety;
-      $("authHeading").textContent = c.authHeading;
+      $("authHeading").textContent = !authStateReady ? c.authChecking : currentUser ? c.authHeadingSignedIn : c.authHeading;
       $("authIntro").textContent = auth ? c.authIntro : authDisabledMessage();
       $("authEmail").parentElement.firstChild.textContent = c.email;
       $("authPassword").parentElement.firstChild.textContent = c.password;
@@ -107,6 +108,7 @@ import {
         return;
       }
       currentUser = user;
+      $("authHeading").textContent = user ? copy[lang].authHeadingSignedIn : copy[lang].authHeading;
       if (!user) serverVerifiedUid = null;
       const isVerified = Boolean(user && user.emailVerified);
       verifiedUser = isVerified && serverVerifiedUid === user.uid ? user : null;
@@ -282,6 +284,7 @@ import {
     });
 
     onAuthStateChanged(auth, async user => {
+      authStateReady = true;
       if (!user) {
         showAuthenticatedState(null);
         return;
