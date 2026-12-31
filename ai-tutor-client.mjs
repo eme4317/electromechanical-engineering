@@ -1,5 +1,5 @@
 import {
-      auth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      auth, allowAccountCreation, createUserWithEmailAndPassword, signInWithEmailAndPassword,
       signOut, onAuthStateChanged, sendEmailVerification, reload
     } from "./firebase-auth-client.js";
 
@@ -115,7 +115,7 @@ import {
       $("chatPanel").hidden = !verifiedUser;
       $("authFields").hidden = Boolean(user);
       $("signInButton").hidden = Boolean(user);
-      $("signUpButton").hidden = Boolean(user);
+      $("signUpButton").hidden = Boolean(user) || !allowAccountCreation;
       $("resendButton").hidden = !user || isVerified;
       $("signOutButton").hidden = !user;
       $("refreshVerificationButton").hidden = !user || isVerified;
@@ -208,6 +208,7 @@ import {
     });
 
     $("signUpButton").addEventListener("click", async () => {
+      if (!allowAccountCreation) return;
       const email = $("authEmail").value.trim();
       const password = $("authPassword").value;
       if (!email || password.length < 6) return setMessage(copy[lang].genericAuthError, true);
