@@ -36,6 +36,16 @@ test("auth check is available only on the exact approved preview branch and orig
   }
 });
 
+test("accepts same-origin GET requests when the browser omits Origin", async () => {
+  const sameOriginGet = new Request(origin + "/api/ai-tutor/auth-check", {
+    method: "GET",
+    headers: { Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10" }
+  });
+  const response = await onRequestGet({ request: sameOriginGet, env: env() }, async () => ({ uid: "private-user-id" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { verified: true });
+});
+
 test("preflight is limited to the approved preview", async () => {
   const allowed = await onRequestOptions({ request: new Request(origin, { headers: { Origin: origin } }), env: env() });
   assert.equal(allowed.status, 204);
