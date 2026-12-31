@@ -45,7 +45,7 @@ export async function onRequestOptions({ request, env }) {
   });
 }
 
-export async function onRequestPost({ request, env }, authenticate = verifyFirebaseIdToken) {
+export async function onRequestGet({ request, env }, authenticate = verifyFirebaseIdToken) {
   if (!isApprovedPreview(env) || request.headers.get("Origin") !== PREVIEW_ORIGIN) {
     return new Response(null, { status: 403 });
   }
