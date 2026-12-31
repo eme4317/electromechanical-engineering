@@ -65,7 +65,7 @@
     <section class="auth-panel" id="authPanel" aria-labelledby="authHeading">
       <h2 id="authHeading">Sign in to use the EME AI Tutor</h2>
       <p id="authIntro">Use your EME account. New accounts must verify their email before asking questions.</p>
-      <div class="auth-fields" id="authFields">
+      <div class="auth-fields" id="authFields" hidden>
         <label>Email
           <input id="authEmail" type="email" autocomplete="email" maxlength="254" required>
         </label>
@@ -74,13 +74,13 @@
         </label>
       </div>
       <div class="auth-actions" id="authActions">
-        <button id="signInButton" type="button">Sign in</button>
-        <button id="signUpButton" type="button" class="secondary">Create account</button>
+        <button id="signInButton" type="button" hidden>Sign in</button>
+        <button id="signUpButton" type="button" class="secondary" hidden>Create account</button>
         <button id="resendButton" type="button" class="secondary" hidden>Resend verification email</button>
         <button id="refreshVerificationButton" type="button" class="secondary" hidden>I have verified my email</button>
         <button id="signOutButton" type="button" class="secondary" hidden>Sign out</button>
       </div>
-      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Your password is sent only to Firebase Authentication, never to the EME AI service.</p>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Checking your EME sign-in session…</p>
     </section>
 
     <section class="chat-panel" id="chatPanel" aria-label="AI Tutor chat" hidden>
