@@ -70,8 +70,8 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
     return new Response(null, { status: 403 });
   }
 
-  // This endpoint is deliberately isolated from the Tutor enablement flags and AI binding.
-  // It verifies identity only; it never invokes AI inference or consumes AI usage quotas.
+  // This endpoint verifies identity only; it never invokes AI inference or consumes AI usage quotas.
+  // Production access is separately gated by the explicit Firebase-auth enablement flag above.
   const declaredLength = request.headers.get("content-length");
   const hasUnexpectedBody = request.body !== null ||
     (declaredLength !== null && (!/^\d+$/.test(declaredLength) || Number(declaredLength) !== 0));
@@ -112,7 +112,7 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
         headers: {
           "content-type": "application/json; charset=utf-8",
           "cache-control": "no-store",
-          "access-control-allow-origin": PREVIEW_ORIGIN,
+          "access-control-allow-origin": allowedOrigin,
           "vary": "Origin",
           "retry-after": limited.headers.get("retry-after") || "60",
           "x-content-type-options": "nosniff"
@@ -120,7 +120,7 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
       });
     }
     if (!limited.ok) return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_HTTP" }, 503);
-    const limitResult = await limited.reply();
+    const limitResult = await limited.json();
     if (limitResult?.allowed !== true) return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_DENIED" }, 503);
   } catch {
     return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_EXCEPTION" }, 503);
