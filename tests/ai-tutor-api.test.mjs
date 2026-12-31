@@ -452,13 +452,29 @@ test("rejects an invalid Firebase identity before model inference", async () => 
   assert.equal(calls, 0);
 });
 
-test("returns a safe error when the model throws or returns no answer", async () => {
-  const failed = await onRequestPost({
-    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
-    env: enabledEnv(async () => { throw new Error("private provider detail"); })
-  });
-  assert.equal(failed.status, 503);
-  assert.doesNotMatch((await failed.text()), /private provider detail/);
+test("logs useful redacted provider diagnostics without exposing them to learners", async () => {
+  const originalError = console.error;
+  let logged;
+  console.error = value => { logged = value; };
+  try {
+    const providerError = new Error("403 denied for user@example.com from 203.0.113.8 https://provider.example/path Bearer abc.def.ghi abcdef0123456789abcdef0123456789");
+    providerError.status = 403;
+    providerError.code = "2054";
+    const failed = await onRequestPost({
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+      env: enabledEnv(async () => { throw providerError; })
+    });
+    assert.equal(failed.status, 503);
+    assert.doesNotMatch(await failed.text(), /403 denied|user@example.com|203\\.0\\.113\\.8|provider\\.example|abc\\.def/);
+    const diagnostic = JSON.parse(logged);
+    assert.equal(diagnostic.event, "ai_tutor_inference_failed");
+    assert.equal(diagnostic.status, 403);
+    assert.equal(diagnostic.code, "2054");
+    assert.match(diagnostic.safe_message, /403 denied/);
+    assert.doesNotMatch(diagnostic.safe_message, /user@example.com|203\\.0\\.113\\.8|provider\\.example|abc\\.def|abcdef0123456789/);
+  } finally {
+    console.error = originalError;
+  }
 
   const empty = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
