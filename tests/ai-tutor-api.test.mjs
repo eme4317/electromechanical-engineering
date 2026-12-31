@@ -25,7 +25,7 @@ const enabledEnv = (run, limiter = allowedLimiter, environment = "production") =
   AI_TUTOR_PRODUCTION_ENABLED: environment === "production" ? "true" : "false",
   AI_TUTOR_PREVIEW_ENABLED: environment === "preview" ? "true" : "false",
   AI_TUTOR_GLOBAL_DAILY_LIMIT: "25",
-  AI_GATEWAY_ID: "eme-ai-gateway",
+  AI_GATEWAY_ID: "eme-tutor",
   AI_TUTOR_LIMITER: limiter,
   AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
   FIREBASE_PROJECT_ID: "eme-learning-platform",
@@ -391,7 +391,7 @@ test("fails closed when account quota protection is unavailable", async () => {
   assert.equal(inferenceCalls, 0);
 });
 
-test("routes a valid model request directly through Workers AI with an output cap", async () => {
+test("routes a valid model request through the EME gateway with request logging disabled", async () => {
   let captured;
   const response = await onRequestPost({
     request: makeRequest({ messages: [{ role: "user", content: "Explain voltage in simple terms." }] }),
@@ -403,9 +403,23 @@ test("routes a valid model request directly through Workers AI with an output ca
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, "Voltage is the electrical potential difference between two points.");
   assert.equal(captured[0], "@cf/zai-org/glm-4.7-flash");
-  assert.equal(captured.length, 2, "inference must not depend on an AI Gateway");
+  assert.equal(captured.length, 3, "inference must pass gateway options to the AI binding");
   assert.equal(captured[1].max_completion_tokens, 450);
   assert.equal(captured[1].messages[0].role, "system");
+  assert.deepEqual(captured[2], { gateway: { id: "eme-tutor" }, collectLog: false });
+});
+
+test("fails closed when the AI Gateway ID is missing", async () => {
+  let inferenceCalls = 0;
+  const env = enabledEnv(async () => { inferenceCalls++; });
+  delete env.AI_GATEWAY_ID;
+  const response = await onRequestPost({
+    request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+    env
+  });
+  assert.equal(response.status, 503);
+  assert.equal(inferenceCalls, 0);
+  assert.match((await response.json()).error, /gateway is not configured/i);
 });
 
 test("rejects an unauthenticated request before model inference", async () => {
@@ -499,7 +513,7 @@ test("validates requests before consuming visitor quota and checks limiter befor
     AI_TUTOR_FIREBASE_AUTH_ENABLED: "true",
     AI_TUTOR_PREVIEW_ENABLED: "true",
     AI_TUTOR_GLOBAL_DAILY_LIMIT: "25",
-    AI_GATEWAY_ID: "eme-ai-gateway",
+    AI_GATEWAY_ID: "eme-tutor",
     AI_TUTOR_LIMITER: limiter,
     AI_TUTOR_IP_HASH_SECRET: "test-only-secret-with-at-least-32-bytes",
     AI: { run: async () => {
