@@ -124,3 +124,103 @@ test("serializes concurrent requests so no more than five are accepted", async (
   assert.equal(rejected.length, 25);
   assert.equal(values.get("rate").count, 5);
 });
+
+
+async function dailyCheck(limiter, limit) {
+  return limiter.fetch(new Request("https://limiter.internal/daily-check", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "daily-check", limit })
+  }));
+}
+
+test("enforces a shared daily request ceiling and returns the UTC reset delay", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(Date.parse("2026-12-30T12:00:00.000Z"), async () => {
+    assert.equal((await dailyCheck(limiter, 2)).status, 200);
+    assert.equal((await dailyCheck(limiter, 2)).status, 200);
+    const blocked = await dailyCheck(limiter, 2);
+    assert.equal(blocked.status, 429);
+    assert.ok(Number(blocked.headers.get("retry-after")) > 0);
+    assert.deepEqual(values.get("daily"), { day: "2026-12-30", count: 2 });
+  });
+});
+
+test("daily request ceiling resets at UTC midnight", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(Date.parse("2026-12-30T23:59:59.000Z"), async () => {
+    assert.equal((await dailyCheck(limiter, 1)).status, 200);
+    assert.equal((await dailyCheck(limiter, 1)).status, 429);
+  });
+  await withTime(Date.parse("2026-12-31T00:00:00.000Z"), async () => {
+    const response = await dailyCheck(limiter, 1);
+    assert.equal(response.status, 200);
+    assert.deepEqual(values.get("daily"), { day: "2026-12-31", count: 1 });
+  });
+});
+
+test("rejects missing, invalid, or excessive daily limits without consuming quota", async () => {
+  const { limiter, values } = makeLimiter();
+  for (const limit of [undefined, 0, -1, 1001, 1.5, "5"]) {
+    const response = await dailyCheck(limiter, limit);
+    assert.equal(response.status, 400);
+  }
+  assert.equal(values.has("daily"), false);
+});
+
+test("serializes concurrent daily checks so the global ceiling cannot be exceeded", async () => {
+  const values = new Map();
+  let queue = Promise.resolve();
+  const storage = {
+    get: async (key) => values.get(key),
+    put: async (key, value) => values.set(key, structuredClone(value)),
+    delete: async (key) => values.delete(key),
+    setAlarm: async () => {}
+  };
+  const ctx = {
+    storage,
+    blockConcurrencyWhile(callback) {
+      const result = queue.then(callback);
+      queue = result.catch(() => {});
+      return result;
+    }
+  };
+  const limiter = new VisitorRateLimiter(ctx, {});
+  const responses = await Promise.all(Array.from({ length: 30 }, () => dailyCheck(limiter, 7)));
+  assert.equal(responses.filter(response => response.status === 200).length, 7);
+  assert.equal(responses.filter(response => response.status === 429).length, 23);
+  assert.deepEqual(values.get("daily"), {
+    day: new Date().toISOString().slice(0, 10),
+    count: 7
+  });
+});
+
+
+test("fails closed when persisted daily usage state is malformed", async () => {
+  const { limiter, values } = makeLimiter();
+  values.set("daily", { day: new Date().toISOString().slice(0, 10), count: "0" });
+  const response = await dailyCheck(limiter, 10);
+  assert.equal(response.status, 503);
+  assert.equal(values.get("daily").count, "0");
+});
+
+test("fails closed when persisted visitor rate state is malformed", async () => {
+  const { limiter, values } = makeLimiter();
+  values.set("rate", { window: Math.floor(Date.now() / 60_000), count: "0" });
+  const response = await check(limiter);
+  assert.equal(response.status, 503);
+  assert.equal(values.get("rate").count, "0");
+});
+
+
+test("fails closed for impossible or future persisted UTC days", async () => {
+  const { limiter, values } = makeLimiter();
+  await withTime(Date.parse("2026-12-30T12:00:00.000Z"), async () => {
+    for (const day of ["2026-02-30", "2026-12-31"]) {
+      values.set("daily", { day, count: 0 });
+      const response = await dailyCheck(limiter, 10);
+      assert.equal(response.status, 503);
+      assert.deepEqual(values.get("daily"), { day, count: 0 });
+    }
+  });
+});
