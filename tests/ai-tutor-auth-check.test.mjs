@@ -18,7 +18,7 @@ const env = (limiter = { idFromName: name => name, get: () => ({ fetch: async ()
 });
 const request = (authorization = "Bearer synthetic-token", requestOrigin = origin) =>
   new Request(origin + "/api/ai-tutor/auth-check", {
-    method: "POST",
+    method: "GET",
     headers: { Origin: requestOrigin, Authorization: authorization, "CF-Connecting-IP": "203.0.113.10" }
   });
 
@@ -105,7 +105,7 @@ test("fails closed when the visitor limiter denies or is unavailable", async () 
 test("accepts a body-free GET verification request", async () => {
   let authCalls = 0;
   const emptyRequest = new Request(origin + "/api/ai-tutor/auth-check", {
-    method: "POST",
+    method: "GET",
     headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Length": "0" }
   });
   const response = await onRequestGet({ request: emptyRequest, env: env() }, async () => {
@@ -118,7 +118,7 @@ test("accepts a body-free GET verification request", async () => {
 
 test("rejects GET requests carrying a body and does not expose server errors", async () => {
   const withBody = new Request(origin + "/api/ai-tutor/auth-check", {
-    method: "POST",
+    method: "GET",
     headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Type": "application/json" },
     body: "{}"
   });
