@@ -137,20 +137,24 @@ import {
       $("chatPanel").hidden = true;
       if (!user || !user.emailVerified) return;
       setMessage(copy[lang].working);
+      let diagnosticStage = "AUTH_CHECK_ID_TOKEN";
       try {
         const token = await user.getIdToken();
+        diagnosticStage = "AUTH_CHECK_FETCH";
         const response = await fetch("/api/ai-tutor/auth-check", {
           method: "POST",
           headers: { "Authorization": "Bearer " + token }
         });
+        diagnosticStage = "AUTH_CHECK_RESPONSE";
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data?.verified !== true) {
           serverVerifiedUid = null;
           verifiedUser = null;
           $("chatPanel").hidden = true;
+          const serverCode = typeof data?.code === "string" ? data.code : "AUTH_CHECK_HTTP_" + response.status;
           const message = response.status === 401 || response.status === 429
             ? (data?.error || copy[lang].unavailable)
-            : copy[lang].unavailable + (typeof data?.code === "string" ? " (" + data.code + ")" : "");
+            : copy[lang].unavailable + " (" + serverCode + ")";
           setMessage(message, true);
           return;
         }
@@ -161,7 +165,7 @@ import {
         serverVerifiedUid = null;
         verifiedUser = null;
         $("chatPanel").hidden = true;
-        setMessage(copy[lang].unavailable, true);
+        setMessage(copy[lang].unavailable + " (" + diagnosticStage + ")", true);
       }
     }
 
