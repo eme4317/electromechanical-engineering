@@ -106,7 +106,7 @@ test("accepts a body-free GET verification request", async () => {
   let authCalls = 0;
   const emptyRequest = new Request(origin + "/api/ai-tutor/auth-check", {
     method: "GET",
-    headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Length": "0" }
+    headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10" }
   });
   const response = await onRequestGet({ request: emptyRequest, env: env() }, async () => {
     authCalls++;
