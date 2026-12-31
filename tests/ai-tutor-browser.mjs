@@ -20,6 +20,7 @@ try {
     contentType: "text/javascript",
     body: `
       export const auth = { currentUser: null };
+      export const allowAccountCreation = true;
       let listener = () => {};
       export function onAuthStateChanged(_auth, callback) {
         listener = callback;
