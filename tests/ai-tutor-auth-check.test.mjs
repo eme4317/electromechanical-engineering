@@ -94,6 +94,10 @@ test("fails closed when the visitor limiter denies or is unavailable", async () 
       return { uid: "private-user-id" };
     });
     assert.ok([429, 503].includes(response.status));
+    if (response.status === 503) {
+      const body = await response.json();
+      assert.equal(body.code, "AUTH_CHECK_LIMITER_HTTP");
+    }
     assert.equal(authCalls, 0);
   }
 });
