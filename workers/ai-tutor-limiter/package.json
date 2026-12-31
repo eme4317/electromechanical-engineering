@@ -1,0 +1,12 @@
+{
+  "name": "eme-ai-tutor-limiter-runtime-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:runtime": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "vitest": "5.1.2"
+  }
+}

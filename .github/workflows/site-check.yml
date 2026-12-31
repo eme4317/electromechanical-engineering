@@ -1,6 +1,8 @@
 name: EME website checks
 
 on:
+  # Main receives production-branch checks. Feature branches are checked by their PR
+  # workflow only, avoiding duplicate long-running browser suites on every push.
   push:
     branches: [main]
   pull_request:
@@ -11,12 +13,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-check-v2-${{ github.ref }}
+  group: site-check-v2-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
   validate-site:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,7 +33,9 @@ jobs:
       - name: Validate EME AI Tutor Function and tests
         run: |
           node --input-type=module --check < functions/api/ai-tutor.js
-          node --test tests/ai-tutor-api.test.mjs
+          node --input-type=module --check < functions/api/_firebase-auth.js
+          node --check ai-tutor-client.mjs
+          node --test tests/ai-tutor-api.test.mjs tests/firebase-auth.test.mjs
 
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
@@ -47,6 +52,8 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/ai-tutor-browser.mjs
+          node tests/firebase-origin-gate.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
