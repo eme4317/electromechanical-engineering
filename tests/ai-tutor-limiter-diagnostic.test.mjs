@@ -51,7 +51,7 @@ test("rejects a mismatched Origin before calling the limiter", async () => {
   assert.equal(calls, 0);
 });
 
-test("calls the real Durable Object binding and returns only safe status metadata", async () => {
+test("calls the Durable Object binding and returns only safe status metadata", async () => {
   let fetchUrl;
   let fetchOptions;
   let objectName;
@@ -68,14 +68,15 @@ test("calls the real Durable Object binding and returns only safe status metadat
   };
   const response = await onRequestPost({ request: request(), env: env(limiter) });
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {
+  const body = await response.text();
+  assert.deepEqual(JSON.parse(body), {
     ok: true, limiter: "reachable", allowed: true, remaining: 4
   });
   assert.equal(fetchUrl, "https://ai-tutor-limiter.internal/check");
   assert.equal(fetchOptions.method, "POST");
   assert.deepEqual(JSON.parse(fetchOptions.body), { action: "check" });
   assert.match(objectName, /^[a-f0-9]{64}$/);
-  assert.doesNotMatch(await response.text(), /203\.0\.113\.10/);
+  assert.doesNotMatch(body, /203\.0\.113\.10/);
 });
 
 test("fails closed when IP, secret, or Durable Object binding is missing", async () => {
