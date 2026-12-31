@@ -2,27 +2,38 @@ import { verifyFirebaseIdToken } from "../_firebase-auth.js";
 
 const ALLOWED_BRANCH = "ai-tutor-isolated";
 const PREVIEW_ORIGIN = "https://ai-tutor-isolated.electromechanical-engineering.pages.dev";
+const SITE_ORIGIN = "https://electromechanical-engineering.pages.dev";
 
-function isApprovedPreview(env) {
-  if (env?.CF_PAGES_BRANCH !== ALLOWED_BRANCH) return false;
+function allowedOriginFor(env) {
+  const branch = typeof env?.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim() : "";
+  // Production identity checks require their own explicit opt-in. This is independent
+  // of the production inference switch, which remains a separate release gate.
+  if (branch === "main") {
+    return env?.AI_TUTOR_ENABLED === "true" && env?.AI_TUTOR_FIREBASE_AUTH_ENABLED === "true"
+      ? SITE_ORIGIN
+      : null;
+  }
+  if (branch !== ALLOWED_BRANCH) return null;
   const deploymentUrl = typeof env?.CF_PAGES_URL === "string" ? env.CF_PAGES_URL.trim() : "";
   try {
     const parsed = new URL(deploymentUrl);
     return parsed.protocol === "https:" &&
       parsed.hostname.endsWith(".electromechanical-engineering.pages.dev") &&
-      parsed.origin === deploymentUrl;
+      parsed.origin === deploymentUrl
+      ? PREVIEW_ORIGIN
+      : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-function json(data, status) {
+function json(data, status, origin = PREVIEW_ORIGIN) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
-      "access-control-allow-origin": PREVIEW_ORIGIN,
+      "access-control-allow-origin": origin,
       "vary": "Origin",
       "x-content-type-options": "nosniff"
     }
@@ -30,13 +41,14 @@ function json(data, status) {
 }
 
 export async function onRequestOptions({ request, env }) {
-  if (!isApprovedPreview(env) || request.headers.get("Origin") !== PREVIEW_ORIGIN) {
+  const allowedOrigin = allowedOriginFor(env);
+  if (!allowedOrigin || request.headers.get("Origin") !== allowedOrigin) {
     return new Response(null, { status: 403 });
   }
   return new Response(null, {
     status: 204,
     headers: {
-      "access-control-allow-origin": PREVIEW_ORIGIN,
+      "access-control-allow-origin": allowedOrigin,
       "access-control-allow-methods": "GET, OPTIONS",
       "access-control-allow-headers": "Authorization",
       "access-control-max-age": "300",
@@ -46,13 +58,15 @@ export async function onRequestOptions({ request, env }) {
 }
 
 export async function onRequestGet({ request, env }, authenticate = verifyFirebaseIdToken) {
+  const allowedOrigin = allowedOriginFor(env);
+  const reply = (data, status) => json(data, status, allowedOrigin);
   const requestOrigin = request.headers.get("Origin");
   let urlOrigin = "";
   try { urlOrigin = new URL(request.url).origin; } catch {}
   // Same-origin GET fetches may omit the Origin header. Validate the request URL
   // host instead, while rejecting any explicitly supplied foreign Origin.
-  if (!isApprovedPreview(env) || urlOrigin !== PREVIEW_ORIGIN ||
-      (requestOrigin !== null && requestOrigin !== PREVIEW_ORIGIN)) {
+  if (!allowedOrigin || urlOrigin !== allowedOrigin ||
+      (requestOrigin !== null && requestOrigin !== allowedOrigin)) {
     return new Response(null, { status: 403 });
   }
 
@@ -62,12 +76,12 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
   const hasUnexpectedBody = request.body !== null ||
     (declaredLength !== null && (!/^\d+$/.test(declaredLength) || Number(declaredLength) !== 0));
   if (request.headers.has("content-type") || hasUnexpectedBody) {
-    return json({ error: "This endpoint does not accept a request body." }, 400);
+    return reply({ error: "This endpoint does not accept a request body." }, 400);
   }
 
   const authorization = request.headers.get("Authorization") || "";
   if (!/^Bearer [A-Za-z0-9._~-]{1,8192}$/.test(authorization)) {
-    return json({ error: "Sign in with your EME account and try again." }, 401);
+    return reply({ error: "Sign in with your EME account and try again." }, 401);
   }
 
   const ip = request.headers.get("CF-Connecting-IP");
@@ -76,7 +90,7 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
   if (!ip || typeof secret !== "string" || secret.length < 32 ||
       !limiterNamespace || typeof limiterNamespace.idFromName !== "function" ||
       typeof limiterNamespace.get !== "function") {
-    return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_CONFIG" }, 503);
+    return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_CONFIG" }, 503);
   }
 
   try {
@@ -105,20 +119,20 @@ export async function onRequestGet({ request, env }, authenticate = verifyFireba
         }
       });
     }
-    if (!limited.ok) return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_HTTP" }, 503);
-    const limitResult = await limited.json();
-    if (limitResult?.allowed !== true) return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_DENIED" }, 503);
+    if (!limited.ok) return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_HTTP" }, 503);
+    const limitResult = await limited.reply();
+    if (limitResult?.allowed !== true) return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_DENIED" }, 503);
   } catch {
-    return json({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_EXCEPTION" }, 503);
+    return reply({ error: "Account verification is temporarily unavailable.", code: "AUTH_CHECK_LIMITER_EXCEPTION" }, 503);
   }
 
   try {
     await authenticate(request, env);
-    return json({ verified: true }, 200);
+    return reply({ verified: true }, 200);
   } catch (error) {
     if (error?.status === 401) {
-      return json({ verified: false, error: "Your EME account could not be verified. Sign in again and confirm your email address." }, 401);
+      return reply({ verified: false, error: "Your EME account could not be verified. Sign in again and confirm your email address." }, 401);
     }
-    return json({ error: "Account verification is temporarily unavailable. Please try again later.", code: "AUTH_CHECK_FIREBASE_UNAVAILABLE" }, 503);
+    return reply({ error: "Account verification is temporarily unavailable. Please try again later.", code: "AUTH_CHECK_FIREBASE_UNAVAILABLE" }, 503);
   }
 }
