@@ -11,9 +11,16 @@ try {
   let capturedAuthorization = null;
   let capturedAuthCheckAuthorization = null;
   let authCheckCalls = 0;
+  let failFirstAuthCheck = true;
   let capturedMessages = null;
+  let nextChatResponse = "success";
+  let hangNextChatRequest = false;
 
   page.on("pageerror", error => failures.push("Browser error: " + error.message));
+  await page.addInitScript(() => {
+    const originalSetTimeout = window.setTimeout.bind(window);
+    window.setTimeout = (callback, delay, ...args) => originalSetTimeout(callback, delay === 45000 ? 25 : delay, ...args);
+  });
 
   await page.route("**/firebase-auth-client.js", route => route.fulfill({
     status: 200,
@@ -57,6 +64,10 @@ try {
   await page.route("**/api/ai-tutor/auth-check", async route => {
     authCheckCalls++;
     capturedAuthCheckAuthorization = route.request().headers()["authorization"] || null;
+    if (failFirstAuthCheck && authCheckCalls === 1) {
+      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ verified: false }) });
+      return;
+    }
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -68,11 +79,20 @@ try {
     capturedAuthorization = route.request().headers()["authorization"] || null;
     const payload = route.request().postDataJSON();
     capturedMessages = payload.messages;
+    if (hangNextChatRequest) {
+      hangNextChatRequest = false;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    if (nextChatResponse === "429") {
+      nextChatResponse = "success";
+      await route.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "English server text must not leak" }) });
+      return;
+    }
     await route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ answer: "A transformer transfers energy by electromagnetic induction." })
-    });
+    }).catch(() => {});
   });
 
   await page.goto(base + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
@@ -115,7 +135,7 @@ try {
   await page.locator("#sendButton").click();
   await page.waitForFunction(() => document.querySelector("#messages").innerText.includes("electromagnetic induction"));
 
-  if (authCheckCalls < 1) failures.push("Verified sign-in did not call the server-side Firebase auth-check endpoint");
+  if (authCheckCalls < 2) failures.push("Transient server authentication failure was not retried once");
   if (capturedAuthCheckAuthorization !== "Bearer synthetic-firebase-id-token") failures.push("Server-side auth-check did not receive the Firebase bearer token");
   if (capturedAuthorization !== "Bearer synthetic-firebase-id-token") failures.push("AI request did not include the Firebase bearer token");
   if (!Array.isArray(capturedMessages) || capturedMessages.length !== 1 || capturedMessages[0].role !== "user") {
@@ -125,6 +145,17 @@ try {
   await page.locator("#languageButton").click();
   if (await page.locator("html").getAttribute("lang") !== "om") failures.push("Afaan Oromoo language toggle did not update document language");
   if (await page.locator("#signOutButton").innerText() !== "Ba'i") failures.push("Authentication controls did not translate to Afaan Oromoo");
+
+  nextChatResponse = "429";
+  await page.locator("#question").fill("Test translated rate limit.");
+  await page.locator("#sendButton").click();
+  await page.waitForFunction(() => document.querySelector("#messages").innerText.includes("Daangaa gaaffii"));
+  if ((await page.locator("#messages").innerText()).includes("English server text must not leak")) failures.push("Raw English server error leaked into Afaan Oromoo interface");
+
+  hangNextChatRequest = true;
+  await page.locator("#question").fill("Test request timeout.");
+  await page.locator("#sendButton").click();
+  await page.waitForFunction(() => document.querySelector("#messages").innerText.includes("Gaaffiin yeroo dheeraa"));
 
   if (failures.length) {
     console.error("AI Tutor browser tests failed:\n - " + failures.join("\n - "));
