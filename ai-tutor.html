@@ -12,6 +12,8 @@
     :root{--navy:#0b1f3a;--blue:#1264a3;--teal:#087b83;--mint:#85e5de;--ink:#172536;--muted:#56677a;--pale:#f0f6fa;--line:#dce6ee}
     *{box-sizing:border-box}
     body{margin:0;background:var(--pale);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    .skip-link{position:absolute;top:8px;left:8px;z-index:1000;padding:10px 14px;background:#fff;color:var(--navy);border:2px solid var(--teal);border-radius:8px;font-weight:700;transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0)}
     .tutor-shell{width:min(900px,94%);margin:30px auto 56px}
     .tutor-head{background:linear-gradient(125deg,var(--navy),#164c72);color:#fff;border-radius:18px 18px 0 0;padding:26px}
     .tutor-head h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.4rem)}
@@ -32,12 +34,24 @@
     .composer button:disabled{opacity:.55;cursor:not-allowed}
     .hint{font-size:.82rem;color:var(--muted);margin:0}
     .notice{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+    .auth-panel{background:#fff;border:1px solid var(--line);padding:18px;margin:14px 0;border-radius:12px}
+    .auth-panel h2{font-size:1.15rem;margin:0 0 8px;color:var(--navy)}
+    .auth-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .auth-fields input{width:100%;min-width:0;padding:11px;border:1px solid #b9cbd8;border-radius:8px;font:inherit}
+    .auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+    .auth-actions button{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:#fff;font-weight:700}
+    .auth-actions button.secondary{background:#eaf1f6;color:var(--navy)}
+    .auth-message{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+    .auth-message[role=alert]{color:#9b2c2c}
+    [hidden]{display:none!important}
+    @media(max-width:560px){.auth-fields{grid-template-columns:1fr}.auth-actions button{flex:1}}
     a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
     @media(max-width:560px){.tutor-shell{margin:16px auto 32px}.tutor-head{padding:20px}.messages{min-height:280px;padding:14px}.message{max-width:96%}.composer{padding:12px}.composer button{width:100%}}
   </style>
 </head>
 <body>
-  <main class="tutor-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main class="tutor-shell" id="main-content">
     <header class="tutor-head">
       <h1 id="pageTitle" data-en="EME AI Tutor" data-om="Gargaaraa AI Barnootaa EME">EME AI Tutor</h1>
       <p id="intro" data-en="Ask engineering questions, request step-by-step calculations, or review a topic." data-om="Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.">Ask engineering questions, request step-by-step calculations, or review a topic.</p>
@@ -51,7 +65,28 @@
       Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.
     </div>
 
-    <section class="chat-panel" aria-label="AI Tutor chat">
+    <section class="auth-panel" id="authPanel" aria-labelledby="authHeading">
+      <h2 id="authHeading">Checking your EME sign-in session…</h2>
+      <p id="authIntro">Use your EME account. New accounts must verify their email before asking questions.</p>
+      <div class="auth-fields" id="authFields" hidden>
+        <label>Email
+          <input id="authEmail" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+        </label>
+      </div>
+      <div class="auth-actions" id="authActions">
+        <button id="signInButton" type="button" hidden>Sign in</button>
+        <button id="signUpButton" type="button" class="secondary" hidden>Create account</button>
+        <button id="resendButton" type="button" class="secondary" hidden>Resend verification email</button>
+        <button id="refreshVerificationButton" type="button" class="secondary" hidden>I have verified my email</button>
+        <button id="signOutButton" type="button" class="secondary" hidden>Sign out</button>
+      </div>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Checking your EME sign-in session…</p>
+    </section>
+
+    <section class="chat-panel" id="chatPanel" aria-label="AI Tutor chat" hidden>
       <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
         <div class="message assistant" id="welcome" data-en="Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step." data-om="Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.">Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.</div>
       </div>
@@ -68,73 +103,7 @@
     <p class="notice" id="safetyNote" data-en="Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment." data-om="Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.">Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.</p>
   </main>
 
-  <script>
-    (function(){
-      "use strict";
-      const copy = {
-        en:{
-          title:"EME AI Tutor",intro:"Ask engineering questions, request step-by-step calculations, or review a topic.",
-          home:"← Back to EME",language:"Afaan Oromoo",status:"Service availability may vary during the beta. Ask engineering questions and review AI answers carefully.",
-          welcome:"Welcome! Ask an engineering question, request a worked calculation, or explore a concept step by step.",
-          label:"Your engineering question",placeholder:"For example: Explain how a three-phase induction motor works.",
-          privacy:"When you press Send, your question and recent chat messages are sent to the AI service. Do not enter personal or sensitive information.",
-          send:"Send",safety:"Learning support only. AI explanations can be wrong. Verify calculations, standards and safety-critical instructions with reliable references and a qualified instructor. Never work on energized equipment.",
-          you:"You",assistant:"EME AI Tutor",error:"The tutor is not available yet. Please try again later."
-        },
-        om:{
-          title:"Gargaaraa AI Barnootaa EME",intro:"Gaaffii injinariingii gaafadhu, shallaggii tarkaanfii-tarkaanfiin furadhu, ykn mata duree irra deebi'i.",
-          home:"← Gara EME deebi'i",language:"English",status:"Yeroo beta tajaajilli yeroo tokko tokko dhaabbachuu danda'a. Gaaffii injinariingii gaafadhu; deebii AI of eeggannoodhaan mirkaneessi.",
-          welcome:"Baga nagaan dhuftan! Gaaffii injinariingii gaafadhu, shallaggii furmaata qabu gaafadhu, ykn yaad-rimee tokko tarkaanfii-tarkaanfiin qoradhu.",
-          label:"Gaaffii injinariingii kee",placeholder:"Fakkeenyaaf: Mootarri induction marsaa sadii akkamitti akka hojjetu ibsi.",
-          privacy:"Yeroo Send cuqaastu, gaaffiin kee fi ergaawwan haasawaa dhiheenyaa gara tajaajila AI ergu. Odeeffannoo dhuunfaa ykn iccitii hin galchin.",
-          send:"Ergi",safety:"Deeggarsa barnootaa qofa. Ibsi AI dogoggora qabaachuu danda'a. Shallaggii, istaandaardii fi qajeelfama nageenyaa madda amanamaa fi barsiisaa gahumsa qabuun mirkaneessi. Meeshaa elektirikii humna qabu irratti hin hojjetin.",
-          you:"Ati",assistant:"Gargaaraa AI EME",error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i."
-        }
-      };
-      let lang="en";
-      try{lang=localStorage.getItem("eme-language")==="om"?"om":"en";}catch(error){}
-      const $=id=>document.getElementById(id);
-      function setLanguage(next){
-        lang=next;const c=copy[lang];
-        document.documentElement.lang=lang;
-        $("pageTitle").textContent=c.title;$("intro").textContent=c.intro;$("homeLink").textContent=c.home;
-        $("languageButton").textContent=c.language;$("status").textContent=c.status;$("welcome").textContent=c.welcome;
-        $("questionLabel").textContent=c.label;$("question").placeholder=c.placeholder;
-        $("privacyHint").textContent=c.privacy;$("sendButton").textContent=c.send;$("safetyNote").textContent=c.safety;
-      }
-      $("languageButton").addEventListener("click",()=>{
-        const next=lang==="en"?"om":"en";
-        try{localStorage.setItem("eme-language",next);}catch(error){}
-        setLanguage(next);
-      });
-      const history=[];
-      $("chatForm").addEventListener("submit",async event=>{
-        event.preventDefault();
-        const question=$("question").value.trim();
-        if(!question)return;
-        const button=$("sendButton");
-        const userNode=document.createElement("div");userNode.className="message user";userNode.textContent=question;$("messages").append(userNode);
-        history.push({role:"user",content:question});
-        $("question").value="";button.disabled=true;button.textContent=lang==="en"?"Sending…":"Ergaa jira…";
-        const reply=document.createElement("div");reply.className="message assistant";reply.textContent=lang==="en"?"Connecting to the tutor…":"Gargaaraa waliin wal qunnamaa jira…";$("messages").append(reply);
-        $("messages").scrollTop=$("messages").scrollHeight;
-        try{
-          const response=await fetch("/api/ai-tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-8)})});
-          const data=await response.json();
-          if(!response.ok)throw new Error(data.error||copy[lang].error);
-          if(typeof data.answer!=="string"||!data.answer.trim())throw new Error(copy[lang].error);
-          reply.textContent=data.answer;history.push({role:"assistant",content:data.answer});
-        }catch(error){
-          reply.textContent=error.message||copy[lang].error;
-          history.pop();
-        }finally{
-          button.disabled=false;button.textContent=lang==="en"?"Send":"Ergi";
-          $("messages").scrollTop=$("messages").scrollHeight;
-        }
-      });
-      setLanguage(lang);
-    })();
-  </script>
+  <script type="module" src="ai-tutor-client.mjs"></script>
   <script src="site-footer.js" defer></script>
 </body>
 </html>

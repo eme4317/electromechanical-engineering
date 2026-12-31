@@ -2,7 +2,7 @@ name: EME website checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/ai-tutor-secure-backend-rebuild]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +30,9 @@ jobs:
       - name: Validate EME AI Tutor Function and tests
         run: |
           node --input-type=module --check < functions/api/ai-tutor.js
-          node --test tests/ai-tutor-api.test.mjs
+          node --input-type=module --check < functions/api/_firebase-auth.js
+          node --check ai-tutor-client.mjs
+          node --test tests/ai-tutor-api.test.mjs tests/firebase-auth.test.mjs
 
       - name: Check inline scripts in all HTML pages
         run: node tests/inline-script-check.mjs
@@ -47,6 +49,8 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/ai-tutor-browser.mjs
+          node tests/firebase-origin-gate.mjs
           node tests/visual-media-studio.mjs
           node tests/advanced-assessment.mjs
           node tests/transformer-lesson.mjs
