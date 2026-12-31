@@ -29,6 +29,9 @@ const isApprovedPreviewOrigin = FIREBASE_AUTH_PREVIEW_TEST_ENABLED &&
   window.location.origin === APPROVED_PREVIEW_ORIGIN;
 const isProductionOrigin = FIREBASE_AUTH_RELEASE_ENABLED &&
   window.location.origin === "https://electromechanical-engineering.pages.dev";
+// Account creation stays disabled on the public preview alias; only an explicitly
+// enabled production release may expose sign-up to learners.
+const allowAccountCreation = isProductionOrigin;
 const app = isApprovedPreviewOrigin || isProductionOrigin ? initializeApp(firebaseConfig) : null;
 const auth = app ? getAuth(app) : null;
 
@@ -73,6 +76,7 @@ function reload(user) {
 
 export {
   auth,
+  allowAccountCreation,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
