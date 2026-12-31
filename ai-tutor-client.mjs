@@ -142,8 +142,9 @@ import {
         const token = await user.getIdToken();
         diagnosticStage = "AUTH_CHECK_FETCH";
         const response = await fetch("/api/ai-tutor/auth-check", {
-          method: "POST",
-          headers: { "Authorization": "Bearer " + token }
+          method: "GET",
+          headers: { "Authorization": "Bearer " + token },
+          cache: "no-store"
         });
         diagnosticStage = "AUTH_CHECK_RESPONSE";
         const data = await response.json().catch(() => ({}));
