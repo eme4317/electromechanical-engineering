@@ -49,10 +49,26 @@ function inferenceErrorMetadata(error) {
   if (Number.isInteger(status) && status >= 100 && status <= 599) {
     metadata.status = status;
   }
-  const code = error?.code;
+  const code = error?.code ?? error?.cause?.code ?? error?.error?.code;
   if ((typeof code === "string" || typeof code === "number") &&
       /^[A-Za-z0-9_.:-]{1,64}$/.test(String(code))) {
     metadata.code = String(code);
+  }
+
+  // Keep diagnostics useful without logging tokens, identifiers, URLs, or raw provider payloads.
+  if (typeof error?.message === "string") {
+    const safeMessage = error.message
+      .replace(/Bearer\\s+[A-Za-z0-9._~-]+/gi, "Bearer [redacted]")
+      .replace(/\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]+\\b/g, "[token]")
+      .replace(/\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi, "[email]")
+      .replace(/\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b/g, "[ip]")
+      .replace(/https?:\\/\\/\\S+/gi, "[url]")
+      .replace(/\\b[A-Za-z0-9_-]{32,}\\b/g, "[redacted]")
+      .replace(/[^A-Za-z0-9_ .,:;()\\[\\]\\/-]/g, " ")
+      .replace(/\\s+/g, " ")
+      .trim()
+      .slice(0, 180);
+    if (safeMessage) metadata.safe_message = safeMessage;
   }
   return metadata;
 }
