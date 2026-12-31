@@ -22,6 +22,11 @@ import {
         working:"Checking your EME account…", unavailable:"Authentication is temporarily unavailable. Reload the page and try again.",
         error:"The tutor is not available yet. Please try again later.", sending:"Sending…", connecting:"Connecting to the tutor…",
         genericAuthError:"Could not complete sign-in. Check your email and password and try again.",
+        sessionExpired:"Your session could not be verified. Please sign out and sign in again.",
+        rateLimited:"You have reached the Tutor request limit. Please wait before trying again.",
+        serviceUnavailable:"The Tutor service is temporarily unavailable. Please try again later.",
+        requestTimedOut:"The request took too long. Check your connection and try again.",
+        requestFailed:"The Tutor could not complete your request. Please try again.",
         you:"You", assistant:"EME AI Tutor"
       },
       om: {
@@ -42,6 +47,11 @@ import {
         working:"Herrega EME kee mirkaneessaa jira…", unavailable:"Mirkaneessuun yeroo ammaa hin danda'amu. Fuula haaromsiitii irra deebi'i.",
         error:"Gargaaraan ammallee hin hojjetu. Booda irra deebi'i.", sending:"Ergaa jira…", connecting:"Gargaaraa waliin wal qunnamaa jira…",
         genericAuthError:"Seenuun hin milkoofne. Imeelii fi jecha darbii kee mirkaneessi.",
+        sessionExpired:"Yeroon seensaa kee mirkaneessuun hin danda'amne. Maaloo ba'ii irra deebi'ii seeni.",
+        rateLimited:"Daangaa gaaffii Gargaaraa geesseetta. Maaloo yeroo muraasa eegiitii irra deebi'i.",
+        serviceUnavailable:"Tajaajilli Gargaaraa yeroo ammaa hin argamu. Maaloo booda irra deebi'i.",
+        requestTimedOut:"Gaaffiin yeroo dheeraa fudhate. Walitti dhufeenya kee mirkaneessii irra deebi'i.",
+        requestFailed:"Gargaaraan gaaffii kee xumuruun hin danda'amne. Maaloo irra deebi'i.",
         you:"Ati", assistant:"Gargaaraa AI EME"
       }
     };
@@ -60,6 +70,20 @@ import {
     const history = [];
 
     try { lang = localStorage.getItem("eme-language") === "om" ? "om" : "en"; } catch {}
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    function wait(milliseconds) {
+      return new Promise(resolve => window.setTimeout(resolve, milliseconds));
+    }
 
     function setMessage(message, isError = false) {
       $("authMessage").textContent = message;
@@ -141,23 +165,37 @@ import {
       setMessage(copy[lang].working);
       let diagnosticStage = "AUTH_CHECK_ID_TOKEN";
       try {
-        const token = await user.getIdToken();
-        diagnosticStage = "AUTH_CHECK_FETCH";
-        const response = await fetch("/api/ai-tutor/auth-check", {
-          method: "GET",
-          headers: { "Authorization": "Bearer " + token },
-          cache: "no-store"
-        });
+        let response;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const token = await user.getIdToken(attempt === 1);
+          diagnosticStage = "AUTH_CHECK_FETCH";
+          try {
+            response = await fetchWithTimeout("/api/ai-tutor/auth-check", {
+              method: "GET",
+              headers: { "Authorization": "Bearer " + token },
+              cache: "no-store"
+            }, 12000);
+          } catch (error) {
+            if (attempt === 0) { await wait(700); continue; }
+            throw error;
+          }
+          if (attempt === 0 && (response.status === 401 || response.status >= 500)) {
+            await wait(700);
+            continue;
+          }
+          break;
+        }
         diagnosticStage = "AUTH_CHECK_RESPONSE";
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data?.verified !== true) {
           serverVerifiedUid = null;
           verifiedUser = null;
           $("chatPanel").hidden = true;
-          const serverCode = typeof data?.code === "string" ? data.code : "AUTH_CHECK_HTTP_" + response.status;
-          const message = response.status === 401 || response.status === 429
-            ? (data?.error || copy[lang].unavailable)
-            : copy[lang].unavailable + " (" + serverCode + ")";
+          const message = response.status === 401
+            ? copy[lang].sessionExpired
+            : response.status === 429
+              ? copy[lang].rateLimited
+              : copy[lang].unavailable;
           setMessage(message, true);
           return;
         }
@@ -168,7 +206,7 @@ import {
         serverVerifiedUid = null;
         verifiedUser = null;
         $("chatPanel").hidden = true;
-        setMessage(copy[lang].unavailable + " (" + diagnosticStage + ")", true);
+        setMessage(copy[lang].unavailable, true);
       }
     }
 
@@ -264,18 +302,27 @@ import {
         const token = await verifiedUser.getIdToken();
         let recentMessages = history.slice(-8);
         if (recentMessages[0]?.role !== "user") recentMessages = recentMessages.slice(1);
-        const response = await fetch("/api/ai-tutor", {
+        const response = await fetchWithTimeout("/api/ai-tutor", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
           body: JSON.stringify({ messages: recentMessages })
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || copy[lang].error);
-        if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error(copy[lang].error);
+        }, 45000);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const message = response.status === 401
+            ? copy[lang].sessionExpired
+            : response.status === 429
+              ? copy[lang].rateLimited
+              : response.status >= 500
+                ? copy[lang].serviceUnavailable
+                : copy[lang].requestFailed;
+          throw new Error(message);
+        }
+        if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error(copy[lang].requestFailed);
         reply.textContent = data.answer;
         history.push({ role: "assistant", content: data.answer });
       } catch (error) {
-        reply.textContent = error.message || copy[lang].error;
+        reply.textContent = error?.name === "AbortError" ? copy[lang].requestTimedOut : (error.message || copy[lang].requestFailed);
         history.pop();
       } finally {
         button.disabled = false;
