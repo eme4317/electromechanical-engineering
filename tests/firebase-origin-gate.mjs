@@ -99,7 +99,8 @@ try {
     "only the explicitly approved PR branch alias may initialize Firebase for preview testing");
   assert.equal(await approvedPreview.locator("#authFields").isVisible(), true);
   assert.equal(await approvedPreview.locator("#signInButton").isVisible(), true);
-  assert.equal(await approvedPreview.locator("#signUpButton").isVisible(), true);
+  assert.equal(await approvedPreview.locator("#signUpButton").isHidden(), true,
+    "public preview must not expose account creation");
   assert.equal(await approvedPreview.locator("#chatPanel").isHidden(), true,
     "preview chat must remain hidden until verified sign-in");
 
@@ -123,7 +124,8 @@ try {
     "the exact production origin should initialize Firebase only after the release switch is enabled");
   assert.equal(await productionEnabled.locator("#authFields").isVisible(), true);
   assert.equal(await productionEnabled.locator("#signInButton").isVisible(), true);
-  assert.equal(await productionEnabled.locator("#signUpButton").isVisible(), true);
+  assert.equal(await productionEnabled.locator("#signUpButton").isVisible(), true,
+    "account creation is available only after the explicit production release switch");
   assert.equal(await productionEnabled.locator("#chatPanel").isHidden(), true,
     "production chat must remain hidden until verified sign-in");
 
