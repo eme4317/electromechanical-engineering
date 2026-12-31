@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - security/ai-tutor-visitor-limiter
+      - security/ai-tutor-global-daily-limiter
   pull_request:
     branches:
       - main
