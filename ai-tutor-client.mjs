@@ -150,7 +150,7 @@ import {
           $("chatPanel").hidden = true;
           const message = response.status === 401 || response.status === 429
             ? (data?.error || copy[lang].unavailable)
-            : copy[lang].unavailable;
+            : copy[lang].unavailable + (typeof data?.code === "string" ? " (" + data.code + ")" : "");
           setMessage(message, true);
           return;
         }
