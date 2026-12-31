@@ -465,13 +465,13 @@ test("logs useful redacted provider diagnostics without exposing them to learner
       env: enabledEnv(async () => { throw providerError; })
     });
     assert.equal(failed.status, 503);
-    assert.doesNotMatch(await failed.text(), /403 denied|user@example.com|203\\.0\\.113\\.8|provider\\.example|abc\\.def/);
+    assert.doesNotMatch(await failed.text(), /403 denied|user@example.com|203\.0\.113\.8|provider\.example|abc\.def/);
     const diagnostic = JSON.parse(logged);
     assert.equal(diagnostic.event, "ai_tutor_inference_failed");
     assert.equal(diagnostic.status, 403);
     assert.equal(diagnostic.code, "2054");
     assert.match(diagnostic.safe_message, /403 denied/);
-    assert.doesNotMatch(diagnostic.safe_message, /user@example.com|203\\.0\\.113\\.8|provider\\.example|abc\\.def|abcdef0123456789/);
+    assert.doesNotMatch(diagnostic.safe_message, /user@example.com|203\.0\.113\.8|provider\.example|abc\.def|abcdef0123456789/);
   } finally {
     console.error = originalError;
   }
