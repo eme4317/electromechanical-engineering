@@ -98,6 +98,20 @@ test("fails closed when the visitor limiter denies or is unavailable", async () 
   }
 });
 
+test("accepts a legitimate empty POST with content-length zero", async () => {
+  let authCalls = 0;
+  const emptyRequest = new Request(origin + "/api/ai-tutor/auth-check", {
+    method: "POST",
+    headers: { Origin: origin, Authorization: "Bearer synthetic-token", "CF-Connecting-IP": "203.0.113.10", "Content-Length": "0" }
+  });
+  const response = await onRequestPost({ request: emptyRequest, env: env() }, async () => {
+    authCalls++;
+    return { uid: "private-user-id" };
+  });
+  assert.equal(response.status, 200);
+  assert.equal(authCalls, 1);
+});
+
 test("rejects request bodies and does not expose server errors", async () => {
   const withBody = new Request(origin + "/api/ai-tutor/auth-check", {
     method: "POST",
