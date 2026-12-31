@@ -326,6 +326,13 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     return reply({ error: "The AI service is not connected. Please try again later." }, 503);
   }
 
+  // Route through the dedicated EME gateway and explicitly disable gateway log collection.
+  // Missing gateway configuration must fail closed rather than silently bypassing the gateway.
+  const gatewayId = typeof env.AI_GATEWAY_ID === "string" ? env.AI_GATEWAY_ID.trim() : "";
+  if (!gatewayId || gatewayId.length > 128) {
+    return reply({ error: "The AI service gateway is not configured. Please try again later." }, 503);
+  }
+
   const systemMessage = {
     role: "system",
     content: [
@@ -347,6 +354,9 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
       messages: [systemMessage, ...messages],
       max_completion_tokens: MAX_OUTPUT_TOKENS,
       temperature: 0.35
+    }, {
+      gateway: { id: gatewayId },
+      collectLog: false
     });
 
     const answer = typeof result?.response === "string"
