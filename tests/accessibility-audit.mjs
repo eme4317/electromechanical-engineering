@@ -50,6 +50,43 @@ try {
           }))
         });
       }
+
+      // Also scan the visible Afaan Oromoo state on all eight curriculum levels.
+      if (/^\/level-[1-8]-/.test(path)) {
+        const toggle = page.locator("[data-curriculum-language-toggle]");
+        if (await toggle.count() !== 1) {
+          violations.push({ page: path, language: "om", viewport: width, id: "language-toggle", impact: "critical", description: "Curriculum language toggle is missing or duplicated." });
+        } else {
+          await toggle.click();
+          const languageState = await page.evaluate(() => ({
+            lang: document.documentElement.lang,
+            oromoVisible: !!document.querySelector(".curriculum-om") && !document.querySelector(".curriculum-om").hidden,
+            englishHidden: !!document.querySelector(".curriculum-english") && document.querySelector(".curriculum-english").hidden
+          }));
+          if (languageState.lang !== "om" || !languageState.oromoVisible || !languageState.englishHidden) {
+            violations.push({ page: path, language: "om", viewport: width, id: "language-state", impact: "critical", description: "Afaan Oromoo curriculum state did not expose the Oromo section correctly." });
+          } else {
+            const oromoResult = await page.evaluate(async () => window.axe.run(document, {
+              runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+            }));
+            for (const item of oromoResult.violations) {
+              violations.push({
+                page: path,
+                language: "om",
+                viewport: width,
+                id: item.id,
+                impact: item.impact || "unknown",
+                description: item.help,
+                helpUrl: item.helpUrl,
+                nodes: item.nodes.slice(0, 8).map(node => ({
+                  target: node.target,
+                  summary: node.failureSummary?.slice(0, 500)
+                }))
+              });
+            }
+          }
+        }
+      }
     }
   }
 } finally {
@@ -58,7 +95,7 @@ try {
 
 const grouped = new Map();
 for (const item of violations) {
-  const key = item.page + "|" + item.id;
+  const key = item.page + "|" + (item.language || "en") + "|" + item.id;
   if (!grouped.has(key)) grouped.set(key, { ...item, occurrences: 0, affected: [] });
   const entry = grouped.get(key);
   entry.occurrences += 1;
