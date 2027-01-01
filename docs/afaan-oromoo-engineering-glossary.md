@@ -1,25 +1,25 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.3  
+**Status:** Working glossary, version 1.4  
 **Scope:** Core electrical and mechanical fundamentals  
-**Review status:** Technical-definition and provisional wording revisions applied; Afaan Oromoo terminology remains provisional and requires fluent technical-language review. This is not an approved terminology standard.
+**Review status:** Voltage wording confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional and requires review. This is not an approved terminology standard.
 
 ## Editorial rules
 
 1. Keep internationally recognized engineering symbols, SI units, and standard abbreviations unchanged (for example, V, A, Ω, W, N·m, SI, AC, DC, PLC, and 4–20 mA).
 2. Introduce the English technical term alongside the proposed Afaan Oromoo explanation on first use. Retain the English term where it helps learners use datasheets, manuals, and equipment interfaces.
 3. Do not translate different engineering quantities into the same Oromo word without a qualifier. In particular, distinguish **force**, **torque**, **power**, and **energy**.
-4. Use approved terminology consistently throughout all eight curriculum levels. Until a fluent technical-language reviewer confirms an equivalent, label it provisional rather than silently treating it as standard.
-5. These Afaan Oromoo equivalents are proposals, not certified translations. A fluent Afaan Oromoo technical reviewer and an engineering subject-matter reviewer must review them before adoption.
+4. Use approved terminology consistently throughout all eight curriculum levels. Until an equivalent is confirmed, label it provisional rather than silently treating it as standard.
+5. Afaan Oromoo equivalents are proposals unless explicitly confirmed by the user's language and engineering review. This working glossary is not a certified translation or terminology standard.
 6. Preserve the distinctions in this document even if the final Oromo wording changes.
 
 ## Core glossary
 
-All Afaan Oromoo wording below is provisional unless explicitly confirmed by a qualified reviewer.
+All Afaan Oromoo wording below is provisional unless explicitly confirmed by the user's review.
 
-| English term | Proposed Afaan Oromoo wording | Technical meaning and usage note |
+| English term | Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
-| Voltage (U) | garaagarummaa dandeettii elektirikii (tuqaa lama gidduutti) — provisional | Electric potential difference between two specified points; quantity symbol U in this glossary, unit volt (V). Some EME materials may use V as a voltage quantity symbol; standardize the chosen quantity-symbol convention across lessons. Do not confuse the quantity symbol with the unit symbol V or with current. |
+| Voltage (U) | **Voolteejii (U)** — Garaagarummaa potenshiyaalii elektirikii tuqaa lama gidduu jiru (marsaa elektirikii keessatti); yaa'a chaarjii elektirikii miti. Yuunitiin SI isaa **vooltii (V)** dha. — confirmed by user | Electric potential difference between two specified points in a circuit; voltage is not the flow of electric charge. Quantity symbol U in this glossary; SI unit volt (V). Some EME materials may use V as a voltage quantity symbol; standardize the chosen quantity-symbol convention across lessons. |
 | Electric current (I) | yaa'a elektirikii (current) — provisional | Flow of electric charge; current is the rate of charge flow. Unit ampere (A). |
 | Electrical resistance (R) | mormii elektirikii (resistance) — provisional | Opposition to electric current; unit ohm (Ω). |
 | Electrical power (P) | saffisa jijjiirama anniisaa elektirikii (power) — provisional; keep the English term as a reference | Rate at which energy is transferred or converted. Unit watt (W). In a suitable DC/resistive circuit, P = VI. |
@@ -122,7 +122,7 @@ Use these definitions as the technical basis for explanations and examples:
 
 ## Release decision
 
-**Do not merge this glossary as an approved terminology standard yet.** Keep PR #25 as a draft until the Afaan Oromoo terminology has been reviewed and the technical distinctions have been confirmed.
+**Do not merge this glossary as an approved terminology standard yet.** Keep PR #25 as a draft until the remaining Afaan Oromoo terminology has been reviewed and the technical distinctions have been confirmed.
 
 This document revision does not authorize production curriculum changes. No production curriculum pages, authentication settings, AI Tutor settings, secrets, billing settings, or inference controls are changed by this glossary update.
 
@@ -132,3 +132,4 @@ This document revision does not authorize production curriculum changes. No prod
 - **v1.1:** Applied technical-definition corrections for calibration, accuracy, precision, mass, weight, heat, temperature, power, energy, grounding/earthing, DC, and AC; clarified torque units, strain, stress, and power factor; marked uncertain Oromo equivalents for further review. No curriculum pages changed.
 - **v1.2:** Added proposed revisions for voltage, power, calibration, accuracy, precision, mass, weight, heat, temperature, density, friction, separate mechanical/electrical load entries, short circuit, and three grounding concepts. Added symbols and units to required definitions. All Oromo wording remains provisional; no curriculum pages changed.
 - **v1.3:** Clarified voltage quantity symbol U versus volt unit V; standardized torque as τ and temperature as T; refined mass as a measure of inertia; aligned provisional Oromo wording for accuracy, precision, heat, and temperature across sections; clarified calibration reference comparison and uncertainty recording; and limited the cos φ power-factor expression to sinusoidal voltage and current waveforms. No curriculum pages changed.
+- **v1.4:** Replaced the provisional voltage wording with the user's confirmed Afaan Oromoo definition, preserving the distinction between potential difference and charge flow and the quantity-symbol/unit-symbol distinction. No curriculum pages changed.
