@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="images/eme-logo.svg">
 <style>
-:root{--n:#102d45;--b:#176b87;--t:#138a8a;--p:#eaf3f6;--line:#d8e4e9;--ink:#263946}
+:root{--n:#102d45;--b:#176b87;--t:#087b83;--p:#eaf3f6;--line:#d8e4e9;--ink:#263946}
 *{box-sizing:border-box}body{margin:0;background:#f6f9fb;color:var(--ink);font:16px/1.72 Arial,Helvetica,sans-serif}
 .wrap{width:min(1080px,92%);margin:auto}.top{background:var(--n);color:#e8f2f6;padding:8px 0;font-size:.85rem}
 header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -33,14 +33,14 @@ main section{padding:42px 0}.soft{background:#edf4f7}.intro{max-width:850px;marg
 h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.2;color:var(--n);margin:7px 0 12px}h3{color:var(--b);line-height:1.3;margin:0 0 10px}h4{color:var(--n);margin:18px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 5px 18px #102d450a}
 .card p:first-of-type{margin-top:4px}.card ul{padding-left:21px;margin:8px 0}.card li{margin:4px 0}
-.callout{background:#eaf5f4;border-left:4px solid var(--t);padding:13px 15px;border-radius:7px;margin:15px 0}
+.callout{background:#eaf5f4;color:#263946;border-left:4px solid var(--t);padding:13px 15px;border-radius:7px;margin:15px 0}
 .warning{background:#fff6e7;border-left:4px solid #bd8625;padding:14px 16px;border-radius:7px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}table{border-collapse:collapse;width:100%;min-width:600px}
 th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--n);color:#fff}tr:nth-child(even) td{background:#f7fafb}
 .eq{background:#f1f6f8;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-family:Consolas,monospace;overflow-wrap:anywhere;color:#173c52}
 .steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;padding:10px 12px 10px 48px;position:relative;border-bottom:1px solid var(--line)}.steps li:before{content:counter(step);position:absolute;left:8px;top:9px;background:var(--p);color:var(--b);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800}
 .footer{background:var(--n);color:#e4eef3;padding:25px 0}.footer a{color:#a8eee7}
-.small{font-size:.92rem;color:#60727d}.pill{display:inline-block;background:var(--p);color:var(--b);padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:800;margin:2px}
+.small{font-size:.92rem;color:#526579}.pill{display:inline-block;background:var(--p);color:var(--b);padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:800;margin:2px}
 [hidden]{display:none!important}
 @media(max-width:700px){.grid{grid-template-columns:1fr}main section{padding:34px 0}.head{padding:10px 0}nav{gap:9px}nav a{font-size:.82rem}}
 </style>
@@ -57,7 +57,7 @@ th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vert
 <section class="hero"><div class="wrap"><div class="eyebrow"><span class="en">Level 01 · Engineering foundations</span><span class="om" hidden>Sadarkaa 01 · Bu'uura injinariingii</span></div>
 <h1><span class="en">Engineering Science &amp; Mathematical Foundations</span><span class="om" hidden>Saayinsii Injinariingii fi Bu'uura Herregaa</span></h1>
 <p><span class="en">Build the mathematical, physical and computational capability required to describe real systems, formulate engineering models, solve equations, interpret measurements and defend technical decisions.</span><span class="om" hidden>Dandeettii herregaa, fiiziksii fi kompiitaraa sirnoota dhugaa ibsuuf, moodeela injinariingii qopheessuuf, walqixxaattoo furuuf, safartuu hiikuuf fi murtii teeknikaa ragaan deeggaruuf barbaachisu ijaari.</span></p>
-<p class="language-note" style="background:#fff8e9;border-left:4px solid #c58b22;padding:10px 13px;border-radius:7px;color:#243746"><strong>Language status:</strong> The introduction and key headings are available in Afaan Oromoo; detailed technical explanations, equations and exercises are currently in English. <span lang="om">Seensa fi mata-dureewwan ijoo Afaan Oromootiin jiru; ibsi teeknikaa bal'aan, walqixxaattoowwan fi shaakalli amma Afaan Ingiliffaan dhiyaatu.</span></p><a href="#curriculum"><span class="en">Explore curriculum ↓</span><span class="om" hidden>Sagantaa barnootaa ilaali ↓</span></a><a href="advanced-electromechanical-roadmap.html"><span class="en">Back to roadmap</span><span class="om" hidden>Gara karaa barnootaatti deebi'i</span></a>
+<p class="language-note" style="background:#fff8e9;border-left:4px solid #c58b22;padding:10px 13px;border-radius:7px;color:#243746"><strong>Language status:</strong> Use the language button to read the full Afaan Oromoo version of this level. International technical terms and equations are retained where they support precision. <span lang="om">Kutaan sagantaa barnootaa Afaan Oromoo qabduu afaanii fayyadamuun argama. Barnoonni bal'aan walqabatan fi shaakalli ogummaa tokko tokko Afaan Ingiliffaan hafuu danda'u; jechoonni teeknikaa fi walqixxaattoowwan sirrummaa deeggaruuf akkuma jiran eegamu.</span></p><a href="#curriculum"><span class="en">Explore curriculum ↓</span><span class="om" hidden>Sagantaa barnootaa ilaali ↓</span></a><a href="advanced-electromechanical-roadmap.html"><span class="en">Back to roadmap</span><span class="om" hidden>Gara karaa barnootaatti deebi'i</span></a>
 </div></section>
 
 <section id="curriculum"><div class="wrap"><div class="intro"><div class="kicker">01 · Core knowledge domains</div><h2><span class="en">Curriculum structure</span><span class="om" hidden>Caasaa sagantaa barnootaa</span></h2><p><span class="en">The subject groups below follow the source roadmap. Depth increases from concept explanation to mathematical formulation, numerical solution, interpretation and engineering application.</span><span class="om" hidden>Gareewwan barnootaa armaan gadii karaa barnootaa bu'uuraa hordofu. Barnoonni yaada ibsuu irraa gara qindoomina herregaa, furmaata lakkoofsaa, hiika bu'aa fi hojii irra oolmaa injinariingii bal'ata.</span></p></div>

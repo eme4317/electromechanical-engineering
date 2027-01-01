@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate JavaScript syntax
         run: |
@@ -42,7 +42,7 @@ jobs:
 
       - name: Install Chromium for browser checks
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
 
       - name: Run responsive browser and interaction checks
@@ -52,6 +52,7 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 2
           node tests/mobile-smoke.mjs
+          node tests/accessibility-audit.mjs
           node tests/ai-tutor-browser.mjs
           node tests/firebase-origin-gate.mjs
           node tests/visual-media-studio.mjs
@@ -331,3 +332,4 @@ jobs:
           print(f"Cloudflare Pages live verification passed: {len(paths)} sitemap URLs returned HTTP 200 and all latest-content markers are present.")
           PY
           BASE_URL=https://electromechanical-engineering.pages.dev node tests/mobile-smoke.mjs
+
