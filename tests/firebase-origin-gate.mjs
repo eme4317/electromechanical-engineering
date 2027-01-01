@@ -73,6 +73,8 @@ try {
     "preview must not initialize the live Firebase app");
   assert.equal(await preview.evaluate(() => Boolean(window.__firebaseAuthInitialized)), false,
     "preview must not initialize Firebase Authentication");
+  assert.equal(previewRequests.some(url => url.includes("www.gstatic.com/firebasejs/")),
+    false, "ordinary preview must make zero Firebase SDK network requests");
   assert.equal(await preview.locator("#authFields").isHidden(), true);
   assert.equal(await preview.locator("#signInButton").isHidden(), true);
   assert.equal(await preview.locator("#signUpButton").isHidden(), true);
@@ -105,12 +107,16 @@ try {
     "preview chat must remain hidden until verified sign-in");
 
   const productionDisabled = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  const productionDisabledRequests = [];
+  productionDisabled.on("request", request => productionDisabledRequests.push(request.url()));
   await stubFirebaseSdk(productionDisabled);
   await routeProductionAssets(productionDisabled, false);
   await productionDisabled.goto(productionOrigin + "/ai-tutor.html", { waitUntil: "domcontentloaded" });
   await productionDisabled.waitForFunction(() => document.querySelector("#authMessage")?.textContent.includes("not activated yet"));
   assert.equal(await productionDisabled.evaluate(() => Boolean(window.__firebaseAppInitialized)), false,
     "production must remain Firebase-disabled until the release switch is explicitly enabled");
+  assert.equal(productionDisabledRequests.some(url => url.includes("www.gstatic.com/firebasejs/")),
+    false, "disabled production must make zero Firebase SDK network requests");
   assert.equal(await productionDisabled.locator("#authFields").isHidden(), true);
   assert.equal(await productionDisabled.locator("#signInButton").isHidden(), true);
   assert.equal(await productionDisabled.locator("#signUpButton").isHidden(), true);
