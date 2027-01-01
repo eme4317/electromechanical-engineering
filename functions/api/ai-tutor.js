@@ -1,53 +1,7 @@
 import { verifyFirebaseIdToken } from "./_firebase-auth.js";
 
 const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
-const SITE_ORIGIN = "https://electromechanic
-
-  // One shared Durable Object per Pages environment enforces a service-wide UTC-day ceiling.
-  // Production and Preview use separate namespaces, so Preview cannot consume Production's quota.
-  try {
-    const dailyLimiter = env.AI_TUTOR_LIMITER.get(env.AI_TUTOR_LIMITER.idFromName("global-daily"));
-    const dailyResponse = await dailyLimiter.fetch("https://ai-tutor-limiter.internal/daily-check", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "daily-check", limit: globalDailyLimit })
-    });
-    if (dailyResponse.status === 429) {
-      const retryAfter = dailyResponse.headers.get("retry-after") || "86400";
-      return new Response(JSON.stringify({ error: "The EME AI Tutor has reached its daily request limit. Please try again after the UTC daily reset." }), {
-        status: 429,
-        headers: {
-          "content-type": "application/json; charset=utf-8",
-          "cache-control": "no-store",
-          "access-control-allow-origin": allowedOrigin,
-          "vary": "Origin",
-          "retry-after": retryAfter,
-          "x-content-type-options": "nosniff"
-        }
-      });
-    }
-    if (!dailyResponse.ok) {
-      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
-    }
-    const dailyResult = await dailyResponse.json();
-    if (dailyResult?.allowed !== true) {
-      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
-    }
-  } catch {
-    return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
-  }
-
-  if (!env.AI || typeof env.AI.run !== "function") {
-    return reply({ error: "The AI service is not connected. Please try again later." }, 503);
-  }
-
-  // Route through the dedicated EME gateway and explicitly disable gateway log collection.
-  // Missing gateway configuration must fail closed rather than silently bypassing the gateway.
-  const gatewayId = typeof env.AI_GATEWAY_ID === "string" ? env.AI_GATEWAY_ID.trim() : "";
-  if (!gatewayId || gatewayId.length > 128) {
-    return reply({ error: "The AI service gateway is not configured. Please try again later." }, 503);
-  }
-al-engineering.pages.dev";
+const SITE_ORIGIN = "https://electromechanical-engineering.pages.dev";
 const MAX_BODY_BYTES = 16_000;
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 3_000;
@@ -348,6 +302,51 @@ export async function onRequestPost({ request, env }, authenticate = verifyFireb
     if (accountLimit?.allowed !== true) return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
   } catch {
     return reply({ error: "Account usage protection is temporarily unavailable." }, 503);
+  }
+
+  if (!env.AI || typeof env.AI.run !== "function") {
+    return reply({ error: "The AI service is not connected. Please try again later." }, 503);
+  }
+
+  // Route through the dedicated EME gateway and explicitly disable gateway log collection.
+  // Missing gateway configuration must fail closed rather than silently bypassing the gateway.
+  const gatewayId = typeof env.AI_GATEWAY_ID === "string" ? env.AI_GATEWAY_ID.trim() : "";
+  if (!gatewayId || gatewayId.length > 128) {
+    return reply({ error: "The AI service gateway is not configured. Please try again later." }, 503);
+  }
+
+  // One shared Durable Object per Pages environment enforces a service-wide UTC-day ceiling.
+  // Production and Preview use separate namespaces, so Preview cannot consume Production's quota.
+  try {
+    const dailyLimiter = env.AI_TUTOR_LIMITER.get(env.AI_TUTOR_LIMITER.idFromName("global-daily"));
+    const dailyResponse = await dailyLimiter.fetch("https://ai-tutor-limiter.internal/daily-check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "daily-check", limit: globalDailyLimit })
+    });
+    if (dailyResponse.status === 429) {
+      const retryAfter = dailyResponse.headers.get("retry-after") || "86400";
+      return new Response(JSON.stringify({ error: "The EME AI Tutor has reached its daily request limit. Please try again after the UTC daily reset." }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "access-control-allow-origin": allowedOrigin,
+          "vary": "Origin",
+          "retry-after": retryAfter,
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+    if (!dailyResponse.ok) {
+      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
+    }
+    const dailyResult = await dailyResponse.json();
+    if (dailyResult?.allowed !== true) {
+      return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
+    }
+  } catch {
+    return reply({ error: "Daily usage protection is temporarily unavailable." }, 503);
   }
 
 
