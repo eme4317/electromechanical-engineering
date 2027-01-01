@@ -1,14 +1,3 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  getAuth,
-  createUserWithEmailAndPassword as firebaseCreateUser,
-  signInWithEmailAndPassword as firebaseSignIn,
-  signOut as firebaseSignOut,
-  onAuthStateChanged as firebaseOnAuthStateChanged,
-  sendEmailVerification as firebaseSendEmailVerification,
-  reload as firebaseReload
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 const firebaseConfig = Object.freeze({
   apiKey: "AIzaSyAWTOa9tWqJ-MzdISqmCpvBU9ovys0v_dI",
   authDomain: "eme-learning-platform.firebaseapp.com",
@@ -29,6 +18,32 @@ const isApprovedPreviewOrigin = FIREBASE_AUTH_PREVIEW_TEST_ENABLED &&
   window.location.origin === APPROVED_PREVIEW_ORIGIN;
 const isProductionOrigin = FIREBASE_AUTH_RELEASE_ENABLED &&
   window.location.origin === "https://electromechanical-engineering.pages.dev";
+
+// Load Firebase only on the explicitly approved isolated preview, or after a separately
+// approved production release flag is enabled. Disabled environments make no Firebase
+// SDK module requests at all.
+let auth = null;
+let firebaseCreateUser = null;
+let firebaseSignIn = null;
+let firebaseSignOut = null;
+let firebaseOnAuthStateChanged = null;
+let firebaseSendEmailVerification = null;
+let firebaseReload = null;
+
+if (isApprovedPreviewOrigin || isProductionOrigin) {
+  const [firebaseAppModule, firebaseAuthModule] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js")
+  ]);
+  const app = firebaseAppModule.initializeApp(firebaseConfig);
+  auth = firebaseAuthModule.getAuth(app);
+  firebaseCreateUser = firebaseAuthModule.createUserWithEmailAndPassword;
+  firebaseSignIn = firebaseAuthModule.signInWithEmailAndPassword;
+  firebaseSignOut = firebaseAuthModule.signOut;
+  firebaseOnAuthStateChanged = firebaseAuthModule.onAuthStateChanged;
+  firebaseSendEmailVerification = firebaseAuthModule.sendEmailVerification;
+  firebaseReload = firebaseAuthModule.reload;
+}
 // Account creation stays disabled on the public preview alias; only an explicitly
 // enabled production release may expose sign-up to learners.
 const allowAccountCreation = isProductionOrigin;
