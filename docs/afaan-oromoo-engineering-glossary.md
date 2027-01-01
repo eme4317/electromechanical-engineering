@@ -2,7 +2,7 @@
 
 **Status:** Working glossary, version 1.9  
 **Scope:** Core electrical and mechanical fundamentals  
-**Review status:** Voltage and the entries explicitly marked “confirmed by user” have been reviewed and confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional. This is not an approved terminology standard.
+**Review status:** All 38 entries are explicitly marked “confirmed by user” and have been reviewed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. This is a reviewed working glossary, not a certified terminology standard.
 
 ## Editorial rules
 
@@ -15,7 +15,7 @@
 
 ## Master glossary — 31 user-reviewed entries
 
-This consolidated master table brings together Voltage and Batches 1–3. All 31 Afaan Oromoo headwords and their technical distinctions in this section were reviewed and confirmed by the user, who is both an electromechanical engineering graduate and a native Afaan Oromoo speaker. Symbols and SI units are retained consistently. The separate provisional table below is not part of these 31 confirmed entries.
+This master table brings together Voltage and Batches 1–3 (31 entries). The following Batch 4 table adds seven reviewed electrical terms, for 38 reviewed entries in total. All headwords and technical distinctions have been reviewed and confirmed by the user. Symbols and SI units are retained consistently.
 
 | English term | Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
@@ -125,8 +125,8 @@ Use these definitions as the technical basis for explanations and examples:
 - [ ] Check spelling, grammar, apostrophes, and natural phrasing for any future proposed entries.
 - [ ] Confirm that learners can understand each explanation without relying entirely on English.
 - [ ] Confirm distinctions among voltage/current, power/energy, force/torque, heat/temperature, mass/weight, and accuracy/precision.
-- [ ] Review still-provisional terms such as signal reference, grounding/earthing, short circuit, and other unreviewed entries before adopting equivalents.
-- [ ] Keep unresolved terms explicitly marked as provisional or pending review.
+- [x] User reviewed the seven additional electrical terms covering signal reference, system grounding, protective earthing, short circuit, open circuit, DC and AC.
+- [ ] Review any new or changed terms before adopting them in future revisions.
 - [ ] Apply only reviewed and approved terminology consistently across Levels 1–8 and linked lesson pages.
 - [ ] Run bilingual, accessibility, and curriculum checks after any curriculum integration.
 
