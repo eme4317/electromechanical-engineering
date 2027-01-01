@@ -409,6 +409,30 @@ test("routes a valid model request through the EME gateway with request logging 
   assert.deepEqual(captured[2], { gateway: { id: "eme-tutor" }, collectLog: false });
 });
 
+test("checks AI binding and gateway configuration before consuming the global daily quota", async () => {
+  for (const missing of ["AI", "AI_GATEWAY_ID"]) {
+    const dailyCalls = [];
+    const limiter = {
+      idFromName: name => name,
+      get: name => ({ fetch: async () => {
+        dailyCalls.push(name);
+        return Response.json({ allowed: true });
+      } })
+    };
+    const env = enabledEnv(async () => ({ response: "should not run" }), limiter);
+    if (missing === "AI") delete env.AI;
+    else delete env.AI_GATEWAY_ID;
+
+    const response = await onRequestPost({
+      request: makeRequest({ messages: [{ role: "user", content: "Explain voltage." }] }),
+      env
+    });
+    assert.equal(response.status, 503);
+    assert.equal(dailyCalls.includes("global-daily"), false,
+      "missing " + missing + " must not consume the global daily quota");
+  }
+});
+
 test("fails closed when the AI Gateway ID is missing", async () => {
   let inferenceCalls = 0;
   const env = enabledEnv(async () => { inferenceCalls++; });
