@@ -1,8 +1,8 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.4  
+**Status:** Working glossary, version 1.6  
 **Scope:** Core electrical and mechanical fundamentals  
-**Review status:** Voltage wording confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional and requires review. This is not an approved terminology standard.
+**Review status:** Voltage and the entries explicitly marked “confirmed by user” have been reviewed and confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional. This is not an approved terminology standard.
 
 ## Editorial rules
 
@@ -15,7 +15,7 @@
 
 ## Core glossary
 
-All Afaan Oromoo wording below is provisional unless explicitly confirmed by the user's review.
+Afaan Oromoo wording marked “confirmed by user” has been reviewed and confirmed. Unmarked or explicitly provisional wording remains under review.
 
 | English term | Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
@@ -25,21 +25,21 @@ All Afaan Oromoo wording below is provisional unless explicitly confirmed by the
 | Electrical power (P) | **Aangoo elektirikii (P)** — confirmed by user | Saffisa daddabarsa yookiin jijjiirama anniisaa elektirikii. Rate at which energy is transferred or converted. SI unit watt (W). In a suitable DC/resistive circuit, P = VI. |
 | Energy (E) | **Anniisaa (E)** — confirmed by user | Quantity that can be transferred or converted. SI unit joule (J) or kilowatt-hour (kWh). |
 | Force (F) | **Humna (F)** — confirmed by user | Push or pull; SI unit newton (N). Reserve *humna* as the headword for force; do not confuse force with torque. |
-| Torque (τ) | **Dhiibbaa naannessuu humnaa (τ)** — confirmed by user | Turning effect (moment) of a force about an axis; SI unit newton-metre (N·m). Do not express torque in joules, even though torque and energy have the same dimensions. Use *τ* consistently for torque; reserve *T* for temperature. |
+| Torque (τ) | **Dhiibbaa naannessuu humnaa (τ)** — confirmed by user; retain the full qualifier to distinguish torque from pressure (*dhiibbaa*) | Turning effect (moment) of a force about an axis; SI unit newton-metre (N·m). Do not express torque in joules, even though torque and energy have the same dimensions. Use *τ* consistently for torque; reserve *T* for temperature. |
 | Work (W) | **Hojii makaanikaa (W)** — confirmed by user | Energy transferred by a force acting through displacement; SI unit joule (J). |
 | Efficiency (η) | **Bu'aa qabeessummaa anniisaa (η)** — confirmed by user | Ratio of useful output to input, commonly expressed as a percentage. Efficiency *η* is dimensionless; it is often displayed as a percentage (%). |
 | Measurement | **Safartuu** — confirmed by user | Process of determining a quantity using a defined method and unit. Use *meeshaa safartuu* for a measuring instrument, to distinguish the instrument from the measurement process. |
 | Accuracy | **Sirrummaa** — confirmed by user | Closeness of a measured result to an accepted reference value. Keep distinct from precision (*wal-fakkaatina safartuu* — provisional). |
-| Precision | wal-fakkaatina irra-deddeebii safaraa (precision) — provisional | Closeness among repeated measurements under specified conditions. It is not the same as accuracy. |
-| Calibration | wal-bira qabiinsa safartuu (calibration) — provisional | Comparing an instrument's indication with a suitable reference value under specified conditions and recording the result and relevant uncertainty. Adjustment, if required, is a separate action; calibration does not necessarily include adjustment. |
-| Frequency (f) | irra deddeebii (frequency) — provisional | Number of cycles per second; unit hertz (Hz). |
-| Speed | saffisa (speed) — provisional | Rate of distance travelled per unit time; specify linear or rotational context. |
-| Velocity | saffisa kallattii qabu (velocity) — provisional | Speed with direction; rate of change of position. |
-| Acceleration | ariitii jijjiirama saffisaa (acceleration) — provisional | Rate of change of velocity; unit m/s². Oromo wording requires confirmation. |
-| Pressure (p) | dhiibbaa (pressure) — provisional | Force per unit area; unit pascal (Pa). |
-| Temperature (T) | tempireechara / sadarkaa ho'aa (temperature) — provisional | Physical quantity describing the thermal state of a system; unit kelvin (K), with degrees Celsius (°C) commonly used. Use T as the quantity symbol. |
-| Heat (Q) | ho'a darbu (heat) — provisional | Energy transferred because of a temperature difference. Heat is energy in transfer, not the same quantity as temperature. |
-| Mass (m) | hanga wantaa (mass) — provisional | Measure of a body's inertia; SI unit kilogram (kg). Do not define mass merely as “quantity of matter,” and do not confuse it with weight. |
+| Precision | **Wal-fakkaatina safartuu** — confirmed by user | Closeness among repeated measurements under specified conditions. It is distinct from accuracy (*sirrummaa*). Precision is qualitative; when a spread such as standard deviation is reported, it has the same unit as the measured quantity. Relative precision may be dimensionless (for example, %). |
+| Calibration | **Madaalliinsa meeshaa safartuu** — confirmed by user | Comparing a measuring instrument's indication with a suitable reference under specified conditions and recording the result. Calibration does not necessarily include adjustment (*sirreeffama dirqama hin dabalatu*); any adjustment is a separate action. |
+| Frequency (f) | **Irra deddeebii (f)** — confirmed by user | Number of cycles per second; SI unit hertz (Hz). Keep *f* italic and Hz upright. |
+| Speed | **Saffisa (v)** — confirmed by user | Distance travelled per unit time (a scalar quantity); SI unit metres per second (m/s). |
+| Velocity | **Saffisa kallattii qabu (v or vector v)** — confirmed by user | Rate of change of position, including direction; SI unit metres per second (m/s). Distinguish vector velocity from scalar speed (*saffisa*). |
+| Acceleration | **Guulii (a)** — confirmed by user | Rate of change of velocity (a vector quantity); this includes a change in speed, direction, or both. SI unit metres per second squared (m/s²). |
+| Pressure (p) | **Dhiibbaa (p)** — confirmed by user | Force per unit area; SI unit pascal (Pa). Keep this headword for pressure; torque retains its full qualifier *dhiibbaa naannessuu humnaa*. |
+| Temperature (T) | **Tempireechara (T)** — confirmed by user | Physical quantity describing the thermal state of a system; use *sadarkaa ho'aa* in the explanation rather than as a second headword. SI base unit kelvin (K); degree Celsius (°C) is also an SI derived unit. Keep K and °C upright. |
+| Heat (Q) | **Ho'a darbu (Q)** — confirmed by user | Energy transferred because of a temperature difference. Heat is energy in transfer, not energy stored in a body; it is distinct from temperature. SI unit joule (J). |
+| Mass (m) | **Hanga wantaa (m)** — confirmed by user | Measure of a body's inertia; SI unit kilogram (kg). Keep distinct from weight (*ulfaatina*, a force measured in newtons (N)). |
 | Weight (F_g) | ulfaatina (weight) — provisional | Gravitational force acting on a mass; unit newton (N). |
 | Density (ρ) | cufamtaa (density) — provisional; compare with alternatives such as “rukkinna” during technical-language review | Mass per unit volume; unit kg/m³. Do not adopt the Oromo equivalent until reviewed. |
 | Displacement | jijjiirama bakka (displacement) — provisional | Change in position, including direction. In machine contexts, specify linear or angular displacement. |
@@ -62,15 +62,15 @@ All Afaan Oromoo wording below is provisional unless explicitly confirmed by the
 
 Use these definitions as the technical basis for explanations and examples:
 
-- **Calibration** (*wal-bira qabiinsa safartuu* — provisional): Compare an instrument's indication with a suitable reference value under specified conditions, and record the result and relevant uncertainty. Adjustment (*sirreessa*), if required, is a separate action.
+- **Calibration** (*Madaalliinsa meeshaa safartuu* — confirmed by user): Compare a measuring instrument's indication with a suitable reference under specified conditions and record the result. Calibration does not necessarily include adjustment (*sirreeffama dirqama hin dabalatu*); adjustment is a separate action.
 - **Accuracy** (*Sirrummaa* — confirmed by user): Closeness of a measurement to an accepted reference value.
-- **Precision** (*wal-fakkaatina safartuu* — provisional): Closeness among repeated measurements under specified conditions.
-- **Mass** (m; kg; *hanga* — provisional): A measure of a body's inertia; its SI unit is the kilogram (kg).
+- **Precision** (*Wal-fakkaatina safartuu* — confirmed by user): Closeness among repeated measurements under specified conditions. Precision is qualitative; a reported spread such as standard deviation has the same unit as the measured quantity, while relative precision may be dimensionless (for example, %).
+- **Mass** (m; kg; *Hanga wantaa* — confirmed by user): A measure of a body's inertia; its SI unit is the kilogram (kg).
 - **Weight** (F_g; N; *ulfaatina* — provisional): Gravitational force acting on a mass, measured in newtons (N).
-- **Heat** (Q; J; *ho'a darbu* — provisional): Energy transferred because of a temperature difference.
-- **Temperature** (T; K or °C; *tempireechara* / *sadarkaa ho'aa* — provisional): A physical quantity describing the thermal state of a system.
+- **Heat** (Q; J; *Ho'a darbu* — confirmed by user): Energy transferred because of a temperature difference; heat is energy in transit, not a stored property of a body.
+- **Temperature** (T; K or °C; *Tempireechara* — confirmed by user): A physical quantity describing the thermal state of a system; *sadarkaa ho'aa* may be used in the explanatory definition.
 - **Electrical power** (P; W; *Aangoo elektirikii* — confirmed by user): *Saffisa daddabarsa yookiin jijjiirama anniisaa elektirikii.* The rate at which electrical energy is transferred or converted.
-- **Energy** (E; J or kWh; *anniisaa* — provisional): The quantity of energy transferred or converted.
+- **Energy** (E; J or kWh; *Anniisaa* — confirmed by user): The quantity of energy transferred or converted.
 - **Direct current (DC)** (*yaa'a kallattii tokkoo* — provisional): Electric current flowing in one direction; its magnitude need not remain constant.
 - **Alternating current (AC)** (*yaa'a jijjiiramaa* — provisional): Electric current that periodically reverses direction.
 - **Signal reference** (*tuqaa wabii mallattoo* — provisional): A common circuit voltage reference, often designated 0 V; it does not necessarily connect to earth.
@@ -93,24 +93,24 @@ Use these definitions as the technical basis for explanations and examples:
 
 ## Standard forms in EME teaching
 
-- **Voltage:** U (quantity symbol in this glossary); unit volt (V)
-- **Current:** I; unit ampere (A)
-- **Resistance:** R; unit ohm (Ω)
-- **Power:** P; unit watt (W)
-- **Energy:** E; unit joule (J) or kilowatt-hour (kWh)
-- **Work:** W (quantity symbol in a mechanics context); unit joule (J)
-- **Force:** F; unit newton (N)
-- **Torque:** τ; unit newton-metre (N·m)
-- **Temperature:** T; unit kelvin (K) or degree Celsius (°C)
-- **Frequency:** f; unit hertz (Hz)
-- **Pressure:** p; unit pascal (Pa)
-- **Efficiency:** η; dimensionless or %
+- **Voltage:** *U* (quantity symbol in this glossary); unit volt (V)
+- **Current:** *I*; unit ampere (A)
+- **Resistance:** *R*; unit ohm (Ω)
+- **Power:** *P*; unit watt (W)
+- **Energy:** *E*; unit joule (J) or kilowatt-hour (kWh)
+- **Work:** *W* (quantity symbol in a mechanics context); unit joule (J)
+- **Force:** *F*; unit newton (N)
+- **Torque:** *τ*; unit newton-metre (N·m)
+- **Temperature:** *T*; SI base unit kelvin (K); degree Celsius (°C) is also an SI derived unit
+- **Frequency:** *f*; unit hertz (Hz)
+- **Pressure:** *p*; unit pascal (Pa)
+- **Efficiency:** *η*; dimensionless or %
 
 **Symbol caution:** The symbol W can mean work as a physical quantity in a mechanics equation, while W is also the SI unit symbol for watt. Make the distinction clear from context and typography. Do not use E and W interchangeably for energy without defining the convention in the lesson. In this glossary, use U for voltage quantity and V only for the volt unit; use τ for torque and T for temperature.
 
 ## Translation and technical-review checklist
 
-- [ ] Review every proposed Afaan Oromoo term with a fluent Afaan Oromoo technical-language reviewer.
+- [ ] User-confirmed Afaan Oromoo terms are treated as reviewed for this working glossary; review any new or still-provisional term before adoption.
 - [ ] Confirm engineering definitions with a qualified engineering reviewer.
 - [ ] Check spelling, grammar, apostrophes, and natural phrasing.
 - [ ] Confirm that learners can understand each explanation without relying entirely on English.
@@ -133,4 +133,5 @@ This document revision does not authorize production curriculum changes. No prod
 - **v1.2:** Added proposed revisions for voltage, power, calibration, accuracy, precision, mass, weight, heat, temperature, density, friction, separate mechanical/electrical load entries, short circuit, and three grounding concepts. Added symbols and units to required definitions. All Oromo wording remains provisional; no curriculum pages changed.
 - **v1.3:** Clarified voltage quantity symbol U versus volt unit V; standardized torque as τ and temperature as T; refined mass as a measure of inertia; aligned provisional Oromo wording for accuracy, precision, heat, and temperature across sections; clarified calibration reference comparison and uncertainty recording; and limited the cos φ power-factor expression to sinusoidal voltage and current waveforms. No curriculum pages changed.
 - **v1.4:** Replaced the provisional voltage wording with the user's confirmed Afaan Oromoo definition, preserving the distinction between potential difference and charge flow and the quantity-symbol/unit-symbol distinction. No curriculum pages changed.
-- **v1.5:** Applied the user's review of ten glossary entries: confirmed current, resistance, energy, force, mechanical work, measurement, and accuracy; revised electrical power to *Aangoo elektirikii*, torque to *Dhiibbaa naannessuu humnaa*, and efficiency to *Bu'aa qabeessummaa anniisaa*. Clarified current as the rate of flow of electric charge, distinguished charge (*Q*) from current (*I*), identified *meeshaa safartuu* as a measuring instrument, and noted that efficiency is dimensionless and often expressed as a percentage. No curriculum pages changed.
+- **v1.5:** Applied the user's review of ten Batch 1 entries: confirmed current, resistance, energy, force, mechanical work, measurement, and accuracy; revised electrical power to *Aangoo elektirikii*, torque to *Dhiibbaa naannessuu humnaa*, and efficiency to *Bu'aa qabeessummaa anniisaa*. Clarified current as the rate of flow of electric charge, distinguished charge (*Q*) from current (*I*), identified *meeshaa safartuu* as a measuring instrument, and noted that efficiency is dimensionless and often expressed as a percentage. No curriculum pages changed.
+- **v1.6:** Applied the user's review of ten Batch 2 entries: confirmed precision, frequency, speed, velocity, pressure, temperature, heat, and mass; refined calibration to *Madaalliinsa meeshaa safartuu* and acceleration to *Guulii*. Clarified precision's reported spread units, distinguished scalar speed from vector velocity and pressure from torque, selected *Tempireechara* as the sole temperature headword, and clarified that calibration does not necessarily include adjustment. No curriculum pages changed.
