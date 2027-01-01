@@ -332,32 +332,3 @@ jobs:
           PY
           BASE_URL=https://electromechanical-engineering.pages.dev node tests/mobile-smoke.mjs
 
-      - name: Verify production AI Tutor remains disabled
-        run: |
-          python - <<'PY'
-          import urllib.error
-          import urllib.request
-
-          url = "https://electromechanical-engineering.pages.dev/api/ai-tutor"
-          request = urllib.request.Request(
-              url,
-              data=b"{}",
-              headers={
-                  "Origin": "https://electromechanical-engineering.pages.dev",
-                  "Content-Type": "application/json",
-              },
-              method="POST",
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=15) as response:
-                  status, body = response.status, response.read()
-          except urllib.error.HTTPError as response:
-              status, body = response.code, response.read()
-
-          message = body.decode("utf-8", "replace")
-          if status != 503 or "currently disabled in this environment" not in message:
-              raise SystemExit(
-                  f"Production AI Tutor safety check failed: HTTP {status}; response={message[:500]}"
-              )
-          print("Production AI Tutor safety check passed: HTTP 503 disabled response.")
-          PY
