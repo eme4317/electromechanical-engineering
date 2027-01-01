@@ -1,7 +1,7 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.9  
-**Scope:** Core electrical and mechanical fundamentals  
+**Status:** Working glossary, version 2.0  
+**Scope:** Comprehensive English–Afaan Oromoo electromechanical engineering terminology across all eight EME curriculum levels  
 **Review status:** All 38 entries are explicitly marked “confirmed by user” and have been reviewed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. This is a reviewed working glossary, not a certified terminology standard.
 
 ## Editorial rules
@@ -13,9 +13,51 @@
 5. Afaan Oromoo equivalents are proposals unless explicitly confirmed by the user's language and engineering review. This working glossary is not a certified translation or terminology standard.
 6. Preserve the distinctions in this document even if the final Oromo wording changes.
 
-## Master glossary — 31 user-reviewed entries
+## Comprehensive coverage framework — all EME curriculum levels
 
-This master table brings together Voltage and Batches 1–3 (31 entries). The following Batch 4 table adds seven reviewed electrical terms, for 38 reviewed entries in total. All headwords and technical distinctions have been reviewed and confirmed by the user. Symbols and SI units are retained consistently.
+This glossary is intended to cover the full electromechanical engineering field, not a fixed-size list or a sequence limited to ten terms. Terms will be organised by the eight EME curriculum levels and by technical domain. The following framework is the coverage plan; a domain is not considered complete merely because its heading appears here.
+
+| EME level / domain | Planned terminology coverage |
+|---|---|
+| 1. Engineering foundations | Mathematics for engineers; units and dimensions; measurement and uncertainty; engineering physics; statics and dynamics; engineering drawing; technical communication; materials fundamentals; safety fundamentals. |
+| 2. Electrical engineering | Electric charge, fields and circuits; DC and AC circuit analysis; network theorems; electrical measurements; transformers; motors and generators; power systems; transmission and distribution; switchgear, protection, wiring and installation; earthing and power quality; batteries and energy storage. |
+| 3. Mechanical engineering | Engineering mechanics; kinematics and dynamics; strength of materials; stress, strain and failure; machine elements; gears, bearings, shafts, couplings and fasteners; mechanisms; fluid mechanics; hydraulics and pneumatics; thermodynamics; heat transfer; refrigeration and HVAC; manufacturing and workshop processes. |
+| 4. Electronics and control | Semiconductor devices; analogue and digital electronics; circuit components; sensors and transducers; signal conditioning; measurement systems; instrumentation; feedback and control theory; controllers; actuators; industrial control circuits. |
+| 5. Automation and robotics | PLCs; relays and contactors; industrial networks and communication; SCADA and HMI; drives and motor control; process automation; robotics; robot kinematics and dynamics; end effectors; machine vision; embedded systems; industrial IoT and system integration. |
+| 6. Design and simulation | Engineering design process; specifications and tolerances; CAD; CAM; CAE; finite element analysis; computational fluid dynamics; modelling; simulation; optimization; design for manufacture and assembly; prototyping; testing and validation. |
+| 7. Maintenance and reliability | Installation and commissioning; inspection; preventive, predictive and corrective maintenance; condition monitoring; vibration analysis; lubrication; alignment and balancing; fault diagnosis; troubleshooting; reliability, availability and maintainability; failure analysis; asset management; occupational and electrical safety; lockout/tagout. |
+| 8. Research and professional practice | Research methods; data analysis and statistics; experimental design; technical reports; standards and codes; engineering ethics; project management; quality assurance; risk assessment; sustainability; energy efficiency; procurement; commissioning documentation; professional practice. |
+| Cross-cutting electromechanical systems | Mechatronics; electro-mechanical energy conversion; motor-drive systems; pumps, compressors and fans; machine tools; industrial production lines; building services; renewable energy; microgrids; electric vehicles; integrated system troubleshooting. |
+
+### Terminology entry standard
+
+Each entry should include, where applicable:
+
+1. English headword and accepted abbreviation.
+2. Afaan Oromoo equivalent, with review status clearly marked.
+3. Concise technical definition in English and Afaan Oromoo.
+4. Quantity symbol, SI unit and unit symbol; distinguish quantities from units.
+5. Governing equation or relationship, with symbol definitions and conditions of use.
+6. Related terms and essential contrasts (for example, current/charge, torque/energy, stress/pressure, grounding/protective earthing).
+7. Relevant equipment, component, process or practical example.
+8. Curriculum level and domain tags.
+9. Source or standard reference where a definition depends on a formal standard.
+10. Review history and approval status.
+
+### Coverage and review rules
+
+- Build the glossary domain by domain, with enough entries to cover each subject; there is no ten-term ceiling.
+- Include foundational, specialist, workshop, installation, operation, maintenance, safety, design and professional vocabulary.
+- Include common synonyms and abbreviations as cross-references, not as duplicate independent concepts.
+- Keep one preferred Afaan Oromoo headword per concept where possible; record useful alternatives and regional/usage notes without obscuring the preferred term.
+- Do not invent an Afaan Oromoo equivalent when the wording is uncertain. Mark it “proposed — needs user review”.
+- Keep the user's 38 confirmed entries unchanged unless the user explicitly revises them.
+- Track domain coverage and unresolved terms; do not label the glossary complete until each domain has been populated, reviewed and checked for consistency.
+
+
+## Master glossary — 38 user-reviewed entries
+
+This master glossary contains 38 entries reviewed and confirmed by the user. Symbols and SI units are retained consistently. It is the first reviewed core set within a larger, comprehensive electromechanical engineering glossary; it is not the complete field vocabulary yet.
 
 | English term | Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
@@ -137,6 +179,8 @@ Use these definitions as the technical basis for explanations and examples:
 This document revision does not authorize production curriculum changes. No production curriculum pages, authentication settings, AI Tutor settings, secrets, billing settings, or inference controls are changed by this glossary update.
 
 ## Change log
+
+- **v2.0:** Expanded the document scope from core fundamentals to a comprehensive electromechanical engineering glossary across all eight EME curriculum levels. Added a domain coverage framework, a consistent terminology-entry standard and rules for comprehensive domain-by-domain development. Preserved the 38 user-confirmed terms. This is a coverage framework, not a claim that all field terminology has already been entered. No curriculum pages changed.
 
 - **v1.9:** Applied the user's Batch 4 review of seven electrical terms: retained *Tuqaa wabii mallattoo*, *Hidhaa eegumsaa lafaa*, *Sarkiyuutii addaan cite*, and *Yaa'a kallattii tokkoo*; refined system grounding to *Sirna elektirikii lafaan hidhuu*, short circuit to *Sarkiyuutii gabaabbate*, and alternating current to *Yaa'a kallattii jijjiiramaa*. Added technical distinctions for signal reference, grounding, protective earthing, short/open circuits, DC and AC. All 38 glossary entries are now user-reviewed; no curriculum pages changed.
 - **v1.8:** Consolidated Voltage and Batches 1–3 into one aligned master glossary of 31 user-reviewed English–Afaan Oromoo entries. Moved seven still-provisional terms into a separate pending-review table, clarified the user's dual engineering and native-language review authority, and updated the release checklist and decision. No curriculum pages changed.
