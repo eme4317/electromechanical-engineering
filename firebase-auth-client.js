@@ -47,8 +47,6 @@ if (isApprovedPreviewOrigin || isProductionOrigin) {
 // Account creation stays disabled on the public preview alias; only an explicitly
 // enabled production release may expose sign-up to learners.
 const allowAccountCreation = isProductionOrigin;
-const app = isApprovedPreviewOrigin || isProductionOrigin ? initializeApp(firebaseConfig) : null;
-const auth = app ? getAuth(app) : null;
 
 function previewAuthError() {
   const error = new Error("Firebase authentication is disabled on development previews.");
