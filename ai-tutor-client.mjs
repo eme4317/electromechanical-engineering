@@ -99,6 +99,7 @@ import {
       $("homeLink").textContent = c.home;
       $("languageButton").textContent = c.language;
       $("status").textContent = auth ? c.status : authDisabledMessage();
+      $("authPanel").hidden = !auth;
       $("welcome").textContent = c.welcome;
       $("questionLabel").textContent = c.label;
       $("question").placeholder = c.placeholder;
@@ -118,6 +119,7 @@ import {
 
     function showAuthenticatedState(user) {
       if (!auth) {
+        $("authPanel").hidden = true;
         currentUser = null;
         verifiedUser = null;
         $("chatPanel").hidden = true;
@@ -131,6 +133,7 @@ import {
         setMessage(authDisabledMessage());
         return;
       }
+      $("authPanel").hidden = false;
       currentUser = user;
       $("authHeading").textContent = user ? copy[lang].authHeadingSignedIn : copy[lang].authHeading;
       if (!user) serverVerifiedUid = null;
