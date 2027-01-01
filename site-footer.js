@@ -13,7 +13,7 @@
   footer.innerHTML=
     '<div class="eme-footer-wrap">'+
       '<div class="eme-footer-brand-block">'+
-        '<a class="eme-footer-brand" href="index.html" aria-label="EME | Electromechanical — homepage">'+
+        '<a class="eme-footer-brand" href="index.html" aria-label="EME | Electromechanical. Learn · Build · Maintain — homepage">'+
           '<img src="images/eme-logo.svg" alt="EME symbol" width="52" height="52" loading="lazy">'+
           '<span><strong>EME | Electromechanical</strong><small>Learn · Build · Maintain</small></span>'+
         '</a>'+
@@ -45,7 +45,7 @@
     var nav=footer.querySelector(".eme-footer-links");
     if(nav)nav.setAttribute("aria-label",language==="om"?"Geessituu miilaa":"Footer navigation");
     var brand=footer.querySelector(".eme-footer-brand");
-    if(brand)brand.setAttribute("aria-label",language==="om"?"EME | Electromechanical — Gara fuula jalqabaa":"EME | Electromechanical — homepage");
+    if(brand)brand.setAttribute("aria-label",language==="om"?"EME | Electromechanical. Learn · Build · Maintain — Gara fuula jalqabaa":"EME | Electromechanical. Learn · Build · Maintain — homepage");
   }
   updateFooterLanguage();
   function syncLanguageButtons(){
