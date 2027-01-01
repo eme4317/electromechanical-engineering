@@ -106,7 +106,7 @@ import {
       $("sendButton").textContent = c.send;
       $("safetyNote").textContent = c.safety;
       $("authHeading").textContent = !authStateReady ? c.authChecking : currentUser ? c.authHeadingSignedIn : c.authHeading;
-      $("authIntro").textContent = auth ? c.authIntro : authDisabledMessage();
+      $("authIntro").textContent = auth ? c.authIntro : "";
       $("authEmail").parentElement.firstChild.textContent = c.email;
       $("authPassword").parentElement.firstChild.textContent = c.password;
       $("signInButton").textContent = c.signIn;
@@ -127,7 +127,7 @@ import {
         $("resendButton").hidden = true;
         $("signOutButton").hidden = true;
         $("refreshVerificationButton").hidden = true;
-        $("authIntro").textContent = authDisabledMessage();
+        $("authIntro").textContent = "";
         setMessage(authDisabledMessage());
         return;
       }
