@@ -7,7 +7,10 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const paths = [
   "/", "/learning-system.html", "/learning-library.html",
   "/level-1-engineering-foundations.html", "/level-2-advanced-electrical-engineering.html",
-  "/level-8-research-professional-practice.html", "/electrical-engineering-learning-path.html",
+  "/level-3-advanced-mechanical-engineering.html", "/level-4-electronics-instrumentation-control.html",
+  "/level-5-industrial-automation-robotics-embedded.html", "/level-6-electromechanical-design-simulation.html",
+  "/level-7-maintenance-reliability.html", "/level-8-research-professional-practice.html",
+  "/electrical-engineering-learning-path.html",
   "/electronics-engineering-learning-path.html", "/mechanical-engineering-learning-path.html",
   "/industrial-automation.html", "/maintenance-reliability.html", "/design-simulation.html",
   "/safety-practice.html", "/contact.html",
