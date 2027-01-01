@@ -1,6 +1,6 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.6  
+**Status:** Working glossary, version 1.7  
 **Scope:** Core electrical and mechanical fundamentals  
 **Review status:** Voltage and the entries explicitly marked “confirmed by user” have been reviewed and confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional. This is not an approved terminology standard.
 
@@ -40,16 +40,16 @@ Afaan Oromoo wording marked “confirmed by user” has been reviewed and confir
 | Temperature (T) | **Tempireechara (T)** — confirmed by user | Physical quantity describing the thermal state of a system; use *sadarkaa ho'aa* in the explanation rather than as a second headword. SI base unit kelvin (K); degree Celsius (°C) is also an SI derived unit. Keep K and °C upright. |
 | Heat (Q) | **Ho'a darbu (Q)** — confirmed by user | Energy transferred because of a temperature difference. Heat is energy in transfer, not energy stored in a body; it is distinct from temperature. SI unit joule (J). |
 | Mass (m) | **Hanga wantaa (m)** — confirmed by user | Measure of a body's inertia; SI unit kilogram (kg). Keep distinct from weight (*ulfaatina*, a force measured in newtons (N)). |
-| Weight (F_g) | ulfaatina (weight) — provisional | Gravitational force acting on a mass; unit newton (N). |
-| Density (ρ) | cufamtaa (density) — provisional; compare with alternatives such as “rukkinna” during technical-language review | Mass per unit volume; unit kg/m³. Do not adopt the Oromo equivalent until reviewed. |
-| Displacement | jijjiirama bakka (displacement) — provisional | Change in position, including direction. In machine contexts, specify linear or angular displacement. |
-| Stress | dhiphina keessaa meeshaa (stress) — provisional; review required | Internal force per unit area in a material; unit pascal (Pa). Distinguish normal stress from shear stress. |
-| Strain | dheerina jijjiirame / dheerina jalqabaa (strain) — provisional | For normal strain, change in length divided by original length. It is dimensionless; state sign convention where relevant. |
-| Vibration | raafama (vibration) — provisional | Oscillatory motion about an equilibrium position. |
-| Friction | mormii rigataa (friction) — provisional; confirm natural usage and technical accuracy with a fluent reviewer | Resistive force between surfaces in contact. The previous wording may be awkward or misleading; do not adopt it without fluent technical-language review. |
-| Mechanical load | fe'umsa makaanikaalaa (mechanical load) — provisional | Specify mechanical force or torque demand in context. |
-| Electrical load | fe'umsa elektirikii (electrical load) — provisional | Electrical power or current demand; keep this distinct from mechanical load (force/torque). Do not assume one wording covers both contexts. |
-| Power factor | factorii humna elektirikii (power factor) — provisional | Ratio of real power to apparent power in an AC system. For sinusoidal voltage and current waveforms, power factor is cos φ, where φ is their phase-angle difference. For non-sinusoidal waveforms, true power factor is not generally just cos φ. |
+| Weight (*F*₍g₎) | **Ulfaatina** — confirmed by user | Gravitational force acting on a mass. In Afaan Oromoo: *ulfaatinni humna harkisa lafaa ti*, not *hanga wantaa* (mass). SI unit newton (N). |
+| Density (ρ) | **Rukkina** — confirmed by user | Mass per unit volume; SI unit kilogram per cubic metre (kg/m³). |
+| Displacement (*s* or Δ*r*) | **Jijjiirama bakka** — confirmed by user | Change in position including direction (*jijjiirama bakka kallattii qabu*); a vector quantity. SI unit metre (m). Specify linear or angular displacement in machine contexts. |
+| Stress (σ) | **Dhiphina keessoo wantaa** — confirmed by user | Internal force per unit area in a material; SI unit pascal (Pa). Distinguish internal stress (*dhiphina keessoo*) from external pressure (*dhiibbaa*, *p*), although both use Pa. |
+| Strain (ε) | **Jijjiirama boca wantaa** — confirmed by user | Relative deformation. For normal strain, *jijjiirama dheerinaa ÷ dheerina jalqabaa* (ΔL/L₀); dimensionless, often expressed as m/m or %. Distinguish strain (deformation effect) from stress (internal force intensity). |
+| Vibration | **Raafama** — confirmed by user | Oscillatory motion about an equilibrium position. Units depend on the measured quantity: displacement (m), velocity (m/s), acceleration (m/s²), or frequency (Hz). |
+| Friction (*F*₍f₎) | **Humna rigataa** — confirmed by user | Resistive force between surfaces in contact; SI unit newton (N). Use *humna* for force; keep this distinct from electrical resistance (*mormii elektirikii*, *R*, Ω). |
+| Mechanical load | **Fe'umsa makaanikaa** — confirmed by user | Mechanical force or torque demand on a component or system; express as force (N) or torque (N·m), as appropriate. |
+| Electrical load | **Fe'umsa elektirikii** — confirmed by user | Electrical power or current demand on a circuit or system; units depend on the quantity, such as ampere (A) or watt (W). Keep distinct from mechanical load. |
+| Power factor (PF or cos φ) | **Faaktarii aangoo elektirikii** — confirmed by user | Ratio of real power to apparent power in an AC system; dimensionless. For sinusoidal voltage and current waveforms, power factor is cos φ, where φ is their phase-angle difference. For non-sinusoidal waveforms, true power factor is not generally just cos φ. |
 | Signal reference (ground reference) | tuqaa wabii mallattoo — provisional | Common voltage reference (often designated 0 V) used to measure or compare circuit signals; it does not necessarily connect to earth. |
 | Electrical system grounding | wal-qunnamtii sirna elektirikii lafa waliin — provisional | Intentional connection of a point in an electrical system to earth/ground as required by the system design. The connection point and purpose vary; do not assume every system uses a neutral-to-earth bond. |
 | Protective earthing (PE) | hidhaa eegumsaa lafaa — provisional | Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate and reduce electric-shock risk. Actual disconnection behavior depends on the protection arrangement. |
@@ -66,7 +66,7 @@ Use these definitions as the technical basis for explanations and examples:
 - **Accuracy** (*Sirrummaa* — confirmed by user): Closeness of a measurement to an accepted reference value.
 - **Precision** (*Wal-fakkaatina safartuu* — confirmed by user): Closeness among repeated measurements under specified conditions. Precision is qualitative; a reported spread such as standard deviation has the same unit as the measured quantity, while relative precision may be dimensionless (for example, %).
 - **Mass** (m; kg; *Hanga wantaa* — confirmed by user): A measure of a body's inertia; its SI unit is the kilogram (kg).
-- **Weight** (F_g; N; *ulfaatina* — provisional): Gravitational force acting on a mass, measured in newtons (N).
+- **Weight** (*F*₍g₎; N; *Ulfaatina* — confirmed by user): Gravitational force acting on a mass (*ulfaatinni humna harkisa lafaa ti*), measured in newtons (N); it is not mass (*hanga wantaa*, kg).
 - **Heat** (Q; J; *Ho'a darbu* — confirmed by user): Energy transferred because of a temperature difference; heat is energy in transit, not a stored property of a body.
 - **Temperature** (T; K or °C; *Tempireechara* — confirmed by user): A physical quantity describing the thermal state of a system; *sadarkaa ho'aa* may be used in the explanatory definition.
 - **Electrical power** (P; W; *Aangoo elektirikii* — confirmed by user): *Saffisa daddabarsa yookiin jijjiirama anniisaa elektirikii.* The rate at which electrical energy is transferred or converted.
@@ -115,7 +115,7 @@ Use these definitions as the technical basis for explanations and examples:
 - [ ] Check spelling, grammar, apostrophes, and natural phrasing.
 - [ ] Confirm that learners can understand each explanation without relying entirely on English.
 - [ ] Confirm distinctions among voltage/current, power/energy, force/torque, heat/temperature, mass/weight, and accuracy/precision.
-- [ ] Review density, friction, load, torque, calibration, short circuit, and grounding/earthing terminology before adopting equivalents.
+- [ ] Review still-provisional terms such as signal reference, grounding/earthing, short circuit, and other unreviewed entries before adopting equivalents.
 - [ ] Keep unresolved terms explicitly marked as provisional or pending review.
 - [ ] Apply only reviewed and approved terminology consistently across Levels 1–8 and linked lesson pages.
 - [ ] Run bilingual, accessibility, and curriculum checks after any curriculum integration.
@@ -135,3 +135,4 @@ This document revision does not authorize production curriculum changes. No prod
 - **v1.4:** Replaced the provisional voltage wording with the user's confirmed Afaan Oromoo definition, preserving the distinction between potential difference and charge flow and the quantity-symbol/unit-symbol distinction. No curriculum pages changed.
 - **v1.5:** Applied the user's review of ten Batch 1 entries: confirmed current, resistance, energy, force, mechanical work, measurement, and accuracy; revised electrical power to *Aangoo elektirikii*, torque to *Dhiibbaa naannessuu humnaa*, and efficiency to *Bu'aa qabeessummaa anniisaa*. Clarified current as the rate of flow of electric charge, distinguished charge (*Q*) from current (*I*), identified *meeshaa safartuu* as a measuring instrument, and noted that efficiency is dimensionless and often expressed as a percentage. No curriculum pages changed.
 - **v1.6:** Applied the user's review of ten Batch 2 entries: confirmed precision, frequency, speed, velocity, pressure, temperature, heat, and mass; refined calibration to *Madaalliinsa meeshaa safartuu* and acceleration to *Guulii*. Clarified precision's reported spread units, distinguished scalar speed from vector velocity and pressure from torque, selected *Tempireechara* as the sole temperature headword, and clarified that calibration does not necessarily include adjustment. No curriculum pages changed.
+- **v1.7:** Applied the user's review of ten Batch 3 entries: confirmed weight, density, displacement, stress, strain, vibration, friction, mechanical load, electrical load, and power factor. Refined density to *Rukkina*, stress to *Dhiphina keessoo wantaa*, strain to *Jijjiirama boca wantaa*, friction to *Humna rigataa*, mechanical load to *Fe'umsa makaanikaa*, and power factor to *Faaktarii aangoo elektirikii*. Clarified mass/weight, stress/pressure/strain, mechanical/electrical load, and the distinction between friction force and electrical resistance. No curriculum pages changed.
