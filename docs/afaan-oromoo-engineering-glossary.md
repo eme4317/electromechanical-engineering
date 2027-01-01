@@ -1,6 +1,6 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.7  
+**Status:** Working glossary, version 1.8  
 **Scope:** Core electrical and mechanical fundamentals  
 **Review status:** Voltage and the entries explicitly marked “confirmed by user” have been reviewed and confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional. This is not an approved terminology standard.
 
@@ -13,9 +13,9 @@
 5. Afaan Oromoo equivalents are proposals unless explicitly confirmed by the user's language and engineering review. This working glossary is not a certified translation or terminology standard.
 6. Preserve the distinctions in this document even if the final Oromo wording changes.
 
-## Core glossary
+## Master glossary — 31 user-reviewed entries
 
-Afaan Oromoo wording marked “confirmed by user” has been reviewed and confirmed. Unmarked or explicitly provisional wording remains under review.
+This consolidated master table brings together Voltage and Batches 1–3. All 31 Afaan Oromoo headwords and their technical distinctions in this section were reviewed and confirmed by the user, who is both an electromechanical engineering graduate and a native Afaan Oromoo speaker. Symbols and SI units are retained consistently. The separate provisional table below is not part of these 31 confirmed entries.
 
 | English term | Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
@@ -50,6 +50,13 @@ Afaan Oromoo wording marked “confirmed by user” has been reviewed and confir
 | Mechanical load | **Fe'umsa makaanikaa** — confirmed by user | Mechanical force or torque demand on a component or system; express as force (N) or torque (N·m), as appropriate. |
 | Electrical load | **Fe'umsa elektirikii** — confirmed by user | Electrical power or current demand on a circuit or system; units depend on the quantity, such as ampere (A) or watt (W). Keep distinct from mechanical load. |
 | Power factor (PF or cos φ) | **Faaktarii aangoo elektirikii** — confirmed by user | Ratio of real power to apparent power in an AC system; dimensionless. For sinusoidal voltage and current waveforms, power factor is cos φ, where φ is their phase-angle difference. For non-sinusoidal waveforms, true power factor is not generally just cos φ. |
+
+
+
+## Proposed terminology — pending user review
+
+The following seven entries remain provisional and are excluded from the 31-entry reviewed master glossary. They must not be presented as approved Afaan Oromoo equivalents until reviewed.
+
 | Signal reference (ground reference) | tuqaa wabii mallattoo — provisional | Common voltage reference (often designated 0 V) used to measure or compare circuit signals; it does not necessarily connect to earth. |
 | Electrical system grounding | wal-qunnamtii sirna elektirikii lafa waliin — provisional | Intentional connection of a point in an electrical system to earth/ground as required by the system design. The connection point and purpose vary; do not assume every system uses a neutral-to-earth bond. |
 | Protective earthing (PE) | hidhaa eegumsaa lafaa — provisional | Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate and reduce electric-shock risk. Actual disconnection behavior depends on the protection arrangement. |
@@ -57,7 +64,6 @@ Afaan Oromoo wording marked “confirmed by user” has been reviewed and confir
 | Open circuit | sarkiyuutii addaan cite (open circuit) — provisional | An incomplete electrical path in which the intended current path is interrupted. |
 | Direct current (DC) | yaa'a kallattii tokkoo — provisional | Electric current flowing in one direction. Its magnitude does not have to remain constant. |
 | Alternating current (AC) | yaa'a jijjiiramaa — provisional | Electric current that periodically reverses direction. It is not necessarily sinusoidal. |
-
 ## Required engineering definitions
 
 Use these definitions as the technical basis for explanations and examples:
@@ -111,8 +117,8 @@ Use these definitions as the technical basis for explanations and examples:
 ## Translation and technical-review checklist
 
 - [ ] User-confirmed Afaan Oromoo terms are treated as reviewed for this working glossary; review any new or still-provisional term before adoption.
-- [ ] Confirm engineering definitions with a qualified engineering reviewer.
-- [ ] Check spelling, grammar, apostrophes, and natural phrasing.
+- [x] User reviewed the 31 master entries for both engineering meaning and natural Afaan Oromoo wording; retain that approval only for entries explicitly marked confirmed. Review new or provisional entries separately.
+- [ ] Check spelling, grammar, apostrophes, and natural phrasing for the seven still-provisional entries.
 - [ ] Confirm that learners can understand each explanation without relying entirely on English.
 - [ ] Confirm distinctions among voltage/current, power/energy, force/torque, heat/temperature, mass/weight, and accuracy/precision.
 - [ ] Review still-provisional terms such as signal reference, grounding/earthing, short circuit, and other unreviewed entries before adopting equivalents.
@@ -122,11 +128,13 @@ Use these definitions as the technical basis for explanations and examples:
 
 ## Release decision
 
-**Do not merge this glossary as an approved terminology standard yet.** Keep PR #25 as a draft until the remaining Afaan Oromoo terminology has been reviewed and the technical distinctions have been confirmed.
+**The 31-entry master glossary has been reviewed by the user for both engineering accuracy and Afaan Oromoo wording.** The seven entries in “Proposed terminology — pending user review” remain provisional. Keep PR #25 as a draft until the user has reviewed those remaining entries and decides whether the glossary is ready to merge. This working document is not a certified terminology standard.
 
 This document revision does not authorize production curriculum changes. No production curriculum pages, authentication settings, AI Tutor settings, secrets, billing settings, or inference controls are changed by this glossary update.
 
 ## Change log
+
+- **v1.8:** Consolidated Voltage and Batches 1–3 into one aligned master glossary of 31 user-reviewed English–Afaan Oromoo entries. Moved seven still-provisional terms into a separate pending-review table, clarified the user's dual engineering and native-language review authority, and updated the release checklist and decision. No curriculum pages changed.
 
 - **v1.0:** Initial proposed core glossary for electrical and mechanical fundamentals.
 - **v1.1:** Applied technical-definition corrections for calibration, accuracy, precision, mass, weight, heat, temperature, power, energy, grounding/earthing, DC, and AC; clarified torque units, strain, stress, and power factor; marked uncertain Oromo equivalents for further review. No curriculum pages changed.
