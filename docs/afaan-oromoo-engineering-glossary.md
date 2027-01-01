@@ -1,8 +1,8 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.1  
+**Status:** Working glossary, version 1.2  
 **Scope:** Core electrical and mechanical fundamentals  
-**Review status:** Technical-definition revisions applied; Afaan Oromoo terminology remains provisional and requires fluent technical-language review. This is not an approved terminology standard.
+**Review status:** Technical-definition and provisional wording revisions applied; Afaan Oromoo terminology remains provisional and requires fluent technical-language review. This is not an approved terminology standard.
 
 ## Editorial rules
 
@@ -19,10 +19,10 @@ All Afaan Oromoo wording below is provisional unless explicitly confirmed by a q
 
 | English term | Proposed Afaan Oromoo wording | Technical meaning and usage note |
 |---|---|---|
-| Voltage | garaagarummaa dandeettii elektirikii (voltage) — provisional | Electric potential difference between two specified points; unit volt (V). Do not use as a synonym for current. |
+| Voltage (V) | garaagarummaa dandeettii elektirikii (tuqaa lama gidduutti) — provisional | Electric potential difference between two specified points; unit volt (V). Do not use as a synonym for current. |
 | Electric current | yaa'a elektirikii (current) — provisional | Flow of electric charge; current is the rate of charge flow. Unit ampere (A). |
 | Electrical resistance | mormii elektirikii (resistance) — provisional | Opposition to electric current; unit ohm (Ω). |
-| Electrical power | power (P); proposed explanation requires simplification | Rate at which energy is transferred or converted. Unit watt (W). In a suitable DC/resistive circuit, P = VI. |
+| Electrical power (P) | saffisa jijjiirama anniisaa elektirikii (power) — provisional; keep the English term as a reference | Rate at which energy is transferred or converted. Unit watt (W). In a suitable DC/resistive circuit, P = VI. |
 | Energy | anniisaa (energy) — provisional | Quantity that can be transferred or converted. Unit joule (J) or kilowatt-hour (kWh). |
 | Force | humna (force) — provisional | Push or pull; unit newton (N). Do not confuse with torque. |
 | Torque | humna naannessuu (torque) — provisional | Turning effect (moment) of a force about an axis; unit newton-metre (N·m). Do not express torque in joules, even though torque and energy have the same dimensions. Oromo wording needs technical-language confirmation. |
@@ -31,7 +31,7 @@ All Afaan Oromoo wording below is provisional unless explicitly confirmed by a q
 | Measurement | safartuu (measurement) — provisional | Process of determining a quantity using a defined method and unit; context determines whether the word refers to the process or result. |
 | Accuracy | sirrii ta'uu safartuu (accuracy) — provisional | Closeness of a measured result to an accepted reference value. |
 | Precision | walitti dhihaannaa safartuuwwan irra deddeebi'anii (precision) — provisional | Closeness among repeated measurements under specified conditions. It is not the same as accuracy. |
-| Calibration | madaallii meeshaa safartuu (calibration) — proposed wording; review required | Comparing an instrument's indication with a suitable reference and recording the results. Adjustment, if required, is a separate action; calibration does not necessarily include adjustment. |
+| Calibration | wal-bira qabiinsa safartuu (calibration) — provisional | Comparing an instrument's indication with a suitable reference and recording the results. Adjustment, if required, is a separate action; calibration does not necessarily include adjustment. |
 | Frequency | irra deddeebii (frequency) — provisional | Number of cycles per second; unit hertz (Hz). |
 | Speed | saffisa (speed) — provisional | Rate of distance travelled per unit time; specify linear or rotational context. |
 | Velocity | saffisa kallattii qabu (velocity) — provisional | Speed with direction; rate of change of position. |
@@ -41,38 +41,41 @@ All Afaan Oromoo wording below is provisional unless explicitly confirmed by a q
 | Heat | anniisaa ho'aa (heat) — provisional | Energy transferred because of a temperature difference. Heat is energy in transfer, not the same quantity as temperature. |
 | Mass | hanga wantaa (mass) — provisional | Physical quantity measured in kilograms (kg). Do not confuse with weight. |
 | Weight | ulfaatina (weight) — provisional | Gravitational force acting on a mass; unit newton (N). |
-| Density | cufamtaa (density) — provisional; natural usage unconfirmed | Mass per unit volume; unit kg/m³. Do not adopt the Oromo equivalent until reviewed. |
+| Density (ρ) | cufamtaa (density) — provisional; compare with alternatives such as “rukkinna” during technical-language review | Mass per unit volume; unit kg/m³. Do not adopt the Oromo equivalent until reviewed. |
 | Displacement | jijjiirama bakka (displacement) — provisional | Change in position, including direction. In machine contexts, specify linear or angular displacement. |
 | Stress | dhiphina keessaa meeshaa (stress) — provisional; review required | Internal force per unit area in a material; unit pascal (Pa). Distinguish normal stress from shear stress. |
 | Strain | dheerina jijjiirame / dheerina jalqabaa (strain) — provisional | For normal strain, change in length divided by original length. It is dimensionless; state sign convention where relevant. |
 | Vibration | raafama (vibration) — provisional | Oscillatory motion about an equilibrium position. |
-| Friction | English term friction with an explanatory Afaan Oromoo description pending review | Resistive force between surfaces in contact. The previous wording may be awkward or misleading; do not adopt it without fluent technical-language review. |
-| Load | fe'umsaa (load) — provisional; spelling and usage unconfirmed | Specify whether the context is mechanical load (force/torque) or electrical load (power/current demand). Do not assume one wording covers both contexts. |
+| Friction | mormii rigataa (friction) — provisional; confirm natural usage and technical accuracy with a fluent reviewer | Resistive force between surfaces in contact. The previous wording may be awkward or misleading; do not adopt it without fluent technical-language review. |
+| Mechanical load | fe'umsa makaanikaalaa (mechanical load) — provisional | Specify mechanical force or torque demand in context. |
+| Electrical load | fe'umsa elektirikii (electrical load) — provisional | Specify electrical power or current demand in context. | Specify whether the context is mechanical load (force/torque) or electrical load (power/current demand). Do not assume one wording covers both contexts. |
 | Power factor | factorii humna elektirikii (power factor) — provisional | Ratio of real power to apparent power in an AC system. For sinusoidal conditions, power factor is cos φ; for non-sinusoidal conditions, true power factor is not generally just cos φ. |
-| Signal reference (ground reference) | Afaan Oromoo equivalent pending review | Reference point used for signal voltages in a circuit. It is not automatically a protective-earth connection. |
-| Electrical system grounding | Afaan Oromoo equivalent pending review | Connection of an electrical system or circuit point to ground according to the system design and applicable rules. Explain the purpose in context. |
-| Protective earthing (PE) | Afaan Oromoo equivalent pending review | Protective connection of exposed conductive parts to the protective earthing system to reduce electric-shock risk under fault conditions. Do not translate all grounding/earthing contexts simply as “lafa”. |
-| Short circuit | English term short circuit with an explanatory Afaan Oromoo description pending review | Unintended low-impedance connection between points at different potentials, potentially causing excessive current. The previous proposed wording needs review. |
+| Signal reference (ground reference) | tuqaa wabii mallattoo — provisional | Common voltage reference (often designated 0 V) used to measure or compare circuit signals; it does not necessarily connect to earth. |
+| Electrical system grounding | wal-qunnamtii sirna elektirikii lafa waliin — provisional | Intentional connection of a point in an electrical system to earth/ground as required by the system design. The connection point and purpose vary; do not assume every system uses a neutral-to-earth bond. |
+| Protective earthing (PE) | hidhaa eegumsaa lafaa — provisional | Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate and reduce electric-shock risk. Actual disconnection behavior depends on the protection arrangement. |
+| Short circuit | wal-qunnamtii gabaabaa sarkiyuutii — provisional | Unintended low-impedance connection between points at different potentials, potentially causing excessive current. Confirm natural Oromo phrasing with a fluent reviewer. |
 | Open circuit | sarkiyuutii addaan cite (open circuit) — provisional | An incomplete electrical path in which the intended current path is interrupted. |
-| Direct current (DC) | yaa'a kallattii tokkoo (DC) — provisional | Electric current flowing in one direction. Its magnitude does not have to remain constant. |
-| Alternating current (AC) | yaa'a kallattii jijjiirataa (AC) — provisional | Electric current that periodically reverses direction. It is not necessarily sinusoidal. |
+| Direct current (DC) | yaa'a kallattii tokkoo — provisional | Electric current flowing in one direction. Its magnitude does not have to remain constant. |
+| Alternating current (AC) | yaa'a jijjiiramaa — provisional | Electric current that periodically reverses direction. It is not necessarily sinusoidal. |
 
 ## Required engineering definitions
 
 Use these definitions as the technical basis for explanations and examples:
 
-- **Calibration:** Compare an instrument's indication with a suitable reference and record the results. Adjustment, if required, is a separate action.
-- **Accuracy:** Closeness of a measurement to an accepted reference value.
-- **Precision:** Closeness among repeated measurements under specified conditions.
-- **Mass:** A physical quantity measured in kilograms (kg).
-- **Weight:** Gravitational force acting on a mass, measured in newtons (N).
-- **Heat:** Energy transferred because of a temperature difference.
-- **Temperature:** A physical quantity describing the thermal state of a system.
-- **Power:** The rate at which energy is transferred or converted. Unit: watt (W).
-- **Energy:** The quantity of energy transferred or converted. Unit: joule (J) or kilowatt-hour (kWh).
-- **Grounding and earthing:** Explain signal reference, electrical system grounding, and protective earthing separately.
-- **Direct current (DC):** Electric current flowing in one direction; its magnitude need not remain constant.
-- **Alternating current (AC):** Electric current that periodically reverses direction.
+- **Calibration** (*wal-bira qabiinsa safartuu* — provisional): Compare an instrument's indication with a suitable reference and record the results. Adjustment (*sirreessa*), if required, is a separate action.
+- **Accuracy** (*sirrummaa* — provisional): Closeness of a measurement to an accepted reference value.
+- **Precision** (*wal-fakkaatina irra-deddeebii safaraa* — provisional): Closeness among repeated measurements under specified conditions.
+- **Mass** (m; kg; *hanga* — provisional): A physical quantity of matter measured in kilograms (kg).
+- **Weight** (W or F_g; N; *ulfaatina* — provisional): Gravitational force acting on a mass, measured in newtons (N). Its symbol is context-dependent; use F_g where W could be confused with the watt unit.
+- **Heat** (Q; J; *ho'a darbu* — provisional): Energy transferred because of a temperature difference.
+- **Temperature** (T; K or °C; *tempireechara* / *sadarkaa ho'aa* — provisional): A physical quantity describing the thermal state of a system.
+- **Power** (P; W; *saffisa jijjiirama anniisaa* — provisional): The rate at which energy is transferred or converted.
+- **Energy** (E; J or kWh; *anniisaa* — provisional): The quantity of energy transferred or converted.
+- **Direct current (DC)** (*yaa'a kallattii tokkoo* — provisional): Electric current flowing in one direction; its magnitude need not remain constant.
+- **Alternating current (AC)** (*yaa'a jijjiiramaa* — provisional): Electric current that periodically reverses direction.
+- **Signal reference** (*tuqaa wabii mallattoo* — provisional): A common circuit voltage reference, often designated 0 V; it does not necessarily connect to earth.
+- **Electrical system grounding** (*wal-qunnamtii sirna elektirikii lafa waliin* — provisional): An intentional connection to earth/ground defined by the electrical system design. The connection point and purpose vary; it is not always a neutral-to-earth connection.
+- **Protective earthing (PE)** (*hidhaa eegumsaa lafaa* — provisional): Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate. The exact fault-clearing behavior depends on the protection arrangement.
 
 ## Essential distinctions to preserve
 
@@ -125,3 +128,4 @@ This document revision does not authorize production curriculum changes. No prod
 
 - **v1.0:** Initial proposed core glossary for electrical and mechanical fundamentals.
 - **v1.1:** Applied technical-definition corrections for calibration, accuracy, precision, mass, weight, heat, temperature, power, energy, grounding/earthing, DC, and AC; clarified torque units, strain, stress, and power factor; marked uncertain Oromo equivalents for further review. No curriculum pages changed.
+- **v1.2:** Added proposed revisions for voltage, power, calibration, accuracy, precision, mass, weight, heat, temperature, density, friction, separate mechanical/electrical load entries, short circuit, and three grounding concepts. Added symbols and units to required definitions. All Oromo wording remains provisional; no curriculum pages changed.
