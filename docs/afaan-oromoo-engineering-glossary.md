@@ -1,6 +1,6 @@
 # EME Engineering Glossary — English and Afaan Oromoo
 
-**Status:** Working glossary, version 1.8  
+**Status:** Working glossary, version 1.9  
 **Scope:** Core electrical and mechanical fundamentals  
 **Review status:** Voltage and the entries explicitly marked “confirmed by user” have been reviewed and confirmed by the user, an electromechanical engineering graduate and native Afaan Oromoo speaker. Other proposed Afaan Oromoo terminology remains provisional. This is not an approved terminology standard.
 
@@ -53,17 +53,19 @@ This consolidated master table brings together Voltage and Batches 1–3. All 31
 
 
 
-## Proposed terminology — pending user review
+## Additional electrical terminology — reviewed in Batch 4
 
-The following seven entries remain provisional and are excluded from the 31-entry reviewed master glossary. They must not be presented as approved Afaan Oromoo equivalents until reviewed.
+The following seven entries have now been reviewed and confirmed by the user for both engineering meaning and Afaan Oromoo wording.
 
-| Signal reference (ground reference) | tuqaa wabii mallattoo — provisional | Common voltage reference (often designated 0 V) used to measure or compare circuit signals; it does not necessarily connect to earth. |
-| Electrical system grounding | wal-qunnamtii sirna elektirikii lafa waliin — provisional | Intentional connection of a point in an electrical system to earth/ground as required by the system design. The connection point and purpose vary; do not assume every system uses a neutral-to-earth bond. |
-| Protective earthing (PE) | hidhaa eegumsaa lafaa — provisional | Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate and reduce electric-shock risk. Actual disconnection behavior depends on the protection arrangement. |
-| Short circuit | wal-qunnamtii gabaabaa sarkiyuutii — provisional | Unintended low-impedance connection between points at different potentials, potentially causing excessive current. Confirm natural Oromo phrasing with a fluent reviewer. |
-| Open circuit | sarkiyuutii addaan cite (open circuit) — provisional | An incomplete electrical path in which the intended current path is interrupted. |
-| Direct current (DC) | yaa'a kallattii tokkoo — provisional | Electric current flowing in one direction. Its magnitude does not have to remain constant. |
-| Alternating current (AC) | yaa'a jijjiiramaa — provisional | Electric current that periodically reverses direction. It is not necessarily sinusoidal. |
+| English term | Afaan Oromoo wording | Technical meaning and usage note |
+|---|---|---|
+| Signal reference (ground reference) | **Tuqaa wabii mallattoo** — confirmed by user | Common voltage reference, often designated 0 V, used to measure or compare circuit signals. It does not necessarily connect to earth; *tuqaa wabii* means a reference point. |
+| Electrical system grounding | **Sirna elektirikii lafaan hidhuu** — confirmed by user | Intentional connection of a point in an electrical system to earth/ground according to the system design. The connection point and purpose vary; do not assume every system uses a neutral-to-earth bond. The wording uses *hidhuu* to express the grounding action and avoids the possible ambiguity of *wal-qunnamtii*. |
+| Protective earthing (PE) | **Hidhaa eegumsaa lafaa** — confirmed by user | Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate and reduce electric-shock risk. Actual disconnection behavior depends on the protection arrangement. Distinguish this protective connection from signal reference and functional system grounding. |
+| Short circuit | **Sarkiyuutii gabaabbate** — confirmed by user; alternative: *danqaa malee wal-tuquu sarkiyuutii* | Unintended low-impedance connection between points at different potentials, potentially causing excessive current. The chosen headword avoids the possible reading of a merely brief contact. |
+| Open circuit | **Sarkiyuutii addaan cite** — confirmed by user | An incomplete or interrupted electrical path in which the intended current cannot flow. This pairs clearly with *sarkiyuutii gabaabbate* for short circuit. |
+| Direct current (DC) | **Yaa'a kallattii tokkoo** — confirmed by user | Electric current flowing in one direction; its magnitude does not have to remain constant. For explicit first-use wording in a textbook, *yaa'a elektirikii kallattii tokkoo* may be used. |
+| Alternating current (AC) | **Yaa'a kallattii jijjiiramaa** — confirmed by user | Electric current that periodically reverses direction. This more precise textbook form distinguishes AC from current that merely varies in magnitude without reversing direction; AC is not necessarily sinusoidal. |
 ## Required engineering definitions
 
 Use these definitions as the technical basis for explanations and examples:
@@ -77,11 +79,13 @@ Use these definitions as the technical basis for explanations and examples:
 - **Temperature** (T; K or °C; *Tempireechara* — confirmed by user): A physical quantity describing the thermal state of a system; *sadarkaa ho'aa* may be used in the explanatory definition.
 - **Electrical power** (P; W; *Aangoo elektirikii* — confirmed by user): *Saffisa daddabarsa yookiin jijjiirama anniisaa elektirikii.* The rate at which electrical energy is transferred or converted.
 - **Energy** (E; J or kWh; *Anniisaa* — confirmed by user): The quantity of energy transferred or converted.
-- **Direct current (DC)** (*yaa'a kallattii tokkoo* — provisional): Electric current flowing in one direction; its magnitude need not remain constant.
-- **Alternating current (AC)** (*yaa'a jijjiiramaa* — provisional): Electric current that periodically reverses direction.
-- **Signal reference** (*tuqaa wabii mallattoo* — provisional): A common circuit voltage reference, often designated 0 V; it does not necessarily connect to earth.
-- **Electrical system grounding** (*wal-qunnamtii sirna elektirikii lafa waliin* — provisional): An intentional connection to earth/ground defined by the electrical system design. The connection point and purpose vary; it is not always a neutral-to-earth connection.
-- **Protective earthing (PE)** (*hidhaa eegumsaa lafaa* — provisional): Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate. The exact fault-clearing behavior depends on the protection arrangement.
+- **Direct current (DC)** (*Yaa'a kallattii tokkoo* — confirmed by user): Electric current flowing in one direction; its magnitude need not remain constant. For explicit first-use wording, *yaa'a elektirikii kallattii tokkoo* may be used.
+- **Alternating current (AC)** (*Yaa'a kallattii jijjiiramaa* — confirmed by user): Electric current that periodically reverses direction; it is not necessarily sinusoidal.
+- **Signal reference** (*Tuqaa wabii mallattoo* — confirmed by user): A common circuit voltage reference, often designated 0 V; it does not necessarily connect to earth.
+- **Electrical system grounding** (*Sirna elektirikii lafaan hidhuu* — confirmed by user): An intentional connection to earth/ground defined by the electrical system design. The connection point and purpose vary; it is not always a neutral-to-earth connection.
+- **Protective earthing (PE)** (*Hidhaa eegumsaa lafaa* — confirmed by user): Connects exposed conductive parts to the protective earthing system, providing a fault-current path that helps protective devices operate. The exact fault-clearing behavior depends on the protection arrangement.
+- **Short circuit** (*Sarkiyuutii gabaabbate* — confirmed by user): An unintended low-impedance connection between points at different potentials, potentially causing excessive current.
+- **Open circuit** (*Sarkiyuutii addaan cite* — confirmed by user): An incomplete or interrupted electrical path in which the intended current path is broken.
 
 ## Essential distinctions to preserve
 
@@ -116,9 +120,9 @@ Use these definitions as the technical basis for explanations and examples:
 
 ## Translation and technical-review checklist
 
-- [ ] User-confirmed Afaan Oromoo terms are treated as reviewed for this working glossary; review any new or still-provisional term before adoption.
-- [x] User reviewed the 31 master entries for both engineering meaning and natural Afaan Oromoo wording; retain that approval only for entries explicitly marked confirmed. Review new or provisional entries separately.
-- [ ] Check spelling, grammar, apostrophes, and natural phrasing for the seven still-provisional entries.
+- [x] User reviewed the 31 master entries and the seven additional Batch 4 entries for both engineering meaning and natural Afaan Oromoo wording; retain that approval only for entries explicitly marked confirmed.
+- [ ] Review any new terms introduced in future revisions before adoption.
+- [ ] Check spelling, grammar, apostrophes, and natural phrasing for any future proposed entries.
 - [ ] Confirm that learners can understand each explanation without relying entirely on English.
 - [ ] Confirm distinctions among voltage/current, power/energy, force/torque, heat/temperature, mass/weight, and accuracy/precision.
 - [ ] Review still-provisional terms such as signal reference, grounding/earthing, short circuit, and other unreviewed entries before adopting equivalents.
@@ -128,12 +132,13 @@ Use these definitions as the technical basis for explanations and examples:
 
 ## Release decision
 
-**The 31-entry master glossary has been reviewed by the user for both engineering accuracy and Afaan Oromoo wording.** The seven entries in “Proposed terminology — pending user review” remain provisional. Keep PR #25 as a draft until the user has reviewed those remaining entries and decides whether the glossary is ready to merge. This working document is not a certified terminology standard.
+**All 38 entries across the master glossary and Batch 4 have been reviewed by the user for both engineering accuracy and Afaan Oromoo wording.** Keep PR #25 as a draft until the user decides whether the glossary is ready to merge. This working document is not a certified terminology standard.
 
 This document revision does not authorize production curriculum changes. No production curriculum pages, authentication settings, AI Tutor settings, secrets, billing settings, or inference controls are changed by this glossary update.
 
 ## Change log
 
+- **v1.9:** Applied the user's Batch 4 review of seven electrical terms: retained *Tuqaa wabii mallattoo*, *Hidhaa eegumsaa lafaa*, *Sarkiyuutii addaan cite*, and *Yaa'a kallattii tokkoo*; refined system grounding to *Sirna elektirikii lafaan hidhuu*, short circuit to *Sarkiyuutii gabaabbate*, and alternating current to *Yaa'a kallattii jijjiiramaa*. Added technical distinctions for signal reference, grounding, protective earthing, short/open circuits, DC and AC. All 38 glossary entries are now user-reviewed; no curriculum pages changed.
 - **v1.8:** Consolidated Voltage and Batches 1–3 into one aligned master glossary of 31 user-reviewed English–Afaan Oromoo entries. Moved seven still-provisional terms into a separate pending-review table, clarified the user's dual engineering and native-language review authority, and updated the release checklist and decision. No curriculum pages changed.
 
 - **v1.0:** Initial proposed core glossary for electrical and mechanical fundamentals.
