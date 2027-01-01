@@ -21,9 +21,12 @@ const browser = await chromium.launch({ headless: true });
 
 try {
   const page = await browser.newPage();
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of paths) {
+      // Start every page in English so the Oromo toggle is exercised exactly once.
+      await page.evaluate(() => localStorage.removeItem("eme-language"));
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       if (!response || !response.ok()) {
         violations.push({ page: path, id: "page-load", impact: "critical", description: "Page did not load for accessibility audit." });
