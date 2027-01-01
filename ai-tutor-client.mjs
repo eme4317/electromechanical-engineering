@@ -107,6 +107,7 @@ import {
       $("safetyNote").textContent = c.safety;
       $("authHeading").textContent = !auth ? c.authDisabledHeading : !authStateReady ? c.authChecking : currentUser ? c.authHeadingSignedIn : c.authHeading;
       $("authIntro").textContent = auth ? c.authIntro : "";
+      if (!auth) setMessage(authDisabledMessage());
       $("authEmail").parentElement.firstChild.textContent = c.email;
       $("authPassword").parentElement.firstChild.textContent = c.password;
       $("signInButton").textContent = c.signIn;
