@@ -1381,20 +1381,20 @@ footer a{display:inline-block;padding:5px 0}
 
 
 /* SITE-WIDE LINK VISIBILITY STANDARD — consistent contrast and interaction states */
-a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle) {
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):not(.action) {
   color: #075b96 !important;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
-a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):visited {
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):not(.action):visited {
   color: #064b7c !important;
 }
-a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):hover {
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):not(.action):hover {
   color: #083b63 !important;
   text-decoration: underline !important;
   text-decoration-thickness: 2px;
 }
-a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):focus-visible {
+a:not(.btn):not(.brand):not(.navigation a):not(.language):not(.menu-toggle):not(.action):focus-visible {
   outline: 3px solid #087b83 !important;
   outline-offset: 3px !important;
   border-radius: 3px;
